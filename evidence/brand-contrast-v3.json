@@ -1,0 +1,328 @@
+{
+  "timestamp": "2026-10-14T09:00:28.364Z",
+  "scope": "SVG rendering and source color-token calculations, not browser or WCAG certification",
+  "checks": [
+    {
+      "theme": "dark",
+      "foreground": "text",
+      "background": "bg",
+      "ratio": 17.888667188968686,
+      "minimum": 4.5,
+      "status": "PASS"
+    },
+    {
+      "theme": "dark",
+      "foreground": "text",
+      "background": "surface",
+      "ratio": 16.667290765857096,
+      "minimum": 4.5,
+      "status": "PASS"
+    },
+    {
+      "theme": "dark",
+      "foreground": "text",
+      "background": "card",
+      "ratio": 15.199356469159733,
+      "minimum": 4.5,
+      "status": "PASS"
+    },
+    {
+      "theme": "dark",
+      "foreground": "muted",
+      "background": "bg",
+      "ratio": 9.809083843250361,
+      "minimum": 4.5,
+      "status": "PASS"
+    },
+    {
+      "theme": "dark",
+      "foreground": "muted",
+      "background": "surface",
+      "ratio": 9.139353470835651,
+      "minimum": 4.5,
+      "status": "PASS"
+    },
+    {
+      "theme": "dark",
+      "foreground": "muted",
+      "background": "card",
+      "ratio": 8.334425387564774,
+      "minimum": 4.5,
+      "status": "PASS"
+    },
+    {
+      "theme": "dark",
+      "foreground": "link",
+      "background": "bg",
+      "ratio": 12.175510657793303,
+      "minimum": 4.5,
+      "status": "PASS"
+    },
+    {
+      "theme": "dark",
+      "foreground": "link",
+      "background": "surface",
+      "ratio": 11.344208834148054,
+      "minimum": 4.5,
+      "status": "PASS"
+    },
+    {
+      "theme": "dark",
+      "foreground": "link",
+      "background": "card",
+      "ratio": 10.345093053996438,
+      "minimum": 4.5,
+      "status": "PASS"
+    },
+    {
+      "theme": "dark",
+      "foreground": "orange",
+      "background": "bg",
+      "ratio": 8.349253255786355,
+      "minimum": 4.5,
+      "status": "PASS"
+    },
+    {
+      "theme": "dark",
+      "foreground": "orange",
+      "background": "surface",
+      "ratio": 7.779195074845205,
+      "minimum": 4.5,
+      "status": "PASS"
+    },
+    {
+      "theme": "dark",
+      "foreground": "orange",
+      "background": "card",
+      "ratio": 7.0940598953199885,
+      "minimum": 4.5,
+      "status": "PASS"
+    },
+    {
+      "theme": "dark",
+      "foreground": "positive",
+      "background": "bg",
+      "ratio": 12.704241500561613,
+      "minimum": 4.5,
+      "status": "PASS"
+    },
+    {
+      "theme": "dark",
+      "foreground": "positive",
+      "background": "surface",
+      "ratio": 11.836839760767923,
+      "minimum": 4.5,
+      "status": "PASS"
+    },
+    {
+      "theme": "dark",
+      "foreground": "positive",
+      "background": "card",
+      "ratio": 10.794336615329534,
+      "minimum": 4.5,
+      "status": "PASS"
+    },
+    {
+      "theme": "dark",
+      "foreground": "warning",
+      "background": "bg",
+      "ratio": 12.031541081283445,
+      "minimum": 4.5,
+      "status": "PASS"
+    },
+    {
+      "theme": "dark",
+      "foreground": "warning",
+      "background": "surface",
+      "ratio": 11.21006900317133,
+      "minimum": 4.5,
+      "status": "PASS"
+    },
+    {
+      "theme": "dark",
+      "foreground": "warning",
+      "background": "card",
+      "ratio": 10.22276728813744,
+      "minimum": 4.5,
+      "status": "PASS"
+    },
+    {
+      "theme": "dark",
+      "foreground": "on-orange",
+      "background": "orange",
+      "ratio": 8.349253255786355,
+      "minimum": 4.5,
+      "status": "PASS"
+    },
+    {
+      "theme": "light",
+      "foreground": "text",
+      "background": "bg",
+      "ratio": 14.872955871729795,
+      "minimum": 4.5,
+      "status": "PASS"
+    },
+    {
+      "theme": "light",
+      "foreground": "text",
+      "background": "surface",
+      "ratio": 14.188334611945088,
+      "minimum": 4.5,
+      "status": "PASS"
+    },
+    {
+      "theme": "light",
+      "foreground": "text",
+      "background": "card",
+      "ratio": 15.943598596302111,
+      "minimum": 4.5,
+      "status": "PASS"
+    },
+    {
+      "theme": "light",
+      "foreground": "muted",
+      "background": "bg",
+      "ratio": 5.947474562087983,
+      "minimum": 4.5,
+      "status": "PASS"
+    },
+    {
+      "theme": "light",
+      "foreground": "muted",
+      "background": "surface",
+      "ratio": 5.673704669784752,
+      "minimum": 4.5,
+      "status": "PASS"
+    },
+    {
+      "theme": "light",
+      "foreground": "muted",
+      "background": "card",
+      "ratio": 6.375608715405943,
+      "minimum": 4.5,
+      "status": "PASS"
+    },
+    {
+      "theme": "light",
+      "foreground": "link",
+      "background": "bg",
+      "ratio": 6.99236006965553,
+      "minimum": 4.5,
+      "status": "PASS"
+    },
+    {
+      "theme": "light",
+      "foreground": "link",
+      "background": "surface",
+      "ratio": 6.670492755515568,
+      "minimum": 4.5,
+      "status": "PASS"
+    },
+    {
+      "theme": "light",
+      "foreground": "link",
+      "background": "card",
+      "ratio": 7.495711219267727,
+      "minimum": 4.5,
+      "status": "PASS"
+    },
+    {
+      "theme": "light",
+      "foreground": "orange",
+      "background": "bg",
+      "ratio": 4.831613289209309,
+      "minimum": 4.5,
+      "status": "PASS"
+    },
+    {
+      "theme": "light",
+      "foreground": "orange",
+      "background": "surface",
+      "ratio": 4.609207924372689,
+      "minimum": 4.5,
+      "status": "PASS"
+    },
+    {
+      "theme": "light",
+      "foreground": "orange",
+      "background": "card",
+      "ratio": 5.179421193747738,
+      "minimum": 4.5,
+      "status": "PASS"
+    },
+    {
+      "theme": "light",
+      "foreground": "positive",
+      "background": "bg",
+      "ratio": 7.258158938026514,
+      "minimum": 4.5,
+      "status": "PASS"
+    },
+    {
+      "theme": "light",
+      "foreground": "positive",
+      "background": "surface",
+      "ratio": 6.924056560615815,
+      "minimum": 4.5,
+      "status": "PASS"
+    },
+    {
+      "theme": "light",
+      "foreground": "positive",
+      "background": "card",
+      "ratio": 7.7806438514362535,
+      "minimum": 4.5,
+      "status": "PASS"
+    },
+    {
+      "theme": "light",
+      "foreground": "warning",
+      "background": "bg",
+      "ratio": 6.738024513727181,
+      "minimum": 4.5,
+      "status": "PASS"
+    },
+    {
+      "theme": "light",
+      "foreground": "warning",
+      "background": "surface",
+      "ratio": 6.427864591864142,
+      "minimum": 4.5,
+      "status": "PASS"
+    },
+    {
+      "theme": "light",
+      "foreground": "warning",
+      "background": "card",
+      "ratio": 7.223067096104782,
+      "minimum": 4.5,
+      "status": "PASS"
+    },
+    {
+      "theme": "light",
+      "foreground": "on-orange",
+      "background": "orange",
+      "ratio": 5.179421193747738,
+      "minimum": 4.5,
+      "status": "PASS"
+    },
+    {
+      "theme": "coin",
+      "foreground": "#F8F7F3",
+      "background": "#0E0F11",
+      "ratio": 17.888667188968686,
+      "minimum": 3,
+      "status": "PASS"
+    },
+    {
+      "theme": "coin",
+      "foreground": "#F7931A",
+      "background": "#0E0F11",
+      "ratio": 8.349253255786355,
+      "minimum": 3,
+      "status": "PASS"
+    }
+  ],
+  "pass": 40,
+  "fail": 0
+}

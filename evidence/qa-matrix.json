@@ -1,14 +1,15 @@
 {
-  "timestamp": "2026-10-14T08:33:45.033922+00:00",
+  "timestamp": "2026-10-14T09:15:48.948458+00:00",
   "backendTests": {
     "status": "PASS",
-    "executed": 48
+    "executed": 55
   },
   "httpSmoke": {
     "status": "PASS",
     "pass": 28,
     "fail": 0,
-    "kind": "HTTP only, native hosted Worker/D1"
+    "kind": "HTTP only, native hosted Worker/D1",
+    "scope": "Prior candidate v7; pre brand/theme v3"
   },
   "runtimeAudit": {
     "status": "PASS",
@@ -67,5 +68,16 @@
     "hashesMatched": true,
     "draftPullRequest": "https://github.com/JimBLogic/brangecycle/pull/1",
     "mainImplementationMerged": false
+  },
+  "brandThemeV3": {
+    "unitThemeRegressions": 7,
+    "assetChecks": 35,
+    "sourceContrastChecks": 40,
+    "sourceContrastStatus": "PASS",
+    "browserStatus": "BLOCKED_CONTROL_BROWSER_UNAVAILABLE",
+    "hostedFocusStatus": "PASS",
+    "hostedFocusChecks": 8,
+    "hostedResources": 8,
+    "hostedScope": "HTTP SSR, CSS and exact asset bytes; no browser execution or browser visual QA"
   }
 }
