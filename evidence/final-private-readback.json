@@ -1,0 +1,73 @@
+{
+  "startedAt": "2026-10-14T08:39:58.133Z",
+  "completedAt": "2026-10-14T08:41:32.935Z",
+  "scope": "Focused HTTP-only readback of metadata-only final candidate; no browser or scheduled-job claim",
+  "origin": "https://brangecycle.jimblogic.chatgpt.site",
+  "deployment": {
+    "id": "appgdep_6acf3f56909c8191acde4ed5c31e1229",
+    "versionId": "appgprj_6ace4c9cb44881918b979e11d440c586~appgver_a8ac47a43fc0819185eeba771f97709a",
+    "status": "succeeded",
+    "envSetRevision": 1
+  },
+  "source": "bee7700c4a87d6737063351e2ecf0ca7b09882d5",
+  "validatedCoreSource": "5a2b14ade36c4b3aeaf1258c53e81259f1b0c64a",
+  "checks": [
+    {
+      "name": "Owner-private boundary",
+      "status": "PASS",
+      "detail": {
+        "unauthenticatedStatus": 401
+      }
+    },
+    {
+      "name": "Deployed release and independent database",
+      "status": "PASS",
+      "detail": {
+        "release": "brangecycle-0.1.0-rc.6",
+        "editionId": "bc-6c4fc95b33c1ac715ba44e43"
+      }
+    },
+    {
+      "name": "Durable economic data and conditional read",
+      "status": "PASS",
+      "detail": {
+        "editionId": "bc-6c4fc95b33c1ac715ba44e43",
+        "observations": 20,
+        "conditionalStatus": 304
+      }
+    },
+    {
+      "name": "Bilingual branded pages",
+      "status": "PASS",
+      "detail": {
+        "languages": [
+          "es",
+          "en"
+        ]
+      }
+    },
+    {
+      "name": "Bounded change history contract",
+      "status": "PASS",
+      "detail": {
+        "bounded": true
+      }
+    },
+    {
+      "name": "Representative brand assets match saved bytes",
+      "status": "PASS",
+      "detail": {
+        "resources": 4
+      }
+    },
+    {
+      "name": "Readback leaves macro check unchanged",
+      "status": "PASS",
+      "detail": {
+        "unchanged": true
+      }
+    }
+  ],
+  "passed": 7,
+  "failed": 0
+}
