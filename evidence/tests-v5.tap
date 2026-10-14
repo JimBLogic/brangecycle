@@ -1,0 +1,291 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.
+
+> brangecycle@0.1.0 test
+> node --import ./tests/loader.mjs --test --test-reporter=tap tests/*.test.mjs
+
+TAP version 13
+# Subtest: 100 cold reads deduplicate durable snapshot retrieval across Store instances
+ok 1 - 100 cold reads deduplicate durable snapshot retrieval across Store instances
+  ---
+  duration_ms: 123.250053
+  type: 'test'
+  ...
+# Subtest: last-known-good input is not promoted by a successful older provider response
+ok 2 - last-known-good input is not promoted by a successful older provider response
+  ---
+  duration_ms: 12.613754
+  type: 'test'
+  ...
+# Subtest: change history rejects injection, duplicate keys, bad calendar dates and unsupported filters
+ok 3 - change history rejects injection, duplicate keys, bad calendar dates and unsupported filters
+  ---
+  duration_ms: 2.163579
+  type: 'test'
+  ...
+# Subtest: change history filters intersect, dates include timestamped same-day events and paging is stable
+ok 4 - change history filters intersect, dates include timestamped same-day events and paging is stable
+  ---
+  duration_ms: 2.731149
+  type: 'test'
+  ...
+# Subtest: canonical formula block remains byte-identical to pinned source
+ok 5 - canonical formula block remains byte-identical to pinned source
+  ---
+  duration_ms: 8.1014
+  type: 'test'
+  ...
+# Subtest: golden/master comparison on independent real source sample and missing-input variants
+ok 6 - golden/master comparison on independent real source sample and missing-input variants
+  ---
+  duration_ms: 2228.516642
+  type: 'test'
+  ...
+# Subtest: no observations produce withheld score with null components
+ok 7 - no observations produce withheld score with null components
+  ---
+  duration_ms: 0.535512
+  type: 'test'
+  ...
+# Subtest: negative, nonfinite, invalid-calendar and future observations rejected
+ok 8 - negative, nonfinite, invalid-calendar and future observations rejected
+  ---
+  duration_ms: 0.636171
+  type: 'test'
+  ...
+# Subtest: same-date spread and quarter-end monetary units align
+ok 9 - same-date spread and quarter-end monetary units align
+  ---
+  duration_ms: 0.312793
+  type: 'test'
+  ...
+# Subtest: gold retains monthly identity and source date
+ok 10 - gold retains monthly identity and source date
+  ---
+  duration_ms: 0.301286
+  type: 'test'
+  ...
+# Subtest: unchanged checks do not create different content hashes
+ok 11 - unchanged checks do not create different content hashes
+  ---
+  duration_ms: 329.042384
+  type: 'test'
+  ...
+# Subtest: historical revision is distinct from new observation
+ok 12 - historical revision is distinct from new observation
+  ---
+  duration_ms: 52.799363
+  type: 'test'
+  ...
+# Subtest: model policy change never classified as market move
+ok 13 - model policy change never classified as market move
+  ---
+  duration_ms: 23.797728
+  type: 'test'
+  ...
+# Subtest: new observation, material move and provider recovery remain separate
+ok 14 - new observation, material move and provider recovery remain separate
+  ---
+  duration_ms: 48.333628
+  type: 'test'
+  ...
+# Subtest: expired snapshot withholds scores without rewriting committed time
+ok 15 - expired snapshot withholds scores without rewriting committed time
+  ---
+  duration_ms: 0.373082
+  type: 'test'
+  ...
+# Subtest: BTC divergent venues retain primary and duplicates are not confirmation
+ok 16 - BTC divergent venues retain primary and duplicates are not confirmation
+  ---
+  duration_ms: 0.733755
+  type: 'test'
+  ...
+# Subtest: Madrid noon handles CET, CEST and DST dates
+ok 17 - Madrid noon handles CET, CEST and DST dates
+  ---
+  duration_ms: 10.392462
+  type: 'test'
+  ...
+# Subtest: 48 bilingual questions with exact answer IDs and stable shuffle
+ok 18 - 48 bilingual questions with exact answer IDs and stable shuffle
+  ---
+  duration_ms: 1.06177
+  type: 'test'
+  ...
+# Subtest: canonical JSON hashes ignore key insertion order
+ok 19 - canonical JSON hashes ignore key insertion order
+  ---
+  duration_ms: 3.943292
+  type: 'test'
+  ...
+# Subtest: Cloudflare-compatible manual redirects reject unapproved destinations
+ok 20 - Cloudflare-compatible manual redirects reject unapproved destinations
+  ---
+  duration_ms: 4.508467
+  type: 'test'
+  ...
+# Subtest: private job body permits only explicit supported modes and object input
+ok 21 - private job body permits only explicit supported modes and object input
+  ---
+  duration_ms: 9.907882
+  type: 'test'
+  ...
+# Subtest: job reader bounds streamed byte count without trusting Content-Length
+ok 22 - job reader bounds streamed byte count without trusting Content-Length
+  ---
+  duration_ms: 1.131313
+  type: 'test'
+  ...
+# Subtest: job reader rejects invalid UTF-8 and declared oversized payloads before work
+ok 23 - job reader rejects invalid UTF-8 and declared oversized payloads before work
+  ---
+  duration_ms: 0.8451
+  type: 'test'
+  ...
+# Subtest: ES/EN overview keeps dated model status and readable text outside decorative art
+ok 24 - ES/EN overview keeps dated model status and readable text outside decorative art
+  ---
+  duration_ms: 42.24721
+  type: 'test'
+  ...
+# Subtest: overview with no edition explains unavailable data instead of a numeric score
+ok 25 - overview with no edition explains unavailable data instead of a numeric score
+  ---
+  duration_ms: 10.537143
+  type: 'test'
+  ...
+# Subtest: older edition events cannot become current overview headlines
+ok 26 - older edition events cannot become current overview headlines
+  ---
+  duration_ms: 5.831393
+  type: 'test'
+  ...
+# Subtest: methodology and provider events stay out of economic headline cards
+ok 27 - methodology and provider events stay out of economic headline cards
+  ---
+  duration_ms: 12.42224
+  type: 'test'
+  ...
+# Subtest: 100 API read views share three SQL reads and perform no writes
+ok 28 - 100 API read views share three SQL reads and perform no writes
+  ---
+  duration_ms: 92.871934
+  type: 'test'
+  ...
+# Subtest: a durable commit invalidates all cached provider/run metadata
+ok 29 - a durable commit invalidates all cached provider/run metadata
+  ---
+  duration_ms: 115.933724
+  type: 'test'
+  ...
+# Subtest: read views do not leak data between separate database bindings
+ok 30 - read views do not leak data between separate database bindings
+  ---
+  duration_ms: 71.804514
+  type: 'test'
+  ...
+# Subtest: failed read-view promise is evicted so a later read can recover
+ok 31 - failed read-view promise is evicted so a later read can recover
+  ---
+  duration_ms: 2.153535
+  type: 'test'
+  ...
+# Subtest: D1 migration fresh and upgrade metadata; immutable initial schema
+ok 32 - D1 migration fresh and upgrade metadata; immutable initial schema
+  ---
+  duration_ms: 2.598482
+  type: 'test'
+  ...
+# Subtest: persistent lease is exclusive and fencing increases on expiration
+ok 33 - persistent lease is exclusive and fencing increases on expiration
+  ---
+  duration_ms: 2.047668
+  type: 'test'
+  ...
+# Subtest: atomic commit, last-known-good, 100 concurrent reads and zero upstream/write calls
+ok 34 - atomic commit, last-known-good, 100 concurrent reads and zero upstream/write calls
+  ---
+  duration_ms: 106.671952
+  type: 'test'
+  ...
+# Subtest: fenced loser cannot commit competing edition
+ok 35 - fenced loser cannot commit competing edition
+  ---
+  duration_ms: 14.101022
+  type: 'test'
+  ...
+# Subtest: corrupt newest edition does not hide valid history
+ok 36 - corrupt newest edition does not hide valid history
+  ---
+  duration_ms: 52.862404
+  type: 'test'
+  ...
+# Subtest: batch failure rolls back all SQL mutations
+ok 37 - batch failure rolls back all SQL mutations
+  ---
+  duration_ms: 1.175258
+  type: 'test'
+  ...
+# Subtest: backup and restore preserves edition hashes
+ok 38 - backup and restore preserves edition hashes
+  ---
+  duration_ms: 79.738688
+  type: 'test'
+  ...
+# Subtest: unreviewed draft stays out of published article queries
+ok 39 - unreviewed draft stays out of published article queries
+  ---
+  duration_ms: 1.684611
+  type: 'test'
+  ...
+# Subtest: ETag and 304 preserve JSON content semantics
+ok 40 - ETag and 304 preserve JSON content semantics
+  ---
+  duration_ms: 8.486955
+  type: 'test'
+  ...
+# Subtest: provider allowlist rejects user info, ports, HTTP and foreign redirects
+ok 41 - provider allowlist rejects user info, ports, HTTP and foreign redirects
+  ---
+  duration_ms: 0.510905
+  type: 'test'
+  ...
+# Subtest: 429 Retry-After deferred without quota storm
+ok 42 - 429 Retry-After deferred without quota storm
+  ---
+  duration_ms: 3.406392
+  type: 'test'
+  ...
+# Subtest: 5xx retries bounded; 4xx and DNS errors recorded
+ok 43 - 5xx retries bounded; 4xx and DNS errors recorded
+  ---
+  duration_ms: 288.998693
+  type: 'test'
+  ...
+# Subtest: HTML, malformed JSON, oversized body and corrupt CSV rejected
+ok 44 - HTML, malformed JSON, oversized body and corrupt CSV rejected
+  ---
+  duration_ms: 3.82072
+  type: 'test'
+  ...
+# Subtest: request budget applies even to repeated invocations
+ok 45 - request budget applies even to repeated invocations
+  ---
+  duration_ms: 1.09537
+  type: 'test'
+  ...
+# Subtest: provider outage preserves old values without changing their observation dates
+ok 46 - provider outage preserves old values without changing their observation dates
+  ---
+  duration_ms: 108.775897
+  type: 'test'
+  ...
+1..46
+# tests 46
+# suites 0
+# pass 46
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3395.073876

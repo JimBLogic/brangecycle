@@ -1,0 +1,83 @@
+{
+  "timestamp": "2026-10-13T16:44:40.722254+00:00",
+  "kind": "all build chunks; not initial route or browser field measurement",
+  "totalJsBytes": 492704,
+  "totalJsGzipBytes": 151501,
+  "scripts": [
+    {
+      "path": "dist/client/_next/static/2f6bd661-ac55-4ff6-a8eb-1416e1fb27d6/_buildManifest.js",
+      "bytes": 159,
+      "gzipBytes": 121
+    },
+    {
+      "path": "dist/client/_next/static/2f6bd661-ac55-4ff6-a8eb-1416e1fb27d6/_ssgManifest.js",
+      "bytes": 76,
+      "gzipBytes": 60
+    },
+    {
+      "path": "dist/client/_next/static/chunks/shell-controls-CGOIxeSD.js",
+      "bytes": 595,
+      "gzipBytes": 404
+    },
+    {
+      "path": "dist/client/_next/static/chunks/registry-B3iYbTAk.js",
+      "bytes": 6680,
+      "gzipBytes": 2756
+    },
+    {
+      "path": "dist/client/_next/static/chunks/signals-explorer-Cqs6sb1F.js",
+      "bytes": 3546,
+      "gzipBytes": 1592
+    },
+    {
+      "path": "dist/client/_next/static/chunks/local-radar-E9v-EMPC.js",
+      "bytes": 6390,
+      "gzipBytes": 2757
+    },
+    {
+      "path": "dist/client/_next/static/chunks/rolldown-runtime-QTnfLwEv.js",
+      "bytes": 694,
+      "gzipBytes": 423
+    },
+    {
+      "path": "dist/client/_next/static/chunks/layout-segment-context-CCr8FRlq.js",
+      "bytes": 494,
+      "gzipBytes": 342
+    },
+    {
+      "path": "dist/client/_next/static/chunks/app-route-prefetch-policy-DWyPfiwN.js",
+      "bytes": 937,
+      "gzipBytes": 486
+    },
+    {
+      "path": "dist/client/_next/static/chunks/routes-C7KV-Pwp.js",
+      "bytes": 3575,
+      "gzipBytes": 1618
+    },
+    {
+      "path": "dist/client/_next/static/chunks/chart-Dg6k70I-.js",
+      "bytes": 7974,
+      "gzipBytes": 3343
+    },
+    {
+      "path": "dist/client/_next/static/chunks/streamed-icons-BfkstFTP.js",
+      "bytes": 772,
+      "gzipBytes": 490
+    },
+    {
+      "path": "dist/client/_next/static/chunks/framework-JGc2HF7T.js",
+      "bytes": 190152,
+      "gzipBytes": 58943
+    },
+    {
+      "path": "dist/client/_next/static/chunks/index-Dx2z8uQa.js",
+      "bytes": 199158,
+      "gzipBytes": 56503
+    },
+    {
+      "path": "dist/client/_next/static/chunks/academy-DlVT2KZ1.js",
+      "bytes": 71502,
+      "gzipBytes": 21663
+    }
+  ]
+}

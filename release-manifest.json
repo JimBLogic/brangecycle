@@ -1,0 +1,27 @@
+{
+  "release": "brangecycle-0.1.0-rc.6",
+  "schemaVersion": "brangecycle-1.0",
+  "modelVersion": "abcm-sites-7-ten-signal",
+  "sourcePolicyVersion": "brangecycle-source-1.0.0",
+  "referenceSha": "30476a06626f7b55cde7163d774ce6d25d42a988",
+  "createdAt": "2026-10-14T05:34:36.814801+00:00",
+  "workerHash": "6639926a5a8c8fd3b00d2bfd0fa85301a84d327fc18f4ef4adda286316c080cb",
+  "audience": "owner-private",
+  "publicDecision": "NO-GO",
+  "schedulerStatus": "BLOCKED_PLAN_TASK_LIMIT",
+  "validatedSourceParent": "cdb7a2bf17b713eecb42065fc41ae7a381a3027b",
+  "snapshotId": "bc-6c4fc95b33c1ac715ba44e43",
+  "backendTests": 48,
+  "httpSmoke": 28,
+  "brandAssets": 35,
+  "browserMatrix": "BLOCKED_CONTROL_BROWSER_UNAVAILABLE",
+  "artifactHash": "292c75ca216b1cca5528d0f8cb63e332ba86898671588a5230a08613611fcf6b",
+  "validatedCoreSource": "5a2b14ade36c4b3aeaf1258c53e81259f1b0c64a",
+  "hostedValidation": "evidence/v7/hosted-smoke.json",
+  "github": {
+    "repository": "JimBLogic/brangecycle",
+    "private": true,
+    "branch": "release/brangecycle-0.1.0-rc.6",
+    "status": "IMPORT_IN_PROGRESS"
+  }
+}

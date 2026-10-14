@@ -1,0 +1,47 @@
+# BrangeCycle · private release assessment
+
+**GO for owner-private review; NO-GO for public launch.** Updated 14 October 2026 after the branded imagery, filtered change archive, shared read view and hosted regression fixes. GitHub is also private at the owner’s request.
+
+| Gate | State | Executed evidence / remaining limit |
+|---|---|---|
+| G0 capabilities | PASS with browser limit | Independent Sites project, own D1 and private deployment. Required browser controller absent. |
+| G1 source diligence | PASS | ABCM master checked before and after: `30476a06626f7b55cde7163d774ce6d25d42a988`. No ABCM writes; MIT notice and exact calculation parity preserved. |
+| G2 durable economics | PASS for private candidate | Own durable edition with 20 populated series, 12/14 model inputs and 85% original weight; PROVISIONAL. Schema, fencing, recovery and actual export restored into isolated SQLite. |
+| G3 unattended checks | BLOCKED | Protected on-demand jobs work. Daily recovery correctly skipped a healthy check younger than 24 hours. Native schedule remains disabled because of the five-task account limit. No unattended or hourly-monitor claim. |
+| G4 experience | IMPLEMENTED; browser QA BLOCKED | Bilingual routes, charts/tables, comparison, Radar and themes; new original imagery and vector identity. Fourteen ES/EN routes verified by HTTP SSR. Interactions and physical devices remain unverified. |
+| G5 intelligence/content | PARTIAL | Current-edition headlines, bounded type/series/date history filters, stable snapshot links, local Radar and 12 modules/48 questions. Reviewed briefing publication, article revisions and full external-link review remain incomplete. |
+| G6 quality | PARTIAL | 48 backend/render tests, strict typecheck, lint with two unchanged reference warnings, build, 28 hosted HTTP checks and 26 hosted visual-resource hash/MIME checks pass. Browser/a11y/CWV, full hosted restore and sustained monitoring remain blocked or untested. |
+| G7 release | PASS for private checkpoint | Owner-only Site; private GitHub release branch and draft review. Public publication is not authorized. |
+
+## Actual results
+
+- `evidence/tests-v7.tap`: 48 PASS, 0 FAIL. Includes economic golden parity, temporal integrity, revisions, provider failures, query validation, bounded streamed job input, compressed weak ETags, storage isolation, commit invalidation and 100 reads sharing three SQL queries without writes.
+- `evidence/v7/hosted-smoke.json`: 28 PASS, 0 FAIL. HTTP checks cover SSR, private rejection, real stored API data, read-only load, protected job validation, weak-ETag 304, change filters, independent Bitcoin check, backup and asset bytes. They do not execute a browser interaction matrix.
+- `evidence/brand-assets.json`: 35 file integrity/type/dimension/budget checks PASS. Eighteen AVIF/JPEG derivatives plus eight identity/card files are served by the Site; nine WebP variants are retained for download. Every served visual resource matches its file hash and native MIME. AVIF mobile files are 5.4–8.0 KB; JPEG mobile fallback files are 10.2–13.0 KB.
+- Runtime dependency audit: zero findings. Complete build/dev audit: one high `braces` advisory, without an upstream patch. Two esbuild advisories were corrected using the pinned 0.28.1 override; migration tooling and the Site build still pass. No global security certificate is claimed.
+- Original 24 dark/light color-token contrast pairs remain recorded; the light SVG wordmark now uses the Site’s accessible dark orange, with measured contrast 5.34:1. These are calculations, not rendered WCAG certification.
+- Actual private D1 export restores into isolated SQLite with nine tables and matching content hash. No hosted restore drill has been performed.
+- Native publication screenshot at 1200×750 confirms the dark Spanish header, artwork and dated status strip. It is not mobile, Firefox, keyboard, zoom or assistive-technology proof.
+
+## Observed hosted failures and corrections
+
+The first new hosted pass (`evidence/v5`) recorded 26 PASS / 2 FAIL: gzip weakened an ETag while the server compared only strong tags, and WebP was served as `application/octet-stream`. Weak comparison now returns 304 correctly. A standard Cloudflare `_headers` override did not correct WebP MIME in this Sites path (`evidence/v6`: 27 PASS / 1 FAIL), so the production image fallback was changed to JPEG. AVIF remains the preferred lightweight format; WebP is preserved outside public assets for reuse. The subsequent `evidence/v7` pass verifies every served file. Earlier failing records are retained.
+
+## Performance remains unresolved
+
+The final 100-request private HTTP pass measured p50 6625 ms and p95 7608 ms: the <400 ms end-to-end target FAILS. A separate controlled profile of the shared read view measured application header-stage p95 239 ms and whole-request p95 6330 ms; the empty robots route reached p95 8080 ms. This supports the inference that much of the measured delay lies outside the app handler, but the private dispatcher/network cause has not been isolated. Read-view timing includes its checks and is not a pure D1-query benchmark. No field Core Web Vitals or interaction latency is claimed.
+
+## Public-launch blockers
+
+1. Required desktop/mobile browser matrix, hydration/console/CSP checks, focus/keyboard, zoom and assistive-technology review.
+2. Scheduling capacity, a real unattended invocation/readback, independent monitoring and alert delivery.
+3. End-to-end read latency target and field/per-device performance evidence.
+4. Build-tool high advisory disposition, full hosting/privacy/brand review, and commercial dataset rights. SPX/VIX/Baa CSV remains disabled.
+5. Reviewed briefing publication, immutable article/correction workflow and educational external-link checks.
+6. Hosted restoration and sustained operational evidence.
+
+## Browser verification rule
+
+The [Sites SKILL.md](sandbox:/root/.codex/plugins/cache/openai-curated-remote/sites/1.0.2-remix-a.1/skills/sites/SKILL.md) explicitly requires: “If `$control-browser` is unavailable, skip browser QA: do not start a preview server, install a browser, or improvise another browser-control path.” That controller is absent here. HTTP SSR and a native screenshot cannot substitute for browser validation.
+
+Code and data remain independent of ABCM. Observation dates are preserved; a recent venue quote does not refresh the macro edition or imply a live ticker. The experimental score is not a recession probability or expected return.

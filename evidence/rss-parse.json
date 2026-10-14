@@ -1,0 +1,15 @@
+{
+  "kind": "Python XML parser, hosted private RSS, empty reviewed feeds",
+  "checks": [
+    {
+      "locale": "es",
+      "status": "PASS",
+      "draftItems": 0
+    },
+    {
+      "locale": "en",
+      "status": "PASS",
+      "draftItems": 0
+    }
+  ]
+}

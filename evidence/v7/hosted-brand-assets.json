@@ -1,0 +1,135 @@
+{
+  "timestamp": "2026-10-14T05:41:44.060Z",
+  "checks": [
+    {
+      "path": "/images/summit-480.avif",
+      "bytes": 5708,
+      "status": "PASS"
+    },
+    {
+      "path": "/images/summit-480.jpg",
+      "bytes": 10282,
+      "status": "PASS"
+    },
+    {
+      "path": "/images/summit-960.avif",
+      "bytes": 18697,
+      "status": "PASS"
+    },
+    {
+      "path": "/images/summit-960.jpg",
+      "bytes": 34396,
+      "status": "PASS"
+    },
+    {
+      "path": "/images/summit-1440.avif",
+      "bytes": 38082,
+      "status": "PASS"
+    },
+    {
+      "path": "/images/summit-1440.jpg",
+      "bytes": 70311,
+      "status": "PASS"
+    },
+    {
+      "path": "/images/radar-480.avif",
+      "bytes": 5446,
+      "status": "PASS"
+    },
+    {
+      "path": "/images/radar-480.jpg",
+      "bytes": 10173,
+      "status": "PASS"
+    },
+    {
+      "path": "/images/radar-960.avif",
+      "bytes": 17940,
+      "status": "PASS"
+    },
+    {
+      "path": "/images/radar-960.jpg",
+      "bytes": 33842,
+      "status": "PASS"
+    },
+    {
+      "path": "/images/radar-1440.avif",
+      "bytes": 34371,
+      "status": "PASS"
+    },
+    {
+      "path": "/images/radar-1440.jpg",
+      "bytes": 66608,
+      "status": "PASS"
+    },
+    {
+      "path": "/images/bitcoin-world-480.avif",
+      "bytes": 7955,
+      "status": "PASS"
+    },
+    {
+      "path": "/images/bitcoin-world-480.jpg",
+      "bytes": 12963,
+      "status": "PASS"
+    },
+    {
+      "path": "/images/bitcoin-world-960.avif",
+      "bytes": 27210,
+      "status": "PASS"
+    },
+    {
+      "path": "/images/bitcoin-world-960.jpg",
+      "bytes": 44511,
+      "status": "PASS"
+    },
+    {
+      "path": "/images/bitcoin-world-1440.avif",
+      "bytes": 54019,
+      "status": "PASS"
+    },
+    {
+      "path": "/images/bitcoin-world-1440.jpg",
+      "bytes": 92223,
+      "status": "PASS"
+    },
+    {
+      "path": "logo-dark-v2.svg",
+      "bytes": 701,
+      "status": "PASS"
+    },
+    {
+      "path": "logo-light-v2.svg",
+      "bytes": 701,
+      "status": "PASS"
+    },
+    {
+      "path": "logo-mono-v2.svg",
+      "bytes": 701,
+      "status": "PASS"
+    },
+    {
+      "path": "monogram-v2.svg",
+      "bytes": 568,
+      "status": "PASS"
+    },
+    {
+      "path": "favicon-v2.svg",
+      "bytes": 568,
+      "status": "PASS"
+    },
+    {
+      "path": "og-es-v2.png",
+      "bytes": 192788,
+      "status": "PASS"
+    },
+    {
+      "path": "og-en-v2.png",
+      "bytes": 190655,
+      "status": "PASS"
+    },
+    {
+      "path": "apple-touch-icon-v2.png",
+      "bytes": 9424,
+      "status": "PASS"
+    }
+  ]
+}

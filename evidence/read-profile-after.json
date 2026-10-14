@@ -1,0 +1,1609 @@
+{
+  "timestamp": "2026-10-14T05:20:34.504Z",
+  "origin": "https://brangecycle.jimblogic.chatgpt.site",
+  "scope": "Synthetic HTTP from this development region, including private dispatcher/network; server-timing app covers handler until headers, not transport or streamed body. Not browser or field CWV.",
+  "groups": [
+    {
+      "path": "/robots.txt",
+      "concurrency": 1,
+      "p50Ms": 5014.242641000004,
+      "p95Ms": 5014.242641000004,
+      "samples": [
+        {
+          "status": 200,
+          "ttfbMs": 5011.888967999999,
+          "totalMs": 5014.242641000004,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        }
+      ]
+    },
+    {
+      "path": "/api/data",
+      "concurrency": 1,
+      "p50Ms": 4272.928826000003,
+      "p95Ms": 4272.928826000003,
+      "samples": [
+        {
+          "status": 200,
+          "ttfbMs": 4231.161061000006,
+          "totalMs": 4272.928826000003,
+          "bytes": 21209,
+          "serverTiming": "read;dur=334.00, validate;dur=0.00, app;dur=334.00"
+        }
+      ]
+    },
+    {
+      "path": "/robots.txt",
+      "concurrency": 10,
+      "p50Ms": 4041.9208879999933,
+      "p95Ms": 4118.721122999996,
+      "samples": [
+        {
+          "status": 200,
+          "ttfbMs": 3998.5797750000056,
+          "totalMs": 3999.0066369999986,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 38.67355800000951,
+          "totalMs": 82.45510300000024,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 4118.511272999996,
+          "totalMs": 4118.721122999996,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 4036.781156000012,
+          "totalMs": 4037.348045999999,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 4041.087302,
+          "totalMs": 4041.654841999989,
+          "bytes": 26,
+          "serverTiming": "app;dur=2.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 4052.0317859999923,
+          "totalMs": 4052.1911919999984,
+          "bytes": 26,
+          "serverTiming": "app;dur=1.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 4043.7489630000055,
+          "totalMs": 4044.3460970000015,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 4046.07745099999,
+          "totalMs": 4046.3092939999915,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 4041.6899059999996,
+          "totalMs": 4041.9208879999933,
+          "bytes": 26,
+          "serverTiming": "app;dur=1.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 4048.8531409999996,
+          "totalMs": 4049.0543190000026,
+          "bytes": 26,
+          "serverTiming": "app;dur=1.00"
+        }
+      ]
+    },
+    {
+      "path": "/api/data",
+      "concurrency": 10,
+      "p50Ms": 68.99409700000251,
+      "p95Ms": 4157.665729,
+      "samples": [
+        {
+          "status": 200,
+          "ttfbMs": 47.392525000002934,
+          "totalMs": 48.20808300000499,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 4114.677895999994,
+          "totalMs": 4157.665729,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 52.08085699999356,
+          "totalMs": 54.203899999993155,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=1.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 63.005501000006916,
+          "totalMs": 69.69355300000461,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=3.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 51.36996400001226,
+          "totalMs": 53.668327000006684,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=3.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 60.268748999995296,
+          "totalMs": 69.53791199999978,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=2.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 57.088440999999875,
+          "totalMs": 58.323770000002696,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=1.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 129.16749600000912,
+          "totalMs": 129.933320000011,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 64.32710700000462,
+          "totalMs": 68.99409700000251,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=4.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 4116.863561000006,
+          "totalMs": 4118.480646000011,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=1.00"
+        }
+      ]
+    },
+    {
+      "path": "/robots.txt",
+      "concurrency": 100,
+      "p50Ms": 7044.266275000002,
+      "p95Ms": 8079.762388000003,
+      "samples": [
+        {
+          "status": 200,
+          "ttfbMs": 6292.63837500001,
+          "totalMs": 6292.842106000011,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 76.83346399999573,
+          "totalMs": 120.81017599999905,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 6158.430969999987,
+          "totalMs": 6158.994233999998,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 6159.477159000002,
+          "totalMs": 6159.632199000014,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 6187.554196000012,
+          "totalMs": 6187.694453000004,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 6776.371853000004,
+          "totalMs": 6776.691827000002,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 6189.450343000004,
+          "totalMs": 6189.5563399999955,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 6143.824265999996,
+          "totalMs": 6144.025292999999,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 6127.714806999997,
+          "totalMs": 6127.950204999986,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 6159.9177009999985,
+          "totalMs": 6160.076375999997,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 71.94081999998889,
+          "totalMs": 72.23498599999584,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 6351.342664000011,
+          "totalMs": 6351.504884000009,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 6353.820191999999,
+          "totalMs": 6353.917646000002,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 6423.246755,
+          "totalMs": 6423.346363000004,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 6161.1908260000055,
+          "totalMs": 6161.491922000001,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 6275.116844999997,
+          "totalMs": 6275.300276000009,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 7113.389759999991,
+          "totalMs": 7113.532099999997,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 6169.912809000001,
+          "totalMs": 6170.082058999993,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 6118.900718000004,
+          "totalMs": 6119.103688000003,
+          "bytes": 26,
+          "serverTiming": "app;dur=2.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 7233.282145999998,
+          "totalMs": 7233.667054999998,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 6158.654900999987,
+          "totalMs": 6158.758264999997,
+          "bytes": 26,
+          "serverTiming": "app;dur=1.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 6772.441745000004,
+          "totalMs": 6772.605156999998,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 6124.737248000005,
+          "totalMs": 6124.904125999994,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 6665.783450999996,
+          "totalMs": 6665.972471000001,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 6816.0851269999985,
+          "totalMs": 6816.242769999997,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 6504.798909999998,
+          "totalMs": 6504.954761000001,
+          "bytes": 26,
+          "serverTiming": "app;dur=1.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 6684.407443999997,
+          "totalMs": 6684.553780000002,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 7349.803381999998,
+          "totalMs": 7350.237764999998,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 6753.197585000002,
+          "totalMs": 6753.367035000003,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 7697.117840000006,
+          "totalMs": 7697.382653000008,
+          "bytes": 26,
+          "serverTiming": "app;dur=1.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 6397.448522000006,
+          "totalMs": 6397.7904280000075,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 6587.678404000006,
+          "totalMs": 6587.868795999995,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 6744.395038000002,
+          "totalMs": 6744.515737000009,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 6836.624093999999,
+          "totalMs": 6836.861466000002,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 6842.804824000006,
+          "totalMs": 6843.00684300001,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 6588.068050999995,
+          "totalMs": 6588.179545999999,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 6410.268081000002,
+          "totalMs": 6410.5518509999965,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 6581.742176,
+          "totalMs": 6581.896984999999,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 7025.812235000005,
+          "totalMs": 7025.996216999993,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 6504.6504790000035,
+          "totalMs": 6504.882954000001,
+          "bytes": 26,
+          "serverTiming": "app;dur=2.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 6389.397452999998,
+          "totalMs": 6389.626402000009,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 6741.942477000004,
+          "totalMs": 6742.249011000007,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 7111.578938999999,
+          "totalMs": 7111.977439000009,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 7137.274193999998,
+          "totalMs": 7137.431486999994,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 6877.519267999989,
+          "totalMs": 6878.005968999991,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 7093.744556000005,
+          "totalMs": 7093.907997999995,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 6931.185618000003,
+          "totalMs": 6931.504851000005,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 7041.758423000007,
+          "totalMs": 7041.971078000002,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 6504.995321000009,
+          "totalMs": 6505.141207000008,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 7349.126458999992,
+          "totalMs": 7349.321897999995,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 7228.1212550000055,
+          "totalMs": 7228.274672,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 7044.157944999999,
+          "totalMs": 7044.266275000002,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 7656.584599000009,
+          "totalMs": 7656.754230999999,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 6951.762342000002,
+          "totalMs": 6952.306958000001,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 7305.35057000001,
+          "totalMs": 7305.523686,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 6346.736664999989,
+          "totalMs": 6346.839366999993,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 7322.693150000006,
+          "totalMs": 7322.80851100001,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 7226.0750509999925,
+          "totalMs": 7226.381423999992,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 6928.638091999994,
+          "totalMs": 6928.965356999994,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 6480.9021219999995,
+          "totalMs": 6481.200574000002,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 6673.709705000001,
+          "totalMs": 6673.854128999999,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 7129.291115999993,
+          "totalMs": 7129.449299999993,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 7343.679544999992,
+          "totalMs": 7344.185243999993,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 6483.299314999997,
+          "totalMs": 6483.402547999998,
+          "bytes": 26,
+          "serverTiming": "app;dur=1.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 7321.3735860000015,
+          "totalMs": 7321.549125999998,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 7775.824378999998,
+          "totalMs": 7776.035633000007,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 6840.481906000001,
+          "totalMs": 6840.594001999998,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 8145.5386299999955,
+          "totalMs": 8145.686879999994,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 7828.986314000009,
+          "totalMs": 7829.12960700001,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 7440.613676000008,
+          "totalMs": 7440.8554640000075,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 7528.301882999993,
+          "totalMs": 7528.442590999999,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 7589.462786999997,
+          "totalMs": 7589.627431999994,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 7942.458408000006,
+          "totalMs": 7942.680657000004,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 7621.549067,
+          "totalMs": 7621.710716000001,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 7732.30847199999,
+          "totalMs": 7733.277627999996,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 7826.527060000008,
+          "totalMs": 7826.731373000002,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 7766.623053999996,
+          "totalMs": 7766.839473999993,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 7353.465712000005,
+          "totalMs": 7353.636645000006,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 8155.955682,
+          "totalMs": 8156.133556000001,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 7595.314415000001,
+          "totalMs": 7595.456306000007,
+          "bytes": 26,
+          "serverTiming": "app;dur=1.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 7525.78384199999,
+          "totalMs": 7525.937098999988,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 7932.350585000007,
+          "totalMs": 7932.491875000007,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 7847.927974000006,
+          "totalMs": 7848.088411999997,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 8027.287809999994,
+          "totalMs": 8027.5164490000025,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 7849.954108000005,
+          "totalMs": 7850.088668000011,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 7444.218026999995,
+          "totalMs": 7444.428658999997,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 7688.333902999992,
+          "totalMs": 7688.496935000003,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 7743.017481999996,
+          "totalMs": 7743.217608999999,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 8079.353281999996,
+          "totalMs": 8079.762388000003,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 8049.1699059999955,
+          "totalMs": 8049.542048000003,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 8022.516147000002,
+          "totalMs": 8022.756032999998,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 7929.780457000001,
+          "totalMs": 7929.93259299999,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 7526.805811000013,
+          "totalMs": 7527.001220000006,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 8064.705764000013,
+          "totalMs": 8068.115159000008,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 8056.619416000001,
+          "totalMs": 8056.7770699999965,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 8124.825752000004,
+          "totalMs": 8126.240910000008,
+          "bytes": 26,
+          "serverTiming": "app;dur=1.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 8115.181288000007,
+          "totalMs": 8115.661390000008,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 7660.22913800001,
+          "totalMs": 7660.369445999997,
+          "bytes": 26,
+          "serverTiming": "app;dur=2.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 8122.194262999998,
+          "totalMs": 8122.459856999994,
+          "bytes": 26,
+          "serverTiming": "app;dur=1.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 8061.327879999997,
+          "totalMs": 8061.45513799999,
+          "bytes": 26,
+          "serverTiming": "app;dur=0.00"
+        }
+      ]
+    },
+    {
+      "path": "/api/data",
+      "concurrency": 100,
+      "p50Ms": 5153.472559000002,
+      "p95Ms": 6329.625188000005,
+      "samples": [
+        {
+          "status": 200,
+          "ttfbMs": 4352.050126000002,
+          "totalMs": 4432.569272000008,
+          "bytes": 21209,
+          "serverTiming": "read;dur=209.00, validate;dur=0.00, app;dur=210.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 4585.068154000008,
+          "totalMs": 4632.853073999999,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 4990.729179999995,
+          "totalMs": 4996.073491999996,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=1.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 4988.818960999997,
+          "totalMs": 4995.92629399999,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 4347.232751000003,
+          "totalMs": 4383.010693999997,
+          "bytes": 21209,
+          "serverTiming": "read;dur=285.00, validate;dur=0.00, app;dur=285.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 4658.5888029999915,
+          "totalMs": 4662.455427999987,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 4470.4919729999965,
+          "totalMs": 4477.006557999994,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 4917.705059,
+          "totalMs": 4928.679271999994,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 4471.630487000002,
+          "totalMs": 4476.87094600001,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 4369.832010000013,
+          "totalMs": 4431.949821000002,
+          "bytes": 21209,
+          "serverTiming": "read;dur=156.00, validate;dur=0.00, app;dur=156.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 5051.657422999997,
+          "totalMs": 5060.658559999996,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 4865.896609999996,
+          "totalMs": 4889.807130999994,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 4748.6582079999935,
+          "totalMs": 4760.761036999989,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 5015.305413999988,
+          "totalMs": 5042.10328499999,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 4348.247071000005,
+          "totalMs": 4372.070003000001,
+          "bytes": 21209,
+          "serverTiming": "read;dur=216.00, validate;dur=0.00, app;dur=216.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 4656.110830999998,
+          "totalMs": 4661.032097000003,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 4443.318696999995,
+          "totalMs": 4451.0073409999895,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=3.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 4805.006804999997,
+          "totalMs": 4818.992852999989,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 4354.192161999992,
+          "totalMs": 4431.15288899999,
+          "bytes": 21209,
+          "serverTiming": "read;dur=195.00, validate;dur=0.00, app;dur=195.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 4345.064918000004,
+          "totalMs": 4381.135764000006,
+          "bytes": 21209,
+          "serverTiming": "read;dur=239.00, validate;dur=0.00, app;dur=239.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 4444.605792000002,
+          "totalMs": 4451.333622999999,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=3.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 4347.664636999994,
+          "totalMs": 4381.816240999993,
+          "bytes": 21209,
+          "serverTiming": "read;dur=207.00, validate;dur=0.00, app;dur=207.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 4369.477771999998,
+          "totalMs": 4429.754686999993,
+          "bytes": 21209,
+          "serverTiming": "read;dur=51.00, validate;dur=0.00, app;dur=51.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 4347.827194999991,
+          "totalMs": 4370.243394999998,
+          "bytes": 21209,
+          "serverTiming": "read;dur=216.00, validate;dur=0.00, app;dur=216.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 4691.901549999995,
+          "totalMs": 4697.828966000001,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 4805.319436000005,
+          "totalMs": 4854.480353000006,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=2.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 4549.5874750000075,
+          "totalMs": 4556.987892000005,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 4344.108879000007,
+          "totalMs": 4380.618535000001,
+          "bytes": 21209,
+          "serverTiming": "read;dur=264.00, validate;dur=0.00, app;dur=264.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 4349.508333999998,
+          "totalMs": 4427.87154800001,
+          "bytes": 21209,
+          "serverTiming": "read;dur=203.00, validate;dur=0.00, app;dur=203.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 4344.144732000001,
+          "totalMs": 4367.563735999996,
+          "bytes": 21209,
+          "serverTiming": "read;dur=241.00, validate;dur=0.00, app;dur=241.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 4738.465951999999,
+          "totalMs": 4745.375322000007,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 4443.460011999996,
+          "totalMs": 4449.557409000001,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=5.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 5109.738264999993,
+          "totalMs": 5114.113532999996,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 4574.470054000005,
+          "totalMs": 4578.847565999997,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 5174.300183999992,
+          "totalMs": 5178.419161999991,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 4803.381542999996,
+          "totalMs": 4816.281172999996,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=1.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 4342.044901000001,
+          "totalMs": 4378.50647600001,
+          "bytes": 21209,
+          "serverTiming": "read;dur=286.00, validate;dur=0.00, app;dur=286.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 4866.738157999993,
+          "totalMs": 4889.923326000004,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 5266.680370000002,
+          "totalMs": 5313.010722000006,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 5072.212597999998,
+          "totalMs": 5109.219704999996,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 4344.238467999996,
+          "totalMs": 4368.206013999996,
+          "bytes": 21209,
+          "serverTiming": "read;dur=240.00, validate;dur=0.00, app;dur=240.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 4368.413251000005,
+          "totalMs": 4441.60493300001,
+          "bytes": 21209,
+          "serverTiming": "read;dur=203.00, validate;dur=0.00, app;dur=204.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 4366.255606000006,
+          "totalMs": 4427.084518000003,
+          "bytes": 21209,
+          "serverTiming": "read;dur=53.00, validate;dur=0.00, app;dur=53.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 5749.740325000006,
+          "totalMs": 5763.546356000006,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=2.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 4571.879014999999,
+          "totalMs": 4577.291077999995,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 6247.810098999995,
+          "totalMs": 6289.292927999995,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 6172.401008000001,
+          "totalMs": 6184.033711000011,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 6308.722424000007,
+          "totalMs": 6354.5129910000105,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 6310.252909999996,
+          "totalMs": 6354.353774999996,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 6237.282254000005,
+          "totalMs": 6239.069715999998,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 5945.068289000003,
+          "totalMs": 5950.731354000003,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 6041.72112300001,
+          "totalMs": 6047.381873999999,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 6287.042113999996,
+          "totalMs": 6330.87926799999,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=1.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 6134.961343000003,
+          "totalMs": 6159.7594189999945,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 6026.870485000007,
+          "totalMs": 6037.553712000008,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 6289.916259000005,
+          "totalMs": 6331.862804000004,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=1.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 6355.747948000004,
+          "totalMs": 6357.452652000007,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=1.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 5500.389108999996,
+          "totalMs": 5711.017735000001,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 5868.671745999993,
+          "totalMs": 5884.608991999994,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 6225.232187000001,
+          "totalMs": 6226.595394999997,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 5886.263091000001,
+          "totalMs": 5891.568096000003,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=2.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 4922.22802699999,
+          "totalMs": 4927.688030999998,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=1.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 6046.906287999998,
+          "totalMs": 6063.328192000001,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 5321.29260500001,
+          "totalMs": 5342.155209000004,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=1.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 5275.746339000005,
+          "totalMs": 5322.1195089999965,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 6182.298628999997,
+          "totalMs": 6221.655841,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 6251.749898000009,
+          "totalMs": 6294.689513999998,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 5892.790204000004,
+          "totalMs": 5944.872797000004,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 6284.546476000003,
+          "totalMs": 6329.625188000005,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 6063.440938,
+          "totalMs": 6067.962142000004,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=2.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 6128.589806999997,
+          "totalMs": 6131.727461999995,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 6062.416421000002,
+          "totalMs": 6067.476561999996,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=1.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 6220.957016,
+          "totalMs": 6225.01021600001,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 5749.928757999995,
+          "totalMs": 5759.989833999993,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=2.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 5942.488526000001,
+          "totalMs": 5969.229569000003,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 5751.438592999999,
+          "totalMs": 5760.664644000004,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=1.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 5204.609542000006,
+          "totalMs": 5257.991399000006,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 5121.0994980000105,
+          "totalMs": 5153.472559000002,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 5006.641993000012,
+          "totalMs": 5034.158438000013,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 5434.977543000001,
+          "totalMs": 5440.190856999994,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 5346.271204999997,
+          "totalMs": 5388.5520160000015,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 5171.0197879999905,
+          "totalMs": 5174.117694999994,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 5045.205353000012,
+          "totalMs": 5052.8214200000075,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=1.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 5217.151441000009,
+          "totalMs": 5263.2355030000035,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 5320.474529999992,
+          "totalMs": 5345.901476999992,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 5747.392701000004,
+          "totalMs": 5758.775173999995,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 4739.614200999989,
+          "totalMs": 4752.178863999987,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 5397.243948000003,
+          "totalMs": 5430.857180999999,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 4847.296002999996,
+          "totalMs": 4880.044549999991,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 5430.967494000011,
+          "totalMs": 5437.539991000012,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 4951.731589999996,
+          "totalMs": 4978.642223999996,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 5881.844071999993,
+          "totalMs": 5888.514488000001,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=3.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 5317.13934899999,
+          "totalMs": 5338.656561999989,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 5405.794034999999,
+          "totalMs": 5412.442863999997,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 5742.123706999992,
+          "totalMs": 5756.694770000002,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=1.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 5091.737924999994,
+          "totalMs": 5101.883891999998,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 6040.004201000003,
+          "totalMs": 6058.947429000007,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 5271.529748000001,
+          "totalMs": 5323.481167000005,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 5430.274984999996,
+          "totalMs": 5435.427958999993,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 5172.321348999991,
+          "totalMs": 5215.029412999997,
+          "bytes": 21209,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=0.00"
+        }
+      ]
+    }
+  ]
+}

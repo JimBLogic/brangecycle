@@ -1,0 +1,13 @@
+{
+  "timestamp": "2026-10-14T05:24:33.499Z",
+  "scope": "Synthetic HTTP from this development region, including private dispatcher/network; server-timing app covers handler until headers, not transport or streamed body. Not browser or field CWV.",
+  "httpP95Ms": 6329.625188000005,
+  "appHeaderP95Ms": 239,
+  "readViewP95Ms": 239,
+  "emptyRouteHttpP95Ms": 8079.762388000003,
+  "inference": "The measured tail delay lies largely outside the app handler. The private dispatch/network path is not further isolated, so its cause remains unverified.",
+  "targetMs": 400,
+  "httpTarget": "FAIL",
+  "appHeaderTarget": "PASS_FOR_THIS_RUN",
+  "browserCwv": "NOT_MEASURED"
+}

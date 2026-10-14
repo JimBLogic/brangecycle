@@ -1,0 +1,15 @@
+import {getStore} from '../../../../lib/server';
+import {BY_SLUG} from '../../../../lib/economics/registry';
+import {readResponse,errorResponse,SECURITY_HEADERS} from '../../../../lib/http';
+export const dynamic='force-dynamic';
+export async function GET(request:Request,{params}:{params:Promise<{slug:string}>}){
+ const {slug}=await params;const d=BY_SLUG[slug];if(!d)return errorResponse('UNKNOWN_SERIES',404);
+ const u=new URL(request.url);if([...u.searchParams.keys()].some(k=>!['limit','offset','format','from','to'].includes(k)))return errorResponse('INVALID_QUERY',400);
+ const limit=Number(u.searchParams.get('limit')??120),offset=Number(u.searchParams.get('offset')??0);if(!Number.isInteger(limit)||limit<1||limit>5000||!Number.isInteger(offset)||offset<0||offset>50000)return errorResponse('INVALID_PAGINATION',400);
+ for(const key of ['from','to']){const p=u.searchParams.get(key);if(p&&(!/^\d{4}-\d{2}-\d{2}$/.test(p)||!Number.isFinite(Date.parse(p))))return errorResponse('INVALID_DATE_RANGE',400);}
+ const format=u.searchParams.get('format')??'json';if(!['csv','json'].includes(format))return errorResponse('INVALID_FORMAT',400);
+ try{const e=await getStore().latest();if(!e)return errorResponse('NO_VALID_EDITION');const all=(e.series[d.key]??[]).filter(p=>(!u.searchParams.get('from')||p.date>=u.searchParams.get('from')!)&&(!u.searchParams.get('to')||p.date<=u.searchParams.get('to')!));const points=all.slice(offset,offset+limit);
+ if(format==='csv'){if(!d.download)return errorResponse('REDISTRIBUTION_RIGHTS_PENDING',403);return new Response(`observation_date,value,unit,source_url\n`+points.map(p=>`${p.date},${p.value},"${d.unit.replaceAll('"','""')}",${d.sourceUrl}`).join('\n'),{headers:{...SECURITY_HEADERS,'Content-Type':'text/csv; charset=utf-8','Content-Disposition':`attachment; filename="brangecycle-${d.slug}.csv"`,'Cache-Control':'private, max-age=60'}});}
+ return readResponse(request,{schemaVersion:e.schemaVersion,snapshotId:e.id,definition:d,observation:e.observations[d.key],total:all.length,offset,limit,points},60);
+ }catch{return errorResponse('DATABASE_UNAVAILABLE');}
+}
