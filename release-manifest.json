@@ -22,6 +22,10 @@
     "repository": "JimBLogic/brangecycle",
     "private": true,
     "branch": "release/brangecycle-0.1.0-rc.6",
-    "status": "IMPORT_IN_PROGRESS"
+    "status": "DRAFT_PR_OPEN",
+    "coreCommit": "80c24f76a01ba825e6548ca6b07b730d0b8c0f1f",
+    "pullRequest": "https://github.com/JimBLogic/brangecycle/pull/1",
+    "verifiedFiles": 255,
+    "hashesMatched": true
   }
 }

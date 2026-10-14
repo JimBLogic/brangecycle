@@ -2,6 +2,8 @@
 
 **GO for owner-private review; NO-GO for public launch.** Updated 14 October 2026 after the branded imagery, filtered change archive, shared read view and hosted regression fixes. GitHub is also private at the owner’s request.
 
+The completed GitHub handoff is [draft PR #1](https://github.com/JimBLogic/brangecycle/pull/1), with 255 initial files verified by blob hashes and modes. The implementation is on a release branch; main has not been merged. No owner credentials were needed.
+
 | Gate | State | Executed evidence / remaining limit |
 |---|---|---|
 | G0 capabilities | PASS with browser limit | Independent Sites project, own D1 and private deployment. Required browser controller absent. |

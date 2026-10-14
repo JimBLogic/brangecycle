@@ -50,3 +50,5 @@ See `docs/RELEASE_ASSESSMENT.md` and `docs/RUNBOOK.md`. Passing backend tests do
 ## Current private candidate
 
 BrangeCycle `0.1.0-rc.6` adds original Alpine/orbital/globe brand art, native vector logos, bilingual social cards, filtered change history, shared read metadata and compressed-ETag/job-input regression fixes. `docs/RELEASE_ASSESSMENT.md` and `evidence/v7/hosted-smoke.json` hold the current results: 48 backend tests and 28 hosted HTTP groups pass. `docs/BRAND_ASSETS.md` lists actual image files and exact generation prompts. Browser, scheduling, full end-to-end latency and public-launch gates remain open. The GitHub destination is owner-controlled and private; review occurs on a draft release branch.
+
+Private GitHub handoff: [draft PR #1](https://github.com/JimBLogic/brangecycle/pull/1). The 255-file initial import is verified in `evidence/github-import.json`; no implementation has been merged into main.
