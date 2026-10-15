@@ -1,6 +1,6 @@
 # BrangeCycle — Security and dependency patch review
 
-**Review date:** 2026-10-15. **Scope:** the private GitHub `release/brangecycle-0.1.0-rc.6` baseline and separate `audit/security-deps-20261015` candidate. **Not deployed to private Sites; not merged to release/main.**
+**Review date:** 2026-10-15. **Scope:** approved private GitHub security patches from `audit/security-deps-20261015`, now merged through PR #5 into `release/brangecycle-0.1.0-rc.6` (merge `1be5848f1973b51301c2281b58b9e48bd73a4b82`). **Not deployed to private Sites or merged into `main`.**
 
 ## Reproducible evidence
 
@@ -61,5 +61,7 @@ Do not claim the versions listed are the absolute latest; the goal is **verified
 - On GitHub PR, report exactly which checks ran and whether the package manager pin is compatible with Sites image; do not merge to release automatically.
 - Before public/sponsor access, re-check market-data usage rights, server-side job authentication and rate limits. Dependency patches alone do not prove that work is done.
 
-**GO:** test and review the private GitHub audit branch.  
-**NO-GO:** replacing the newer private Site, enabling a new scheduler or merging `main` on the strength of dependency scans.
+**POST-MERGE QA:** [GitHub Actions #38722683423](https://github.com/JimBLogic/brangecycle/actions/runs/38722683423) **PASS** on the exact release merge commit: 113/113 tests, production audit 0 known findings, signatures 582/582, single disclosed unpatched dev-only `braces` advisory, typecheck/lint/build PASS.
+
+**GO:** the patched private GitHub `release` branch is consolidated and tested.  
+**NO-GO:** replacing the newer private Site until its managed pnpm binary supports 11.28.5, enabling a new scheduler or merging `main` on dependency-scan evidence alone.
