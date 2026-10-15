@@ -13,3 +13,5 @@ One-off CI: canonical BrangeCycle read projection for SSR, APIs and MCP, regress
 One-shot free QA: original Bitcoin Protocol Lab, clean-room fee/issuance, read-only API and rights audit (2026-10-15). No deployments, paid providers or data ingestion.
 
 One-shot QA rerun for BigInt syntax compatibility fix, no provider calls or private Site deployment, 2026-10-15.
+
+One-shot QA: portable Sites handoff, bilingual Bitcoin component, mock CoinGecko quote, manifest + commercial rights gates; no D1 writes, deploy or paid services. 2026-10-15.

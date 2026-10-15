@@ -11,6 +11,7 @@ on:
     branches:
       - fix/data-health-verification-20261015
       - feature/bitcoin-first-protocol-lab-20261015
+      - feature/sites-handoff-ready-20261015
     paths:
       - .github/qa-trigger.txt
 
@@ -53,6 +54,9 @@ jobs:
 
       - name: Verify ABCM independence offline
         run: npm run check:independence
+
+      - name: Verify portable Sites handoff contract
+        run: npm run check:handoff
 
       - name: Strict TypeScript typecheck
         run: npm run typecheck
