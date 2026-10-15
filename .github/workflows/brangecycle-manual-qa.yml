@@ -5,6 +5,13 @@ name: BrangeCycle · manual offline QA
 
 on:
   workflow_dispatch:
+  # One-shot branch-only trigger. It runs ONLY when the special marker is committed.
+  # Never create the marker until the $0 hard billing stop has been independently confirmed.
+  push:
+    branches:
+      - fix/data-health-verification-20261015
+    paths:
+      - .github/qa-trigger.txt
 
 permissions:
   contents: read
