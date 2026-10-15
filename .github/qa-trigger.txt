@@ -17,3 +17,9 @@ One-shot QA rerun for BigInt syntax compatibility fix, no provider calls or priv
 One-shot QA: portable Sites handoff, bilingual Bitcoin component, mock CoinGecko quote, manifest + commercial rights gates; no D1 writes, deploy or paid services. 2026-10-15.
 
 Consolidated RELEASE branch QA (user-authorized GitHub only). Three stacked PRs manually merged; verify independence, portable Sites handoff, 108+ regressions, typecheck, lint, build. No paid services, Site deployment, D1 writes or main merge. 2026-10-15.
+
+SECURITY baseline audit October 15 2026; pnpm full advisory scan + 108 tests, Node24, no deployment or billing change; isolated branch.
+
+Patch candidate CI: pnpm 11.28.5, Node24 pinned GitHub Actions v7/v6, exact-version Sites installer, production audit, narrow unpatched dev-only GHSA exception, signatures, tests; 2026-10-15. No Site deployment.
+
+Final security candidate QA: Node environment bootstrap order regression, pin 11.28.5, signed 582 packages, high GHSA scoped dev-only, full 113 tests 2026-10-15.

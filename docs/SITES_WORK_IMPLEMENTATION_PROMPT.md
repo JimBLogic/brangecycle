@@ -25,6 +25,10 @@ Source documentation:
 
 Bitcoin FIRST, evidence ALWAYS: professional research, Austrian economics (Menger, Mises, Hayek, modern debates incl. Saifedean Ammous) and cypherpunk lineage (Chaum, Back/Hashcash, Finney/RPOW, Dai, Szabo). Not dogmatic/maximalist, no trading calls or financial advice. Quiet witty easter eggs, minimal premium black/white/graphite/orange. Preserve current mountain, planet, citadels, tiny Gondor in About, lean pages, 160ms theme + reduced-motion accessibility, 124 conditional score interpretations and v1.1 charts/provenance.
 
+## TOOLCHAIN SECURITY GATE (separate October 2026 GitHub patch)
+
+Read `docs/SECURITY_DEPENDENCIES_20261015.md` and `evidence/security-audit-20261015.json` before adjusting dependencies. This candidate pins **pnpm 11.28.5**, SHA-pinned GitHub Actions running Node 24, a zero-waiver production security audit, signed-registry package checks, and one disclosed unpatched dev-only `braces` advisory (GHSA-vfj7-8cjw-p6xm). These safeguards are **GitHub tested**, not yet validated against Sites' managed image. In particular, old Sites runtime helpers may still bundle pnpm **11.25.0**. Before porting the changed `packageManager` or `scripts/install-pnpm.sh`, confirm Sites supplies 11.28.5 or a separately supported safe bootstrap. If it does not, leave Sites' working toolchain unchanged and report `TOOLCHAIN_UPGRADE_BLOCKED`. Never silently use an old binary or old cache while claiming it was upgraded. No new paid service or public deployment.
+
 ## Implementation steps
 
 1. **P0 DATA TRUTH:** port/fix the distinction among a job attempted, fully verified sources, unchanged data, saved economic edition and event. Do not withdraw a model solely because the immutable edition is >36h old after a newer valid no-change check; independently withhold genuinely stale observations. Fail/partial/zero-request checks never establish success. Show this truth in `/es/estado-datos` and `/en/data-status`. Keep D1 read-only routes free from ingestion and preserve immutable snapshots.

@@ -13,6 +13,7 @@ on:
       - feature/bitcoin-first-protocol-lab-20261015
       - feature/sites-handoff-ready-20261015
       - release/brangecycle-0.1.0-rc.6
+      - audit/security-deps-20261015
     paths:
       - .github/qa-trigger.txt
 
@@ -34,19 +35,20 @@ jobs:
       NEXT_TELEMETRY_DISABLED: "1"
     steps:
       - name: Check out the selected private branch
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 (Node 24)
         with:
           persist-credentials: false
 
       - name: Use Node.js 24
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0 (Node 24)
         with:
           node-version: "24"
+          package-manager-cache: false
 
       - name: Use the exact pnpm version in package.json
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0 (Node 24)
         with:
-          version: "11.25.0"
+          version: "11.28.5"
           run_install: false
 
       - name: Install from committed lockfile
@@ -59,7 +61,31 @@ jobs:
       - name: Verify portable Sites handoff contract
         run: npm run check:handoff
 
+      - name: Audit production dependencies — no exceptions
+        if: always() && steps.install.outcome == 'success'
+        run: pnpm audit --prod --audit-level low
+
+      # GHSA-vfj7-8cjw-p6xm has NO official patched version as of 2026-10-15.
+      # This exception is restricted to two build/lint transitives, never runtime.
+      # No OTHER vulnerability is waived. See docs/SECURITY_DEPENDENCIES_20261015.md.
+      - name: Audit full dependency tree — only documented unpatched build-time exception
+        if: always() && steps.install.outcome == 'success'
+        run: |
+          echo "::warning title=Unpatched dev-only advisory::braces <=3.0.3 GHSA-vfj7-8cjw-p6xm remains unresolved upstream. Review docs/SECURITY_DEPENDENCIES_20261015.md; production tree has no known alerts."
+          pnpm audit --audit-level low --ignore GHSA-vfj7-8cjw-p6xm
+
+      - name: Validate Sites bootstrap script syntax
+        if: always() && steps.install.outcome == 'success'
+        run: |
+          bash -n scripts/install-pnpm.sh
+          node --check scripts/pnpm-install.mjs
+
+      - name: Verify npm package signatures against registry signing keys
+        if: always() && steps.install.outcome == 'success'
+        run: pnpm audit signatures
+
       - name: Strict TypeScript typecheck
+        if: always() && steps.install.outcome == 'success'
         run: npm run typecheck
 
       - name: Lint
