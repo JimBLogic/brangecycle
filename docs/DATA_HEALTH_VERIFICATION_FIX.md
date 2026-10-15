@@ -1,6 +1,6 @@
 # BrangeCycle — independent data-health verification fix (2026-10-15)
 
-> **DRAFT / NOT DEPLOYED / NOT FULLY TESTED**
+> **DRAFT / NOT DEPLOYED / OFFLINE CI PASS (70/70), HOSTED QA NOT DONE**
 >
 > This branch is based on GitHub release `release/brangecycle-0.1.0-rc.6` at `cb6063d3a968e01baf034695ee68786d8460280a`. The owner-private Site has since received newer visual/product revisions, reportedly including v1.1, 78 tests and 16 hosted checks. **Do not deploy this branch directly or overwrite newer Sites source.** Reconcile the current canonical Site implementation before integrating. ABCM must remain untouched.
 
@@ -14,7 +14,7 @@
 
 ## Change
 
-1. `Store.lastRun()` returns the latest finished job plus `last_verified_at`, computed from the most recent run whose persisted status is exactly `COMPLETED` with a non-null completion timestamp. This uses one SQL query with a scalar subquery, avoiding an extra D1 read for the existing shared read-view.
+1. `Store.lastRun()` returns the latest finished job plus `last_verified_at`, computed from the most recent run whose persisted status is exactly `COMPLETED` with a non-null completion timestamp, positive upstream request count and saved snapshot ID. This uses one SQL query with a scalar subquery, avoiding an extra D1 read for the existing shared read-view.
 2. `serveEdition(edition, now, lastVerifiedCheckAt)` calculates the 36h verification window from the later of the immutable edition commit and last fully successful verification. A failed/degraded run must not be passed as evidence of a completed verification. This does **not** change the model formula, vintage or snapshot hash.
 3. `/api/data` and the bilingual SSR page pass the persisted verification timestamp.
 4. `/api/health` keeps last attempted outcome and last complete verification separately, and marks the source check `FAILED` or `DEGRADED` rather than presenting a recent failure as healthy. It adds backward-compatible `lastVerifiedCheckAt` and `latestJobOutcome` fields.
@@ -31,7 +31,7 @@
 ## Review and verification checklist
 
 - [ ] Compare with the *current* owner-private Site source, not just the older GitHub mirror.
-- [ ] Run Node 22+, locked dependency installation, `npm test` or `pnpm test`, `typecheck`, `lint` and `build` in the supported environment.
+- [x] GitHub Actions run [#38702263402](https://github.com/JimBLogic/brangecycle/actions/runs/38702263402): Node 24, frozen pnpm install, typecheck PASS, lint PASS, 70/70 tests PASS, production build PASS. This does not validate latest Sites source.
 - [ ] Validate SQL against actual D1 and isolated SQLite (including a failed latest attempt with an older complete run).
 - [ ] Confirm 48h after a content-unchanged successful check the score follows verification + input freshness rather than immutable edition time.
 - [ ] Confirm 48h with no successful check is overdue and the score is withheld under the configured 36h policy.
