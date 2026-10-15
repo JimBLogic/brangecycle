@@ -50,6 +50,9 @@ jobs:
         id: install
         run: pnpm install --frozen-lockfile
 
+      - name: Verify ABCM independence offline
+        run: npm run check:independence
+
       - name: Strict TypeScript typecheck
         run: npm run typecheck
 
