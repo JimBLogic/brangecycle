@@ -17,3 +17,5 @@ One-shot QA rerun for BigInt syntax compatibility fix, no provider calls or priv
 One-shot QA: portable Sites handoff, bilingual Bitcoin component, mock CoinGecko quote, manifest + commercial rights gates; no D1 writes, deploy or paid services. 2026-10-15.
 
 Consolidated RELEASE branch QA (user-authorized GitHub only). Three stacked PRs manually merged; verify independence, portable Sites handoff, 108+ regressions, typecheck, lint, build. No paid services, Site deployment, D1 writes or main merge. 2026-10-15.
+
+SECURITY baseline audit October 15 2026; pnpm full advisory scan + 108 tests, Node24, no deployment or billing change; isolated branch.
