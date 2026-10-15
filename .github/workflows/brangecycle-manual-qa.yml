@@ -1,6 +1,6 @@
-# SAFETY: MANUAL TRIGGER ONLY. This file does not schedule collection or deploy the private Site.
+# SAFETY: manual dispatch or one-shot marker on this private branch only. No scheduled collection or deployment.
 # Until the GitHub account Actions hard-stop $0 budget is independently verified, DO NOT dispatch.
-# workflow_dispatch on a non-default branch is not normally exposed until the workflow exists on main.
+# workflow_dispatch on a non-default branch is not normally exposed until on main; marker push avoids editing main.
 name: BrangeCycle · manual offline QA
 
 on:
