@@ -6,7 +6,7 @@ import {diffEditions} from './economics/changes';
 import {dailyKey} from './economics/clock';
 export async function checkEconomy(store:Store,key=dailyKey(),fetcher:typeof fetch=fetch){
  key=key+':'+VERSION;
- const last=await store.lastRun();if(key.startsWith('daily:')&&!key.includes(':main:')&&last?.status==='COMPLETED'&&Date.now()-Date.parse(last.completed_at)<24*36e5)return {status:'RECOVERY_NOT_NEEDED',snapshotId:last.snapshot_id,runId:key};
+ const last=await store.lastRun();if(key.startsWith('daily:')&&!key.includes(':main:')&&last?.status==='COMPLETED'&&last.last_verified_at&&Date.now()-Date.parse(last.last_verified_at)<24*36e5)return {status:'RECOVERY_NOT_NEEDED',snapshotId:last.snapshot_id,runId:key};
  const done=await store.completed(key);if(done)return {status:'IDEMPOTENT',snapshotId:done.snapshot_id,runId:key};
  const lease=await store.lease('macro');if(!lease)return {status:'BUSY',runId:key};
  let t:Transport|undefined;
