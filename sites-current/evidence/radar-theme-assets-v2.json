@@ -1,0 +1,254 @@
+[
+  {
+    "path": "public/images/radar-dark-v2-480.avif",
+    "format": "heif",
+    "mediaType": "image/avif",
+    "width": 480,
+    "height": 320,
+    "space": "srgb",
+    "channels": 3,
+    "depth": "uchar",
+    "isProgressive": false,
+    "isPalette": false,
+    "bitsPerSample": 8,
+    "pages": 1,
+    "pagePrimary": 0,
+    "compression": "av1",
+    "hasProfile": false,
+    "hasAlpha": false,
+    "autoOrient": {
+      "width": 480,
+      "height": 320
+    }
+  },
+  {
+    "path": "public/images/radar-dark-v2-480.jpg",
+    "format": "jpeg",
+    "mediaType": "image/jpeg",
+    "width": 480,
+    "height": 320,
+    "space": "srgb",
+    "channels": 3,
+    "depth": "uchar",
+    "density": 72,
+    "chromaSubsampling": "4:2:0",
+    "isProgressive": true,
+    "isPalette": false,
+    "hasProfile": false,
+    "hasAlpha": false,
+    "autoOrient": {
+      "width": 480,
+      "height": 320
+    }
+  },
+  {
+    "path": "public/images/radar-dark-v2-960.avif",
+    "format": "heif",
+    "mediaType": "image/avif",
+    "width": 960,
+    "height": 640,
+    "space": "srgb",
+    "channels": 3,
+    "depth": "uchar",
+    "isProgressive": false,
+    "isPalette": false,
+    "bitsPerSample": 8,
+    "pages": 1,
+    "pagePrimary": 0,
+    "compression": "av1",
+    "hasProfile": false,
+    "hasAlpha": false,
+    "autoOrient": {
+      "width": 960,
+      "height": 640
+    }
+  },
+  {
+    "path": "public/images/radar-dark-v2-960.jpg",
+    "format": "jpeg",
+    "mediaType": "image/jpeg",
+    "width": 960,
+    "height": 640,
+    "space": "srgb",
+    "channels": 3,
+    "depth": "uchar",
+    "density": 72,
+    "chromaSubsampling": "4:2:0",
+    "isProgressive": true,
+    "isPalette": false,
+    "hasProfile": false,
+    "hasAlpha": false,
+    "autoOrient": {
+      "width": 960,
+      "height": 640
+    }
+  },
+  {
+    "path": "public/images/radar-dark-v2-1440.avif",
+    "format": "heif",
+    "mediaType": "image/avif",
+    "width": 1440,
+    "height": 960,
+    "space": "srgb",
+    "channels": 3,
+    "depth": "uchar",
+    "isProgressive": false,
+    "isPalette": false,
+    "bitsPerSample": 8,
+    "pages": 1,
+    "pagePrimary": 0,
+    "compression": "av1",
+    "hasProfile": false,
+    "hasAlpha": false,
+    "autoOrient": {
+      "width": 1440,
+      "height": 960
+    }
+  },
+  {
+    "path": "public/images/radar-dark-v2-1440.jpg",
+    "format": "jpeg",
+    "mediaType": "image/jpeg",
+    "width": 1440,
+    "height": 960,
+    "space": "srgb",
+    "channels": 3,
+    "depth": "uchar",
+    "density": 72,
+    "chromaSubsampling": "4:2:0",
+    "isProgressive": true,
+    "isPalette": false,
+    "hasProfile": false,
+    "hasAlpha": false,
+    "autoOrient": {
+      "width": 1440,
+      "height": 960
+    }
+  },
+  {
+    "path": "public/images/radar-light-v2-480.avif",
+    "format": "heif",
+    "mediaType": "image/avif",
+    "width": 480,
+    "height": 320,
+    "space": "srgb",
+    "channels": 3,
+    "depth": "uchar",
+    "isProgressive": false,
+    "isPalette": false,
+    "bitsPerSample": 8,
+    "pages": 1,
+    "pagePrimary": 0,
+    "compression": "av1",
+    "hasProfile": false,
+    "hasAlpha": false,
+    "autoOrient": {
+      "width": 480,
+      "height": 320
+    }
+  },
+  {
+    "path": "public/images/radar-light-v2-480.jpg",
+    "format": "jpeg",
+    "mediaType": "image/jpeg",
+    "width": 480,
+    "height": 320,
+    "space": "srgb",
+    "channels": 3,
+    "depth": "uchar",
+    "density": 72,
+    "chromaSubsampling": "4:2:0",
+    "isProgressive": true,
+    "isPalette": false,
+    "hasProfile": false,
+    "hasAlpha": false,
+    "autoOrient": {
+      "width": 480,
+      "height": 320
+    }
+  },
+  {
+    "path": "public/images/radar-light-v2-960.avif",
+    "format": "heif",
+    "mediaType": "image/avif",
+    "width": 960,
+    "height": 640,
+    "space": "srgb",
+    "channels": 3,
+    "depth": "uchar",
+    "isProgressive": false,
+    "isPalette": false,
+    "bitsPerSample": 8,
+    "pages": 1,
+    "pagePrimary": 0,
+    "compression": "av1",
+    "hasProfile": false,
+    "hasAlpha": false,
+    "autoOrient": {
+      "width": 960,
+      "height": 640
+    }
+  },
+  {
+    "path": "public/images/radar-light-v2-960.jpg",
+    "format": "jpeg",
+    "mediaType": "image/jpeg",
+    "width": 960,
+    "height": 640,
+    "space": "srgb",
+    "channels": 3,
+    "depth": "uchar",
+    "density": 72,
+    "chromaSubsampling": "4:2:0",
+    "isProgressive": true,
+    "isPalette": false,
+    "hasProfile": false,
+    "hasAlpha": false,
+    "autoOrient": {
+      "width": 960,
+      "height": 640
+    }
+  },
+  {
+    "path": "public/images/radar-light-v2-1440.avif",
+    "format": "heif",
+    "mediaType": "image/avif",
+    "width": 1440,
+    "height": 960,
+    "space": "srgb",
+    "channels": 3,
+    "depth": "uchar",
+    "isProgressive": false,
+    "isPalette": false,
+    "bitsPerSample": 8,
+    "pages": 1,
+    "pagePrimary": 0,
+    "compression": "av1",
+    "hasProfile": false,
+    "hasAlpha": false,
+    "autoOrient": {
+      "width": 1440,
+      "height": 960
+    }
+  },
+  {
+    "path": "public/images/radar-light-v2-1440.jpg",
+    "format": "jpeg",
+    "mediaType": "image/jpeg",
+    "width": 1440,
+    "height": 960,
+    "space": "srgb",
+    "channels": 3,
+    "depth": "uchar",
+    "density": 72,
+    "chromaSubsampling": "4:2:0",
+    "isProgressive": true,
+    "isPalette": false,
+    "hasProfile": false,
+    "hasAlpha": false,
+    "autoOrient": {
+      "width": 1440,
+      "height": 960
+    }
+  }
+]

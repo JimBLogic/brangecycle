@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-10-14T05:35:19.583Z",
+  "served": 18,
+  "downloadOnly": 9,
+  "mobileAvif": [
+    {
+      "name": "summit",
+      "bytes": 5708
+    },
+    {
+      "name": "radar",
+      "bytes": 5446
+    },
+    {
+      "name": "bitcoin-world",
+      "bytes": 7955
+    }
+  ],
+  "mobileJpeg": [
+    {
+      "name": "summit",
+      "bytes": 10282
+    },
+    {
+      "name": "radar",
+      "bytes": 10173
+    },
+    {
+      "name": "bitcoin-world",
+      "bytes": 12963
+    }
+  ]
+}

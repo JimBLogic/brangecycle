@@ -1,0 +1,8 @@
+{
+  "timestamp": "2026-10-13T16:56:33.990Z",
+  "status": "PASS",
+  "scope": "Actual hosted D1 export restored into isolated SQLite; no writes to hosted database",
+  "tables": 9,
+  "snapshotId": "bc-6c4fc95b33c1ac715ba44e43",
+  "hash": "6c4fc95b33c1ac715ba44e43ce96ff9110dd10fec1791c382cf2cf03c467a4d4"
+}

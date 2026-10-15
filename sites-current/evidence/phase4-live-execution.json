@@ -1,0 +1,4073 @@
+{
+  "startedAt": "2026-10-15T21:23:29.367Z",
+  "mode": "AUTHORIZED_MANUAL_EXECUTION_NOT_AUTONOMOUS",
+  "sourceCommit": "3b576ecc34deba5fbafb3d698d954fc1fed6568f",
+  "checks": [
+    {
+      "name": "before status",
+      "status": "PASS",
+      "detail": {
+        "editions": 1,
+        "events": 0,
+        "runs": 2,
+        "firstEdition": "2026-10-13T16:26:11.711Z",
+        "firstEventRow": null,
+        "lastEventRow": null
+      }
+    },
+    {
+      "name": "actual protected ingestion",
+      "status": "PASS",
+      "detail": {
+        "status": "COMPLETED",
+        "runId": "daily:2026-10-15:recovery-evening:brangecycle-0.1.0-rc.6",
+        "snapshotId": "bc-851cad5feec29d62328b28ab",
+        "changed": true,
+        "changeTypes": [
+          "ECONOMIC_OBSERVATION_CHANGE",
+          "SOURCE_METADATA_CHANGE"
+        ],
+        "requests": 15,
+        "providerErrors": [
+          {
+            "provider": "treasury",
+            "error": "TIMEOUT"
+          }
+        ],
+        "modelStatus": "PROVISIONAL"
+      }
+    },
+    {
+      "name": "D1 run and checks read back",
+      "status": "PASS",
+      "detail": {
+        "counts": {
+          "editions": 2,
+          "events": 17,
+          "runs": 3,
+          "firstEdition": "2026-10-13T16:26:11.711Z",
+          "firstEventRow": 1,
+          "lastEventRow": 17
+        },
+        "run": {
+          "startedAt": "2026-10-15T21:23:37.296Z",
+          "completedAt": "2026-10-15T21:23:54.688Z",
+          "status": "COMPLETED",
+          "snapshotId": "bc-851cad5feec29d62328b28ab",
+          "requests": 15,
+          "providerRecords": 35,
+          "failedProviderRecords": 1,
+          "unchanged": false,
+          "validatedSeries": 20,
+          "verificationComplete": true,
+          "changeTypes": [
+            "ECONOMIC_OBSERVATION_CHANGE",
+            "SOURCE_METADATA_CHANGE"
+          ]
+        },
+        "verification": "RECENT"
+      }
+    },
+    {
+      "name": "data and health agree",
+      "status": "PASS",
+      "detail": {
+        "id": "bc-851cad5feec29d62328b28ab",
+        "status": "PROVISIONAL",
+        "coverage": {
+          "available": 12,
+          "total": 14,
+          "usableWeight": 0.8499999999999999
+        }
+      }
+    },
+    {
+      "name": "live status page /es/estado-datos",
+      "status": "FAIL",
+      "error": "The expression evaluated to a falsy value:\n\n  assert.ok(r.body.includes('20/20'))\n"
+    },
+    {
+      "name": "live status page /en/data-status",
+      "status": "FAIL",
+      "error": "The expression evaluated to a falsy value:\n\n  assert.ok(r.body.includes('20/20'))\n"
+    },
+    {
+      "name": "real filters and offset validation",
+      "status": "FAIL",
+      "error": "The expression evaluated to a falsy value:\n\n  assert.ok(a.body.includes('0/20'))\n"
+    },
+    {
+      "name": "cross-origin writer rejects",
+      "status": "PASS",
+      "detail": {
+        "status": 403
+      }
+    },
+    {
+      "name": "GETs preserve run and edition",
+      "status": "PASS",
+      "detail": {
+        "unchanged": true
+      }
+    },
+    {
+      "name": "unauthenticated read and write blocked",
+      "status": "PASS",
+      "detail": {
+        "blocked": true
+      }
+    }
+  ],
+  "before": {
+    "servedAt": "2026-10-15T21:23:36.811Z",
+    "policy": "verification-freshness-2",
+    "automation": {
+      "state": "BLOCKED",
+      "enabled": false,
+      "checkedAt": "2026-10-15T06:38:59.000Z",
+      "timezone": "Europe/Madrid",
+      "hours": [],
+      "supervision": "READ_ONLY_WEEKLY_QA",
+      "reason": "NO_SUPPORTED_AUTONOMOUS_TRIGGER",
+      "nextRunAt": null,
+      "provenInvocationAt": null
+    },
+    "verification": "OVERDUE",
+    "lastAttempt": {
+      "startedAt": "2026-10-13T16:26:08.001Z",
+      "completedAt": "2026-10-13T16:26:11.711Z",
+      "status": "COMPLETED",
+      "snapshotId": "bc-6c4fc95b33c1ac715ba44e43",
+      "requests": 12,
+      "providerRecords": 32,
+      "failedProviderRecords": 1,
+      "unchanged": false,
+      "validatedSeries": null,
+      "verificationComplete": false,
+      "changeTypes": []
+    },
+    "lastCompleted": {
+      "startedAt": "2026-10-13T16:26:08.001Z",
+      "completedAt": "2026-10-13T16:26:11.711Z",
+      "status": "COMPLETED",
+      "snapshotId": "bc-6c4fc95b33c1ac715ba44e43",
+      "requests": 12,
+      "providerRecords": 32,
+      "failedProviderRecords": 1,
+      "unchanged": false,
+      "validatedSeries": null,
+      "verificationComplete": false,
+      "changeTypes": []
+    },
+    "lastVerifiedSuccess": {
+      "startedAt": "2026-10-13T16:26:08.001Z",
+      "completedAt": "2026-10-13T16:26:11.711Z",
+      "status": "COMPLETED",
+      "snapshotId": "bc-6c4fc95b33c1ac715ba44e43",
+      "requests": 12,
+      "providerRecords": 32,
+      "failedProviderRecords": 1,
+      "unchanged": false,
+      "validatedSeries": null,
+      "verificationComplete": false,
+      "changeTypes": []
+    },
+    "lastDegraded": {
+      "startedAt": "2026-10-13T16:17:09.115Z",
+      "completedAt": "2026-10-13T16:17:09.368Z",
+      "status": "DEGRADED",
+      "snapshotId": null,
+      "requests": 32,
+      "providerRecords": 55,
+      "failedProviderRecords": 55,
+      "unchanged": true,
+      "validatedSeries": null,
+      "verificationComplete": false,
+      "changeTypes": []
+    },
+    "lastFailure": null,
+    "counts": {
+      "editions": 1,
+      "events": 0,
+      "runs": 2,
+      "firstEdition": "2026-10-13T16:26:11.711Z",
+      "firstEventRow": null,
+      "lastEventRow": null
+    },
+    "archiveState": "CHECK_NOT_RUNNING",
+    "latestEdition": {
+      "id": "bc-6c4fc95b33c1ac715ba44e43",
+      "hash": "6c4fc95b33c1ac715ba44e43ce96ff9110dd10fec1791c382cf2cf03c467a4d4",
+      "committedAt": "2026-10-13T16:26:11.711Z",
+      "coverage": {
+        "available": 12,
+        "total": 14,
+        "usableWeight": 0.8499999999999999
+      },
+      "modelVersion": "abcm-sites-7-ten-signal",
+      "previousId": null
+    },
+    "lastOfficial": null,
+    "series": [
+      {
+        "key": "m2",
+        "name": {
+          "en": "M2 money supply",
+          "es": "Oferta monetaria M2"
+        },
+        "slug": "m2",
+        "sourceUrl": "https://fred.stlouisfed.org/series/M2SL",
+        "frequency": "monthly",
+        "observedAt": "2026-08-01",
+        "lastVerified": "2026-10-13T16:26:11.711Z",
+        "attemptAt": "2026-10-13T16:26:11.711Z",
+        "outcome": "COMPLETED",
+        "observationState": "STALE",
+        "provider": "fred-csv",
+        "backup": "PRIMARY",
+        "nextOfficialDate": null,
+        "hash": "af80a62441a6527524f7d60361d57005047ee04d52248d8a8a63ac2ce06d8659",
+        "error": null
+      },
+      {
+        "key": "fedFunds",
+        "name": {
+          "en": "Effective federal funds rate",
+          "es": "Tipo efectivo de fondos federales"
+        },
+        "slug": "fed-funds",
+        "sourceUrl": "https://fred.stlouisfed.org/series/FEDFUNDS",
+        "frequency": "monthly",
+        "observedAt": "2026-09-01",
+        "lastVerified": "2026-10-13T16:26:11.711Z",
+        "attemptAt": "2026-10-13T16:26:11.711Z",
+        "outcome": "COMPLETED",
+        "observationState": "CURRENT",
+        "provider": "fred-csv",
+        "backup": "PRIMARY",
+        "nextOfficialDate": null,
+        "hash": "1c8cae346808211b1fd50bd6cf4f4854c3a1add7968a8a968bca51123d760983",
+        "error": null
+      },
+      {
+        "key": "treasury10y",
+        "name": {
+          "en": "10-year Treasury yield",
+          "es": "Rentabilidad del Tesoro a 10 años"
+        },
+        "slug": "treasury-10y",
+        "sourceUrl": "https://fred.stlouisfed.org/series/DGS10",
+        "frequency": "daily",
+        "observedAt": "2026-10-08",
+        "lastVerified": "2026-10-13T16:26:11.711Z",
+        "attemptAt": "2026-10-13T16:26:11.711Z",
+        "outcome": "COMPLETED",
+        "observationState": "CURRENT",
+        "provider": "fred-csv",
+        "backup": "PRIMARY",
+        "nextOfficialDate": null,
+        "hash": "c4fca70a44f95e39acadd77ef1c04352d693e767052230146a23a98a56decbef",
+        "error": null
+      },
+      {
+        "key": "treasury2y",
+        "name": {
+          "en": "2-year Treasury yield",
+          "es": "Rentabilidad del Tesoro a 2 años"
+        },
+        "slug": "treasury-2y",
+        "sourceUrl": "https://fred.stlouisfed.org/series/DGS2",
+        "frequency": "daily",
+        "observedAt": "2026-10-08",
+        "lastVerified": "2026-10-13T16:26:11.711Z",
+        "attemptAt": "2026-10-13T16:26:11.711Z",
+        "outcome": "COMPLETED",
+        "observationState": "CURRENT",
+        "provider": "fred-csv",
+        "backup": "PRIMARY",
+        "nextOfficialDate": null,
+        "hash": "b97dec655adcc5d9034d26ab386d6e4cac51205b6da26b33f39f1ef413639c31",
+        "error": null
+      },
+      {
+        "key": "yieldCurve",
+        "name": {
+          "en": "Yield curve · 10Y − 2Y",
+          "es": "Curva de tipos · 10A − 2A"
+        },
+        "slug": "yield-curve",
+        "sourceUrl": "https://fred.stlouisfed.org/series/T10Y2Y",
+        "frequency": "daily",
+        "observedAt": "2026-10-09",
+        "lastVerified": "2026-10-13T16:26:11.711Z",
+        "attemptAt": "2026-10-13T16:26:11.711Z",
+        "outcome": "COMPLETED",
+        "observationState": "CURRENT",
+        "provider": "fred-csv",
+        "backup": "PRIMARY",
+        "nextOfficialDate": null,
+        "hash": "bf3af124e167d26ad6589bf0bdf01f867db44e7195c32430a73dc720a726c648",
+        "error": null
+      },
+      {
+        "key": "creditSpread",
+        "name": {
+          "en": "Baa credit spread",
+          "es": "Diferencial de crédito Baa"
+        },
+        "slug": "credit-spread",
+        "sourceUrl": "https://fred.stlouisfed.org/series/BAA10Y",
+        "frequency": "daily",
+        "observedAt": "2026-10-08",
+        "lastVerified": "2026-10-13T16:26:11.711Z",
+        "attemptAt": "2026-10-13T16:26:11.711Z",
+        "outcome": "COMPLETED",
+        "observationState": "CURRENT",
+        "provider": "fred-csv",
+        "backup": "PRIMARY",
+        "nextOfficialDate": null,
+        "hash": "4554ac9e7cfa9e92469f9f28c31d34e1797c7763c2f1fbddf828e8c50945c079",
+        "error": null
+      },
+      {
+        "key": "cpi",
+        "name": {
+          "en": "Consumer price index",
+          "es": "Índice de precios al consumo"
+        },
+        "slug": "cpi",
+        "sourceUrl": "https://fred.stlouisfed.org/series/CPIAUCSL",
+        "frequency": "monthly",
+        "observedAt": "2026-08-01",
+        "lastVerified": "2026-10-13T16:26:11.711Z",
+        "attemptAt": "2026-10-13T16:26:11.711Z",
+        "outcome": "COMPLETED",
+        "observationState": "STALE",
+        "provider": "fred-csv",
+        "backup": "PRIMARY",
+        "nextOfficialDate": null,
+        "hash": "16b15290eec933bd6d2ab8f9ad233bc9d38937e89b93012f443dfb69f0215816",
+        "error": null
+      },
+      {
+        "key": "unemployment",
+        "name": {
+          "en": "Unemployment rate",
+          "es": "Tasa de desempleo"
+        },
+        "slug": "unemployment",
+        "sourceUrl": "https://fred.stlouisfed.org/series/UNRATE",
+        "frequency": "monthly",
+        "observedAt": "2026-09-01",
+        "lastVerified": "2026-10-13T16:26:11.711Z",
+        "attemptAt": "2026-10-13T16:26:11.711Z",
+        "outcome": "COMPLETED",
+        "observationState": "CURRENT",
+        "provider": "fred-csv",
+        "backup": "PRIMARY",
+        "nextOfficialDate": null,
+        "hash": "15d287b592bb4dea26e305bc3e92a041b7f05a831af2517e87f5de30fd054c07",
+        "error": null
+      },
+      {
+        "key": "federalDebt",
+        "name": {
+          "en": "Federal debt · quarterly",
+          "es": "Deuda federal · trimestral"
+        },
+        "slug": "federal-debt",
+        "sourceUrl": "https://fred.stlouisfed.org/series/GFDEBTN",
+        "frequency": "quarterly",
+        "observedAt": "2026-04-01",
+        "lastVerified": "2026-10-13T16:26:11.711Z",
+        "attemptAt": "2026-10-13T16:26:11.711Z",
+        "outcome": "COMPLETED",
+        "observationState": "STALE",
+        "provider": "fred-csv",
+        "backup": "PRIMARY",
+        "nextOfficialDate": null,
+        "hash": "1169a018a8a574a914e60bcc7950f150e9f19f8c7c5e705ebc1bc815427d6b4b",
+        "error": null
+      },
+      {
+        "key": "debtToGdp",
+        "name": {
+          "en": "Federal debt / GDP",
+          "es": "Deuda federal / PIB"
+        },
+        "slug": "debt-gdp",
+        "sourceUrl": "https://fred.stlouisfed.org/series/GFDEGDQ188S",
+        "frequency": "quarterly",
+        "observedAt": "2026-01-01",
+        "lastVerified": "2026-10-13T16:26:11.711Z",
+        "attemptAt": "2026-10-13T16:26:11.711Z",
+        "outcome": "COMPLETED",
+        "observationState": "STALE",
+        "provider": "fred-csv",
+        "backup": "PRIMARY",
+        "nextOfficialDate": null,
+        "hash": "81b6d48eb942f220f38926db3a7472e740d48c532097d1946768ffc88f5271c3",
+        "error": null
+      },
+      {
+        "key": "oil",
+        "name": {
+          "en": "WTI crude oil",
+          "es": "Petróleo WTI"
+        },
+        "slug": "oil",
+        "sourceUrl": "https://fred.stlouisfed.org/series/DCOILWTICO",
+        "frequency": "daily",
+        "observedAt": "2026-10-06",
+        "lastVerified": "2026-10-13T16:26:11.711Z",
+        "attemptAt": "2026-10-13T16:26:11.711Z",
+        "outcome": "COMPLETED",
+        "observationState": "CURRENT",
+        "provider": "fred-csv",
+        "backup": "PRIMARY",
+        "nextOfficialDate": null,
+        "hash": "777e04db91ec064ac42273e08ad2fd694f2cdf43aa2896b9ce9ee0f3626ec9c5",
+        "error": null
+      },
+      {
+        "key": "gold",
+        "name": {
+          "en": "Gold · monthly average",
+          "es": "Oro · media mensual"
+        },
+        "slug": "gold",
+        "sourceUrl": "https://www.worldbank.org/en/research/commodity-markets",
+        "frequency": "monthly",
+        "observedAt": "2026-09-01",
+        "lastVerified": "2026-10-13T16:26:11.711Z",
+        "attemptAt": "2026-10-13T16:26:11.711Z",
+        "outcome": "COMPLETED",
+        "observationState": "CURRENT",
+        "provider": "worldbank-pink-sheet",
+        "backup": "PRIMARY",
+        "nextOfficialDate": null,
+        "hash": "82b88601a150cf96a0ec5eb8a4946cc2108fb53629b74300c3ec230550e3892d",
+        "error": null
+      },
+      {
+        "key": "dollar",
+        "name": {
+          "en": "Broad US dollar index",
+          "es": "Índice amplio del dólar"
+        },
+        "slug": "dollar",
+        "sourceUrl": "https://fred.stlouisfed.org/series/DTWEXBGS",
+        "frequency": "daily",
+        "observedAt": "2026-10-02",
+        "lastVerified": "2026-10-13T16:26:11.711Z",
+        "attemptAt": "2026-10-13T16:26:11.711Z",
+        "outcome": "COMPLETED",
+        "observationState": "CURRENT",
+        "provider": "fred-csv",
+        "backup": "PRIMARY",
+        "nextOfficialDate": null,
+        "hash": "9b5a8625f9f72a85b9a9e2fa3caef4c98967a3d7cb481e6bd5d8ad5d6262c75c",
+        "error": null
+      },
+      {
+        "key": "sp500",
+        "name": {
+          "en": "S&P 500 · daily close",
+          "es": "S&P 500 · cierre diario"
+        },
+        "slug": "sp500",
+        "sourceUrl": "https://fred.stlouisfed.org/series/SP500",
+        "frequency": "daily",
+        "observedAt": "2026-10-12",
+        "lastVerified": "2026-10-13T16:26:11.711Z",
+        "attemptAt": "2026-10-13T16:26:11.711Z",
+        "outcome": "COMPLETED",
+        "observationState": "CURRENT",
+        "provider": "fred-csv",
+        "backup": "PRIMARY",
+        "nextOfficialDate": null,
+        "hash": "9040319ce681ddbb776deb69368bb1f0a7fe83fba0eb2c4d3e72bef48f246674",
+        "error": null
+      },
+      {
+        "key": "vix",
+        "name": {
+          "en": "VIX · daily close",
+          "es": "VIX · cierre diario"
+        },
+        "slug": "vix",
+        "sourceUrl": "https://fred.stlouisfed.org/series/VIXCLS",
+        "frequency": "daily",
+        "observedAt": "2026-10-12",
+        "lastVerified": "2026-10-13T16:26:11.711Z",
+        "attemptAt": "2026-10-13T16:26:11.711Z",
+        "outcome": "COMPLETED",
+        "observationState": "CURRENT",
+        "provider": "fred-csv",
+        "backup": "PRIMARY",
+        "nextOfficialDate": null,
+        "hash": "5975dd0023b5f253f34416cc3b5ea0ebd98f56585818418fc628cbda2f9f1790",
+        "error": null
+      },
+      {
+        "key": "industrialProduction",
+        "name": {
+          "en": "Industrial production",
+          "es": "Producción industrial"
+        },
+        "slug": "industrial-production",
+        "sourceUrl": "https://fred.stlouisfed.org/series/INDPRO",
+        "frequency": "monthly",
+        "observedAt": "2026-08-01",
+        "lastVerified": "2026-10-13T16:26:11.711Z",
+        "attemptAt": "2026-10-13T16:26:11.711Z",
+        "outcome": "COMPLETED",
+        "observationState": "STALE",
+        "provider": "fred-csv",
+        "backup": "PRIMARY",
+        "nextOfficialDate": null,
+        "hash": "10f6282f9a382d38dc98e18c32cd8558869da3c30249bb1a170fa7a128c71ec5",
+        "error": null
+      },
+      {
+        "key": "capacityUtilization",
+        "name": {
+          "en": "Capacity utilization",
+          "es": "Utilización de capacidad"
+        },
+        "slug": "capacity-utilization",
+        "sourceUrl": "https://fred.stlouisfed.org/series/TCU",
+        "frequency": "monthly",
+        "observedAt": "2026-08-01",
+        "lastVerified": "2026-10-13T16:26:11.711Z",
+        "attemptAt": "2026-10-13T16:26:11.711Z",
+        "outcome": "COMPLETED",
+        "observationState": "STALE",
+        "provider": "fred-csv",
+        "backup": "PRIMARY",
+        "nextOfficialDate": null,
+        "hash": "69b9286db0c06e24b75231e4775948e2f10ce1839398968e70881e971fd011a7",
+        "error": null
+      },
+      {
+        "key": "realGdpGrowth",
+        "name": {
+          "en": "Real GDP growth",
+          "es": "Crecimiento del PIB real"
+        },
+        "slug": "real-gdp",
+        "sourceUrl": "https://fred.stlouisfed.org/series/A191RL1Q225SBEA",
+        "frequency": "quarterly",
+        "observedAt": "2026-04-01",
+        "lastVerified": "2026-10-13T16:26:11.711Z",
+        "attemptAt": "2026-10-13T16:26:11.711Z",
+        "outcome": "COMPLETED",
+        "observationState": "STALE",
+        "provider": "fred-csv",
+        "backup": "PRIMARY",
+        "nextOfficialDate": null,
+        "hash": "21db8bc0e35c0e576f131c97b30a4824184110b65fa54caa2011597efd3ffa5e",
+        "error": null
+      },
+      {
+        "key": "manufacturingSurvey",
+        "name": {
+          "en": "Chicago manufacturing survey",
+          "es": "Encuesta industrial de Chicago"
+        },
+        "slug": "manufacturing",
+        "sourceUrl": "https://fred.stlouisfed.org/series/CFSBCACTIVITYMFG",
+        "frequency": "monthly",
+        "observedAt": "2026-09-01",
+        "lastVerified": "2026-10-13T16:26:11.711Z",
+        "attemptAt": "2026-10-13T16:26:11.711Z",
+        "outcome": "COMPLETED",
+        "observationState": "CURRENT",
+        "provider": "fred-csv",
+        "backup": "PRIMARY",
+        "nextOfficialDate": null,
+        "hash": "ad1d0a60dfac335dce1decd6216e38fc90b6743ed8418ce5409d117b185fcdfb",
+        "error": null
+      },
+      {
+        "key": "bitcoin",
+        "name": {
+          "en": "Bitcoin · daily historical price",
+          "es": "Bitcoin · precio histórico diario"
+        },
+        "slug": "bitcoin",
+        "sourceUrl": "https://www.blockchain.com/explorer/charts/market-price",
+        "frequency": "daily",
+        "observedAt": "2026-10-13",
+        "lastVerified": "2026-10-13T16:26:11.711Z",
+        "attemptAt": "2026-10-13T16:26:11.711Z",
+        "outcome": "COMPLETED",
+        "observationState": "CURRENT",
+        "provider": "blockchain-charts",
+        "backup": "PRIMARY",
+        "nextOfficialDate": null,
+        "hash": "65b59196ed35ec806e29b22d4b118b64a3ad95637cfc1ef994e6cc40f643834e",
+        "error": null
+      }
+    ],
+    "runs": [
+      {
+        "startedAt": "2026-10-13T16:26:08.001Z",
+        "completedAt": "2026-10-13T16:26:11.711Z",
+        "status": "COMPLETED",
+        "snapshotId": "bc-6c4fc95b33c1ac715ba44e43",
+        "requests": 12,
+        "providerRecords": 32,
+        "failedProviderRecords": 1,
+        "unchanged": false,
+        "validatedSeries": null,
+        "verificationComplete": false,
+        "changeTypes": []
+      },
+      {
+        "startedAt": "2026-10-13T16:17:09.115Z",
+        "completedAt": "2026-10-13T16:17:09.368Z",
+        "status": "DEGRADED",
+        "snapshotId": null,
+        "requests": 32,
+        "providerRecords": 55,
+        "failedProviderRecords": 55,
+        "unchanged": true,
+        "validatedSeries": null,
+        "verificationComplete": false,
+        "changeTypes": []
+      }
+    ],
+    "editions": [
+      {
+        "id": "bc-6c4fc95b33c1ac715ba44e43",
+        "content_hash": "6c4fc95b33c1ac715ba44e43ce96ff9110dd10fec1791c382cf2cf03c467a4d4",
+        "committed_at": "2026-10-13T16:26:11.711Z",
+        "status": "PROVISIONAL",
+        "coverage": "{\"available\":12,\"total\":14,\"usableWeight\":0.8499999999999999}",
+        "model_version": "abcm-sites-7-ten-signal",
+        "previous_id": null
+      }
+    ],
+    "offset": 0,
+    "runsMore": false,
+    "editionsMore": false,
+    "efficiency": {
+      "lastRequests": 12,
+      "requestCeiling": 32,
+      "readStateCacheSeconds": 20,
+      "clientDataCacheSeconds": 30,
+      "macroUpstreamRequestsForThisRead": 0,
+      "storageBytes": null,
+      "retention": "No automatic purge; immutable editions/vintages retained. Growth monitoring required.",
+      "backup": "Last documented export/isolated restore: evidence/v5. Hosted restore unverified."
+    }
+  },
+  "job": {
+    "status": "COMPLETED",
+    "runId": "daily:2026-10-15:recovery-evening:brangecycle-0.1.0-rc.6",
+    "snapshotId": "bc-851cad5feec29d62328b28ab",
+    "changed": true,
+    "changeTypes": [
+      "ECONOMIC_OBSERVATION_CHANGE",
+      "SOURCE_METADATA_CHANGE"
+    ],
+    "requests": 15,
+    "providerErrors": [
+      {
+        "provider": "treasury",
+        "error": "TIMEOUT"
+      }
+    ],
+    "modelStatus": "PROVISIONAL"
+  },
+  "after": {
+    "servedAt": "2026-10-15T21:23:55.905Z",
+    "policy": "verification-freshness-2",
+    "automation": {
+      "state": "BLOCKED",
+      "enabled": false,
+      "checkedAt": "2026-10-15T06:38:59.000Z",
+      "timezone": "Europe/Madrid",
+      "hours": [],
+      "supervision": "READ_ONLY_WEEKLY_QA",
+      "reason": "NO_SUPPORTED_AUTONOMOUS_TRIGGER",
+      "nextRunAt": null,
+      "provenInvocationAt": null
+    },
+    "verification": "RECENT",
+    "lastAttempt": {
+      "startedAt": "2026-10-15T21:23:37.296Z",
+      "completedAt": "2026-10-15T21:23:54.688Z",
+      "status": "COMPLETED",
+      "snapshotId": "bc-851cad5feec29d62328b28ab",
+      "requests": 15,
+      "providerRecords": 35,
+      "failedProviderRecords": 1,
+      "unchanged": false,
+      "validatedSeries": 20,
+      "verificationComplete": true,
+      "changeTypes": [
+        "ECONOMIC_OBSERVATION_CHANGE",
+        "SOURCE_METADATA_CHANGE"
+      ]
+    },
+    "lastCompleted": {
+      "startedAt": "2026-10-15T21:23:37.296Z",
+      "completedAt": "2026-10-15T21:23:54.688Z",
+      "status": "COMPLETED",
+      "snapshotId": "bc-851cad5feec29d62328b28ab",
+      "requests": 15,
+      "providerRecords": 35,
+      "failedProviderRecords": 1,
+      "unchanged": false,
+      "validatedSeries": 20,
+      "verificationComplete": true,
+      "changeTypes": [
+        "ECONOMIC_OBSERVATION_CHANGE",
+        "SOURCE_METADATA_CHANGE"
+      ]
+    },
+    "lastVerifiedSuccess": {
+      "startedAt": "2026-10-15T21:23:37.296Z",
+      "completedAt": "2026-10-15T21:23:54.688Z",
+      "status": "COMPLETED",
+      "snapshotId": "bc-851cad5feec29d62328b28ab",
+      "requests": 15,
+      "providerRecords": 35,
+      "failedProviderRecords": 1,
+      "unchanged": false,
+      "validatedSeries": 20,
+      "verificationComplete": true,
+      "changeTypes": [
+        "ECONOMIC_OBSERVATION_CHANGE",
+        "SOURCE_METADATA_CHANGE"
+      ]
+    },
+    "lastDegraded": {
+      "startedAt": "2026-10-13T16:17:09.115Z",
+      "completedAt": "2026-10-13T16:17:09.368Z",
+      "status": "DEGRADED",
+      "snapshotId": null,
+      "requests": 32,
+      "providerRecords": 55,
+      "failedProviderRecords": 55,
+      "unchanged": true,
+      "validatedSeries": null,
+      "verificationComplete": false,
+      "changeTypes": []
+    },
+    "lastFailure": null,
+    "counts": {
+      "editions": 2,
+      "events": 17,
+      "runs": 3,
+      "firstEdition": "2026-10-13T16:26:11.711Z",
+      "firstEventRow": 1,
+      "lastEventRow": 17
+    },
+    "archiveState": "CHANGES_AVAILABLE",
+    "latestEdition": {
+      "id": "bc-851cad5feec29d62328b28ab",
+      "hash": "851cad5feec29d62328b28abf6d843eba6d70fc662e5116c668d4344acdf1283",
+      "committedAt": "2026-10-15T21:23:54.688Z",
+      "coverage": {
+        "available": 12,
+        "total": 14,
+        "usableWeight": 0.8499999999999999
+      },
+      "modelVersion": "abcm-sites-7-ten-signal",
+      "previousId": "bc-6c4fc95b33c1ac715ba44e43"
+    },
+    "lastOfficial": {
+      "seriesId": "yieldCurve",
+      "kind": "NEW_OBSERVATION",
+      "date": "2026-10-15",
+      "detectedAt": "2026-10-15T21:23:54.688Z"
+    },
+    "series": [
+      {
+        "key": "m2",
+        "name": {
+          "en": "M2 money supply",
+          "es": "Oferta monetaria M2"
+        },
+        "slug": "m2",
+        "sourceUrl": "https://fred.stlouisfed.org/series/M2SL",
+        "frequency": "monthly",
+        "observedAt": "2026-08-31",
+        "lastVerified": "2026-10-15T21:23:54.688Z",
+        "attemptAt": "2026-10-15T21:23:54.688Z",
+        "outcome": "COMPLETED",
+        "observationState": "CURRENT",
+        "provider": "dbnomics/FED",
+        "backup": "EQUIVALENT_BACKUP",
+        "nextOfficialDate": null,
+        "hash": "fac1c97752c8e56a9f17e4616501370682a228c9f5bf4695d66d8118ef359378",
+        "error": null
+      },
+      {
+        "key": "fedFunds",
+        "name": {
+          "en": "Effective federal funds rate",
+          "es": "Tipo efectivo de fondos federales"
+        },
+        "slug": "fed-funds",
+        "sourceUrl": "https://fred.stlouisfed.org/series/FEDFUNDS",
+        "frequency": "monthly",
+        "observedAt": "2026-09-01",
+        "lastVerified": "2026-10-15T21:23:54.688Z",
+        "attemptAt": "2026-10-15T21:23:54.688Z",
+        "outcome": "COMPLETED",
+        "observationState": "CURRENT",
+        "provider": "fred-csv",
+        "backup": "PRIMARY",
+        "nextOfficialDate": null,
+        "hash": "1c8cae346808211b1fd50bd6cf4f4854c3a1add7968a8a968bca51123d760983",
+        "error": null
+      },
+      {
+        "key": "treasury10y",
+        "name": {
+          "en": "10-year Treasury yield",
+          "es": "Rentabilidad del Tesoro a 10 años"
+        },
+        "slug": "treasury-10y",
+        "sourceUrl": "https://fred.stlouisfed.org/series/DGS10",
+        "frequency": "daily",
+        "observedAt": "2026-10-14",
+        "lastVerified": "2026-10-15T21:23:54.688Z",
+        "attemptAt": "2026-10-15T21:23:54.688Z",
+        "outcome": "COMPLETED",
+        "observationState": "CURRENT",
+        "provider": "fred-csv",
+        "backup": "PRIMARY",
+        "nextOfficialDate": null,
+        "hash": "54cb21aa1d4b7712d8c120238c159d13b2e7c4e3e3a5228bce331dae00938087",
+        "error": null
+      },
+      {
+        "key": "treasury2y",
+        "name": {
+          "en": "2-year Treasury yield",
+          "es": "Rentabilidad del Tesoro a 2 años"
+        },
+        "slug": "treasury-2y",
+        "sourceUrl": "https://fred.stlouisfed.org/series/DGS2",
+        "frequency": "daily",
+        "observedAt": "2026-10-14",
+        "lastVerified": "2026-10-15T21:23:54.688Z",
+        "attemptAt": "2026-10-15T21:23:54.688Z",
+        "outcome": "COMPLETED",
+        "observationState": "CURRENT",
+        "provider": "fred-csv",
+        "backup": "PRIMARY",
+        "nextOfficialDate": null,
+        "hash": "5e5596199e84bcefffc36df734a6c701b9d1591498656f23443e44c4c7903f98",
+        "error": null
+      },
+      {
+        "key": "yieldCurve",
+        "name": {
+          "en": "Yield curve · 10Y − 2Y",
+          "es": "Curva de tipos · 10A − 2A"
+        },
+        "slug": "yield-curve",
+        "sourceUrl": "https://fred.stlouisfed.org/series/T10Y2Y",
+        "frequency": "daily",
+        "observedAt": "2026-10-15",
+        "lastVerified": "2026-10-15T21:23:54.688Z",
+        "attemptAt": "2026-10-15T21:23:54.688Z",
+        "outcome": "COMPLETED",
+        "observationState": "CURRENT",
+        "provider": "fred-csv",
+        "backup": "PRIMARY",
+        "nextOfficialDate": null,
+        "hash": "b976dd346c2719e56d3022de7cbf8105902bb3aee6c789bcfe64edd7bd30bcb3",
+        "error": null
+      },
+      {
+        "key": "creditSpread",
+        "name": {
+          "en": "Baa credit spread",
+          "es": "Diferencial de crédito Baa"
+        },
+        "slug": "credit-spread",
+        "sourceUrl": "https://fred.stlouisfed.org/series/BAA10Y",
+        "frequency": "daily",
+        "observedAt": "2026-10-14",
+        "lastVerified": "2026-10-15T21:23:54.688Z",
+        "attemptAt": "2026-10-15T21:23:54.688Z",
+        "outcome": "COMPLETED",
+        "observationState": "CURRENT",
+        "provider": "fred-csv",
+        "backup": "PRIMARY",
+        "nextOfficialDate": null,
+        "hash": "0c52c70def796cfe27ef9822a2c5dd7d5313b994f6fff316248983d9289164c2",
+        "error": null
+      },
+      {
+        "key": "cpi",
+        "name": {
+          "en": "Consumer price index",
+          "es": "Índice de precios al consumo"
+        },
+        "slug": "cpi",
+        "sourceUrl": "https://fred.stlouisfed.org/series/CPIAUCSL",
+        "frequency": "monthly",
+        "observedAt": "2026-09-01",
+        "lastVerified": "2026-10-15T21:23:54.688Z",
+        "attemptAt": "2026-10-15T21:23:54.688Z",
+        "outcome": "COMPLETED",
+        "observationState": "CURRENT",
+        "provider": "fred-csv",
+        "backup": "PRIMARY",
+        "nextOfficialDate": null,
+        "hash": "1efe3fe3867d0f7ac815652adc36350c992311109c9851a406a528ff16223073",
+        "error": null
+      },
+      {
+        "key": "unemployment",
+        "name": {
+          "en": "Unemployment rate",
+          "es": "Tasa de desempleo"
+        },
+        "slug": "unemployment",
+        "sourceUrl": "https://fred.stlouisfed.org/series/UNRATE",
+        "frequency": "monthly",
+        "observedAt": "2026-09-01",
+        "lastVerified": "2026-10-15T21:23:54.688Z",
+        "attemptAt": "2026-10-15T21:23:54.688Z",
+        "outcome": "COMPLETED",
+        "observationState": "CURRENT",
+        "provider": "fred-csv",
+        "backup": "PRIMARY",
+        "nextOfficialDate": null,
+        "hash": "15d287b592bb4dea26e305bc3e92a041b7f05a831af2517e87f5de30fd054c07",
+        "error": null
+      },
+      {
+        "key": "federalDebt",
+        "name": {
+          "en": "Federal debt · quarterly",
+          "es": "Deuda federal · trimestral"
+        },
+        "slug": "federal-debt",
+        "sourceUrl": "https://fred.stlouisfed.org/series/GFDEBTN",
+        "frequency": "quarterly",
+        "observedAt": "2026-04-01",
+        "lastVerified": "2026-10-15T21:23:54.688Z",
+        "attemptAt": "2026-10-15T21:23:54.688Z",
+        "outcome": "COMPLETED",
+        "observationState": "STALE",
+        "provider": "fred-csv",
+        "backup": "PRIMARY",
+        "nextOfficialDate": null,
+        "hash": "1169a018a8a574a914e60bcc7950f150e9f19f8c7c5e705ebc1bc815427d6b4b",
+        "error": null
+      },
+      {
+        "key": "debtToGdp",
+        "name": {
+          "en": "Federal debt / GDP",
+          "es": "Deuda federal / PIB"
+        },
+        "slug": "debt-gdp",
+        "sourceUrl": "https://fred.stlouisfed.org/series/GFDEGDQ188S",
+        "frequency": "quarterly",
+        "observedAt": "2026-01-01",
+        "lastVerified": "2026-10-15T21:23:54.688Z",
+        "attemptAt": "2026-10-15T21:23:54.688Z",
+        "outcome": "COMPLETED",
+        "observationState": "STALE",
+        "provider": "fred-csv",
+        "backup": "PRIMARY",
+        "nextOfficialDate": null,
+        "hash": "81b6d48eb942f220f38926db3a7472e740d48c532097d1946768ffc88f5271c3",
+        "error": null
+      },
+      {
+        "key": "oil",
+        "name": {
+          "en": "WTI crude oil",
+          "es": "Petróleo WTI"
+        },
+        "slug": "oil",
+        "sourceUrl": "https://fred.stlouisfed.org/series/DCOILWTICO",
+        "frequency": "daily",
+        "observedAt": "2026-10-14",
+        "lastVerified": "2026-10-15T21:23:54.688Z",
+        "attemptAt": "2026-10-15T21:23:54.688Z",
+        "outcome": "COMPLETED",
+        "observationState": "CURRENT",
+        "provider": "fred-csv",
+        "backup": "PRIMARY",
+        "nextOfficialDate": null,
+        "hash": "35f3cc5fa80c3d868adb70ddd4d323ff406648bde98f0ad22c75abbc1d678317",
+        "error": null
+      },
+      {
+        "key": "gold",
+        "name": {
+          "en": "Gold · monthly average",
+          "es": "Oro · media mensual"
+        },
+        "slug": "gold",
+        "sourceUrl": "https://www.worldbank.org/en/research/commodity-markets",
+        "frequency": "monthly",
+        "observedAt": "2026-09-01",
+        "lastVerified": "2026-10-15T21:23:54.688Z",
+        "attemptAt": "2026-10-15T21:23:54.688Z",
+        "outcome": "COMPLETED",
+        "observationState": "CURRENT",
+        "provider": "worldbank-pink-sheet",
+        "backup": "PRIMARY",
+        "nextOfficialDate": null,
+        "hash": "82b88601a150cf96a0ec5eb8a4946cc2108fb53629b74300c3ec230550e3892d",
+        "error": null
+      },
+      {
+        "key": "dollar",
+        "name": {
+          "en": "Broad US dollar index",
+          "es": "Índice amplio del dólar"
+        },
+        "slug": "dollar",
+        "sourceUrl": "https://fred.stlouisfed.org/series/DTWEXBGS",
+        "frequency": "daily",
+        "observedAt": "2026-10-09",
+        "lastVerified": "2026-10-15T21:23:54.688Z",
+        "attemptAt": "2026-10-15T21:23:54.688Z",
+        "outcome": "COMPLETED",
+        "observationState": "CURRENT",
+        "provider": "fred-csv",
+        "backup": "PRIMARY",
+        "nextOfficialDate": null,
+        "hash": "ec4e86a24cc46ef066b782762537b55330015e3eb85378eeab4bc54abdacff22",
+        "error": null
+      },
+      {
+        "key": "sp500",
+        "name": {
+          "en": "S&P 500 · daily close",
+          "es": "S&P 500 · cierre diario"
+        },
+        "slug": "sp500",
+        "sourceUrl": "https://fred.stlouisfed.org/series/SP500",
+        "frequency": "daily",
+        "observedAt": "2026-10-14",
+        "lastVerified": "2026-10-15T21:23:54.688Z",
+        "attemptAt": "2026-10-15T21:23:54.688Z",
+        "outcome": "COMPLETED",
+        "observationState": "CURRENT",
+        "provider": "fred-csv",
+        "backup": "PRIMARY",
+        "nextOfficialDate": null,
+        "hash": "92815b564ba3180d291eb5ba985d2d1782595963f34acc930493a258486ddf5e",
+        "error": null
+      },
+      {
+        "key": "vix",
+        "name": {
+          "en": "VIX · daily close",
+          "es": "VIX · cierre diario"
+        },
+        "slug": "vix",
+        "sourceUrl": "https://fred.stlouisfed.org/series/VIXCLS",
+        "frequency": "daily",
+        "observedAt": "2026-10-14",
+        "lastVerified": "2026-10-15T21:23:54.688Z",
+        "attemptAt": "2026-10-15T21:23:54.688Z",
+        "outcome": "COMPLETED",
+        "observationState": "CURRENT",
+        "provider": "fred-csv",
+        "backup": "PRIMARY",
+        "nextOfficialDate": null,
+        "hash": "f5553228223ecd4009fe11cd9ad0c2bc9ca5d693d72e0ff65ccb816f56a46ad5",
+        "error": null
+      },
+      {
+        "key": "industrialProduction",
+        "name": {
+          "en": "Industrial production",
+          "es": "Producción industrial"
+        },
+        "slug": "industrial-production",
+        "sourceUrl": "https://fred.stlouisfed.org/series/INDPRO",
+        "frequency": "monthly",
+        "observedAt": "2026-08-31",
+        "lastVerified": "2026-10-15T21:23:54.688Z",
+        "attemptAt": "2026-10-15T21:23:54.688Z",
+        "outcome": "COMPLETED",
+        "observationState": "CURRENT",
+        "provider": "dbnomics/FED",
+        "backup": "EQUIVALENT_BACKUP",
+        "nextOfficialDate": null,
+        "hash": "389bbae98257e3bb863f508c32765fa3e62fd9f131f110ecc7bde1b0432ecf8b",
+        "error": null
+      },
+      {
+        "key": "capacityUtilization",
+        "name": {
+          "en": "Capacity utilization",
+          "es": "Utilización de capacidad"
+        },
+        "slug": "capacity-utilization",
+        "sourceUrl": "https://fred.stlouisfed.org/series/TCU",
+        "frequency": "monthly",
+        "observedAt": "2026-08-31",
+        "lastVerified": "2026-10-15T21:23:54.688Z",
+        "attemptAt": "2026-10-15T21:23:54.688Z",
+        "outcome": "COMPLETED",
+        "observationState": "CURRENT",
+        "provider": "dbnomics/FED",
+        "backup": "EQUIVALENT_BACKUP",
+        "nextOfficialDate": null,
+        "hash": "77c5a6d5a1efd7f5f631ba4dff980e7839e8a4a2a6e515527c40e33d701370e1",
+        "error": null
+      },
+      {
+        "key": "realGdpGrowth",
+        "name": {
+          "en": "Real GDP growth",
+          "es": "Crecimiento del PIB real"
+        },
+        "slug": "real-gdp",
+        "sourceUrl": "https://fred.stlouisfed.org/series/A191RL1Q225SBEA",
+        "frequency": "quarterly",
+        "observedAt": "2026-04-01",
+        "lastVerified": "2026-10-15T21:23:54.688Z",
+        "attemptAt": "2026-10-15T21:23:54.688Z",
+        "outcome": "COMPLETED",
+        "observationState": "STALE",
+        "provider": "fred-csv",
+        "backup": "PRIMARY",
+        "nextOfficialDate": null,
+        "hash": "21db8bc0e35c0e576f131c97b30a4824184110b65fa54caa2011597efd3ffa5e",
+        "error": null
+      },
+      {
+        "key": "manufacturingSurvey",
+        "name": {
+          "en": "Chicago manufacturing survey",
+          "es": "Encuesta industrial de Chicago"
+        },
+        "slug": "manufacturing",
+        "sourceUrl": "https://fred.stlouisfed.org/series/CFSBCACTIVITYMFG",
+        "frequency": "monthly",
+        "observedAt": "2026-09-01",
+        "lastVerified": "2026-10-15T21:23:54.688Z",
+        "attemptAt": "2026-10-15T21:23:54.688Z",
+        "outcome": "COMPLETED",
+        "observationState": "CURRENT",
+        "provider": "fred-csv",
+        "backup": "PRIMARY",
+        "nextOfficialDate": null,
+        "hash": "ad1d0a60dfac335dce1decd6216e38fc90b6743ed8418ce5409d117b185fcdfb",
+        "error": null
+      },
+      {
+        "key": "bitcoin",
+        "name": {
+          "en": "Bitcoin · daily historical price",
+          "es": "Bitcoin · precio histórico diario"
+        },
+        "slug": "bitcoin",
+        "sourceUrl": "https://www.blockchain.com/explorer/charts/market-price",
+        "frequency": "daily",
+        "observedAt": "2026-10-15",
+        "lastVerified": "2026-10-15T21:23:54.688Z",
+        "attemptAt": "2026-10-15T21:23:54.688Z",
+        "outcome": "COMPLETED",
+        "observationState": "CURRENT",
+        "provider": "blockchain-charts",
+        "backup": "PRIMARY",
+        "nextOfficialDate": null,
+        "hash": "13984fd1065964a44d631c4adc47e0e9796cc1a1f5432e3880c7706b1e22f68b",
+        "error": null
+      }
+    ],
+    "runs": [
+      {
+        "startedAt": "2026-10-15T21:23:37.296Z",
+        "completedAt": "2026-10-15T21:23:54.688Z",
+        "status": "COMPLETED",
+        "snapshotId": "bc-851cad5feec29d62328b28ab",
+        "requests": 15,
+        "providerRecords": 35,
+        "failedProviderRecords": 1,
+        "unchanged": false,
+        "validatedSeries": 20,
+        "verificationComplete": true,
+        "changeTypes": [
+          "ECONOMIC_OBSERVATION_CHANGE",
+          "SOURCE_METADATA_CHANGE"
+        ]
+      },
+      {
+        "startedAt": "2026-10-13T16:26:08.001Z",
+        "completedAt": "2026-10-13T16:26:11.711Z",
+        "status": "COMPLETED",
+        "snapshotId": "bc-6c4fc95b33c1ac715ba44e43",
+        "requests": 12,
+        "providerRecords": 32,
+        "failedProviderRecords": 1,
+        "unchanged": false,
+        "validatedSeries": null,
+        "verificationComplete": false,
+        "changeTypes": []
+      },
+      {
+        "startedAt": "2026-10-13T16:17:09.115Z",
+        "completedAt": "2026-10-13T16:17:09.368Z",
+        "status": "DEGRADED",
+        "snapshotId": null,
+        "requests": 32,
+        "providerRecords": 55,
+        "failedProviderRecords": 55,
+        "unchanged": true,
+        "validatedSeries": null,
+        "verificationComplete": false,
+        "changeTypes": []
+      }
+    ],
+    "editions": [
+      {
+        "id": "bc-851cad5feec29d62328b28ab",
+        "content_hash": "851cad5feec29d62328b28abf6d843eba6d70fc662e5116c668d4344acdf1283",
+        "committed_at": "2026-10-15T21:23:54.688Z",
+        "status": "PROVISIONAL",
+        "coverage": "{\"available\":12,\"total\":14,\"usableWeight\":0.8499999999999999}",
+        "model_version": "abcm-sites-7-ten-signal",
+        "previous_id": "bc-6c4fc95b33c1ac715ba44e43"
+      },
+      {
+        "id": "bc-6c4fc95b33c1ac715ba44e43",
+        "content_hash": "6c4fc95b33c1ac715ba44e43ce96ff9110dd10fec1791c382cf2cf03c467a4d4",
+        "committed_at": "2026-10-13T16:26:11.711Z",
+        "status": "PROVISIONAL",
+        "coverage": "{\"available\":12,\"total\":14,\"usableWeight\":0.8499999999999999}",
+        "model_version": "abcm-sites-7-ten-signal",
+        "previous_id": null
+      }
+    ],
+    "offset": 0,
+    "runsMore": false,
+    "editionsMore": false,
+    "efficiency": {
+      "lastRequests": 15,
+      "requestCeiling": 32,
+      "readStateCacheSeconds": 20,
+      "clientDataCacheSeconds": 30,
+      "macroUpstreamRequestsForThisRead": 0,
+      "storageBytes": null,
+      "retention": "No automatic purge; immutable editions/vintages retained. Growth monitoring required.",
+      "backup": "Last documented export/isolated restore: evidence/v5. Hosted restore unverified."
+    }
+  },
+  "data": {
+    "id": "bc-851cad5feec29d62328b28ab",
+    "schemaVersion": "brangecycle-1.1",
+    "modelVersion": "abcm-sites-7-ten-signal",
+    "sourcePolicyVersion": "brangecycle-source-1.0.0",
+    "checkedAt": "2026-10-15T21:23:37.348Z",
+    "committedAt": "2026-10-15T21:23:54.688Z",
+    "effectiveAsOf": "2026-10-15",
+    "contentHash": "851cad5feec29d62328b28abf6d843eba6d70fc662e5116c668d4344acdf1283",
+    "inputsCoverage": {
+      "available": 12,
+      "total": 14,
+      "usableWeight": 0.8499999999999999
+    },
+    "status": "PROVISIONAL",
+    "observations": {
+      "m2": {
+        "seriesId": "m2",
+        "providerId": "dbnomics/FED",
+        "providerSeriesId": "M2SL",
+        "sourceUrl": "https://fred.stlouisfed.org/series/M2SL",
+        "licenseNote": "Original provider attribution required; rights reviewed separately from code.",
+        "value": 23342.8,
+        "unit": "USD billions",
+        "frequency": "monthly",
+        "periodStart": "2026-08-01",
+        "periodEnd": "2026-08-31",
+        "observationDate": "2026-08-31",
+        "releasedAt": null,
+        "checkedAt": "2026-10-15T21:23:54.688Z",
+        "lastSuccessfulCheckAt": "2026-10-15T21:23:54.688Z",
+        "fetchedAt": "2026-10-15T21:23:37.348Z",
+        "validatedAt": "2026-10-15T21:23:37.348Z",
+        "vintageId": "9b9b54e6406f4b1b507c3c932f5499ef201c0ca17ee03539d456f238338e3f96",
+        "revisionOf": null,
+        "validationStatus": "VALID",
+        "freshnessStatus": "CURRENT",
+        "fallbackRole": "EQUIVALENT_BACKUP",
+        "errorCode": null
+      },
+      "fedFunds": {
+        "seriesId": "fedFunds",
+        "providerId": "fred-csv",
+        "providerSeriesId": "FEDFUNDS",
+        "sourceUrl": "https://fred.stlouisfed.org/series/FEDFUNDS",
+        "licenseNote": "Original provider attribution required; rights reviewed separately from code.",
+        "value": 3.75,
+        "unit": "%",
+        "frequency": "monthly",
+        "periodStart": "2026-09-01",
+        "periodEnd": "2026-09-30",
+        "observationDate": "2026-09-01",
+        "releasedAt": null,
+        "checkedAt": "2026-10-15T21:23:54.688Z",
+        "lastSuccessfulCheckAt": "2026-10-15T21:23:54.688Z",
+        "fetchedAt": "2026-10-15T21:23:37.348Z",
+        "validatedAt": "2026-10-15T21:23:37.348Z",
+        "vintageId": "7072b5668d963e7d7cb626f2fb5736539b8f22e6c7dd57cab090996d29cc4ad1",
+        "revisionOf": null,
+        "validationStatus": "VALID",
+        "freshnessStatus": "CURRENT",
+        "fallbackRole": "PRIMARY",
+        "errorCode": null
+      },
+      "treasury10y": {
+        "seriesId": "treasury10y",
+        "providerId": "fred-csv",
+        "providerSeriesId": "DGS10",
+        "sourceUrl": "https://fred.stlouisfed.org/series/DGS10",
+        "licenseNote": "Original provider attribution required; rights reviewed separately from code.",
+        "value": 5.19,
+        "unit": "%",
+        "frequency": "daily",
+        "periodStart": "2026-10-14",
+        "periodEnd": "2026-10-14",
+        "observationDate": "2026-10-14",
+        "releasedAt": null,
+        "checkedAt": "2026-10-15T21:23:54.688Z",
+        "lastSuccessfulCheckAt": "2026-10-15T21:23:54.688Z",
+        "fetchedAt": "2026-10-15T21:23:37.348Z",
+        "validatedAt": "2026-10-15T21:23:37.348Z",
+        "vintageId": "5255fa17d4456ddf47e6d0d0252468fd43cf9d35546745b110955eb47c45c3da",
+        "revisionOf": null,
+        "validationStatus": "VALID",
+        "freshnessStatus": "CURRENT",
+        "fallbackRole": "PRIMARY",
+        "errorCode": null
+      },
+      "treasury2y": {
+        "seriesId": "treasury2y",
+        "providerId": "fred-csv",
+        "providerSeriesId": "DGS2",
+        "sourceUrl": "https://fred.stlouisfed.org/series/DGS2",
+        "licenseNote": "Original provider attribution required; rights reviewed separately from code.",
+        "value": 4.82,
+        "unit": "%",
+        "frequency": "daily",
+        "periodStart": "2026-10-14",
+        "periodEnd": "2026-10-14",
+        "observationDate": "2026-10-14",
+        "releasedAt": null,
+        "checkedAt": "2026-10-15T21:23:54.688Z",
+        "lastSuccessfulCheckAt": "2026-10-15T21:23:54.688Z",
+        "fetchedAt": "2026-10-15T21:23:37.348Z",
+        "validatedAt": "2026-10-15T21:23:37.348Z",
+        "vintageId": "74d8f1b9b3c957ea71f7ffd29fd5e548e78dee3cd55f84ea9359ce8b3d0549bd",
+        "revisionOf": null,
+        "validationStatus": "VALID",
+        "freshnessStatus": "CURRENT",
+        "fallbackRole": "PRIMARY",
+        "errorCode": null
+      },
+      "yieldCurve": {
+        "seriesId": "yieldCurve",
+        "providerId": "fred-csv",
+        "providerSeriesId": "T10Y2Y",
+        "sourceUrl": "https://fred.stlouisfed.org/series/T10Y2Y",
+        "licenseNote": "Original provider attribution required; rights reviewed separately from code.",
+        "value": 0.33,
+        "unit": "percentage points",
+        "frequency": "daily",
+        "periodStart": "2026-10-15",
+        "periodEnd": "2026-10-15",
+        "observationDate": "2026-10-15",
+        "releasedAt": null,
+        "checkedAt": "2026-10-15T21:23:54.688Z",
+        "lastSuccessfulCheckAt": "2026-10-15T21:23:54.688Z",
+        "fetchedAt": "2026-10-15T21:23:37.348Z",
+        "validatedAt": "2026-10-15T21:23:37.348Z",
+        "vintageId": "985b182a5651f76924864d7b5da4b895c19e3dec2d77f31e63334662c30dfbf2",
+        "revisionOf": null,
+        "validationStatus": "VALID",
+        "freshnessStatus": "CURRENT",
+        "fallbackRole": "PRIMARY",
+        "errorCode": null
+      },
+      "creditSpread": {
+        "seriesId": "creditSpread",
+        "providerId": "fred-csv",
+        "providerSeriesId": "BAA10Y",
+        "sourceUrl": "https://fred.stlouisfed.org/series/BAA10Y",
+        "licenseNote": "Third-party rights; CSV redistribution disabled pending clearance.",
+        "value": 1.44,
+        "unit": "percentage points",
+        "frequency": "daily",
+        "periodStart": "2026-10-14",
+        "periodEnd": "2026-10-14",
+        "observationDate": "2026-10-14",
+        "releasedAt": null,
+        "checkedAt": "2026-10-15T21:23:54.688Z",
+        "lastSuccessfulCheckAt": "2026-10-15T21:23:54.688Z",
+        "fetchedAt": "2026-10-15T21:23:37.348Z",
+        "validatedAt": "2026-10-15T21:23:37.348Z",
+        "vintageId": "4bef8ba519a8cec47bee21e54274223e03df6d0b7b809d432d974a0e3f092256",
+        "revisionOf": null,
+        "validationStatus": "VALID",
+        "freshnessStatus": "CURRENT",
+        "fallbackRole": "PRIMARY",
+        "errorCode": null
+      },
+      "cpi": {
+        "seriesId": "cpi",
+        "providerId": "fred-csv",
+        "providerSeriesId": "CPIAUCSL",
+        "sourceUrl": "https://fred.stlouisfed.org/series/CPIAUCSL",
+        "licenseNote": "Original provider attribution required; rights reviewed separately from code.",
+        "value": 336.298,
+        "unit": "index · 1982–84 = 100",
+        "frequency": "monthly",
+        "periodStart": "2026-09-01",
+        "periodEnd": "2026-09-30",
+        "observationDate": "2026-09-01",
+        "releasedAt": null,
+        "checkedAt": "2026-10-15T21:23:54.688Z",
+        "lastSuccessfulCheckAt": "2026-10-15T21:23:54.688Z",
+        "fetchedAt": "2026-10-15T21:23:37.348Z",
+        "validatedAt": "2026-10-15T21:23:37.348Z",
+        "vintageId": "a3443635b44baa8a1f48ba3e07d99f9fecf4deab0ba2068684f69bf1be092f59",
+        "revisionOf": null,
+        "validationStatus": "VALID",
+        "freshnessStatus": "CURRENT",
+        "fallbackRole": "PRIMARY",
+        "errorCode": null
+      },
+      "unemployment": {
+        "seriesId": "unemployment",
+        "providerId": "fred-csv",
+        "providerSeriesId": "UNRATE",
+        "sourceUrl": "https://fred.stlouisfed.org/series/UNRATE",
+        "licenseNote": "Original provider attribution required; rights reviewed separately from code.",
+        "value": 4.2,
+        "unit": "%",
+        "frequency": "monthly",
+        "periodStart": "2026-09-01",
+        "periodEnd": "2026-09-30",
+        "observationDate": "2026-09-01",
+        "releasedAt": null,
+        "checkedAt": "2026-10-15T21:23:54.688Z",
+        "lastSuccessfulCheckAt": "2026-10-15T21:23:54.688Z",
+        "fetchedAt": "2026-10-15T21:23:37.348Z",
+        "validatedAt": "2026-10-15T21:23:37.348Z",
+        "vintageId": "58865cc105ae10b02f7a5cf2ce49ef011b3eb72b057b0d2b1aad4458858ec484",
+        "revisionOf": null,
+        "validationStatus": "VALID",
+        "freshnessStatus": "CURRENT",
+        "fallbackRole": "PRIMARY",
+        "errorCode": null
+      },
+      "federalDebt": {
+        "seriesId": "federalDebt",
+        "providerId": "fred-csv",
+        "providerSeriesId": "GFDEBTN",
+        "sourceUrl": "https://fred.stlouisfed.org/series/GFDEBTN",
+        "licenseNote": "Original provider attribution required; rights reviewed separately from code.",
+        "value": 39462398,
+        "unit": "USD millions",
+        "frequency": "quarterly",
+        "periodStart": "2026-04-01",
+        "periodEnd": "2026-06-30",
+        "observationDate": "2026-04-01",
+        "releasedAt": null,
+        "checkedAt": "2026-10-15T21:23:54.688Z",
+        "lastSuccessfulCheckAt": "2026-10-15T21:23:54.688Z",
+        "fetchedAt": "2026-10-15T21:23:37.348Z",
+        "validatedAt": "2026-10-15T21:23:37.348Z",
+        "vintageId": "8c7e549dc5557467a2a908197d4ad73a334054626dceab386adb2dc37690bac5",
+        "revisionOf": null,
+        "validationStatus": "VALID",
+        "freshnessStatus": "STALE",
+        "fallbackRole": "PRIMARY",
+        "errorCode": null
+      },
+      "debtToGdp": {
+        "seriesId": "debtToGdp",
+        "providerId": "fred-csv",
+        "providerSeriesId": "GFDEGDQ188S",
+        "sourceUrl": "https://fred.stlouisfed.org/series/GFDEGDQ188S",
+        "licenseNote": "Original provider attribution required; rights reviewed separately from code.",
+        "value": 122.59387,
+        "unit": "%",
+        "frequency": "quarterly",
+        "periodStart": "2026-01-01",
+        "periodEnd": "2026-03-31",
+        "observationDate": "2026-01-01",
+        "releasedAt": null,
+        "checkedAt": "2026-10-15T21:23:54.688Z",
+        "lastSuccessfulCheckAt": "2026-10-15T21:23:54.688Z",
+        "fetchedAt": "2026-10-15T21:23:37.348Z",
+        "validatedAt": "2026-10-15T21:23:37.348Z",
+        "vintageId": "92712196359d12696b874ba22669aa8756969f393ce979aff04d5120b1199dee",
+        "revisionOf": null,
+        "validationStatus": "VALID",
+        "freshnessStatus": "STALE",
+        "fallbackRole": "PRIMARY",
+        "errorCode": null
+      },
+      "oil": {
+        "seriesId": "oil",
+        "providerId": "fred-csv",
+        "providerSeriesId": "DCOILWTICO",
+        "sourceUrl": "https://fred.stlouisfed.org/series/DCOILWTICO",
+        "licenseNote": "Original provider attribution required; rights reviewed separately from code.",
+        "value": 101.91,
+        "unit": "USD / barrel",
+        "frequency": "daily",
+        "periodStart": "2026-10-14",
+        "periodEnd": "2026-10-14",
+        "observationDate": "2026-10-14",
+        "releasedAt": null,
+        "checkedAt": "2026-10-15T21:23:54.688Z",
+        "lastSuccessfulCheckAt": "2026-10-15T21:23:54.688Z",
+        "fetchedAt": "2026-10-15T21:23:37.348Z",
+        "validatedAt": "2026-10-15T21:23:37.348Z",
+        "vintageId": "b1f89d4fb240a319a58f4d4ec79cec5e64e5db07e29f03bc074519f3dbbf8332",
+        "revisionOf": null,
+        "validationStatus": "VALID",
+        "freshnessStatus": "CURRENT",
+        "fallbackRole": "PRIMARY",
+        "errorCode": null
+      },
+      "gold": {
+        "seriesId": "gold",
+        "providerId": "worldbank-pink-sheet",
+        "providerSeriesId": "WorldBankGoldMonthly",
+        "sourceUrl": "https://www.worldbank.org/en/research/commodity-markets",
+        "licenseNote": "Original provider attribution required; rights reviewed separately from code.",
+        "value": 4319,
+        "unit": "USD / troy ounce · monthly mean",
+        "frequency": "monthly",
+        "periodStart": "2026-09-01",
+        "periodEnd": "2026-09-30",
+        "observationDate": "2026-09-01",
+        "releasedAt": null,
+        "checkedAt": "2026-10-15T21:23:54.688Z",
+        "lastSuccessfulCheckAt": "2026-10-15T21:23:54.688Z",
+        "fetchedAt": "2026-10-15T21:23:37.348Z",
+        "validatedAt": "2026-10-15T21:23:37.348Z",
+        "vintageId": "f5e60c52d080366f4379a73e0c7c5584c01f35b929ede03e0009f8d49dc91a09",
+        "revisionOf": null,
+        "validationStatus": "VALID",
+        "freshnessStatus": "CURRENT",
+        "fallbackRole": "PRIMARY",
+        "errorCode": null
+      },
+      "dollar": {
+        "seriesId": "dollar",
+        "providerId": "fred-csv",
+        "providerSeriesId": "DTWEXBGS",
+        "sourceUrl": "https://fred.stlouisfed.org/series/DTWEXBGS",
+        "licenseNote": "Original provider attribution required; rights reviewed separately from code.",
+        "value": 121.6023,
+        "unit": "index · Jan 2006 = 100",
+        "frequency": "daily",
+        "periodStart": "2026-10-09",
+        "periodEnd": "2026-10-09",
+        "observationDate": "2026-10-09",
+        "releasedAt": null,
+        "checkedAt": "2026-10-15T21:23:54.688Z",
+        "lastSuccessfulCheckAt": "2026-10-15T21:23:54.688Z",
+        "fetchedAt": "2026-10-15T21:23:37.348Z",
+        "validatedAt": "2026-10-15T21:23:37.348Z",
+        "vintageId": "dfa5795efedca4ffa553eaf9eb1ca123fec1e53312b86c3606e5c4bac8a6cc31",
+        "revisionOf": null,
+        "validationStatus": "VALID",
+        "freshnessStatus": "CURRENT",
+        "fallbackRole": "PRIMARY",
+        "errorCode": null
+      },
+      "sp500": {
+        "seriesId": "sp500",
+        "providerId": "fred-csv",
+        "providerSeriesId": "SP500",
+        "sourceUrl": "https://fred.stlouisfed.org/series/SP500",
+        "licenseNote": "Third-party rights; CSV redistribution disabled pending clearance.",
+        "value": 7718.94,
+        "unit": "index points",
+        "frequency": "daily",
+        "periodStart": "2026-10-14",
+        "periodEnd": "2026-10-14",
+        "observationDate": "2026-10-14",
+        "releasedAt": null,
+        "checkedAt": "2026-10-15T21:23:54.688Z",
+        "lastSuccessfulCheckAt": "2026-10-15T21:23:54.688Z",
+        "fetchedAt": "2026-10-15T21:23:37.348Z",
+        "validatedAt": "2026-10-15T21:23:37.348Z",
+        "vintageId": "83032241bd25f8367e69e759e85f4ca7ad2bf62ef62bae609df35fbf768b55a8",
+        "revisionOf": null,
+        "validationStatus": "VALID",
+        "freshnessStatus": "CURRENT",
+        "fallbackRole": "PRIMARY",
+        "errorCode": null
+      },
+      "vix": {
+        "seriesId": "vix",
+        "providerId": "fred-csv",
+        "providerSeriesId": "VIXCLS",
+        "sourceUrl": "https://fred.stlouisfed.org/series/VIXCLS",
+        "licenseNote": "Third-party rights; CSV redistribution disabled pending clearance.",
+        "value": 16.87,
+        "unit": "index points",
+        "frequency": "daily",
+        "periodStart": "2026-10-14",
+        "periodEnd": "2026-10-14",
+        "observationDate": "2026-10-14",
+        "releasedAt": null,
+        "checkedAt": "2026-10-15T21:23:54.688Z",
+        "lastSuccessfulCheckAt": "2026-10-15T21:23:54.688Z",
+        "fetchedAt": "2026-10-15T21:23:37.348Z",
+        "validatedAt": "2026-10-15T21:23:37.348Z",
+        "vintageId": "e4958865146465d94b8232b8f7110ba1f548f8ca8086d716a39e95f45f494f73",
+        "revisionOf": null,
+        "validationStatus": "VALID",
+        "freshnessStatus": "CURRENT",
+        "fallbackRole": "PRIMARY",
+        "errorCode": null
+      },
+      "industrialProduction": {
+        "seriesId": "industrialProduction",
+        "providerId": "dbnomics/FED",
+        "providerSeriesId": "INDPRO",
+        "sourceUrl": "https://fred.stlouisfed.org/series/INDPRO",
+        "licenseNote": "Original provider attribution required; rights reviewed separately from code.",
+        "value": 103.0682,
+        "unit": "index · 2017 = 100",
+        "frequency": "monthly",
+        "periodStart": "2026-08-01",
+        "periodEnd": "2026-08-31",
+        "observationDate": "2026-08-31",
+        "releasedAt": null,
+        "checkedAt": "2026-10-15T21:23:54.688Z",
+        "lastSuccessfulCheckAt": "2026-10-15T21:23:54.688Z",
+        "fetchedAt": "2026-10-15T21:23:37.348Z",
+        "validatedAt": "2026-10-15T21:23:37.348Z",
+        "vintageId": "8e0fe53775b01f7d41bd37acc4395cfa77e6aa45356230d82fad5991e52a22f1",
+        "revisionOf": null,
+        "validationStatus": "VALID",
+        "freshnessStatus": "CURRENT",
+        "fallbackRole": "EQUIVALENT_BACKUP",
+        "errorCode": null
+      },
+      "capacityUtilization": {
+        "seriesId": "capacityUtilization",
+        "providerId": "dbnomics/FED",
+        "providerSeriesId": "TCU",
+        "sourceUrl": "https://fred.stlouisfed.org/series/TCU",
+        "licenseNote": "Original provider attribution required; rights reviewed separately from code.",
+        "value": 76.2717,
+        "unit": "%",
+        "frequency": "monthly",
+        "periodStart": "2026-08-01",
+        "periodEnd": "2026-08-31",
+        "observationDate": "2026-08-31",
+        "releasedAt": null,
+        "checkedAt": "2026-10-15T21:23:54.688Z",
+        "lastSuccessfulCheckAt": "2026-10-15T21:23:54.688Z",
+        "fetchedAt": "2026-10-15T21:23:37.348Z",
+        "validatedAt": "2026-10-15T21:23:37.348Z",
+        "vintageId": "b1ecc4298de8e61e8a2d9aef27c918631106bb3fb51e3196b04cf41f7d364b54",
+        "revisionOf": null,
+        "validationStatus": "VALID",
+        "freshnessStatus": "CURRENT",
+        "fallbackRole": "EQUIVALENT_BACKUP",
+        "errorCode": null
+      },
+      "realGdpGrowth": {
+        "seriesId": "realGdpGrowth",
+        "providerId": "fred-csv",
+        "providerSeriesId": "A191RL1Q225SBEA",
+        "sourceUrl": "https://fred.stlouisfed.org/series/A191RL1Q225SBEA",
+        "licenseNote": "Original provider attribution required; rights reviewed separately from code.",
+        "value": 2.2,
+        "unit": "% annualized",
+        "frequency": "quarterly",
+        "periodStart": "2026-04-01",
+        "periodEnd": "2026-06-30",
+        "observationDate": "2026-04-01",
+        "releasedAt": null,
+        "checkedAt": "2026-10-15T21:23:54.688Z",
+        "lastSuccessfulCheckAt": "2026-10-15T21:23:54.688Z",
+        "fetchedAt": "2026-10-15T21:23:37.348Z",
+        "validatedAt": "2026-10-15T21:23:37.348Z",
+        "vintageId": "8574d9ff3fb81ecbcbd64e9384d48b7488a1bd112453d20202d78151961889b7",
+        "revisionOf": null,
+        "validationStatus": "VALID",
+        "freshnessStatus": "STALE",
+        "fallbackRole": "PRIMARY",
+        "errorCode": null
+      },
+      "manufacturingSurvey": {
+        "seriesId": "manufacturingSurvey",
+        "providerId": "fred-csv",
+        "providerSeriesId": "CFSBCACTIVITYMFG",
+        "sourceUrl": "https://fred.stlouisfed.org/series/CFSBCACTIVITYMFG",
+        "licenseNote": "Original provider attribution required; rights reviewed separately from code.",
+        "value": 25,
+        "unit": "regional survey balance",
+        "frequency": "monthly",
+        "periodStart": "2026-09-01",
+        "periodEnd": "2026-09-30",
+        "observationDate": "2026-09-01",
+        "releasedAt": null,
+        "checkedAt": "2026-10-15T21:23:54.688Z",
+        "lastSuccessfulCheckAt": "2026-10-15T21:23:54.688Z",
+        "fetchedAt": "2026-10-15T21:23:37.348Z",
+        "validatedAt": "2026-10-15T21:23:37.348Z",
+        "vintageId": "6ecac0a09475f258b70709df74a13311f13009fadccf74087d980142717281fe",
+        "revisionOf": null,
+        "validationStatus": "VALID",
+        "freshnessStatus": "CURRENT",
+        "fallbackRole": "PRIMARY",
+        "errorCode": null
+      },
+      "bitcoin": {
+        "seriesId": "bitcoin",
+        "providerId": "blockchain-charts",
+        "providerSeriesId": "market-price",
+        "sourceUrl": "https://www.blockchain.com/explorer/charts/market-price",
+        "licenseNote": "Original provider attribution required; rights reviewed separately from code.",
+        "value": 81566.64,
+        "unit": "USD / BTC",
+        "frequency": "daily",
+        "periodStart": "2026-10-15",
+        "periodEnd": "2026-10-15",
+        "observationDate": "2026-10-15",
+        "releasedAt": null,
+        "checkedAt": "2026-10-15T21:23:54.688Z",
+        "lastSuccessfulCheckAt": "2026-10-15T21:23:54.688Z",
+        "fetchedAt": "2026-10-15T21:23:37.348Z",
+        "validatedAt": "2026-10-15T21:23:37.348Z",
+        "vintageId": "1eafaeb8249123f1201ebb289717ddb74c5ce64d8883c828266eeb8aeeb15dc4",
+        "revisionOf": null,
+        "validationStatus": "VALID",
+        "freshnessStatus": "CURRENT",
+        "fallbackRole": "PRIMARY",
+        "errorCode": null
+      }
+    },
+    "model": {
+      "modelStatus": "provisional",
+      "modelInputsAvailable": 12,
+      "modelInputsTotal": 14,
+      "modelReady": false,
+      "engineReady": {
+        "liquidity": true,
+        "credit": true,
+        "realEconomy": true,
+        "inflation": true,
+        "fiscal": false
+      },
+      "signalReady": {
+        "money": true,
+        "monetaryStance": true,
+        "creditRisk": true,
+        "termStructure": true,
+        "production": true,
+        "labour": true,
+        "consumerPrices": true,
+        "resourcesFx": true,
+        "debtBurden": false,
+        "fiscalImpulse": false
+      },
+      "availableWeight": 0.8499999999999999,
+      "regime": "liquidity-led-expansion",
+      "scores": {
+        "liquidity": 67,
+        "credit": 46,
+        "realEconomy": 34,
+        "inflation": 64,
+        "fiscal": null,
+        "money": 84,
+        "monetaryStance": 49,
+        "creditRisk": 55,
+        "termStructure": 35,
+        "production": 36,
+        "labour": 30,
+        "consumerPrices": 70,
+        "resourcesFx": 54,
+        "debtBurden": null,
+        "fiscalImpulse": null,
+        "composite": 53
+      },
+      "signals": [
+        {
+          "key": "money",
+          "value": 84
+        },
+        {
+          "key": "monetaryStance",
+          "value": 49
+        },
+        {
+          "key": "creditRisk",
+          "value": 55
+        },
+        {
+          "key": "termStructure",
+          "value": 35
+        },
+        {
+          "key": "production",
+          "value": 36
+        },
+        {
+          "key": "labour",
+          "value": 30
+        },
+        {
+          "key": "consumerPrices",
+          "value": 70
+        },
+        {
+          "key": "resourcesFx",
+          "value": 54
+        },
+        {
+          "key": "debtBurden",
+          "value": null
+        },
+        {
+          "key": "fiscalImpulse",
+          "value": null
+        }
+      ],
+      "correlations": {
+        "m2_sp500": 0.16597530835199167,
+        "dollar_gold": -0.35335578325641387,
+        "oil_cpi": 0.3411123785232966,
+        "bitcoin_m2": -0.04468568665343979,
+        "bitcoin_gold": 0.07873537957876942,
+        "sp500_gold": 0.021414849299289086
+      },
+      "correlationEvidence": {
+        "m2_sp500": {
+          "observations": 60,
+          "startMonth": "2021-08",
+          "endMonth": "2026-08"
+        },
+        "dollar_gold": {
+          "observations": 60,
+          "startMonth": "2021-09",
+          "endMonth": "2026-09"
+        },
+        "oil_cpi": {
+          "observations": 60,
+          "startMonth": "2021-07",
+          "endMonth": "2026-09"
+        },
+        "bitcoin_m2": {
+          "observations": 58,
+          "startMonth": "2021-10",
+          "endMonth": "2026-08"
+        },
+        "bitcoin_gold": {
+          "observations": 59,
+          "startMonth": "2021-10",
+          "endMonth": "2026-09"
+        },
+        "sp500_gold": {
+          "observations": 60,
+          "startMonth": "2021-09",
+          "endMonth": "2026-09"
+        }
+      },
+      "ratios": {
+        "bitcoinGoldOunces": 18.594157443852744,
+        "sp500Gold": 1.7757384315152316,
+        "debtToM2": null,
+        "realRate": 0.032749155731006674
+      },
+      "ratioEvidence": {
+        "bitcoinGoldOunces": {
+          "status": "available",
+          "observationMonth": "2026-09",
+          "numerator": 80308.166,
+          "denominator": 4319,
+          "numeratorObservations": 30,
+          "denominatorObservations": 1
+        },
+        "sp500Gold": {
+          "status": "available",
+          "observationMonth": "2026-09",
+          "numerator": 7669.414285714285,
+          "denominator": 4319,
+          "numeratorObservations": 21,
+          "denominatorObservations": 1
+        },
+        "debtToM2": {
+          "status": "stale",
+          "observationMonth": "2026-06",
+          "numerator": 39462.398,
+          "denominator": 23114.9,
+          "numeratorObservations": 1,
+          "denominatorObservations": 2
+        },
+        "realRate": {
+          "status": "available",
+          "observationMonth": "2026-09",
+          "numerator": 3.75,
+          "denominator": 3.7172508442689933,
+          "numeratorObservations": 1,
+          "denominatorObservations": 1
+        }
+      },
+      "sixForce": {
+        "modelVersion": "abcm-six-force-2",
+        "status": "partial",
+        "available": 5,
+        "total": 6,
+        "synthesis": "cross-market-divergence",
+        "activePatterns": [],
+        "divergences": [
+          "rising-yields-and-rising-bitcoin"
+        ],
+        "forces": {
+          "treasury": {
+            "state": "yields-rising",
+            "value": 5.19,
+            "change": 0.6200000000000001,
+            "secondaryValue": 0.33,
+            "observedAt": "2026-10-14",
+            "sourceKey": "treasury10y",
+            "available": true
+          },
+          "debt": {
+            "state": "unavailable",
+            "value": null,
+            "change": null,
+            "secondaryValue": null,
+            "observedAt": null,
+            "sourceKey": "federalDebt",
+            "available": false
+          },
+          "oil": {
+            "state": "oil-rising",
+            "value": 101.91,
+            "change": 27.33974759465201,
+            "secondaryValue": null,
+            "observedAt": "2026-10-14",
+            "sourceKey": "oil",
+            "available": true
+          },
+          "manufacturing": {
+            "state": "above-trend",
+            "value": 25,
+            "change": 5.9523811339999995,
+            "secondaryValue": null,
+            "observedAt": "2026-09-01",
+            "sourceKey": "manufacturingSurvey",
+            "available": true
+          },
+          "dollar": {
+            "state": "dollar-range-bound",
+            "value": 121.6023,
+            "change": 0.910919583152836,
+            "secondaryValue": null,
+            "observedAt": "2026-10-09",
+            "sourceKey": "dollar",
+            "available": true
+          },
+          "bitcoin": {
+            "state": "bitcoin-rising",
+            "value": 81566.64,
+            "change": 27.86609703268519,
+            "secondaryValue": null,
+            "observedAt": "2026-10-15",
+            "sourceKey": "bitcoin",
+            "available": true
+          }
+        }
+      }
+    },
+    "sourceChecks": [
+      "823a39f3-187d-4a52-b9f6-71824e4fc1dd",
+      "8ac3d95b-16f8-4946-96ec-225d31dcb548",
+      "ebdbb2f7-2285-43ad-84e3-488f54a0844a",
+      "5f10233f-c48f-4d7a-ab0c-a04538b8f977",
+      "3a310f50-3cb6-4fc8-8dda-ef4ec4021b27",
+      "5276921e-772d-4b24-aff8-08a10873962a",
+      "5b964e77-b533-4858-b3d8-340beb514698",
+      "00524124-e3fc-4ff7-b013-15a48e689bd2",
+      "0e7da9d8-ac1a-44a5-9d6c-b6a345d268f5",
+      "3c6cb720-7ef3-4298-8fcb-408dd4e5a6f4",
+      "02b6d193-4a67-40f1-ab8f-46b01a3ecffd",
+      "5ff1493b-aa69-4b07-a092-c3c284e4a49f",
+      "c1f85a05-d7d4-49b0-89ec-441134f5ad3e",
+      "b244f3f8-67c3-41da-8c10-386ca7a4335c",
+      "224b0dad-4aa0-4f53-a165-1ce81bb7563b",
+      "74256e91-44e5-48f5-8a6f-bedafa837e0a",
+      "feb49fec-3d24-4ded-bd32-3d566b074235",
+      "55592d21-a2dc-4642-ac79-82159aaf9e28",
+      "deed146c-f15d-4374-b793-9c36aac3391e",
+      "5a29d6d4-21cb-453b-b757-188a9ebd168d",
+      "9721ce0b-a0c0-485f-b560-a05c57fa993b",
+      "b5639a0a-aa43-4dbe-9b30-8622820328f6",
+      "9699ca7b-0793-4a75-beb6-61c7c343889d",
+      "743b5e16-300b-4070-a60e-c133c6998159",
+      "d999f8ca-eff9-4bb9-8dc0-0750d4b0a3e9",
+      "bca2daa2-59cc-478a-ba85-89377f3fd061",
+      "5fcfb916-fe04-44ef-9d6a-045d7d7656e3",
+      "d50ff484-f639-40aa-8b5b-44952933b239",
+      "eaf54c10-03a9-4c29-814c-bc1ce5db79a7",
+      "3894a8d9-8a0e-48e9-bbb6-27d678218a85",
+      "7df9a6e0-7797-40fe-b370-4a017ff6b869",
+      "412320e3-0867-4468-84ba-3db2ca2d0d89",
+      "4e6ee3c6-ec19-4f8f-a89a-e8a0c82ef477",
+      "04be033b-fe0f-4c0f-82f3-b7e2a4f0cac9",
+      "b219a20a-9a39-4e4f-b555-bc76acecbff5"
+    ],
+    "events": [
+      {
+        "id": "bc-851cad5feec29d62328b28ab:MATERIAL_MOVE:oil:2026-10-14",
+        "kind": "MATERIAL_MOVE",
+        "seriesId": "oil",
+        "before": 96.24,
+        "after": 101.91,
+        "date": "2026-10-14",
+        "snapshotId": "bc-851cad5feec29d62328b28ab",
+        "previousSnapshotId": "bc-6c4fc95b33c1ac715ba44e43",
+        "importance": 85,
+        "sourceUrl": "https://fred.stlouisfed.org/series/DCOILWTICO"
+      },
+      {
+        "id": "bc-851cad5feec29d62328b28ab:NEW_OBSERVATION:bitcoin:2026-10-15",
+        "kind": "NEW_OBSERVATION",
+        "seriesId": "bitcoin",
+        "before": 81751.9,
+        "after": 81566.64,
+        "date": "2026-10-15",
+        "snapshotId": "bc-851cad5feec29d62328b28ab",
+        "previousSnapshotId": "bc-6c4fc95b33c1ac715ba44e43",
+        "importance": 60,
+        "sourceUrl": "https://www.blockchain.com/explorer/charts/market-price"
+      },
+      {
+        "id": "bc-851cad5feec29d62328b28ab:NEW_OBSERVATION:capacityUtilization:2026-08-31",
+        "kind": "NEW_OBSERVATION",
+        "seriesId": "capacityUtilization",
+        "before": 76.2717,
+        "after": 76.2717,
+        "date": "2026-08-31",
+        "snapshotId": "bc-851cad5feec29d62328b28ab",
+        "previousSnapshotId": "bc-6c4fc95b33c1ac715ba44e43",
+        "importance": 60,
+        "sourceUrl": "https://fred.stlouisfed.org/series/TCU"
+      },
+      {
+        "id": "bc-851cad5feec29d62328b28ab:NEW_OBSERVATION:cpi:2026-09-01",
+        "kind": "NEW_OBSERVATION",
+        "seriesId": "cpi",
+        "before": 334.131,
+        "after": 336.298,
+        "date": "2026-09-01",
+        "snapshotId": "bc-851cad5feec29d62328b28ab",
+        "previousSnapshotId": "bc-6c4fc95b33c1ac715ba44e43",
+        "importance": 60,
+        "sourceUrl": "https://fred.stlouisfed.org/series/CPIAUCSL"
+      },
+      {
+        "id": "bc-851cad5feec29d62328b28ab:NEW_OBSERVATION:creditSpread:2026-10-14",
+        "kind": "NEW_OBSERVATION",
+        "seriesId": "creditSpread",
+        "before": 1.48,
+        "after": 1.44,
+        "date": "2026-10-14",
+        "snapshotId": "bc-851cad5feec29d62328b28ab",
+        "previousSnapshotId": "bc-6c4fc95b33c1ac715ba44e43",
+        "importance": 60,
+        "sourceUrl": "https://fred.stlouisfed.org/series/BAA10Y"
+      },
+      {
+        "id": "bc-851cad5feec29d62328b28ab:NEW_OBSERVATION:dollar:2026-10-09",
+        "kind": "NEW_OBSERVATION",
+        "seriesId": "dollar",
+        "before": 121.3848,
+        "after": 121.6023,
+        "date": "2026-10-09",
+        "snapshotId": "bc-851cad5feec29d62328b28ab",
+        "previousSnapshotId": "bc-6c4fc95b33c1ac715ba44e43",
+        "importance": 60,
+        "sourceUrl": "https://fred.stlouisfed.org/series/DTWEXBGS"
+      },
+      {
+        "id": "bc-851cad5feec29d62328b28ab:NEW_OBSERVATION:industrialProduction:2026-08-31",
+        "kind": "NEW_OBSERVATION",
+        "seriesId": "industrialProduction",
+        "before": 103.0682,
+        "after": 103.0682,
+        "date": "2026-08-31",
+        "snapshotId": "bc-851cad5feec29d62328b28ab",
+        "previousSnapshotId": "bc-6c4fc95b33c1ac715ba44e43",
+        "importance": 60,
+        "sourceUrl": "https://fred.stlouisfed.org/series/INDPRO"
+      },
+      {
+        "id": "bc-851cad5feec29d62328b28ab:NEW_OBSERVATION:m2:2026-08-31",
+        "kind": "NEW_OBSERVATION",
+        "seriesId": "m2",
+        "before": 23342.8,
+        "after": 23342.8,
+        "date": "2026-08-31",
+        "snapshotId": "bc-851cad5feec29d62328b28ab",
+        "previousSnapshotId": "bc-6c4fc95b33c1ac715ba44e43",
+        "importance": 60,
+        "sourceUrl": "https://fred.stlouisfed.org/series/M2SL"
+      },
+      {
+        "id": "bc-851cad5feec29d62328b28ab:NEW_OBSERVATION:oil:2026-10-14",
+        "kind": "NEW_OBSERVATION",
+        "seriesId": "oil",
+        "before": 96.24,
+        "after": 101.91,
+        "date": "2026-10-14",
+        "snapshotId": "bc-851cad5feec29d62328b28ab",
+        "previousSnapshotId": "bc-6c4fc95b33c1ac715ba44e43",
+        "importance": 60,
+        "sourceUrl": "https://fred.stlouisfed.org/series/DCOILWTICO"
+      },
+      {
+        "id": "bc-851cad5feec29d62328b28ab:NEW_OBSERVATION:sp500:2026-10-14",
+        "kind": "NEW_OBSERVATION",
+        "seriesId": "sp500",
+        "before": 7807.24,
+        "after": 7718.94,
+        "date": "2026-10-14",
+        "snapshotId": "bc-851cad5feec29d62328b28ab",
+        "previousSnapshotId": "bc-6c4fc95b33c1ac715ba44e43",
+        "importance": 60,
+        "sourceUrl": "https://fred.stlouisfed.org/series/SP500"
+      },
+      {
+        "id": "bc-851cad5feec29d62328b28ab:NEW_OBSERVATION:treasury10y:2026-10-14",
+        "kind": "NEW_OBSERVATION",
+        "seriesId": "treasury10y",
+        "before": 5.22,
+        "after": 5.19,
+        "date": "2026-10-14",
+        "snapshotId": "bc-851cad5feec29d62328b28ab",
+        "previousSnapshotId": "bc-6c4fc95b33c1ac715ba44e43",
+        "importance": 60,
+        "sourceUrl": "https://fred.stlouisfed.org/series/DGS10"
+      },
+      {
+        "id": "bc-851cad5feec29d62328b28ab:NEW_OBSERVATION:treasury2y:2026-10-14",
+        "kind": "NEW_OBSERVATION",
+        "seriesId": "treasury2y",
+        "before": 4.75,
+        "after": 4.82,
+        "date": "2026-10-14",
+        "snapshotId": "bc-851cad5feec29d62328b28ab",
+        "previousSnapshotId": "bc-6c4fc95b33c1ac715ba44e43",
+        "importance": 60,
+        "sourceUrl": "https://fred.stlouisfed.org/series/DGS2"
+      },
+      {
+        "id": "bc-851cad5feec29d62328b28ab:NEW_OBSERVATION:vix:2026-10-14",
+        "kind": "NEW_OBSERVATION",
+        "seriesId": "vix",
+        "before": 15.21,
+        "after": 16.87,
+        "date": "2026-10-14",
+        "snapshotId": "bc-851cad5feec29d62328b28ab",
+        "previousSnapshotId": "bc-6c4fc95b33c1ac715ba44e43",
+        "importance": 60,
+        "sourceUrl": "https://fred.stlouisfed.org/series/VIXCLS"
+      },
+      {
+        "id": "bc-851cad5feec29d62328b28ab:NEW_OBSERVATION:yieldCurve:2026-10-15",
+        "kind": "NEW_OBSERVATION",
+        "seriesId": "yieldCurve",
+        "before": 0.44,
+        "after": 0.33,
+        "date": "2026-10-15",
+        "snapshotId": "bc-851cad5feec29d62328b28ab",
+        "previousSnapshotId": "bc-6c4fc95b33c1ac715ba44e43",
+        "importance": 60,
+        "sourceUrl": "https://fred.stlouisfed.org/series/T10Y2Y"
+      },
+      {
+        "id": "bc-851cad5feec29d62328b28ab:SOURCE_FAILOVER:capacityUtilization:2026-08-31",
+        "kind": "SOURCE_FAILOVER",
+        "seriesId": "capacityUtilization",
+        "before": "fred-csv",
+        "after": "dbnomics/FED",
+        "date": "2026-08-31",
+        "snapshotId": "bc-851cad5feec29d62328b28ab",
+        "previousSnapshotId": "bc-6c4fc95b33c1ac715ba44e43",
+        "importance": 20,
+        "sourceUrl": "https://fred.stlouisfed.org/series/TCU"
+      },
+      {
+        "id": "bc-851cad5feec29d62328b28ab:SOURCE_FAILOVER:industrialProduction:2026-08-31",
+        "kind": "SOURCE_FAILOVER",
+        "seriesId": "industrialProduction",
+        "before": "fred-csv",
+        "after": "dbnomics/FED",
+        "date": "2026-08-31",
+        "snapshotId": "bc-851cad5feec29d62328b28ab",
+        "previousSnapshotId": "bc-6c4fc95b33c1ac715ba44e43",
+        "importance": 20,
+        "sourceUrl": "https://fred.stlouisfed.org/series/INDPRO"
+      },
+      {
+        "id": "bc-851cad5feec29d62328b28ab:SOURCE_FAILOVER:m2:2026-08-31",
+        "kind": "SOURCE_FAILOVER",
+        "seriesId": "m2",
+        "before": "fred-csv",
+        "after": "dbnomics/FED",
+        "date": "2026-08-31",
+        "snapshotId": "bc-851cad5feec29d62328b28ab",
+        "previousSnapshotId": "bc-6c4fc95b33c1ac715ba44e43",
+        "importance": 20,
+        "sourceUrl": "https://fred.stlouisfed.org/series/M2SL"
+      }
+    ],
+    "previousSnapshotId": "bc-6c4fc95b33c1ac715ba44e43",
+    "lastCheck": {
+      "id": "daily:2026-10-15:recovery-evening:brangecycle-0.1.0-rc.6",
+      "started_at": "2026-10-15T21:23:37.296Z",
+      "completed_at": "2026-10-15T21:23:54.688Z",
+      "status": "COMPLETED",
+      "snapshot_id": "bc-851cad5feec29d62328b28ab",
+      "upstream_requests": 15,
+      "payload_json": "{\"providers\":35,\"failed\":1,\"unchanged\":false,\"changeTypes\":[\"ECONOMIC_OBSERVATION_CHANGE\",\"SOURCE_METADATA_CHANGE\"],\"verification\":{\"expected\":20,\"validated\":20,\"complete\":true}}"
+    }
+  },
+  "health": {
+    "service": "BrangeCycle",
+    "release": "brangecycle-0.1.0-rc.6",
+    "modelVersion": "abcm-sites-7-ten-signal",
+    "servedAt": "2026-10-15T21:23:56.449Z",
+    "audience": "owner-private",
+    "components": {
+      "frontend": "BUILT",
+      "api": "READY",
+      "database": "READY",
+      "observations": "AVAILABLE",
+      "model": "PROVISIONAL",
+      "sourceCheck": "RECENT"
+    },
+    "schedulerVerified": false,
+    "schedulerStatus": "BLOCKED",
+    "schedulerNote": "Configured in unified task; unattended invocation and readback not yet proven.",
+    "lastCompletedCheck": {
+      "id": "daily:2026-10-15:recovery-evening:brangecycle-0.1.0-rc.6",
+      "started_at": "2026-10-15T21:23:37.296Z",
+      "completed_at": "2026-10-15T21:23:54.688Z",
+      "status": "COMPLETED",
+      "snapshot_id": "bc-851cad5feec29d62328b28ab",
+      "upstream_requests": 15,
+      "payload_json": "{\"providers\":35,\"failed\":1,\"unchanged\":false,\"changeTypes\":[\"ECONOMIC_OBSERVATION_CHANGE\",\"SOURCE_METADATA_CHANGE\"],\"verification\":{\"expected\":20,\"validated\":20,\"complete\":true}}"
+    },
+    "lastEdition": {
+      "id": "bc-851cad5feec29d62328b28ab",
+      "hash": "851cad5feec29d62328b28abf6d843eba6d70fc662e5116c668d4344acdf1283",
+      "committedAt": "2026-10-15T21:23:54.688Z",
+      "coverage": {
+        "available": 12,
+        "total": 14,
+        "usableWeight": 0.8499999999999999
+      },
+      "modelVersion": "abcm-sites-7-ten-signal",
+      "previousId": "bc-6c4fc95b33c1ac715ba44e43"
+    },
+    "providers": [
+      {
+        "id": "74256e91-44e5-48f5-8a6f-bedafa837e0a",
+        "providerId": "observation:m2",
+        "selectedProvider": "dbnomics/FED",
+        "seriesKeys": [
+          "m2"
+        ],
+        "checkedAt": "2026-10-15T21:23:54.688Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": "fac1c97752c8e56a9f17e4616501370682a228c9f5bf4695d66d8118ef359378",
+        "status": null
+      },
+      {
+        "id": "feb49fec-3d24-4ded-bd32-3d566b074235",
+        "providerId": "observation:fedFunds",
+        "selectedProvider": "fred-csv",
+        "seriesKeys": [
+          "fedFunds"
+        ],
+        "checkedAt": "2026-10-15T21:23:54.688Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": "1c8cae346808211b1fd50bd6cf4f4854c3a1add7968a8a968bca51123d760983",
+        "status": null
+      },
+      {
+        "id": "55592d21-a2dc-4642-ac79-82159aaf9e28",
+        "providerId": "observation:treasury10y",
+        "selectedProvider": "fred-csv",
+        "seriesKeys": [
+          "treasury10y"
+        ],
+        "checkedAt": "2026-10-15T21:23:54.688Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": "54cb21aa1d4b7712d8c120238c159d13b2e7c4e3e3a5228bce331dae00938087",
+        "status": null
+      },
+      {
+        "id": "deed146c-f15d-4374-b793-9c36aac3391e",
+        "providerId": "observation:treasury2y",
+        "selectedProvider": "fred-csv",
+        "seriesKeys": [
+          "treasury2y"
+        ],
+        "checkedAt": "2026-10-15T21:23:54.688Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": "5e5596199e84bcefffc36df734a6c701b9d1591498656f23443e44c4c7903f98",
+        "status": null
+      },
+      {
+        "id": "5a29d6d4-21cb-453b-b757-188a9ebd168d",
+        "providerId": "observation:yieldCurve",
+        "selectedProvider": "fred-csv",
+        "seriesKeys": [
+          "yieldCurve"
+        ],
+        "checkedAt": "2026-10-15T21:23:54.688Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": "b976dd346c2719e56d3022de7cbf8105902bb3aee6c789bcfe64edd7bd30bcb3",
+        "status": null
+      },
+      {
+        "id": "9721ce0b-a0c0-485f-b560-a05c57fa993b",
+        "providerId": "observation:creditSpread",
+        "selectedProvider": "fred-csv",
+        "seriesKeys": [
+          "creditSpread"
+        ],
+        "checkedAt": "2026-10-15T21:23:54.688Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": "0c52c70def796cfe27ef9822a2c5dd7d5313b994f6fff316248983d9289164c2",
+        "status": null
+      },
+      {
+        "id": "b5639a0a-aa43-4dbe-9b30-8622820328f6",
+        "providerId": "observation:cpi",
+        "selectedProvider": "fred-csv",
+        "seriesKeys": [
+          "cpi"
+        ],
+        "checkedAt": "2026-10-15T21:23:54.688Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": "1efe3fe3867d0f7ac815652adc36350c992311109c9851a406a528ff16223073",
+        "status": null
+      },
+      {
+        "id": "9699ca7b-0793-4a75-beb6-61c7c343889d",
+        "providerId": "observation:unemployment",
+        "selectedProvider": "fred-csv",
+        "seriesKeys": [
+          "unemployment"
+        ],
+        "checkedAt": "2026-10-15T21:23:54.688Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": "15d287b592bb4dea26e305bc3e92a041b7f05a831af2517e87f5de30fd054c07",
+        "status": null
+      },
+      {
+        "id": "743b5e16-300b-4070-a60e-c133c6998159",
+        "providerId": "observation:federalDebt",
+        "selectedProvider": "fred-csv",
+        "seriesKeys": [
+          "federalDebt"
+        ],
+        "checkedAt": "2026-10-15T21:23:54.688Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": "1169a018a8a574a914e60bcc7950f150e9f19f8c7c5e705ebc1bc815427d6b4b",
+        "status": null
+      },
+      {
+        "id": "d999f8ca-eff9-4bb9-8dc0-0750d4b0a3e9",
+        "providerId": "observation:debtToGdp",
+        "selectedProvider": "fred-csv",
+        "seriesKeys": [
+          "debtToGdp"
+        ],
+        "checkedAt": "2026-10-15T21:23:54.688Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": "81b6d48eb942f220f38926db3a7472e740d48c532097d1946768ffc88f5271c3",
+        "status": null
+      },
+      {
+        "id": "bca2daa2-59cc-478a-ba85-89377f3fd061",
+        "providerId": "observation:oil",
+        "selectedProvider": "fred-csv",
+        "seriesKeys": [
+          "oil"
+        ],
+        "checkedAt": "2026-10-15T21:23:54.688Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": "35f3cc5fa80c3d868adb70ddd4d323ff406648bde98f0ad22c75abbc1d678317",
+        "status": null
+      },
+      {
+        "id": "5fcfb916-fe04-44ef-9d6a-045d7d7656e3",
+        "providerId": "observation:gold",
+        "selectedProvider": "worldbank-pink-sheet",
+        "seriesKeys": [
+          "gold"
+        ],
+        "checkedAt": "2026-10-15T21:23:54.688Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": "82b88601a150cf96a0ec5eb8a4946cc2108fb53629b74300c3ec230550e3892d",
+        "status": null
+      },
+      {
+        "id": "d50ff484-f639-40aa-8b5b-44952933b239",
+        "providerId": "observation:dollar",
+        "selectedProvider": "fred-csv",
+        "seriesKeys": [
+          "dollar"
+        ],
+        "checkedAt": "2026-10-15T21:23:54.688Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": "ec4e86a24cc46ef066b782762537b55330015e3eb85378eeab4bc54abdacff22",
+        "status": null
+      },
+      {
+        "id": "eaf54c10-03a9-4c29-814c-bc1ce5db79a7",
+        "providerId": "observation:sp500",
+        "selectedProvider": "fred-csv",
+        "seriesKeys": [
+          "sp500"
+        ],
+        "checkedAt": "2026-10-15T21:23:54.688Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": "92815b564ba3180d291eb5ba985d2d1782595963f34acc930493a258486ddf5e",
+        "status": null
+      },
+      {
+        "id": "3894a8d9-8a0e-48e9-bbb6-27d678218a85",
+        "providerId": "observation:vix",
+        "selectedProvider": "fred-csv",
+        "seriesKeys": [
+          "vix"
+        ],
+        "checkedAt": "2026-10-15T21:23:54.688Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": "f5553228223ecd4009fe11cd9ad0c2bc9ca5d693d72e0ff65ccb816f56a46ad5",
+        "status": null
+      },
+      {
+        "id": "7df9a6e0-7797-40fe-b370-4a017ff6b869",
+        "providerId": "observation:industrialProduction",
+        "selectedProvider": "dbnomics/FED",
+        "seriesKeys": [
+          "industrialProduction"
+        ],
+        "checkedAt": "2026-10-15T21:23:54.688Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": "389bbae98257e3bb863f508c32765fa3e62fd9f131f110ecc7bde1b0432ecf8b",
+        "status": null
+      },
+      {
+        "id": "412320e3-0867-4468-84ba-3db2ca2d0d89",
+        "providerId": "observation:capacityUtilization",
+        "selectedProvider": "dbnomics/FED",
+        "seriesKeys": [
+          "capacityUtilization"
+        ],
+        "checkedAt": "2026-10-15T21:23:54.688Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": "77c5a6d5a1efd7f5f631ba4dff980e7839e8a4a2a6e515527c40e33d701370e1",
+        "status": null
+      },
+      {
+        "id": "4e6ee3c6-ec19-4f8f-a89a-e8a0c82ef477",
+        "providerId": "observation:realGdpGrowth",
+        "selectedProvider": "fred-csv",
+        "seriesKeys": [
+          "realGdpGrowth"
+        ],
+        "checkedAt": "2026-10-15T21:23:54.688Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": "21db8bc0e35c0e576f131c97b30a4824184110b65fa54caa2011597efd3ffa5e",
+        "status": null
+      },
+      {
+        "id": "04be033b-fe0f-4c0f-82f3-b7e2a4f0cac9",
+        "providerId": "observation:manufacturingSurvey",
+        "selectedProvider": "fred-csv",
+        "seriesKeys": [
+          "manufacturingSurvey"
+        ],
+        "checkedAt": "2026-10-15T21:23:54.688Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": "ad1d0a60dfac335dce1decd6216e38fc90b6743ed8418ce5409d117b185fcdfb",
+        "status": null
+      },
+      {
+        "id": "b219a20a-9a39-4e4f-b555-bc76acecbff5",
+        "providerId": "observation:bitcoin",
+        "selectedProvider": "blockchain-charts",
+        "seriesKeys": [
+          "bitcoin"
+        ],
+        "checkedAt": "2026-10-15T21:23:54.688Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": "13984fd1065964a44d631c4adc47e0e9796cc1a1f5432e3880c7706b1e22f68b",
+        "status": null
+      },
+      {
+        "id": "5ff1493b-aa69-4b07-a092-c3c284e4a49f",
+        "providerId": "coinbase",
+        "seriesKeys": [
+          "bitcoinSpot"
+        ],
+        "checkedAt": "2026-10-15T21:23:42.687Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 1,
+        "latencyMs": 56,
+        "bodyHash": "59a73798769be96f801f3622595d1fd8de103412bdf5b4ac623237fb26d2e6eb",
+        "status": 200
+      },
+      {
+        "id": "c1f85a05-d7d4-49b0-89ec-441134f5ad3e",
+        "providerId": "kraken",
+        "seriesKeys": [
+          "bitcoinSpot"
+        ],
+        "checkedAt": "2026-10-15T21:23:42.687Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 1,
+        "latencyMs": 63,
+        "bodyHash": "0ef9a71d8dfecdec0a71a91fb1ef2a5cb706bdda97ad34ce0de736455d6731c1",
+        "status": 200
+      },
+      {
+        "id": "b244f3f8-67c3-41da-8c10-386ca7a4335c",
+        "providerId": "blockchain-charts",
+        "seriesKeys": [
+          "bitcoin"
+        ],
+        "checkedAt": "2026-10-15T21:23:42.687Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 1,
+        "latencyMs": 725,
+        "bodyHash": "cadbee40cd1da1df3c287a3aa9c49c50e6c24d03922b7ea965638f383918c38a",
+        "status": 200
+      },
+      {
+        "id": "224b0dad-4aa0-4f53-a165-1ce81bb7563b",
+        "providerId": "treasury",
+        "seriesKeys": [
+          "treasuryDebt"
+        ],
+        "checkedAt": "2026-10-15T21:23:42.687Z",
+        "success": false,
+        "errorCode": "TIMEOUT",
+        "attempts": 1,
+        "latencyMs": 12001,
+        "bodyHash": null,
+        "status": null
+      },
+      {
+        "id": "02b6d193-4a67-40f1-ab8f-46b01a3ecffd",
+        "providerId": "worldbank-pink-sheet",
+        "seriesKeys": [
+          "gold"
+        ],
+        "checkedAt": "2026-10-15T21:23:42.330Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 1,
+        "latencyMs": 357,
+        "bodyHash": "ea1c350827878ea3bbe30e3cda16a13fd3bd5b409b8458940dc94a36b5a33154",
+        "status": 200
+      },
+      {
+        "id": "00524124-e3fc-4ff7-b013-15a48e689bd2",
+        "providerId": "dbnomics-m2",
+        "seriesKeys": [
+          "m2"
+        ],
+        "checkedAt": "2026-10-15T21:23:41.331Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 1,
+        "latencyMs": 889,
+        "bodyHash": "8eed02458d261be74cf06e9b022a129be5626ae133c743878df9444decb93644",
+        "status": 200
+      },
+      {
+        "id": "0e7da9d8-ac1a-44a5-9d6c-b6a345d268f5",
+        "providerId": "dbnomics-capacityUtilization",
+        "seriesKeys": [
+          "capacityUtilization"
+        ],
+        "checkedAt": "2026-10-15T21:23:41.331Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 1,
+        "latencyMs": 945,
+        "bodyHash": "0ded08c30741cbb8f5f162bbe93c28771b1eeac3f99b43f35c72630fd1ef215c",
+        "status": 200
+      },
+      {
+        "id": "3c6cb720-7ef3-4298-8fcb-408dd4e5a6f4",
+        "providerId": "dbnomics-industrialProduction",
+        "seriesKeys": [
+          "industrialProduction"
+        ],
+        "checkedAt": "2026-10-15T21:23:41.331Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 1,
+        "latencyMs": 999,
+        "bodyHash": "6d890541a9e06a3926908be71ad4ba2856440a66940fd534ffd4d6b0ea629c27",
+        "status": 200
+      },
+      {
+        "id": "5276921e-772d-4b24-aff8-08a10873962a",
+        "providerId": "fred-manufacturingSurvey",
+        "seriesKeys": [
+          "manufacturingSurvey"
+        ],
+        "checkedAt": "2026-10-15T21:23:40.683Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 1,
+        "latencyMs": 558,
+        "bodyHash": "23a203c723222ccaddf234d939da736d726dfbbda7372bd977b746c78e47b504",
+        "status": 200
+      },
+      {
+        "id": "5b964e77-b533-4858-b3d8-340beb514698",
+        "providerId": "fred-realGdpGrowth",
+        "seriesKeys": [
+          "realGdpGrowth"
+        ],
+        "checkedAt": "2026-10-15T21:23:40.354Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 1,
+        "latencyMs": 977,
+        "bodyHash": "ca5bc6813c98a4e72da92ec2a2242e48a71d376b55c2e96c0c142030f47682ab",
+        "status": 200
+      },
+      {
+        "id": "5f10233f-c48f-4d7a-ab0c-a04538b8f977",
+        "providerId": "fred-capacityUtilization",
+        "seriesKeys": [
+          "capacityUtilization"
+        ],
+        "checkedAt": "2026-10-15T21:23:40.349Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 1,
+        "latencyMs": 334,
+        "bodyHash": "21f8ed4285a3d04f40cf6e4275399aad3cd10b90e931efae4b17b449fcf8b991",
+        "status": 200
+      },
+      {
+        "id": "8ac3d95b-16f8-4946-96ec-225d31dcb548",
+        "providerId": "fred-sp500",
+        "seriesKeys": [
+          "sp500"
+        ],
+        "checkedAt": "2026-10-15T21:23:39.556Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 1,
+        "latencyMs": 793,
+        "bodyHash": "c4aadc397af8eb9c4faf67aaac2eb5afcd84dc3984418d7ab420ddf66db7b7fc",
+        "status": 200
+      },
+      {
+        "id": "ebdbb2f7-2285-43ad-84e3-488f54a0844a",
+        "providerId": "fred-industrialProduction",
+        "seriesKeys": [
+          "industrialProduction"
+        ],
+        "checkedAt": "2026-10-15T21:23:39.556Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 1,
+        "latencyMs": 798,
+        "bodyHash": "028a234b407f41350053c34a76b320caf52ebe92a396d8629377b517503aa430",
+        "status": 200
+      },
+      {
+        "id": "3a310f50-3cb6-4fc8-8dda-ef4ec4021b27",
+        "providerId": "fred-vix",
+        "seriesKeys": [
+          "vix"
+        ],
+        "checkedAt": "2026-10-15T21:23:39.556Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 1,
+        "latencyMs": 1454,
+        "bodyHash": "1c98952d7c0ca829709b412031ef68a165d608edc94954de93e05511b4beb388",
+        "status": 200
+      },
+      {
+        "id": "823a39f3-187d-4a52-b9f6-71824e4fc1dd",
+        "providerId": "fred-csv",
+        "seriesKeys": [
+          "m2",
+          "fedFunds",
+          "treasury10y",
+          "treasury2y",
+          "yieldCurve",
+          "creditSpread",
+          "cpi",
+          "unemployment",
+          "federalDebt",
+          "debtToGdp",
+          "oil",
+          "dollar",
+          "sp500",
+          "vix",
+          "industrialProduction",
+          "capacityUtilization",
+          "realGdpGrowth",
+          "manufacturingSurvey"
+        ],
+        "checkedAt": "2026-10-15T21:23:37.348Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 1,
+        "latencyMs": 2208,
+        "bodyHash": "d00aebed5835c15dc1571e76369aea3b8e34a189f100dfbde2f778b0a6f13dfe",
+        "status": 200
+      },
+      {
+        "id": "1d1f5805-9b60-407b-b544-755937ea2cb4",
+        "providerId": "observation:m2",
+        "seriesKeys": [
+          "m2"
+        ],
+        "checkedAt": "2026-10-13T16:26:11.711Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": "af80a62441a6527524f7d60361d57005047ee04d52248d8a8a63ac2ce06d8659",
+        "status": null
+      },
+      {
+        "id": "82a837ec-3403-4e00-b349-69c047244efa",
+        "providerId": "observation:fedFunds",
+        "seriesKeys": [
+          "fedFunds"
+        ],
+        "checkedAt": "2026-10-13T16:26:11.711Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": "1c8cae346808211b1fd50bd6cf4f4854c3a1add7968a8a968bca51123d760983",
+        "status": null
+      },
+      {
+        "id": "5e133730-080c-4ff4-b97f-63938ad7fbf2",
+        "providerId": "observation:treasury10y",
+        "seriesKeys": [
+          "treasury10y"
+        ],
+        "checkedAt": "2026-10-13T16:26:11.711Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": "c4fca70a44f95e39acadd77ef1c04352d693e767052230146a23a98a56decbef",
+        "status": null
+      },
+      {
+        "id": "f682079a-c5ed-41f3-a764-5e2ad4cd3975",
+        "providerId": "observation:treasury2y",
+        "seriesKeys": [
+          "treasury2y"
+        ],
+        "checkedAt": "2026-10-13T16:26:11.711Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": "b97dec655adcc5d9034d26ab386d6e4cac51205b6da26b33f39f1ef413639c31",
+        "status": null
+      },
+      {
+        "id": "b7b907f8-fe7b-4b00-9a6f-cbd5606c8034",
+        "providerId": "observation:yieldCurve",
+        "seriesKeys": [
+          "yieldCurve"
+        ],
+        "checkedAt": "2026-10-13T16:26:11.711Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": "bf3af124e167d26ad6589bf0bdf01f867db44e7195c32430a73dc720a726c648",
+        "status": null
+      },
+      {
+        "id": "63488b39-21e7-4ebd-8f5e-45fb09264ae5",
+        "providerId": "observation:creditSpread",
+        "seriesKeys": [
+          "creditSpread"
+        ],
+        "checkedAt": "2026-10-13T16:26:11.711Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": "4554ac9e7cfa9e92469f9f28c31d34e1797c7763c2f1fbddf828e8c50945c079",
+        "status": null
+      },
+      {
+        "id": "abf1a8ab-131f-4d53-ad8a-985aaa72fc4f",
+        "providerId": "observation:cpi",
+        "seriesKeys": [
+          "cpi"
+        ],
+        "checkedAt": "2026-10-13T16:26:11.711Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": "16b15290eec933bd6d2ab8f9ad233bc9d38937e89b93012f443dfb69f0215816",
+        "status": null
+      },
+      {
+        "id": "9c6bf7ae-76c2-4533-a65f-ac1051a2ce09",
+        "providerId": "observation:unemployment",
+        "seriesKeys": [
+          "unemployment"
+        ],
+        "checkedAt": "2026-10-13T16:26:11.711Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": "15d287b592bb4dea26e305bc3e92a041b7f05a831af2517e87f5de30fd054c07",
+        "status": null
+      },
+      {
+        "id": "9ae3861d-9bed-4d76-b71d-6e1fb0e7c065",
+        "providerId": "observation:federalDebt",
+        "seriesKeys": [
+          "federalDebt"
+        ],
+        "checkedAt": "2026-10-13T16:26:11.711Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": "1169a018a8a574a914e60bcc7950f150e9f19f8c7c5e705ebc1bc815427d6b4b",
+        "status": null
+      },
+      {
+        "id": "f0ac585a-a54a-44ff-8ab6-995aa6ee34e7",
+        "providerId": "observation:debtToGdp",
+        "seriesKeys": [
+          "debtToGdp"
+        ],
+        "checkedAt": "2026-10-13T16:26:11.711Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": "81b6d48eb942f220f38926db3a7472e740d48c532097d1946768ffc88f5271c3",
+        "status": null
+      },
+      {
+        "id": "a804e760-9739-404b-8920-0f0f53e3b001",
+        "providerId": "observation:oil",
+        "seriesKeys": [
+          "oil"
+        ],
+        "checkedAt": "2026-10-13T16:26:11.711Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": "777e04db91ec064ac42273e08ad2fd694f2cdf43aa2896b9ce9ee0f3626ec9c5",
+        "status": null
+      },
+      {
+        "id": "1283076f-c7db-4c5c-a18d-a63fa9ceab3d",
+        "providerId": "observation:gold",
+        "seriesKeys": [
+          "gold"
+        ],
+        "checkedAt": "2026-10-13T16:26:11.711Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": "82b88601a150cf96a0ec5eb8a4946cc2108fb53629b74300c3ec230550e3892d",
+        "status": null
+      },
+      {
+        "id": "da94c718-4bf7-4b02-8c88-45a1044d0874",
+        "providerId": "observation:dollar",
+        "seriesKeys": [
+          "dollar"
+        ],
+        "checkedAt": "2026-10-13T16:26:11.711Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": "9b5a8625f9f72a85b9a9e2fa3caef4c98967a3d7cb481e6bd5d8ad5d6262c75c",
+        "status": null
+      },
+      {
+        "id": "e8e5667f-de33-4ec5-92ac-9cf4afb0ee44",
+        "providerId": "observation:sp500",
+        "seriesKeys": [
+          "sp500"
+        ],
+        "checkedAt": "2026-10-13T16:26:11.711Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": "9040319ce681ddbb776deb69368bb1f0a7fe83fba0eb2c4d3e72bef48f246674",
+        "status": null
+      },
+      {
+        "id": "f6654f0d-4a2e-4fd4-814d-1a4cb0aff904",
+        "providerId": "observation:vix",
+        "seriesKeys": [
+          "vix"
+        ],
+        "checkedAt": "2026-10-13T16:26:11.711Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": "5975dd0023b5f253f34416cc3b5ea0ebd98f56585818418fc628cbda2f9f1790",
+        "status": null
+      },
+      {
+        "id": "d1d99277-e87f-4e6d-9ba7-d53ef8c881ec",
+        "providerId": "observation:industrialProduction",
+        "seriesKeys": [
+          "industrialProduction"
+        ],
+        "checkedAt": "2026-10-13T16:26:11.711Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": "10f6282f9a382d38dc98e18c32cd8558869da3c30249bb1a170fa7a128c71ec5",
+        "status": null
+      },
+      {
+        "id": "2fb351a1-f4d5-4825-b31d-444051291ccd",
+        "providerId": "observation:capacityUtilization",
+        "seriesKeys": [
+          "capacityUtilization"
+        ],
+        "checkedAt": "2026-10-13T16:26:11.711Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": "69b9286db0c06e24b75231e4775948e2f10ce1839398968e70881e971fd011a7",
+        "status": null
+      },
+      {
+        "id": "92e4cd6a-fc83-4890-b00f-941db93e6ca2",
+        "providerId": "observation:realGdpGrowth",
+        "seriesKeys": [
+          "realGdpGrowth"
+        ],
+        "checkedAt": "2026-10-13T16:26:11.711Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": "21db8bc0e35c0e576f131c97b30a4824184110b65fa54caa2011597efd3ffa5e",
+        "status": null
+      },
+      {
+        "id": "f56ce5e6-c427-465c-98e9-222f117a9610",
+        "providerId": "observation:manufacturingSurvey",
+        "seriesKeys": [
+          "manufacturingSurvey"
+        ],
+        "checkedAt": "2026-10-13T16:26:11.711Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": "ad1d0a60dfac335dce1decd6216e38fc90b6743ed8418ce5409d117b185fcdfb",
+        "status": null
+      },
+      {
+        "id": "2ebce13b-6565-46e2-8774-6dfbdcec9a8b",
+        "providerId": "observation:bitcoin",
+        "seriesKeys": [
+          "bitcoin"
+        ],
+        "checkedAt": "2026-10-13T16:26:11.711Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": "65b59196ed35ec806e29b22d4b118b64a3ad95637cfc1ef994e6cc40f643834e",
+        "status": null
+      },
+      {
+        "id": "311636f9-bed2-4831-9095-a0ffeb2eacd2",
+        "providerId": "coinbase",
+        "seriesKeys": [
+          "bitcoinSpot"
+        ],
+        "checkedAt": "2026-10-13T16:26:10.984Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 1,
+        "latencyMs": 52,
+        "bodyHash": "26791ae7634a39c9db68feff7b70bfcc8be1322a59d53d8e57ffd0f109f75a57",
+        "status": 200
+      },
+      {
+        "id": "27a103af-9b0b-47b6-a560-b3ead253fd0a",
+        "providerId": "kraken",
+        "seriesKeys": [
+          "bitcoinSpot"
+        ],
+        "checkedAt": "2026-10-13T16:26:10.984Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 1,
+        "latencyMs": 71,
+        "bodyHash": "fe9a39b4906b71e4b8435215f763ef52103343a6f4d32f25984ef9401c9c13c0",
+        "status": 200
+      },
+      {
+        "id": "ef3f80e2-c3d5-457c-aeca-e8072af46116",
+        "providerId": "treasury",
+        "seriesKeys": [
+          "treasuryDebt"
+        ],
+        "checkedAt": "2026-10-13T16:26:10.984Z",
+        "success": false,
+        "errorCode": "HTTP_525",
+        "attempts": 1,
+        "latencyMs": 414,
+        "bodyHash": null,
+        "status": 525
+      },
+      {
+        "id": "a7a8bc60-b95d-4e7c-bd7c-53e4f9e59a03",
+        "providerId": "blockchain-charts",
+        "seriesKeys": [
+          "bitcoin"
+        ],
+        "checkedAt": "2026-10-13T16:26:10.984Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 1,
+        "latencyMs": 727,
+        "bodyHash": "cd3062d2e6c99838d632d4b2edb114fa3220011ee46fa992cfd74cd8c00b7038",
+        "status": 200
+      },
+      {
+        "id": "ad1a134f-d2f2-4474-9bf9-c064fae606c8",
+        "providerId": "worldbank-pink-sheet",
+        "seriesKeys": [
+          "gold"
+        ],
+        "checkedAt": "2026-10-13T16:26:10.801Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 1,
+        "latencyMs": 183,
+        "bodyHash": "ea1c350827878ea3bbe30e3cda16a13fd3bd5b409b8458940dc94a36b5a33154",
+        "status": 200
+      },
+      {
+        "id": "e26c4f76-d4d8-4f28-8eec-0e162c340fff",
+        "providerId": "fred-manufacturingSurvey",
+        "seriesKeys": [
+          "manufacturingSurvey"
+        ],
+        "checkedAt": "2026-10-13T16:26:10.194Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 1,
+        "latencyMs": 607,
+        "bodyHash": "23a203c723222ccaddf234d939da736d726dfbbda7372bd977b746c78e47b504",
+        "status": 200
+      },
+      {
+        "id": "6fce24ab-b73b-4b87-a1d3-d4e6e57ed0ef",
+        "providerId": "fred-realGdpGrowth",
+        "seriesKeys": [
+          "realGdpGrowth"
+        ],
+        "checkedAt": "2026-10-13T16:26:09.633Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 1,
+        "latencyMs": 561,
+        "bodyHash": "ca5bc6813c98a4e72da92ec2a2242e48a71d376b55c2e96c0c142030f47682ab",
+        "status": 200
+      },
+      {
+        "id": "1a9bd3f8-0975-4398-a279-6939c4f633d6",
+        "providerId": "fred-capacityUtilization",
+        "seriesKeys": [
+          "capacityUtilization"
+        ],
+        "checkedAt": "2026-10-13T16:26:09.434Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 1,
+        "latencyMs": 825,
+        "bodyHash": "21f8ed4285a3d04f40cf6e4275399aad3cd10b90e931efae4b17b449fcf8b991",
+        "status": 200
+      },
+      {
+        "id": "f3a459c1-c22d-48a0-bd6d-8f4fddba53c2",
+        "providerId": "fred-vix",
+        "seriesKeys": [
+          "vix"
+        ],
+        "checkedAt": "2026-10-13T16:26:09.059Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 1,
+        "latencyMs": 375,
+        "bodyHash": "c8299d9d7231096d237aee59b932526a74d9562a3013233d4bbda529a6656c17",
+        "status": 200
+      },
+      {
+        "id": "04b2b400-e51b-4e99-bba4-848fca425752",
+        "providerId": "fred-industrialProduction",
+        "seriesKeys": [
+          "industrialProduction"
+        ],
+        "checkedAt": "2026-10-13T16:26:09.059Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 1,
+        "latencyMs": 574,
+        "bodyHash": "028a234b407f41350053c34a76b320caf52ebe92a396d8629377b517503aa430",
+        "status": 200
+      },
+      {
+        "id": "7938ac4d-a162-421c-ba6c-46f29ed6de99",
+        "providerId": "fred-sp500",
+        "seriesKeys": [
+          "sp500"
+        ],
+        "checkedAt": "2026-10-13T16:26:09.059Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 1,
+        "latencyMs": 1209,
+        "bodyHash": "59990d549a3fc4f67993a9d8600585cf4e611081ed032a1ea095ab4fa14abeed",
+        "status": 200
+      },
+      {
+        "id": "956f5bf9-28e1-4a2e-a772-a705d92a92cd",
+        "providerId": "fred-csv",
+        "seriesKeys": [
+          "m2",
+          "fedFunds",
+          "treasury10y",
+          "treasury2y",
+          "yieldCurve",
+          "creditSpread",
+          "cpi",
+          "unemployment",
+          "federalDebt",
+          "debtToGdp",
+          "oil",
+          "dollar",
+          "sp500",
+          "vix",
+          "industrialProduction",
+          "capacityUtilization",
+          "realGdpGrowth",
+          "manufacturingSurvey"
+        ],
+        "checkedAt": "2026-10-13T16:26:08.241Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 1,
+        "latencyMs": 818,
+        "bodyHash": "112ffedb2346d390e9cd8f2580d83414f4be29fe1567f2e3213ad5ef4239b765",
+        "status": 200
+      },
+      {
+        "id": "ede83a9c-b391-49d9-9541-da7cb7c7cc43",
+        "providerId": "fred-csv",
+        "seriesKeys": [
+          "m2",
+          "fedFunds",
+          "treasury10y",
+          "treasury2y",
+          "yieldCurve",
+          "creditSpread",
+          "cpi",
+          "unemployment",
+          "federalDebt",
+          "debtToGdp",
+          "oil",
+          "dollar",
+          "sp500",
+          "vix",
+          "industrialProduction",
+          "capacityUtilization",
+          "realGdpGrowth",
+          "manufacturingSurvey"
+        ],
+        "checkedAt": "2026-10-13T16:17:09.368Z",
+        "success": false,
+        "errorCode": "SOURCE_ERROR",
+        "attempts": 1,
+        "latencyMs": 0,
+        "bodyHash": null,
+        "status": null
+      },
+      {
+        "id": "248686dd-da2d-461f-a1ec-d8d5e532cb02",
+        "providerId": "fred-m2",
+        "seriesKeys": [
+          "m2"
+        ],
+        "checkedAt": "2026-10-13T16:17:09.368Z",
+        "success": false,
+        "errorCode": "SOURCE_ERROR",
+        "attempts": 1,
+        "latencyMs": 0,
+        "bodyHash": null,
+        "status": null
+      },
+      {
+        "id": "b069e283-ba50-4d67-a7a7-5fc9177197fb",
+        "providerId": "fred-fedFunds",
+        "seriesKeys": [
+          "fedFunds"
+        ],
+        "checkedAt": "2026-10-13T16:17:09.368Z",
+        "success": false,
+        "errorCode": "SOURCE_ERROR",
+        "attempts": 1,
+        "latencyMs": 0,
+        "bodyHash": null,
+        "status": null
+      },
+      {
+        "id": "0f08dd5c-c2bb-4e5a-ac40-e255e5fbbb08",
+        "providerId": "fred-treasury10y",
+        "seriesKeys": [
+          "treasury10y"
+        ],
+        "checkedAt": "2026-10-13T16:17:09.368Z",
+        "success": false,
+        "errorCode": "SOURCE_ERROR",
+        "attempts": 1,
+        "latencyMs": 0,
+        "bodyHash": null,
+        "status": null
+      },
+      {
+        "id": "e7a3feb1-35dd-4774-8bd9-86505e1162dd",
+        "providerId": "fred-treasury2y",
+        "seriesKeys": [
+          "treasury2y"
+        ],
+        "checkedAt": "2026-10-13T16:17:09.368Z",
+        "success": false,
+        "errorCode": "SOURCE_ERROR",
+        "attempts": 1,
+        "latencyMs": 0,
+        "bodyHash": null,
+        "status": null
+      },
+      {
+        "id": "13d41349-ce0e-4cf8-8686-284bf6364f1e",
+        "providerId": "fred-yieldCurve",
+        "seriesKeys": [
+          "yieldCurve"
+        ],
+        "checkedAt": "2026-10-13T16:17:09.368Z",
+        "success": false,
+        "errorCode": "SOURCE_ERROR",
+        "attempts": 1,
+        "latencyMs": 0,
+        "bodyHash": null,
+        "status": null
+      },
+      {
+        "id": "9b6016e8-5413-4039-bf7b-e7336e952e6c",
+        "providerId": "fred-creditSpread",
+        "seriesKeys": [
+          "creditSpread"
+        ],
+        "checkedAt": "2026-10-13T16:17:09.368Z",
+        "success": false,
+        "errorCode": "SOURCE_ERROR",
+        "attempts": 1,
+        "latencyMs": 0,
+        "bodyHash": null,
+        "status": null
+      },
+      {
+        "id": "dca76d7a-631b-4b77-b1ac-b24ef6226fd2",
+        "providerId": "fred-cpi",
+        "seriesKeys": [
+          "cpi"
+        ],
+        "checkedAt": "2026-10-13T16:17:09.368Z",
+        "success": false,
+        "errorCode": "SOURCE_ERROR",
+        "attempts": 1,
+        "latencyMs": 0,
+        "bodyHash": null,
+        "status": null
+      },
+      {
+        "id": "34301527-a19e-4776-be30-9caec6b99bfc",
+        "providerId": "fred-unemployment",
+        "seriesKeys": [
+          "unemployment"
+        ],
+        "checkedAt": "2026-10-13T16:17:09.368Z",
+        "success": false,
+        "errorCode": "SOURCE_ERROR",
+        "attempts": 1,
+        "latencyMs": 0,
+        "bodyHash": null,
+        "status": null
+      },
+      {
+        "id": "3e3a53c7-e0bc-4b3b-9b51-b5855d42fa72",
+        "providerId": "fred-federalDebt",
+        "seriesKeys": [
+          "federalDebt"
+        ],
+        "checkedAt": "2026-10-13T16:17:09.368Z",
+        "success": false,
+        "errorCode": "SOURCE_ERROR",
+        "attempts": 1,
+        "latencyMs": 0,
+        "bodyHash": null,
+        "status": null
+      },
+      {
+        "id": "8af4ed1e-e006-4b1c-a270-1dd6edcdf6d6",
+        "providerId": "fred-debtToGdp",
+        "seriesKeys": [
+          "debtToGdp"
+        ],
+        "checkedAt": "2026-10-13T16:17:09.368Z",
+        "success": false,
+        "errorCode": "SOURCE_ERROR",
+        "attempts": 1,
+        "latencyMs": 0,
+        "bodyHash": null,
+        "status": null
+      },
+      {
+        "id": "5216fbeb-3f3c-481c-83f8-c479c73d278b",
+        "providerId": "fred-oil",
+        "seriesKeys": [
+          "oil"
+        ],
+        "checkedAt": "2026-10-13T16:17:09.368Z",
+        "success": false,
+        "errorCode": "SOURCE_ERROR",
+        "attempts": 1,
+        "latencyMs": 0,
+        "bodyHash": null,
+        "status": null
+      },
+      {
+        "id": "c152c417-cc83-4f19-8418-e9e39a2e3113",
+        "providerId": "fred-dollar",
+        "seriesKeys": [
+          "dollar"
+        ],
+        "checkedAt": "2026-10-13T16:17:09.368Z",
+        "success": false,
+        "errorCode": "SOURCE_ERROR",
+        "attempts": 1,
+        "latencyMs": 0,
+        "bodyHash": null,
+        "status": null
+      }
+    ],
+    "operations": {
+      "servedAt": "2026-10-15T21:23:56.449Z",
+      "policy": "verification-freshness-2",
+      "automation": {
+        "state": "BLOCKED",
+        "enabled": false,
+        "checkedAt": "2026-10-15T06:38:59.000Z",
+        "timezone": "Europe/Madrid",
+        "hours": [],
+        "supervision": "READ_ONLY_WEEKLY_QA",
+        "reason": "NO_SUPPORTED_AUTONOMOUS_TRIGGER",
+        "nextRunAt": null,
+        "provenInvocationAt": null
+      },
+      "verification": "RECENT",
+      "lastAttempt": {
+        "startedAt": "2026-10-15T21:23:37.296Z",
+        "completedAt": "2026-10-15T21:23:54.688Z",
+        "status": "COMPLETED",
+        "snapshotId": "bc-851cad5feec29d62328b28ab",
+        "requests": 15,
+        "providerRecords": 35,
+        "failedProviderRecords": 1,
+        "unchanged": false,
+        "validatedSeries": 20,
+        "verificationComplete": true,
+        "changeTypes": [
+          "ECONOMIC_OBSERVATION_CHANGE",
+          "SOURCE_METADATA_CHANGE"
+        ]
+      },
+      "lastCompleted": {
+        "startedAt": "2026-10-15T21:23:37.296Z",
+        "completedAt": "2026-10-15T21:23:54.688Z",
+        "status": "COMPLETED",
+        "snapshotId": "bc-851cad5feec29d62328b28ab",
+        "requests": 15,
+        "providerRecords": 35,
+        "failedProviderRecords": 1,
+        "unchanged": false,
+        "validatedSeries": 20,
+        "verificationComplete": true,
+        "changeTypes": [
+          "ECONOMIC_OBSERVATION_CHANGE",
+          "SOURCE_METADATA_CHANGE"
+        ]
+      },
+      "lastVerifiedSuccess": {
+        "startedAt": "2026-10-15T21:23:37.296Z",
+        "completedAt": "2026-10-15T21:23:54.688Z",
+        "status": "COMPLETED",
+        "snapshotId": "bc-851cad5feec29d62328b28ab",
+        "requests": 15,
+        "providerRecords": 35,
+        "failedProviderRecords": 1,
+        "unchanged": false,
+        "validatedSeries": 20,
+        "verificationComplete": true,
+        "changeTypes": [
+          "ECONOMIC_OBSERVATION_CHANGE",
+          "SOURCE_METADATA_CHANGE"
+        ]
+      },
+      "lastDegraded": {
+        "startedAt": "2026-10-13T16:17:09.115Z",
+        "completedAt": "2026-10-13T16:17:09.368Z",
+        "status": "DEGRADED",
+        "snapshotId": null,
+        "requests": 32,
+        "providerRecords": 55,
+        "failedProviderRecords": 55,
+        "unchanged": true,
+        "validatedSeries": null,
+        "verificationComplete": false,
+        "changeTypes": []
+      },
+      "lastFailure": null,
+      "counts": {
+        "editions": 2,
+        "events": 17,
+        "runs": 3,
+        "firstEdition": "2026-10-13T16:26:11.711Z",
+        "firstEventRow": 1,
+        "lastEventRow": 17
+      },
+      "archiveState": "CHANGES_AVAILABLE",
+      "latestEdition": {
+        "id": "bc-851cad5feec29d62328b28ab",
+        "hash": "851cad5feec29d62328b28abf6d843eba6d70fc662e5116c668d4344acdf1283",
+        "committedAt": "2026-10-15T21:23:54.688Z",
+        "coverage": {
+          "available": 12,
+          "total": 14,
+          "usableWeight": 0.8499999999999999
+        },
+        "modelVersion": "abcm-sites-7-ten-signal",
+        "previousId": "bc-6c4fc95b33c1ac715ba44e43"
+      },
+      "lastOfficial": {
+        "seriesId": "yieldCurve",
+        "kind": "NEW_OBSERVATION",
+        "date": "2026-10-15",
+        "detectedAt": "2026-10-15T21:23:54.688Z"
+      },
+      "series": [
+        {
+          "key": "m2",
+          "name": {
+            "en": "M2 money supply",
+            "es": "Oferta monetaria M2"
+          },
+          "slug": "m2",
+          "sourceUrl": "https://fred.stlouisfed.org/series/M2SL",
+          "frequency": "monthly",
+          "observedAt": "2026-08-31",
+          "lastVerified": "2026-10-15T21:23:54.688Z",
+          "attemptAt": "2026-10-15T21:23:54.688Z",
+          "outcome": "COMPLETED",
+          "observationState": "CURRENT",
+          "provider": "dbnomics/FED",
+          "backup": "EQUIVALENT_BACKUP",
+          "nextOfficialDate": null,
+          "hash": "fac1c97752c8e56a9f17e4616501370682a228c9f5bf4695d66d8118ef359378",
+          "error": null
+        },
+        {
+          "key": "fedFunds",
+          "name": {
+            "en": "Effective federal funds rate",
+            "es": "Tipo efectivo de fondos federales"
+          },
+          "slug": "fed-funds",
+          "sourceUrl": "https://fred.stlouisfed.org/series/FEDFUNDS",
+          "frequency": "monthly",
+          "observedAt": "2026-09-01",
+          "lastVerified": "2026-10-15T21:23:54.688Z",
+          "attemptAt": "2026-10-15T21:23:54.688Z",
+          "outcome": "COMPLETED",
+          "observationState": "CURRENT",
+          "provider": "fred-csv",
+          "backup": "PRIMARY",
+          "nextOfficialDate": null,
+          "hash": "1c8cae346808211b1fd50bd6cf4f4854c3a1add7968a8a968bca51123d760983",
+          "error": null
+        },
+        {
+          "key": "treasury10y",
+          "name": {
+            "en": "10-year Treasury yield",
+            "es": "Rentabilidad del Tesoro a 10 años"
+          },
+          "slug": "treasury-10y",
+          "sourceUrl": "https://fred.stlouisfed.org/series/DGS10",
+          "frequency": "daily",
+          "observedAt": "2026-10-14",
+          "lastVerified": "2026-10-15T21:23:54.688Z",
+          "attemptAt": "2026-10-15T21:23:54.688Z",
+          "outcome": "COMPLETED",
+          "observationState": "CURRENT",
+          "provider": "fred-csv",
+          "backup": "PRIMARY",
+          "nextOfficialDate": null,
+          "hash": "54cb21aa1d4b7712d8c120238c159d13b2e7c4e3e3a5228bce331dae00938087",
+          "error": null
+        },
+        {
+          "key": "treasury2y",
+          "name": {
+            "en": "2-year Treasury yield",
+            "es": "Rentabilidad del Tesoro a 2 años"
+          },
+          "slug": "treasury-2y",
+          "sourceUrl": "https://fred.stlouisfed.org/series/DGS2",
+          "frequency": "daily",
+          "observedAt": "2026-10-14",
+          "lastVerified": "2026-10-15T21:23:54.688Z",
+          "attemptAt": "2026-10-15T21:23:54.688Z",
+          "outcome": "COMPLETED",
+          "observationState": "CURRENT",
+          "provider": "fred-csv",
+          "backup": "PRIMARY",
+          "nextOfficialDate": null,
+          "hash": "5e5596199e84bcefffc36df734a6c701b9d1591498656f23443e44c4c7903f98",
+          "error": null
+        },
+        {
+          "key": "yieldCurve",
+          "name": {
+            "en": "Yield curve · 10Y − 2Y",
+            "es": "Curva de tipos · 10A − 2A"
+          },
+          "slug": "yield-curve",
+          "sourceUrl": "https://fred.stlouisfed.org/series/T10Y2Y",
+          "frequency": "daily",
+          "observedAt": "2026-10-15",
+          "lastVerified": "2026-10-15T21:23:54.688Z",
+          "attemptAt": "2026-10-15T21:23:54.688Z",
+          "outcome": "COMPLETED",
+          "observationState": "CURRENT",
+          "provider": "fred-csv",
+          "backup": "PRIMARY",
+          "nextOfficialDate": null,
+          "hash": "b976dd346c2719e56d3022de7cbf8105902bb3aee6c789bcfe64edd7bd30bcb3",
+          "error": null
+        },
+        {
+          "key": "creditSpread",
+          "name": {
+            "en": "Baa credit spread",
+            "es": "Diferencial de crédito Baa"
+          },
+          "slug": "credit-spread",
+          "sourceUrl": "https://fred.stlouisfed.org/series/BAA10Y",
+          "frequency": "daily",
+          "observedAt": "2026-10-14",
+          "lastVerified": "2026-10-15T21:23:54.688Z",
+          "attemptAt": "2026-10-15T21:23:54.688Z",
+          "outcome": "COMPLETED",
+          "observationState": "CURRENT",
+          "provider": "fred-csv",
+          "backup": "PRIMARY",
+          "nextOfficialDate": null,
+          "hash": "0c52c70def796cfe27ef9822a2c5dd7d5313b994f6fff316248983d9289164c2",
+          "error": null
+        },
+        {
+          "key": "cpi",
+          "name": {
+            "en": "Consumer price index",
+            "es": "Índice de precios al consumo"
+          },
+          "slug": "cpi",
+          "sourceUrl": "https://fred.stlouisfed.org/series/CPIAUCSL",
+          "frequency": "monthly",
+          "observedAt": "2026-09-01",
+          "lastVerified": "2026-10-15T21:23:54.688Z",
+          "attemptAt": "2026-10-15T21:23:54.688Z",
+          "outcome": "COMPLETED",
+          "observationState": "CURRENT",
+          "provider": "fred-csv",
+          "backup": "PRIMARY",
+          "nextOfficialDate": null,
+          "hash": "1efe3fe3867d0f7ac815652adc36350c992311109c9851a406a528ff16223073",
+          "error": null
+        },
+        {
+          "key": "unemployment",
+          "name": {
+            "en": "Unemployment rate",
+            "es": "Tasa de desempleo"
+          },
+          "slug": "unemployment",
+          "sourceUrl": "https://fred.stlouisfed.org/series/UNRATE",
+          "frequency": "monthly",
+          "observedAt": "2026-09-01",
+          "lastVerified": "2026-10-15T21:23:54.688Z",
+          "attemptAt": "2026-10-15T21:23:54.688Z",
+          "outcome": "COMPLETED",
+          "observationState": "CURRENT",
+          "provider": "fred-csv",
+          "backup": "PRIMARY",
+          "nextOfficialDate": null,
+          "hash": "15d287b592bb4dea26e305bc3e92a041b7f05a831af2517e87f5de30fd054c07",
+          "error": null
+        },
+        {
+          "key": "federalDebt",
+          "name": {
+            "en": "Federal debt · quarterly",
+            "es": "Deuda federal · trimestral"
+          },
+          "slug": "federal-debt",
+          "sourceUrl": "https://fred.stlouisfed.org/series/GFDEBTN",
+          "frequency": "quarterly",
+          "observedAt": "2026-04-01",
+          "lastVerified": "2026-10-15T21:23:54.688Z",
+          "attemptAt": "2026-10-15T21:23:54.688Z",
+          "outcome": "COMPLETED",
+          "observationState": "STALE",
+          "provider": "fred-csv",
+          "backup": "PRIMARY",
+          "nextOfficialDate": null,
+          "hash": "1169a018a8a574a914e60bcc7950f150e9f19f8c7c5e705ebc1bc815427d6b4b",
+          "error": null
+        },
+        {
+          "key": "debtToGdp",
+          "name": {
+            "en": "Federal debt / GDP",
+            "es": "Deuda federal / PIB"
+          },
+          "slug": "debt-gdp",
+          "sourceUrl": "https://fred.stlouisfed.org/series/GFDEGDQ188S",
+          "frequency": "quarterly",
+          "observedAt": "2026-01-01",
+          "lastVerified": "2026-10-15T21:23:54.688Z",
+          "attemptAt": "2026-10-15T21:23:54.688Z",
+          "outcome": "COMPLETED",
+          "observationState": "STALE",
+          "provider": "fred-csv",
+          "backup": "PRIMARY",
+          "nextOfficialDate": null,
+          "hash": "81b6d48eb942f220f38926db3a7472e740d48c532097d1946768ffc88f5271c3",
+          "error": null
+        },
+        {
+          "key": "oil",
+          "name": {
+            "en": "WTI crude oil",
+            "es": "Petróleo WTI"
+          },
+          "slug": "oil",
+          "sourceUrl": "https://fred.stlouisfed.org/series/DCOILWTICO",
+          "frequency": "daily",
+          "observedAt": "2026-10-14",
+          "lastVerified": "2026-10-15T21:23:54.688Z",
+          "attemptAt": "2026-10-15T21:23:54.688Z",
+          "outcome": "COMPLETED",
+          "observationState": "CURRENT",
+          "provider": "fred-csv",
+          "backup": "PRIMARY",
+          "nextOfficialDate": null,
+          "hash": "35f3cc5fa80c3d868adb70ddd4d323ff406648bde98f0ad22c75abbc1d678317",
+          "error": null
+        },
+        {
+          "key": "gold",
+          "name": {
+            "en": "Gold · monthly average",
+            "es": "Oro · media mensual"
+          },
+          "slug": "gold",
+          "sourceUrl": "https://www.worldbank.org/en/research/commodity-markets",
+          "frequency": "monthly",
+          "observedAt": "2026-09-01",
+          "lastVerified": "2026-10-15T21:23:54.688Z",
+          "attemptAt": "2026-10-15T21:23:54.688Z",
+          "outcome": "COMPLETED",
+          "observationState": "CURRENT",
+          "provider": "worldbank-pink-sheet",
+          "backup": "PRIMARY",
+          "nextOfficialDate": null,
+          "hash": "82b88601a150cf96a0ec5eb8a4946cc2108fb53629b74300c3ec230550e3892d",
+          "error": null
+        },
+        {
+          "key": "dollar",
+          "name": {
+            "en": "Broad US dollar index",
+            "es": "Índice amplio del dólar"
+          },
+          "slug": "dollar",
+          "sourceUrl": "https://fred.stlouisfed.org/series/DTWEXBGS",
+          "frequency": "daily",
+          "observedAt": "2026-10-09",
+          "lastVerified": "2026-10-15T21:23:54.688Z",
+          "attemptAt": "2026-10-15T21:23:54.688Z",
+          "outcome": "COMPLETED",
+          "observationState": "CURRENT",
+          "provider": "fred-csv",
+          "backup": "PRIMARY",
+          "nextOfficialDate": null,
+          "hash": "ec4e86a24cc46ef066b782762537b55330015e3eb85378eeab4bc54abdacff22",
+          "error": null
+        },
+        {
+          "key": "sp500",
+          "name": {
+            "en": "S&P 500 · daily close",
+            "es": "S&P 500 · cierre diario"
+          },
+          "slug": "sp500",
+          "sourceUrl": "https://fred.stlouisfed.org/series/SP500",
+          "frequency": "daily",
+          "observedAt": "2026-10-14",
+          "lastVerified": "2026-10-15T21:23:54.688Z",
+          "attemptAt": "2026-10-15T21:23:54.688Z",
+          "outcome": "COMPLETED",
+          "observationState": "CURRENT",
+          "provider": "fred-csv",
+          "backup": "PRIMARY",
+          "nextOfficialDate": null,
+          "hash": "92815b564ba3180d291eb5ba985d2d1782595963f34acc930493a258486ddf5e",
+          "error": null
+        },
+        {
+          "key": "vix",
+          "name": {
+            "en": "VIX · daily close",
+            "es": "VIX · cierre diario"
+          },
+          "slug": "vix",
+          "sourceUrl": "https://fred.stlouisfed.org/series/VIXCLS",
+          "frequency": "daily",
+          "observedAt": "2026-10-14",
+          "lastVerified": "2026-10-15T21:23:54.688Z",
+          "attemptAt": "2026-10-15T21:23:54.688Z",
+          "outcome": "COMPLETED",
+          "observationState": "CURRENT",
+          "provider": "fred-csv",
+          "backup": "PRIMARY",
+          "nextOfficialDate": null,
+          "hash": "f5553228223ecd4009fe11cd9ad0c2bc9ca5d693d72e0ff65ccb816f56a46ad5",
+          "error": null
+        },
+        {
+          "key": "industrialProduction",
+          "name": {
+            "en": "Industrial production",
+            "es": "Producción industrial"
+          },
+          "slug": "industrial-production",
+          "sourceUrl": "https://fred.stlouisfed.org/series/INDPRO",
+          "frequency": "monthly",
+          "observedAt": "2026-08-31",
+          "lastVerified": "2026-10-15T21:23:54.688Z",
+          "attemptAt": "2026-10-15T21:23:54.688Z",
+          "outcome": "COMPLETED",
+          "observationState": "CURRENT",
+          "provider": "dbnomics/FED",
+          "backup": "EQUIVALENT_BACKUP",
+          "nextOfficialDate": null,
+          "hash": "389bbae98257e3bb863f508c32765fa3e62fd9f131f110ecc7bde1b0432ecf8b",
+          "error": null
+        },
+        {
+          "key": "capacityUtilization",
+          "name": {
+            "en": "Capacity utilization",
+            "es": "Utilización de capacidad"
+          },
+          "slug": "capacity-utilization",
+          "sourceUrl": "https://fred.stlouisfed.org/series/TCU",
+          "frequency": "monthly",
+          "observedAt": "2026-08-31",
+          "lastVerified": "2026-10-15T21:23:54.688Z",
+          "attemptAt": "2026-10-15T21:23:54.688Z",
+          "outcome": "COMPLETED",
+          "observationState": "CURRENT",
+          "provider": "dbnomics/FED",
+          "backup": "EQUIVALENT_BACKUP",
+          "nextOfficialDate": null,
+          "hash": "77c5a6d5a1efd7f5f631ba4dff980e7839e8a4a2a6e515527c40e33d701370e1",
+          "error": null
+        },
+        {
+          "key": "realGdpGrowth",
+          "name": {
+            "en": "Real GDP growth",
+            "es": "Crecimiento del PIB real"
+          },
+          "slug": "real-gdp",
+          "sourceUrl": "https://fred.stlouisfed.org/series/A191RL1Q225SBEA",
+          "frequency": "quarterly",
+          "observedAt": "2026-04-01",
+          "lastVerified": "2026-10-15T21:23:54.688Z",
+          "attemptAt": "2026-10-15T21:23:54.688Z",
+          "outcome": "COMPLETED",
+          "observationState": "STALE",
+          "provider": "fred-csv",
+          "backup": "PRIMARY",
+          "nextOfficialDate": null,
+          "hash": "21db8bc0e35c0e576f131c97b30a4824184110b65fa54caa2011597efd3ffa5e",
+          "error": null
+        },
+        {
+          "key": "manufacturingSurvey",
+          "name": {
+            "en": "Chicago manufacturing survey",
+            "es": "Encuesta industrial de Chicago"
+          },
+          "slug": "manufacturing",
+          "sourceUrl": "https://fred.stlouisfed.org/series/CFSBCACTIVITYMFG",
+          "frequency": "monthly",
+          "observedAt": "2026-09-01",
+          "lastVerified": "2026-10-15T21:23:54.688Z",
+          "attemptAt": "2026-10-15T21:23:54.688Z",
+          "outcome": "COMPLETED",
+          "observationState": "CURRENT",
+          "provider": "fred-csv",
+          "backup": "PRIMARY",
+          "nextOfficialDate": null,
+          "hash": "ad1d0a60dfac335dce1decd6216e38fc90b6743ed8418ce5409d117b185fcdfb",
+          "error": null
+        },
+        {
+          "key": "bitcoin",
+          "name": {
+            "en": "Bitcoin · daily historical price",
+            "es": "Bitcoin · precio histórico diario"
+          },
+          "slug": "bitcoin",
+          "sourceUrl": "https://www.blockchain.com/explorer/charts/market-price",
+          "frequency": "daily",
+          "observedAt": "2026-10-15",
+          "lastVerified": "2026-10-15T21:23:54.688Z",
+          "attemptAt": "2026-10-15T21:23:54.688Z",
+          "outcome": "COMPLETED",
+          "observationState": "CURRENT",
+          "provider": "blockchain-charts",
+          "backup": "PRIMARY",
+          "nextOfficialDate": null,
+          "hash": "13984fd1065964a44d631c4adc47e0e9796cc1a1f5432e3880c7706b1e22f68b",
+          "error": null
+        }
+      ],
+      "runs": [
+        {
+          "startedAt": "2026-10-15T21:23:37.296Z",
+          "completedAt": "2026-10-15T21:23:54.688Z",
+          "status": "COMPLETED",
+          "snapshotId": "bc-851cad5feec29d62328b28ab",
+          "requests": 15,
+          "providerRecords": 35,
+          "failedProviderRecords": 1,
+          "unchanged": false,
+          "validatedSeries": 20,
+          "verificationComplete": true,
+          "changeTypes": [
+            "ECONOMIC_OBSERVATION_CHANGE",
+            "SOURCE_METADATA_CHANGE"
+          ]
+        },
+        {
+          "startedAt": "2026-10-13T16:26:08.001Z",
+          "completedAt": "2026-10-13T16:26:11.711Z",
+          "status": "COMPLETED",
+          "snapshotId": "bc-6c4fc95b33c1ac715ba44e43",
+          "requests": 12,
+          "providerRecords": 32,
+          "failedProviderRecords": 1,
+          "unchanged": false,
+          "validatedSeries": null,
+          "verificationComplete": false,
+          "changeTypes": []
+        },
+        {
+          "startedAt": "2026-10-13T16:17:09.115Z",
+          "completedAt": "2026-10-13T16:17:09.368Z",
+          "status": "DEGRADED",
+          "snapshotId": null,
+          "requests": 32,
+          "providerRecords": 55,
+          "failedProviderRecords": 55,
+          "unchanged": true,
+          "validatedSeries": null,
+          "verificationComplete": false,
+          "changeTypes": []
+        }
+      ],
+      "editions": [
+        {
+          "id": "bc-851cad5feec29d62328b28ab",
+          "content_hash": "851cad5feec29d62328b28abf6d843eba6d70fc662e5116c668d4344acdf1283",
+          "committed_at": "2026-10-15T21:23:54.688Z",
+          "status": "PROVISIONAL",
+          "coverage": "{\"available\":12,\"total\":14,\"usableWeight\":0.8499999999999999}",
+          "model_version": "abcm-sites-7-ten-signal",
+          "previous_id": "bc-6c4fc95b33c1ac715ba44e43"
+        },
+        {
+          "id": "bc-6c4fc95b33c1ac715ba44e43",
+          "content_hash": "6c4fc95b33c1ac715ba44e43ce96ff9110dd10fec1791c382cf2cf03c467a4d4",
+          "committed_at": "2026-10-13T16:26:11.711Z",
+          "status": "PROVISIONAL",
+          "coverage": "{\"available\":12,\"total\":14,\"usableWeight\":0.8499999999999999}",
+          "model_version": "abcm-sites-7-ten-signal",
+          "previous_id": null
+        }
+      ],
+      "offset": 0,
+      "runsMore": false,
+      "editionsMore": false,
+      "efficiency": {
+        "lastRequests": 15,
+        "requestCeiling": 32,
+        "readStateCacheSeconds": 20,
+        "clientDataCacheSeconds": 30,
+        "macroUpstreamRequestsForThisRead": 0,
+        "storageBytes": null,
+        "retention": "No automatic purge; immutable editions/vintages retained. Growth monitoring required.",
+        "backup": "Last documented export/isolated restore: evidence/v5. Hosted restore unverified."
+      }
+    },
+    "macroUpstreamRequestsForThisRead": 0
+  },
+  "completedAt": "2026-10-15T21:24:13.276Z",
+  "passed": 7,
+  "failed": 3
+}

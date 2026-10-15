@@ -1,0 +1,80 @@
+[
+  {
+    "path": "/api/data",
+    "status": 200,
+    "bytes": 21209,
+    "sha": "6f2f90576a868c0a478feef0f165850619e003723146d0430bab90c3265f6ea8",
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "etag": "W/\"6f2f90576a868c0a478feef0f165850619e003723146d0430bab90c3265f6ea8\"",
+      "server-timing": "read;dur=331.00, validate;dur=0.00, app;dur=331.00",
+      "content-encoding": "gzip",
+      "cache-control": "private, max-age=30, must-revalidate"
+    }
+  },
+  {
+    "path": "/api/data",
+    "status": 200,
+    "bytes": 21209,
+    "sha": "6f2f90576a868c0a478feef0f165850619e003723146d0430bab90c3265f6ea8",
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "etag": "W/\"6f2f90576a868c0a478feef0f165850619e003723146d0430bab90c3265f6ea8\"",
+      "server-timing": "read;dur=0.00, validate;dur=0.00, app;dur=0.00",
+      "content-encoding": "gzip",
+      "cache-control": "private, max-age=30, must-revalidate"
+    }
+  },
+  {
+    "path": "/images/summit-480.webp",
+    "status": 200,
+    "bytes": 10352,
+    "sha": "ab4c282f9a1dd23335ee9147685b2f3814f55563c596e3b76f7a4e3fa1b0897c",
+    "headers": {
+      "content-type": "application/octet-stream",
+      "etag": "\"d7c22f8a561540982f73dca89e1d154f\"",
+      "server-timing": null,
+      "content-encoding": null,
+      "cache-control": "public, max-age=0, must-revalidate"
+    }
+  },
+  {
+    "path": "/images/summit-480.avif",
+    "status": 200,
+    "bytes": 5708,
+    "sha": "603a2c3b59650bf439e6741a382a1984b4b31432dda1d5edb84f286354b10a5e",
+    "headers": {
+      "content-type": "image/avif",
+      "etag": "\"af8e5900f0d207ecd0194df010b848e3\"",
+      "server-timing": null,
+      "content-encoding": null,
+      "cache-control": "public, max-age=0, must-revalidate"
+    }
+  },
+  {
+    "path": "/og-en-v2.png",
+    "status": 200,
+    "bytes": 190655,
+    "sha": "c6293a8dac22793cec336e0e0578d3c28a0d4df58b304b8f74b5eae3f170901d",
+    "headers": {
+      "content-type": "image/png",
+      "etag": "\"85fd2ef56e1a3f872b4f3631cc38d6ef\"",
+      "server-timing": null,
+      "content-encoding": null,
+      "cache-control": "public, max-age=0, must-revalidate"
+    }
+  },
+  {
+    "path": "/logo-dark-v2.svg",
+    "status": 200,
+    "bytes": 701,
+    "sha": "7d6136acf777352e601e8cd740df9ccfadd5417731794d9a4f35c323eb639585",
+    "headers": {
+      "content-type": "image/svg+xml",
+      "etag": "W/\"6ed278a0e9e5ec665e299038927fdfcd\"",
+      "server-timing": null,
+      "content-encoding": "gzip",
+      "cache-control": "public, max-age=0, must-revalidate"
+    }
+  }
+]

@@ -1,0 +1,208 @@
+{
+  "timestamp": "2026-10-14T05:35:17.923Z",
+  "scope": "File integrity, image type, proportions and encoded-byte budgets; not browser or visual accessibility certification",
+  "checks": [
+    {
+      "asset": "public/images/summit-480.avif",
+      "bytes": 5708,
+      "budget": 20000,
+      "status": "PASS"
+    },
+    {
+      "asset": "public/images/summit-480.jpg",
+      "bytes": 10282,
+      "budget": 30000,
+      "status": "PASS"
+    },
+    {
+      "asset": "public/images/summit-960.avif",
+      "bytes": 18697,
+      "budget": 60000,
+      "status": "PASS"
+    },
+    {
+      "asset": "public/images/summit-960.jpg",
+      "bytes": 34396,
+      "budget": 80000,
+      "status": "PASS"
+    },
+    {
+      "asset": "public/images/summit-1440.avif",
+      "bytes": 38082,
+      "budget": 100000,
+      "status": "PASS"
+    },
+    {
+      "asset": "public/images/summit-1440.jpg",
+      "bytes": 70311,
+      "budget": 160000,
+      "status": "PASS"
+    },
+    {
+      "asset": "assets/downloads/summit-480.webp",
+      "bytes": 10352,
+      "budget": 20000,
+      "status": "PASS"
+    },
+    {
+      "asset": "assets/downloads/summit-960.webp",
+      "bytes": 35382,
+      "budget": 60000,
+      "status": "PASS"
+    },
+    {
+      "asset": "assets/downloads/summit-1440.webp",
+      "bytes": 68930,
+      "budget": 100000,
+      "status": "PASS"
+    },
+    {
+      "asset": "public/images/radar-480.avif",
+      "bytes": 5446,
+      "budget": 20000,
+      "status": "PASS"
+    },
+    {
+      "asset": "public/images/radar-480.jpg",
+      "bytes": 10173,
+      "budget": 30000,
+      "status": "PASS"
+    },
+    {
+      "asset": "public/images/radar-960.avif",
+      "bytes": 17940,
+      "budget": 60000,
+      "status": "PASS"
+    },
+    {
+      "asset": "public/images/radar-960.jpg",
+      "bytes": 33842,
+      "budget": 80000,
+      "status": "PASS"
+    },
+    {
+      "asset": "public/images/radar-1440.avif",
+      "bytes": 34371,
+      "budget": 100000,
+      "status": "PASS"
+    },
+    {
+      "asset": "public/images/radar-1440.jpg",
+      "bytes": 66608,
+      "budget": 160000,
+      "status": "PASS"
+    },
+    {
+      "asset": "assets/downloads/radar-480.webp",
+      "bytes": 9536,
+      "budget": 20000,
+      "status": "PASS"
+    },
+    {
+      "asset": "assets/downloads/radar-960.webp",
+      "bytes": 31638,
+      "budget": 60000,
+      "status": "PASS"
+    },
+    {
+      "asset": "assets/downloads/radar-1440.webp",
+      "bytes": 60000,
+      "budget": 100000,
+      "status": "PASS"
+    },
+    {
+      "asset": "public/images/bitcoin-world-480.avif",
+      "bytes": 7955,
+      "budget": 20000,
+      "status": "PASS"
+    },
+    {
+      "asset": "public/images/bitcoin-world-480.jpg",
+      "bytes": 12963,
+      "budget": 30000,
+      "status": "PASS"
+    },
+    {
+      "asset": "public/images/bitcoin-world-960.avif",
+      "bytes": 27210,
+      "budget": 60000,
+      "status": "PASS"
+    },
+    {
+      "asset": "public/images/bitcoin-world-960.jpg",
+      "bytes": 44511,
+      "budget": 80000,
+      "status": "PASS"
+    },
+    {
+      "asset": "public/images/bitcoin-world-1440.avif",
+      "bytes": 54019,
+      "budget": 100000,
+      "status": "PASS"
+    },
+    {
+      "asset": "public/images/bitcoin-world-1440.jpg",
+      "bytes": 92223,
+      "budget": 160000,
+      "status": "PASS"
+    },
+    {
+      "asset": "assets/downloads/bitcoin-world-480.webp",
+      "bytes": 13704,
+      "budget": 20000,
+      "status": "PASS"
+    },
+    {
+      "asset": "assets/downloads/bitcoin-world-960.webp",
+      "bytes": 47394,
+      "budget": 60000,
+      "status": "PASS"
+    },
+    {
+      "asset": "assets/downloads/bitcoin-world-1440.webp",
+      "bytes": 93662,
+      "budget": 100000,
+      "status": "PASS"
+    },
+    {
+      "asset": "public/logo-dark-v2.svg",
+      "status": "PASS"
+    },
+    {
+      "asset": "public/logo-light-v2.svg",
+      "status": "PASS"
+    },
+    {
+      "asset": "public/logo-mono-v2.svg",
+      "status": "PASS"
+    },
+    {
+      "asset": "public/monogram-v2.svg",
+      "status": "PASS"
+    },
+    {
+      "asset": "public/favicon-v2.svg",
+      "status": "PASS"
+    },
+    {
+      "asset": "public/og-es-v2.png",
+      "bytes": 192788,
+      "width": 1200,
+      "height": 630,
+      "status": "PASS"
+    },
+    {
+      "asset": "public/og-en-v2.png",
+      "bytes": 190655,
+      "width": 1200,
+      "height": 630,
+      "status": "PASS"
+    },
+    {
+      "asset": "public/apple-touch-icon-v2.png",
+      "width": 180,
+      "height": 180,
+      "status": "PASS"
+    }
+  ]
+}

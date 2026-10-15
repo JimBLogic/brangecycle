@@ -1,0 +1,46 @@
+export const FRED_SERIES = {
+  m2: "M2SL",
+  fedFunds: "FEDFUNDS",
+  treasury10y: "DGS10",
+  treasury2y: "DGS2",
+  yieldCurve: "T10Y2Y",
+  creditSpread: "BAA10Y",
+  cpi: "CPIAUCSL",
+  unemployment: "UNRATE",
+  federalDebt: "GFDEBTN",
+  debtToGdp: "GFDEGDQ188S",
+  oil: "DCOILWTICO",
+  gold: "GOLDAMGBD228NLBM",
+  dollar: "DTWEXBGS",
+  sp500: "SP500",
+  vix: "VIXCLS",
+  industrialProduction: "INDPRO",
+  capacityUtilization: "TCU",
+  realGdpGrowth: "A191RL1Q225SBEA",
+  manufacturingSurvey: "CFSBCACTIVITYMFG",
+} as const;
+
+export type FredSeriesKey = keyof typeof FRED_SERIES;
+
+export const MAX_OBSERVATION_AGE_DAYS: Record<FredSeriesKey, number> = {
+  m2: 75,
+  fedFunds: 75,
+  treasury10y: 14,
+  treasury2y: 14,
+  yieldCurve: 14,
+  creditSpread: 14,
+  cpi: 75,
+  unemployment: 75,
+  federalDebt: 160,
+  debtToGdp: 160,
+  oil: 14,
+  gold: 14,
+  dollar: 14,
+  sp500: 14,
+  vix: 14,
+  industrialProduction: 75,
+  capacityUtilization: 75,
+  realGdpGrowth: 160,
+  manufacturingSurvey: 75,
+};
+

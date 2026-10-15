@@ -1,0 +1,28 @@
+{
+  "at": "2026-10-15T21:43:26.813Z",
+  "origin": "MANUAL_PROBE_OF_CONDITIONAL_RECOVERY_NOT_CRON",
+  "result": {
+    "status": "RECOVERY_NOT_NEEDED",
+    "snapshotId": "bc-851cad5feec29d62328b28ab",
+    "runId": "daily:2026-10-15:recovery-evening:brangecycle-0.1.0-rc.6"
+  },
+  "countsBefore": {
+    "editions": 2,
+    "events": 17,
+    "runs": 3,
+    "firstEdition": "2026-10-13T16:26:11.711Z",
+    "firstEventRow": 1,
+    "lastEventRow": 17
+  },
+  "countsAfter": {
+    "editions": 2,
+    "events": 17,
+    "runs": 3,
+    "firstEdition": "2026-10-13T16:26:11.711Z",
+    "firstEventRow": 1,
+    "lastEventRow": 17
+  },
+  "providerRequests": 0,
+  "unchangedDurableRun": true,
+  "status": "PASS"
+}

@@ -1,0 +1,240 @@
+{
+  "timestamp": "2026-10-13T16:17:13.998Z",
+  "bodies": [
+    {
+      "status": "DEGRADED",
+      "runId": "daily:2026-10-13:recovery-evening",
+      "snapshotId": null,
+      "changed": false,
+      "requests": 32,
+      "providerErrors": [
+        {
+          "provider": "fred-csv",
+          "error": "Invalid redirect value, must be one of \"follow\" or \"manual\" (\"error\" won't be implemented since it does not make sense at the edge; use \"manual\" and check the response status code)."
+        },
+        {
+          "provider": "fred-m2",
+          "error": "Invalid redirect value, must be one of \"follow\" or \"manual\" (\"error\" won't be implemented since it does not make sense at the edge; use \"manual\" and check the response status code)."
+        },
+        {
+          "provider": "fred-fedFunds",
+          "error": "Invalid redirect value, must be one of \"follow\" or \"manual\" (\"error\" won't be implemented since it does not make sense at the edge; use \"manual\" and check the response status code)."
+        },
+        {
+          "provider": "fred-treasury10y",
+          "error": "Invalid redirect value, must be one of \"follow\" or \"manual\" (\"error\" won't be implemented since it does not make sense at the edge; use \"manual\" and check the response status code)."
+        },
+        {
+          "provider": "fred-treasury2y",
+          "error": "Invalid redirect value, must be one of \"follow\" or \"manual\" (\"error\" won't be implemented since it does not make sense at the edge; use \"manual\" and check the response status code)."
+        },
+        {
+          "provider": "fred-yieldCurve",
+          "error": "Invalid redirect value, must be one of \"follow\" or \"manual\" (\"error\" won't be implemented since it does not make sense at the edge; use \"manual\" and check the response status code)."
+        },
+        {
+          "provider": "fred-creditSpread",
+          "error": "Invalid redirect value, must be one of \"follow\" or \"manual\" (\"error\" won't be implemented since it does not make sense at the edge; use \"manual\" and check the response status code)."
+        },
+        {
+          "provider": "fred-cpi",
+          "error": "Invalid redirect value, must be one of \"follow\" or \"manual\" (\"error\" won't be implemented since it does not make sense at the edge; use \"manual\" and check the response status code)."
+        },
+        {
+          "provider": "fred-unemployment",
+          "error": "Invalid redirect value, must be one of \"follow\" or \"manual\" (\"error\" won't be implemented since it does not make sense at the edge; use \"manual\" and check the response status code)."
+        },
+        {
+          "provider": "fred-federalDebt",
+          "error": "Invalid redirect value, must be one of \"follow\" or \"manual\" (\"error\" won't be implemented since it does not make sense at the edge; use \"manual\" and check the response status code)."
+        },
+        {
+          "provider": "fred-debtToGdp",
+          "error": "Invalid redirect value, must be one of \"follow\" or \"manual\" (\"error\" won't be implemented since it does not make sense at the edge; use \"manual\" and check the response status code)."
+        },
+        {
+          "provider": "fred-oil",
+          "error": "Invalid redirect value, must be one of \"follow\" or \"manual\" (\"error\" won't be implemented since it does not make sense at the edge; use \"manual\" and check the response status code)."
+        },
+        {
+          "provider": "fred-dollar",
+          "error": "Invalid redirect value, must be one of \"follow\" or \"manual\" (\"error\" won't be implemented since it does not make sense at the edge; use \"manual\" and check the response status code)."
+        },
+        {
+          "provider": "fred-sp500",
+          "error": "Invalid redirect value, must be one of \"follow\" or \"manual\" (\"error\" won't be implemented since it does not make sense at the edge; use \"manual\" and check the response status code)."
+        },
+        {
+          "provider": "fred-vix",
+          "error": "Invalid redirect value, must be one of \"follow\" or \"manual\" (\"error\" won't be implemented since it does not make sense at the edge; use \"manual\" and check the response status code)."
+        },
+        {
+          "provider": "fred-industrialProduction",
+          "error": "Invalid redirect value, must be one of \"follow\" or \"manual\" (\"error\" won't be implemented since it does not make sense at the edge; use \"manual\" and check the response status code)."
+        },
+        {
+          "provider": "fred-capacityUtilization",
+          "error": "Invalid redirect value, must be one of \"follow\" or \"manual\" (\"error\" won't be implemented since it does not make sense at the edge; use \"manual\" and check the response status code)."
+        },
+        {
+          "provider": "fred-realGdpGrowth",
+          "error": "Invalid redirect value, must be one of \"follow\" or \"manual\" (\"error\" won't be implemented since it does not make sense at the edge; use \"manual\" and check the response status code)."
+        },
+        {
+          "provider": "fred-manufacturingSurvey",
+          "error": "Invalid redirect value, must be one of \"follow\" or \"manual\" (\"error\" won't be implemented since it does not make sense at the edge; use \"manual\" and check the response status code)."
+        },
+        {
+          "provider": "dbnomics-m2",
+          "error": "Invalid redirect value, must be one of \"follow\" or \"manual\" (\"error\" won't be implemented since it does not make sense at the edge; use \"manual\" and check the response status code)."
+        },
+        {
+          "provider": "dbnomics-fedFunds",
+          "error": "Invalid redirect value, must be one of \"follow\" or \"manual\" (\"error\" won't be implemented since it does not make sense at the edge; use \"manual\" and check the response status code)."
+        },
+        {
+          "provider": "dbnomics-treasury10y",
+          "error": "Invalid redirect value, must be one of \"follow\" or \"manual\" (\"error\" won't be implemented since it does not make sense at the edge; use \"manual\" and check the response status code)."
+        },
+        {
+          "provider": "dbnomics-treasury2y",
+          "error": "Invalid redirect value, must be one of \"follow\" or \"manual\" (\"error\" won't be implemented since it does not make sense at the edge; use \"manual\" and check the response status code)."
+        },
+        {
+          "provider": "dbnomics-dollar",
+          "error": "Invalid redirect value, must be one of \"follow\" or \"manual\" (\"error\" won't be implemented since it does not make sense at the edge; use \"manual\" and check the response status code)."
+        },
+        {
+          "provider": "dbnomics-industrialProduction",
+          "error": "Invalid redirect value, must be one of \"follow\" or \"manual\" (\"error\" won't be implemented since it does not make sense at the edge; use \"manual\" and check the response status code)."
+        },
+        {
+          "provider": "dbnomics-capacityUtilization",
+          "error": "Invalid redirect value, must be one of \"follow\" or \"manual\" (\"error\" won't be implemented since it does not make sense at the edge; use \"manual\" and check the response status code)."
+        },
+        {
+          "provider": "dbnomics-oil",
+          "error": "Invalid redirect value, must be one of \"follow\" or \"manual\" (\"error\" won't be implemented since it does not make sense at the edge; use \"manual\" and check the response status code)."
+        },
+        {
+          "provider": "bls",
+          "error": "Invalid redirect value, must be one of \"follow\" or \"manual\" (\"error\" won't be implemented since it does not make sense at the edge; use \"manual\" and check the response status code)."
+        },
+        {
+          "provider": "worldbank-pink-sheet",
+          "error": "Invalid redirect value, must be one of \"follow\" or \"manual\" (\"error\" won't be implemented since it does not make sense at the edge; use \"manual\" and check the response status code)."
+        },
+        {
+          "provider": "cboe-VIX",
+          "error": "Invalid redirect value, must be one of \"follow\" or \"manual\" (\"error\" won't be implemented since it does not make sense at the edge; use \"manual\" and check the response status code)."
+        },
+        {
+          "provider": "cboe-SPX",
+          "error": "Invalid redirect value, must be one of \"follow\" or \"manual\" (\"error\" won't be implemented since it does not make sense at the edge; use \"manual\" and check the response status code)."
+        },
+        {
+          "provider": "blockchain-charts",
+          "error": "REQUEST_BUDGET"
+        },
+        {
+          "provider": "coinbase",
+          "error": "REQUEST_BUDGET"
+        },
+        {
+          "provider": "kraken",
+          "error": "REQUEST_BUDGET"
+        },
+        {
+          "provider": "treasury",
+          "error": "Invalid redirect value, must be one of \"follow\" or \"manual\" (\"error\" won't be implemented since it does not make sense at the edge; use \"manual\" and check the response status code)."
+        },
+        {
+          "provider": "observation:m2",
+          "error": "NO_VALID_OBSERVATION"
+        },
+        {
+          "provider": "observation:fedFunds",
+          "error": "NO_VALID_OBSERVATION"
+        },
+        {
+          "provider": "observation:treasury10y",
+          "error": "NO_VALID_OBSERVATION"
+        },
+        {
+          "provider": "observation:treasury2y",
+          "error": "NO_VALID_OBSERVATION"
+        },
+        {
+          "provider": "observation:yieldCurve",
+          "error": "NO_VALID_OBSERVATION"
+        },
+        {
+          "provider": "observation:creditSpread",
+          "error": "NO_VALID_OBSERVATION"
+        },
+        {
+          "provider": "observation:cpi",
+          "error": "NO_VALID_OBSERVATION"
+        },
+        {
+          "provider": "observation:unemployment",
+          "error": "NO_VALID_OBSERVATION"
+        },
+        {
+          "provider": "observation:federalDebt",
+          "error": "NO_VALID_OBSERVATION"
+        },
+        {
+          "provider": "observation:debtToGdp",
+          "error": "NO_VALID_OBSERVATION"
+        },
+        {
+          "provider": "observation:oil",
+          "error": "NO_VALID_OBSERVATION"
+        },
+        {
+          "provider": "observation:gold",
+          "error": "NO_VALID_OBSERVATION"
+        },
+        {
+          "provider": "observation:dollar",
+          "error": "NO_VALID_OBSERVATION"
+        },
+        {
+          "provider": "observation:sp500",
+          "error": "NO_VALID_OBSERVATION"
+        },
+        {
+          "provider": "observation:vix",
+          "error": "NO_VALID_OBSERVATION"
+        },
+        {
+          "provider": "observation:industrialProduction",
+          "error": "NO_VALID_OBSERVATION"
+        },
+        {
+          "provider": "observation:capacityUtilization",
+          "error": "NO_VALID_OBSERVATION"
+        },
+        {
+          "provider": "observation:realGdpGrowth",
+          "error": "NO_VALID_OBSERVATION"
+        },
+        {
+          "provider": "observation:manufacturingSurvey",
+          "error": "NO_VALID_OBSERVATION"
+        },
+        {
+          "provider": "observation:bitcoin",
+          "error": "NO_VALID_OBSERVATION"
+        }
+      ],
+      "modelStatus": "WITHHELD"
+    },
+    {
+      "status": "IDEMPOTENT",
+      "snapshotId": null,
+      "runId": "daily:2026-10-13:recovery-evening"
+    }
+  ]
+}

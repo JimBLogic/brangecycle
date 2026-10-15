@@ -1,0 +1,78 @@
+{
+  "at": "2026-10-15T21:43:22.009Z",
+  "siteVersion": 21,
+  "sourceCommit": "b36f4b18ecbb441fafd49b4ccf74005e7e747ecb",
+  "deployment": {
+    "id": "appgdep_6ad1485f8c5881918c5d2d3ead38dfb5",
+    "project_id": "appgprj_6ace4c9cb44881918b979e11d440c586",
+    "title": "BrangeCycle",
+    "version_id": "appgprj_6ace4c9cb44881918b979e11d440c586~appgver_281a592a24d88191a57636ce702b1ce4",
+    "type": "publish",
+    "status": "succeeded",
+    "url": "https://brangecycle.jimblogic.chatgpt.site",
+    "has_mcp": true,
+    "screenshot_asset_pointer": null,
+    "provider_deployment_id": "site---6ace4c9cb44881918b979e11d440c586",
+    "failure_message": null,
+    "env_set_revision": 1,
+    "updated_at": "2026-10-15T21:41:00.004458+00:00"
+  },
+  "archive": {
+    "archive_format": "tar",
+    "sediment_file_id": "file_00000000ee0881f4b328e9f9633b5dad",
+    "content_hash": "sha256:f4fa211b18c4875e565a9cbcd35d429bca621126a3ee393f6dc434b2d066b515",
+    "size_bytes": 10434560,
+    "file_count": 373
+  },
+  "workerHash": "81e56c07eda9bb96aecb99adf4e074f7906f0dd9b32776bad1d58c6c33fe21d7",
+  "privateOwnerOnly": true,
+  "codeAndRuntimeParity": {
+    "files": 622,
+    "mismatches": 0,
+    "rootCandidateUnchanged": true,
+    "rootParent": "88863a500706dfb8ed8bd31349e9d33bb52b5307",
+    "excludedFiles": 37,
+    "exclusions": "See SOURCE_SYNC_MANIFEST; masters/export/history duplicates remain in immutable Sites source."
+  },
+  "tests": {
+    "unit": 98,
+    "typecheck": "PASS",
+    "lint": "PASS_WITH_TWO_UNCHANGED_VENDOR_WARNINGS",
+    "build": "PASS",
+    "finalOperationalHTTP": 9,
+    "visualBaselineHTTP": 16,
+    "secretPatternScan": "PASS_435_TEXT_FILES"
+  },
+  "ingestion": {
+    "autonomous": "BLOCKED_PENDING_HOST_TRIGGER",
+    "lastActualJob": "2026-10-15T21:23:54.688Z",
+    "origin": "AUTHORIZED_MANUAL",
+    "requests": 15,
+    "seriesValidated": 20,
+    "snapshotId": "bc-851cad5feec29d62328b28ab",
+    "counts": {
+      "runs": 3,
+      "editions": 2,
+      "events": 17
+    }
+  },
+  "supervision": "READ_ONLY_EXISTING_WEEKLY_QA; OTHER_TASK_PURPOSES_PRESERVED",
+  "nextAutomaticRun": null,
+  "limits": [
+    "No supported Cron provisioning on managed Sites; no persistent Sites service identity available for Actions",
+    "Browser interactive/device/CWV QA blocked",
+    "Private full HTTP latency above 400 ms objective",
+    "Managed pnpm 11.25.0 differs from preserved GitHub security candidate 11.28.5; root features not all deployed",
+    "Source rights, hosted restore and long-term retention remain public-release gates"
+  ],
+  "conditionalRecovery": {
+    "origin": "MANUAL_PROBE_NOT_AUTONOMOUS",
+    "result": {
+      "status": "RECOVERY_NOT_NEEDED",
+      "snapshotId": "bc-851cad5feec29d62328b28ab",
+      "runId": "daily:2026-10-15:recovery-evening:brangecycle-0.1.0-rc.6"
+    },
+    "status": "PASS",
+    "requests": 0
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "timestamp": "2026-10-14T05:18:26.523Z",
+  "status": "PASS",
+  "scope": "Actual private hosted export restored into an isolated SQLite database. No hosted restore or production mutation.",
+  "tables": 9,
+  "counts": {
+    "editions": 1,
+    "provider_checks": 87,
+    "observation_vintages": 20,
+    "change_events": 0,
+    "job_runs": 2,
+    "job_leases": 1,
+    "latest_pointer": 1,
+    "bitcoin_quotes": 1,
+    "brief_revisions": 0
+  },
+  "snapshotId": "bc-6c4fc95b33c1ac715ba44e43",
+  "hash": "6c4fc95b33c1ac715ba44e43ce96ff9110dd10fec1791c382cf2cf03c467a4d4"
+}

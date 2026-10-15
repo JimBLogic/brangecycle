@@ -1,0 +1,4640 @@
+{
+  "schemaVersion": 1,
+  "sourceProject": "appgprj_6ace4c9cb44881918b979e11d440c586",
+  "sitesCommit": "b36f4b18ecbb441fafd49b4ccf74005e7e747ecb",
+  "pathPrefix": "sites-current/",
+  "rootCandidatePreserved": "88863a500706dfb8ed8bd31349e9d33bb52b5307",
+  "claim": "Exact source/runtime path mapping, not equivalence with root candidate. No source file removed from root.",
+  "files": [
+    {
+      "path": ".gitignore",
+      "sha": "5377c23a04960082866dee6657ef7dcef5db480e",
+      "size": 839,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": ".npmrc",
+      "sha": "78b656a3caa891a78b73c03e6a1eb3ed7421e41a",
+      "size": 33,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": ".openai/hosting.json",
+      "sha": "7e673f81df4a947b84b8d3dfee69b0c2cec8a66c",
+      "size": 118,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "README.md",
+      "sha": "4328ce18dc5167a2e7c360e3bf4061ef24715875",
+      "size": 4560,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "app/[locale]/[[...path]]/page.tsx",
+      "sha": "b072354a896d7fb227b830f61117cfd4b7053ddb",
+      "size": 4479,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "app/api/bitcoin/route.ts",
+      "sha": "2fa4b9fc0282c1ef1d070f9056ae5ffbfd94f5c3",
+      "size": 435,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "app/api/changes/route.ts",
+      "sha": "a3a3afd489f00a29d61b0845a9971dc09c6ac7ad",
+      "size": 821,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "app/api/compare/route.ts",
+      "sha": "2b408a684783a4ed3fb7792859c4b9ad72522841",
+      "size": 1138,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "app/api/data/route.ts",
+      "sha": "0356bd467e32da7c82aab0d6b1fae39de05fb9d0",
+      "size": 939,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "app/api/export/route.ts",
+      "sha": "2e6428d86de87344811a9a865e5c707afc1ebdfd",
+      "size": 975,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "app/api/health/route.ts",
+      "sha": "7891cb94d2f5997c6eb9ce47c8f3685101319d30",
+      "size": 1338,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "app/api/jobs/check/route.ts",
+      "sha": "68b7a967ee5b6bef475f2bc3819faadefb6783e7",
+      "size": 1182,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "app/api/signals/[slug]/route.ts",
+      "sha": "b3c43a692db567747e2849816270a250218984cf",
+      "size": 2476,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "app/api/snapshots/[id]/route.ts",
+      "sha": "0367c6c762afb8bd4ab1cc9bf43913805d20e699",
+      "size": 581,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "app/api/status/route.ts",
+      "sha": "b1c4e751679df685e24efe4a36c1a8aa34965d5a",
+      "size": 583,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "app/chatgpt-auth.ts",
+      "sha": "a0ae2ed9a9771b5fc36a06af554a05c18b2a13b3",
+      "size": 2550,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "app/globals.css",
+      "sha": "48c8fadad9dd7abc10dd8d0303744bf82e3ba434",
+      "size": 37,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "app/layout.tsx",
+      "sha": "29ca70f3f866f7c3ce7df8b822e56eb79d90e37c",
+      "size": 786,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "app/mcp/route.ts",
+      "sha": "a4c799eefa03691330c34d0dc52d5c0fbded31c6",
+      "size": 2860,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "app/page.tsx",
+      "sha": "8672994c8c858f888bdf57a4cce033aea2450f56",
+      "size": 92,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "app/robots.ts",
+      "sha": "87fcde0e9a414f1448a227ccb0d37e9312aad6ec",
+      "size": 79,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "app/rss/[locale]/route.ts",
+      "sha": "f97954ac68050630463c2a2aee4a96df8febdc2a",
+      "size": 1380,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "app/sitemap.xml/route.ts",
+      "sha": "cfc412b9626cf123d374b2ee1a1788b615844cbd",
+      "size": 311,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "assets/brand-identity-v3.json",
+      "sha": "f80adf4f62f9f5b154f3de349cf72a63a62c5a05",
+      "size": 1590,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "assets/brand-identity-v4.json",
+      "sha": "ac713f51cc88db6ac5899464674d0ed8345660d8",
+      "size": 1590,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "assets/downloads/bitcoin-world-1440.webp",
+      "sha": "eb0ad611dd58281c292805f00db6af01de53893d",
+      "size": 93662,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "assets/downloads/bitcoin-world-480.webp",
+      "sha": "94e934179a2a84af1d51c45719836ac778cbedcf",
+      "size": 13704,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "assets/downloads/bitcoin-world-960.webp",
+      "sha": "0f03f763dd1e0bb80af5942b0c3185e2ca759e5e",
+      "size": 47394,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "assets/downloads/radar-1440.webp",
+      "sha": "67e440154022419b7231097014b45200811e5109",
+      "size": 60000,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "assets/downloads/radar-480.webp",
+      "sha": "a1a2f2cb617b69d37bc73d132c192670c2350b34",
+      "size": 9536,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "assets/downloads/radar-960.webp",
+      "sha": "6a7ae98c6344fd1532f7f70fdb0dfd2a6016efa3",
+      "size": 31638,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "assets/downloads/summit-1440.webp",
+      "sha": "983152217e749268f833ac8491eaa85305cf923f",
+      "size": 68930,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "assets/downloads/summit-480.webp",
+      "sha": "7466ba981b63fde7fdd5da7a11bf4804902d9b1a",
+      "size": 10352,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "assets/downloads/summit-960.webp",
+      "sha": "b49d4be76bb95c487f0bb476ff35e6e1a4daa11e",
+      "size": 35382,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "assets/image-prompts.json",
+      "sha": "201d0af35231f1e4970fb537dc22ee93b10528d2",
+      "size": 3536,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "assets/manifest.json",
+      "sha": "7160059ce4f820ed736fb1a6846e7216dffceee9",
+      "size": 7483,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "assets/masters/bitcoin-world-v1.png",
+      "sha": "227b48de424d841f6ab82ba58f27c3242f48f382",
+      "size": 2313979,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "assets/masters/radar-v1.png",
+      "sha": "0b69f61f7130b43015eb367a1971f36dadfdc272",
+      "size": 1880278,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "assets/masters/summit-v1.png",
+      "sha": "92b6cebc28e6b8c718496f8f16efaf9321c1e5d5",
+      "size": 2108100,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "assets/social-card-en-v2.svg",
+      "sha": "6f2db7cc8e3ed9fefdbc486818018096005b13f8",
+      "size": 206908,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "assets/social-card-en-v3.svg",
+      "sha": "bccfe5e5ee8ae1c1bdb96adb557f562258e8cd8b",
+      "size": 206962,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "assets/social-card-en-v4.svg",
+      "sha": "be62282db0ee0ee524a6e21f0657e9581b32d497",
+      "size": 206962,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "assets/social-card-es-v2.svg",
+      "sha": "74627c0be516166fadcc3ec751768d8de8f314fb",
+      "size": 206926,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "assets/social-card-es-v3.svg",
+      "sha": "1262f2ee6bbe13fbe5519b2db4f5d217d301db40",
+      "size": 206980,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "assets/social-card-es-v4.svg",
+      "sha": "a0bea41401cb2e2ac78c3f22c71c8a9ad100a62a",
+      "size": 206980,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "build/connector-preview-plugin.mjs",
+      "sha": "f29e9953bdac6f25be5f1b58e5a02ef0457bafbe",
+      "size": 7211,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "build/connector-preview-worker.mjs",
+      "sha": "f4d5f1974728c4b295d05a1422d7e2bce75635e5",
+      "size": 594,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "build/sites-vite-plugin.LICENSE",
+      "sha": "4243cb4a9aaa50f954498e54c850773e9ba13eea",
+      "size": 1063,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "build/sites-vite-plugin.ts",
+      "sha": "2ece1b96530b40a7ea4981e6341b52771a07813e",
+      "size": 7185,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "build/sites-worker.ts",
+      "sha": "608a173bc8ba22bfc9869311d6b53f4dda596b94",
+      "size": 2771,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "cloudflare-env.d.ts",
+      "sha": "96d414b67ae4c13f4579efe18049f4e3ed6ede34",
+      "size": 134,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "components.json",
+      "sha": "c8f5bb16f79ed774f67415a8dc2b4a38243e3e90",
+      "size": 420,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "components/academy.tsx",
+      "sha": "cc6a9676aed9b458a3459fc1ef87acc3c9fe049f",
+      "size": 3435,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "components/brand-art.tsx",
+      "sha": "e2d44c635a26f1d5f69eea354dd05477cd9ce2df",
+      "size": 1997,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "components/brand-mark.tsx",
+      "sha": "a1fa287046db602409a80e6b691050c39a2e8b6f",
+      "size": 840,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "components/change-archive.tsx",
+      "sha": "0d0e6e07d19ffdb992bc7ec0f98f01e08cc4340e",
+      "size": 6026,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "components/chart.tsx",
+      "sha": "8bcf980da68c3d2d6a2225e22e5020067da6a4a9",
+      "size": 12671,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "components/data-status.tsx",
+      "sha": "5dad858633b2d9ab266ab2bc40d6541b45d33ea7",
+      "size": 16595,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "components/edition-comparison.tsx",
+      "sha": "bae6a9cc12649899dd01361a20e097b2c16637fc",
+      "size": 2758,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "components/feature-help.tsx",
+      "sha": "e702225416f196b6651edcee739ea98515fced94",
+      "size": 6195,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "components/historical-comparison.tsx",
+      "sha": "5a2c61da8b0d389bab27836b375aa468eb48decc",
+      "size": 1822,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "components/local-radar.tsx",
+      "sha": "addfb3eb1a624c884070700c5b65e1e20d7f7171",
+      "size": 8296,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "components/market-reading.tsx",
+      "sha": "497d91fb479bc7690d1f14448b7ef23d8943032f",
+      "size": 10966,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "components/pages.tsx",
+      "sha": "8ef5fa69b0d52b2da81034d21a79a156445c6800",
+      "size": 39055,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "components/scenario-explorer.tsx",
+      "sha": "dea655e2e8c6fc319496de8b999f041ae6507c52",
+      "size": 3083,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "components/shell-controls.tsx",
+      "sha": "2f8b8edccaed6f08d1cbb33d5e04d35a9d72df16",
+      "size": 1326,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "components/shell.tsx",
+      "sha": "6e5c01fca56cc6e09867835603c744a9c524ef1c",
+      "size": 2805,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "components/signal-card.tsx",
+      "sha": "9b0625ef911a15c458b7e2f570a99cf3fd14c32c",
+      "size": 2139,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "components/signals-explorer.tsx",
+      "sha": "60cef2667d20be1c1b26f274d8ea2d69e4deb519",
+      "size": 2868,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "components/status.tsx",
+      "sha": "b9cbd56b6c72486d6289c46aabd7bb4597e675e4",
+      "size": 1125,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "content/lessons.ts",
+      "sha": "342e601935f33ef134bfb638b468319dab98bc25",
+      "size": 19185,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "content/library.ts",
+      "sha": "29af24be5fc9b6f1ee53b0cf60c4f30fbe581166",
+      "size": 15947,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "content/question-bank.json",
+      "sha": "648acfbf70956d02ee9fe8c6af1bb63500cc34f8",
+      "size": 73985,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "db/index.ts",
+      "sha": "19b379900d94124b674f07ffe2dbba8f70bd8d6d",
+      "size": 423,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "db/schema.ts",
+      "sha": "957b6e1f2cf9f4677f5e201dfd24075897136d7b",
+      "size": 2494,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "db/store.ts",
+      "sha": "27667c619b7b19059e6db0e1341587b865335337",
+      "size": 11635,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "docs/ASSET_PLACEMENT_MAP.md",
+      "sha": "08ed0b9cfd805531342fc5a6ec93083eedf8ac2f",
+      "size": 2307,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "docs/BRAND_ASSETS.md",
+      "sha": "da5b0effaf63d5943254ff6bb79735b7780031db",
+      "size": 5072,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "docs/DATA_OPERATIONS_RUNBOOK.md",
+      "sha": "d066f2f67492cd4aa4ed14ae33ac334f1b51b804",
+      "size": 3882,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "docs/DATA_STATUS_EXPLAINED.md",
+      "sha": "ad264ff58dd33d86cc9a73b3fd99600be26313e6",
+      "size": 1464,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "docs/ECONOMIC_INTERPRETATION_EDITORIAL.md",
+      "sha": "4837b5375c920f2739f5364b79a884715f05a298",
+      "size": 1583,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "docs/FEATURE_COMPREHENSION_AUDIT.md",
+      "sha": "6e8e1e6a6c320d067e2fe0707b0db5a04d00f7c3",
+      "size": 1400,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "docs/GITHUB_HANDOFF.md",
+      "sha": "cd0a2c5ff0616bf96e051ca65a2f912df0da8695",
+      "size": 2161,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "docs/GITHUB_SITES_RECONCILIATION.md",
+      "sha": "f02283b8124b6e39d98533ca9f93913a7adf30f8",
+      "size": 2227,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "docs/RELEASE_ASSESSMENT.md",
+      "sha": "e6968c67bc47a9f46ea58f540513300af89a1690",
+      "size": 10256,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "docs/RELEASE_CHANGELOG.md",
+      "sha": "e29a5eb8c61dc468c90928b93abc8916c394e154",
+      "size": 1819,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "docs/REUSE_MAP.md",
+      "sha": "0acb133721f6798fe67e741558490edcd9e10bf7",
+      "size": 3098,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "docs/RUNBOOK.md",
+      "sha": "2bac2ac7648ac4a6bade77e2c5e9d6f3b0e939ed",
+      "size": 6290,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "docs/SPECIFICATION.md",
+      "sha": "6d83c3d94d4a667e288f9ad564abf8a4cfbee9d7",
+      "size": 77043,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "docs/THEME_ART_V2.md",
+      "sha": "861861d3dc302e997cb64267baf68b3b10ec8b95",
+      "size": 1820,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "docs/THEME_TRANSITION_NOTES.md",
+      "sha": "3f82525f184287044cb9dd5c71fce39d873f7c11",
+      "size": 1465,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "docs/TWO_DAY_SILENCE_ROOT_CAUSE.md",
+      "sha": "b369b6be53553ab50e719a6ce82e26cc282ccde5",
+      "size": 2732,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "docs/VISUAL_SYSTEM_REVIEW.md",
+      "sha": "3a9a06cbea9f70f60a7869d20f483602cf25a40a",
+      "size": 1885,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "docs/interpretation-v1.1.md",
+      "sha": "99331925c139253b813df9e3d9952d1f322867e7",
+      "size": 4651,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "drizzle.config.ts",
+      "sha": "c2b2f34376984744343453838ce66658ad9d9b6a",
+      "size": 148,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "drizzle/0000_complete_loki.sql",
+      "sha": "5a70d992fb8439768cd6984a7edcda5810a3106f",
+      "size": 2556,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "drizzle/meta/0000_snapshot.json",
+      "sha": "4a6b342d29a066cc4f837fa912c3723944360955",
+      "size": 11655,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "drizzle/meta/_journal.json",
+      "sha": "470defd601bdace8557e3cf8d009536d726c0a5e",
+      "size": 203,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "eslint.config.mjs",
+      "sha": "47320ef329a084818a489c7c2c9baa9141f22937",
+      "size": 956,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/asset-budget-v7.json",
+      "sha": "ee7430f6be5fcf57c8962009335431db590a6675",
+      "size": 483,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/audit-all-v5.json",
+      "sha": "baf802cdeefc69f42a5405c214ead16e4617d306",
+      "size": 1126,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/audit-all.json",
+      "sha": "30dbc4cd5a4ce604a3be2f17d307c1634289ae58",
+      "size": 4078,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/audit-runtime-v5.json",
+      "sha": "74e826eca7f91035c8c24206a8a8bc914b5adb99",
+      "size": 277,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/audit-runtime.json",
+      "sha": "581c5e2bdbaab165542747150786dd491ee65d9b",
+      "size": 278,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/bitcoin-theme-assets-v2.json",
+      "sha": "9faa02ebf851fd8a6f117b7c60a9ba29b47687ee",
+      "size": 5498,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/brand-assets-v3.json",
+      "sha": "d989a6433d237ef9980051c02e14c404a1888873",
+      "size": 4554,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/brand-assets.json",
+      "sha": "4e71ec6985ec6af7a43f9306141c2fadeebe7694",
+      "size": 4554,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/brand-contrast-v3.json",
+      "sha": "7e8545af1b8f9ab9d0fe2d69a633699b50ea4b08",
+      "size": 7157,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/build-logo-v3.txt",
+      "sha": "e4997ceabd18f00a55bcd80654be811b26e632ca",
+      "size": 1471,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/build-v5.txt",
+      "sha": "051dec5d5ca438b052eedaaa8aa9f078c45d5dfb",
+      "size": 1646,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/build-v6.txt",
+      "sha": "fb6a5fce67ade1096b87eb272ede6df079f77be1",
+      "size": 1646,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/build-v7.txt",
+      "sha": "f0a04e34ec75f10d95d881151c5bd64238fb559f",
+      "size": 1646,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/build.txt",
+      "sha": "16ba631e145bccd37d43f96dd3923fa99c66feba",
+      "size": 1646,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/bundle-metrics-v5.json",
+      "sha": "1b5b0bd920feb7751a51b4c8dd8acda7181815fa",
+      "size": 2484,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/bundle-metrics-v7.json",
+      "sha": "6efea64dbcc6cc79c941486a2b057e4ba4bce8a5",
+      "size": 2484,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/bundle-metrics.json",
+      "sha": "74be1623cc684bf54f6f2907f18765d8146f25ce",
+      "size": 2224,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/contrast.json",
+      "sha": "91c5fbc2edbe233da254491eb7a6a71ec0dca7b6",
+      "size": 3654,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/d1-migration.txt",
+      "sha": "81790d3c003caf92c68bcb4cd21291c099e145ca",
+      "size": 2049,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/data-status-qa.json",
+      "sha": "c9b7509756018ff51340893796188a09e5c2737c",
+      "size": 1927,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/github-import.json",
+      "sha": "afe35f4355f96cb6c4638e0bc252506614455f2c",
+      "size": 41007,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/hosted-backup-restore.json",
+      "sha": "d70dc8400605ebb849f4d9464dc704e29d6e8722",
+      "size": 303,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/hosted-brand-theme-v3.json",
+      "sha": "ca78a2d613fd143f85131f22b28492cbdc29a258",
+      "size": 2039,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/hosted-data.json",
+      "sha": "82457fd41a6dda5f2b6550b505ba39310ed9a5ac",
+      "size": 27327,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/hosted-health.json",
+      "sha": "7f7fc5745fe76cdeebdba669fd6f596c374200da",
+      "size": 28547,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/hosted-job-failed-v1.json",
+      "sha": "b7f4d94dd05b44584e8735317d0dbec8dbf19e9c",
+      "size": 11629,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/hosted-job.json",
+      "sha": "6385495ac31dd7d0b3bfe327b0b138e80540c309",
+      "size": 417,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/hosted-latency-before-cache.json",
+      "sha": "833aa5c7c908a389dff862e769c4362132d739b5",
+      "size": 224,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/hosted-latency.json",
+      "sha": "70bfa581e3d3373e66ee1a59c614436eb193579d",
+      "size": 230,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/hosted-smoke-failed-v1.json",
+      "sha": "51cc7e2def0f5353c696ebaced08fc2f405e383c",
+      "size": 19244,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/hosted-smoke-rc2.json",
+      "sha": "c6b9f5ea78e8f701bf3b996e05deaee7874ee74b",
+      "size": 8242,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/hosted-smoke.json",
+      "sha": "024ad35f15fbb916ab302f5231fa6d233254155f",
+      "size": 8310,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/hosted-visual-system.json",
+      "sha": "a81b7127b89beffc831debf675d52d5f4a0822ae",
+      "size": 2869,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/install-v5.txt",
+      "sha": "988edc99e443e3fcabaee6221d7f62e607d042f7",
+      "size": 42016,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/lint-logo-v3.txt",
+      "sha": "0a966eb1f3510cb529274421008973c377cde562",
+      "size": 401,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/lint-v5.txt",
+      "sha": "a0b67b876e25ccfa864dda750402ce6365c6273b",
+      "size": 500,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/lint-v6.txt",
+      "sha": "a0b67b876e25ccfa864dda750402ce6365c6273b",
+      "size": 500,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/lint-v7.txt",
+      "sha": "a0b67b876e25ccfa864dda750402ce6365c6273b",
+      "size": 500,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/lint.txt",
+      "sha": "a0b67b876e25ccfa864dda750402ce6365c6273b",
+      "size": 500,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/logo-light-contrast.json",
+      "sha": "59aa26761d2414faec5ead4cc6e76841de1fee95",
+      "size": 221,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/logo-preview-v2.png",
+      "sha": "152c48131f5265a09726c97969d772c4dbf4c64b",
+      "size": 34051,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "evidence/logo-preview-v3.png",
+      "sha": "5bcb15c25dd82342855751aea6a613665fa93cb4",
+      "size": 22871,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "evidence/migration-check-v5.txt",
+      "sha": "b773be33abb4adc38a28ecf3e55aef23894974ff",
+      "size": 155,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/native-publication-screenshot-v4.png",
+      "sha": "6fe5240e655046b66b03fdb84dc9d4d9016f4f5b",
+      "size": 80239,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "evidence/native-publication-screenshot.png",
+      "sha": "48cef16dde7999cc81e78a6141798de7098b0cdc",
+      "size": 88511,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "evidence/phase4-hosted-readback.json",
+      "sha": "15f07240043f006c6961f5372e7b6fb18d85f2d3",
+      "size": 5625,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/phase4-hosted-visual-system.json",
+      "sha": "0b87816fbb6eb49b2c73d4b3417f3a801044a5c0",
+      "size": 2869,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/phase4-lint.log",
+      "sha": "a0b67b876e25ccfa864dda750402ce6365c6273b",
+      "size": 500,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/phase4-live-before.json",
+      "sha": "3d62a765ba9769089322664d115ac29c144ab6f5",
+      "size": 69154,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/phase4-live-execution.json",
+      "sha": "78cfdbe5f658e206552c5b162964c73d6e01c6de",
+      "size": 137632,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/phase4-native-d1-readback.json",
+      "sha": "4419a93c9923515ed683d22393d303d773807e30",
+      "size": 2970,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/phase4-tests.tap",
+      "sha": "2d8aa891faadbd60e206753292204ac4099a922a",
+      "size": 20841,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/phase4-typecheck.log",
+      "sha": "b380a4fcc979e2b77b75a5be4ded8fe2b1789a2e",
+      "size": 146,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/phasefour-read-profile.json",
+      "sha": "0fa66e4bb9ebdbd311da6730893ca44c4aed49ee",
+      "size": 3463,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/qa-matrix.json",
+      "sha": "ea6b333e016a10f57dcc907719b5af2de89a9df8",
+      "size": 4681,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/radar-theme-assets-v2.json",
+      "sha": "2add01572459e61fd0409784265168e58cd786c2",
+      "size": 5402,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/read-profile-after.json",
+      "sha": "e1a6d59fe9ceb45bef3ca9052d9de1c82786628d",
+      "size": 47360,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/read-profile-analysis.json",
+      "sha": "50335e108c238ca67d58628743d96db88e2fa89e",
+      "size": 664,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/read-profile-before.json",
+      "sha": "5cdbe47cf4a412f2fe3067a20cef21008ba17bb6",
+      "size": 41289,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/rss-en.xml",
+      "sha": "6f1e9481dc6adc27ba4444e3015541133c16c244",
+      "size": 275,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/rss-es.xml",
+      "sha": "9b1da83eaf0c02353964f4ad132ca92b6b418005",
+      "size": 275,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/rss-parse.json",
+      "sha": "312a782dcdf3c4407485a964cc398539b33f99bb",
+      "size": 256,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/secret-scan-v5.json",
+      "sha": "2ab77d2ff276bab5184b40471578c7cff8e619bb",
+      "size": 207,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/source-sample.json",
+      "sha": "22704d2a2e847681cea307e343185ffde5acee2a",
+      "size": 4677188,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/ssr-en--en-.html",
+      "sha": "0bdf91121421937cc35cfc11fdca501dcb6fcc48",
+      "size": 67804,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/ssr-en--en-bitcoin.html",
+      "sha": "1681ebbb5013c77765eecbff373e3b157c5643b8",
+      "size": 128260,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/ssr-en--en-briefs.html",
+      "sha": "15f525705c7622bb0d75c5520631934f39e5976c",
+      "size": 24496,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/ssr-en--en-cycle.html",
+      "sha": "a86816f8f0aa43f2970506586b8245a2ebcd53d1",
+      "size": 45836,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/ssr-en--en-learn.html",
+      "sha": "eb29852549962b47abd2332cf6f9904df712fafb",
+      "size": 64873,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/ssr-en--en-my-radar.html",
+      "sha": "10d27c926b2ac559d5541c0f920d3e7ad6d51781",
+      "size": 43034,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/ssr-en--en-signals-m2.html",
+      "sha": "668601fdc3d5a0025cee72f70212efc8eb7d20e7",
+      "size": 36610,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/ssr-es--es-.html",
+      "sha": "60fa5ef9a6cccd827e2d855e9b835eb29e5caf7e",
+      "size": 67846,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/ssr-es--es-analisis.html",
+      "sha": "f366061ef14860f19c42847dd8d55571c471dc9a",
+      "size": 25275,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/ssr-es--es-aprender.html",
+      "sha": "2b99d1b42652ae9b85e68e264ab1cf4f5cd283ee",
+      "size": 65347,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/ssr-es--es-bitcoin.html",
+      "sha": "b431aa37248a3c63f08768d19aeaded546813b37",
+      "size": 128595,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/ssr-es--es-ciclo.html",
+      "sha": "67308e3e6670d7e3d0f32fa53c387c4bd328419a",
+      "size": 47165,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/ssr-es--es-mi-radar.html",
+      "sha": "04b66bac0eb4e49452e891779ed39ca0cd5e699c",
+      "size": 43265,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/ssr-es--es-senales-m2.html",
+      "sha": "08bc45b4649d59ac3f95a0e9bda06a120656026e",
+      "size": 37133,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/summit-theme-assets-v2.json",
+      "sha": "2ff300f83b94fd29cacbef5e8c38a452d33446a9",
+      "size": 5414,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/tests-logo-v3.tap",
+      "sha": "c6d0826f3c9ed937688c4f3e5fa87aec91e961e6",
+      "size": 11116,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/tests-v5.tap",
+      "sha": "585da23c7d17675adf65808fa7a4d4340c9bfbb7",
+      "size": 9436,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/tests-v6.tap",
+      "sha": "525db0f02774fc292bf93e62d662073c08a6109a",
+      "size": 9859,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/tests-v7.tap",
+      "sha": "968e0f2d4a6870f6179755f5989c5033b0957b8c",
+      "size": 9855,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/tests.tap",
+      "sha": "3806976bea619191c26c8a174ef6bd6949348dd7",
+      "size": 6630,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/theme-art-contrast-v2.json",
+      "sha": "74f4e486ffa32525850aaee7a3169cb6ba390f9a",
+      "size": 399,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/typecheck-logo-v3.txt",
+      "sha": "d4c7f643d4b742ca41862b1f01b0eca256b98b1f",
+      "size": 47,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/typecheck-v5.txt",
+      "sha": "b380a4fcc979e2b77b75a5be4ded8fe2b1789a2e",
+      "size": 146,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/typecheck-v6.txt",
+      "sha": "b380a4fcc979e2b77b75a5be4ded8fe2b1789a2e",
+      "size": 146,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/typecheck-v7.txt",
+      "sha": "b380a4fcc979e2b77b75a5be4ded8fe2b1789a2e",
+      "size": 146,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/typecheck.txt",
+      "sha": "b380a4fcc979e2b77b75a5be4ded8fe2b1789a2e",
+      "size": 146,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/v5/hosted-backup-restore.json",
+      "sha": "f37aea1234723940fdd5ed78f9678d1e4c44e051",
+      "size": 569,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/v5/hosted-bitcoin.json",
+      "sha": "5c407804509faccfbe07bb5a585ff1b5baf93526",
+      "size": 551,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/v5/hosted-data.json",
+      "sha": "82457fd41a6dda5f2b6550b505ba39310ed9a5ac",
+      "size": 27327,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/v5/hosted-health.json",
+      "sha": "fa6690975c98fd4d2e4d608d3ca5310f99cc7a9a",
+      "size": 28547,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/v5/hosted-job.json",
+      "sha": "266b7e46abd8b0e70ccbe2c10e3174dfc1cb6563",
+      "size": 417,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/v5/hosted-latency.json",
+      "sha": "e36e70673461fbda52f5f0e103a8d26e036119c5",
+      "size": 230,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/v5/hosted-smoke.json",
+      "sha": "c891847e563f550b9e290a6a11d3dfaa5439b37b",
+      "size": 9253,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/v5/http-diagnosis.json",
+      "sha": "6c49e4c6b15fa41ce4652657e3ad8955cdb94735",
+      "size": 2586,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/v5/rss-en.xml",
+      "sha": "6f1e9481dc6adc27ba4444e3015541133c16c244",
+      "size": 275,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/v5/rss-es.xml",
+      "sha": "9b1da83eaf0c02353964f4ad132ca92b6b418005",
+      "size": 275,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/v5/ssr-en--en-.html",
+      "sha": "61508d0116c17c61504eea54f48b9b73f9223029",
+      "size": 70691,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/v5/ssr-en--en-bitcoin.html",
+      "sha": "3fc1771a13ddbd2e79f657a1c7a27957d682b1e2",
+      "size": 131299,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/v5/ssr-en--en-briefs.html",
+      "sha": "47b65243c64d6631355530de608fd1639e97e438",
+      "size": 28965,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/v5/ssr-en--en-cycle.html",
+      "sha": "eeb0b54035dd8510296815a95061cea3322d074f",
+      "size": 49423,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/v5/ssr-en--en-learn.html",
+      "sha": "291708b216d6deb425b9b6a53fbd6fa6da7dc6e0",
+      "size": 70930,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/v5/ssr-en--en-my-radar.html",
+      "sha": "578139c5782ddc443afefc66321d29647a9e2921",
+      "size": 45958,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/v5/ssr-en--en-signals-m2.html",
+      "sha": "6161f826e25a8240eb16b0895eb121280db3c9f7",
+      "size": 38206,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/v5/ssr-es--es-.html",
+      "sha": "925dbd70feb5849f4252a3ae26e0c782ab76c47e",
+      "size": 71077,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/v5/ssr-es--es-analisis.html",
+      "sha": "82c76cc5ba5f8cf02724bee919494c74285ff0e9",
+      "size": 29548,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/v5/ssr-es--es-aprender.html",
+      "sha": "f5f51e1f4e349ac881a46b3a36bfa56089bfce88",
+      "size": 71577,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/v5/ssr-es--es-bitcoin.html",
+      "sha": "87c1a9cd1a8f225c74a05b64cac83e62affc4e87",
+      "size": 131629,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/v5/ssr-es--es-ciclo.html",
+      "sha": "96e66785d618e76ac351ef429b64b1a883d03221",
+      "size": 50426,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/v5/ssr-es--es-mi-radar.html",
+      "sha": "2d35b3948dc4caa57f3b3575baae35e480acc5c9",
+      "size": 46194,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/v5/ssr-es--es-senales-m2.html",
+      "sha": "8514b4c04bb84411bef62360bfad86015fe6a3be",
+      "size": 38729,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/v6/hosted-bitcoin.json",
+      "sha": "c911676619567d7ba513a9d6334f906984bd80ef",
+      "size": 554,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/v6/hosted-data.json",
+      "sha": "82457fd41a6dda5f2b6550b505ba39310ed9a5ac",
+      "size": 27327,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/v6/hosted-health.json",
+      "sha": "138067948f048b5c956edbd9756b456338309fa7",
+      "size": 28547,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/v6/hosted-job.json",
+      "sha": "e4c5a82e5f471be80c3231af707375789f0ee49e",
+      "size": 417,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/v6/hosted-latency.json",
+      "sha": "15ba14f5857c06721bf20a4cdcba2a600916e517",
+      "size": 230,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/v6/hosted-smoke.json",
+      "sha": "518d5c472aaeb7626416e4bad342857d183331c6",
+      "size": 9305,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/v6/rss-en.xml",
+      "sha": "6f1e9481dc6adc27ba4444e3015541133c16c244",
+      "size": 275,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/v6/rss-es.xml",
+      "sha": "9b1da83eaf0c02353964f4ad132ca92b6b418005",
+      "size": 275,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/v6/ssr-en--en-.html",
+      "sha": "267621ee10ec347390476bf6e78734dc311d3d4b",
+      "size": 70691,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/v6/ssr-en--en-bitcoin.html",
+      "sha": "835748be2e9a13b76781a3c56ba4c17da420953a",
+      "size": 131239,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/v6/ssr-en--en-briefs.html",
+      "sha": "e0821181ab801374bd88c2e886656b4befee2ff0",
+      "size": 28965,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/v6/ssr-en--en-cycle.html",
+      "sha": "7ac4bde2b2bc3c9d141bcfbdc6df5ec428549107",
+      "size": 49423,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/v6/ssr-en--en-learn.html",
+      "sha": "956e5d7557b813ef69977350d5938444ec480366",
+      "size": 70930,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/v6/ssr-en--en-my-radar.html",
+      "sha": "67d2b61f018b12dc32b33e494ccbb1c02292c83e",
+      "size": 45958,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/v6/ssr-en--en-signals-m2.html",
+      "sha": "669fa926c4fb777ece648d589b3cff1faf81a7d6",
+      "size": 38206,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/v6/ssr-es--es-.html",
+      "sha": "cb9e79b90bf0c3d4f8bef74fdfe3bdfed411c1a6",
+      "size": 71077,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/v6/ssr-es--es-analisis.html",
+      "sha": "ce9ed34572cf67c38193a7a16c27d9b6d46dd86c",
+      "size": 29548,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/v6/ssr-es--es-aprender.html",
+      "sha": "7a665d6269811d75757be2870fad2977875516cb",
+      "size": 71577,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/v6/ssr-es--es-bitcoin.html",
+      "sha": "109a5fcd15c39b8d933e515d07672a81e2c29a0b",
+      "size": 131565,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/v6/ssr-es--es-ciclo.html",
+      "sha": "699db2e58d75bf1c0fbb7156c37ff4cb18a55a23",
+      "size": 50426,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/v6/ssr-es--es-mi-radar.html",
+      "sha": "8a3b548e2e36305d716e950540135188db51f5a3",
+      "size": 46194,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/v6/ssr-es--es-senales-m2.html",
+      "sha": "96b1f77742393039ce0fe9678aea297ab110a1a2",
+      "size": 38729,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/v7/hosted-backup-restore.json",
+      "sha": "76013e2b76018807c1a33e1c1039969441c34494",
+      "size": 569,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/v7/hosted-bitcoin.json",
+      "sha": "ce999d95639324633e7c779a04349f7363b5e199",
+      "size": 551,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/v7/hosted-brand-assets.json",
+      "sha": "219831792dbdd8e46caefa9f274a5832a18ea3ed",
+      "size": 2599,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/v7/hosted-d1-backup.json",
+      "sha": "5a708a026ebcde9ed5732a1509ae0de469e33aae",
+      "size": 1210956,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/v7/hosted-data.json",
+      "sha": "82457fd41a6dda5f2b6550b505ba39310ed9a5ac",
+      "size": 27327,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/v7/hosted-health.json",
+      "sha": "e470217dbc00976118bfc8fb65f8ba38fe33b740",
+      "size": 28547,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/v7/hosted-job.json",
+      "sha": "0392ed852e1b37e36fd9c3cdbc534d6bcdd7e082",
+      "size": 417,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/v7/hosted-latency.json",
+      "sha": "037691d7a6443d96c20cae4cf3e4a6e83d6f4a72",
+      "size": 230,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/v7/hosted-smoke.json",
+      "sha": "c2102af65a3b48e82a81c8979e449425c5b90512",
+      "size": 9233,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/v7/rss-en.xml",
+      "sha": "6f1e9481dc6adc27ba4444e3015541133c16c244",
+      "size": 275,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/v7/rss-es.xml",
+      "sha": "9b1da83eaf0c02353964f4ad132ca92b6b418005",
+      "size": 275,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/v7/ssr-en--en-.html",
+      "sha": "c1da78020446f343f258ec10903111b0d002552b",
+      "size": 70683,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/v7/ssr-en--en-bitcoin.html",
+      "sha": "13b0007ba0613cca8cf7ead1de57bb668a4f7ad8",
+      "size": 131231,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/v7/ssr-en--en-briefs.html",
+      "sha": "a14f26ef6743a0d7c4f9c259565dd2ec4d8a7156",
+      "size": 28965,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/v7/ssr-en--en-cycle.html",
+      "sha": "891a026c3a3f73868972e7f2fd01405beca838ad",
+      "size": 49415,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/v7/ssr-en--en-learn.html",
+      "sha": "9a936d78b08bf26b90328d769635ae684b86164d",
+      "size": 70906,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/v7/ssr-en--en-my-radar.html",
+      "sha": "8f118446b624b798c66a7e92d917f6a659c4fcb3",
+      "size": 45950,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/v7/ssr-en--en-signals-m2.html",
+      "sha": "f19185f164c29f260be33b37bf599a5e380f8178",
+      "size": 38206,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/v7/ssr-es--es-.html",
+      "sha": "3846b5cbee73cd6a1eb1e26444118fe348744b32",
+      "size": 71069,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/v7/ssr-es--es-analisis.html",
+      "sha": "7b8019b16a29996a1b8b748d4d4eef3d58a29e9d",
+      "size": 29548,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/v7/ssr-es--es-aprender.html",
+      "sha": "17166e0fe0d43a4c626d93ea1b3ea89e34b7e8a1",
+      "size": 71553,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/v7/ssr-es--es-bitcoin.html",
+      "sha": "d0fd6ace53a4e5147ee4965dcccfa72d77a7d92c",
+      "size": 131557,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/v7/ssr-es--es-ciclo.html",
+      "sha": "45595b292a6c379bb53a5dd3ed309856eafa7671",
+      "size": 50418,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/v7/ssr-es--es-mi-radar.html",
+      "sha": "d9b1b61a923782bebdecad9c6d9e361f9cfb54dc",
+      "size": 46186,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/v7/ssr-es--es-senales-m2.html",
+      "sha": "8d96ebcc716423ebcc18b284dfcd67300f546011",
+      "size": 38729,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/visual-system-assets.json",
+      "sha": "08ac0ef36a3e1c0de902988dfadf39b949e1b546",
+      "size": 76951,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "evidence/visual-system-tests.tap",
+      "sha": "02e24417d87f1752669169a0a744d01c8f75dcf0",
+      "size": 16392,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "examples/d1/app/api/notes/route.ts",
+      "sha": "07f8318c3c290d68163e95aa3e170ad92a235f27",
+      "size": 1700,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "examples/d1/db/schema.ts",
+      "sha": "7bb0c157110799b9b53c767517e0d192b7201f2e",
+      "size": 370,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "lib/art-policy.ts",
+      "sha": "298a032dfa19310477819dc82f134f8643ed1a18",
+      "size": 1045,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "lib/change-query.ts",
+      "sha": "aca275f92da108fb8a1baf68652f6d41a466426a",
+      "size": 1681,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "lib/chart-scale.ts",
+      "sha": "bc88452593c597ea3b27dadacdd6d5d077a11f5e",
+      "size": 2344,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "lib/connector-context.ts",
+      "sha": "6cdeac72bf2df63e0a73159af25e0b4564ed1d43",
+      "size": 612,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "lib/connector-contract.mts",
+      "sha": "f146418508b4c272a4495ec5498b6f0554b1f966",
+      "size": 5362,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "lib/connector-preview.d.ts",
+      "sha": "bb3f498b67e3dfd93601626aa2675af07dfe711c",
+      "size": 433,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "lib/connectors.ts",
+      "sha": "30b85c0dd699e7236ec1694e03466b03caa2a7dc",
+      "size": 416,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "lib/economics/changes.ts",
+      "sha": "4fc29d42cd37e1a3667b00198658c07ed477796a",
+      "size": 2141,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "lib/economics/clock.ts",
+      "sha": "731292f8573f482b16c0c50510b1eece9998eb83",
+      "size": 1318,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "lib/economics/gold.ts",
+      "sha": "804ef3331986f405c5479e495b206792ebcf0717",
+      "size": 2632,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "lib/economics/integrity.ts",
+      "sha": "909195e48f2183710bba6728bd876d1f4beb4d5f",
+      "size": 9886,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "lib/economics/providers.ts",
+      "sha": "ca9af175cfa013ebcb766b4293bf159261feae64",
+      "size": 11914,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "lib/economics/registry.ts",
+      "sha": "577572bd19bf29319c0c15cf7543158255b89664",
+      "size": 7548,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "lib/economics/types.ts",
+      "sha": "300b46fc1effe3424ade6890ad8b43e7075391bd",
+      "size": 3552,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "lib/historical-comparison.ts",
+      "sha": "34c153ec8224dc131faad51d5f219490026f6f1c",
+      "size": 679,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "lib/http.ts",
+      "sha": "bbeda21b2436b246d616c1b0754b7bf6b7916122",
+      "size": 1285,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "lib/interpretation-trace.ts",
+      "sha": "501ab4c259476ea368747a8099db8dc279f6f1f8",
+      "size": 2867,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "lib/job-request.ts",
+      "sha": "60dd2a162347fa228359d0fb9662a86b8a0bcc2a",
+      "size": 1397,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "lib/jobs.ts",
+      "sha": "11d93c9994296cbcd23104d98bfdfe9344b13015",
+      "size": 3644,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "lib/market-interpretation.ts",
+      "sha": "a24e02578e5cd9a5f6e18b7e2c2c70b198dbf6f6",
+      "size": 13080,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "lib/operations.ts",
+      "sha": "105ab2b3d946cfa5a3aef2b5122fd72f4895f375",
+      "size": 5086,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "lib/routes.ts",
+      "sha": "2a0eb28318c2ea33d6f6686ce4371a95a068fb34",
+      "size": 5143,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "lib/scheduled-ingestion.ts",
+      "sha": "2de671b78e5da94bb562af9add937660acaa9319",
+      "size": 544,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "lib/server.ts",
+      "sha": "1798a7b95f966a8cf4f960640248fac287376e83",
+      "size": 180,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "lib/signal-search.ts",
+      "sha": "eb2d7d08e19bea79ff9e4bdb4773982d93e2983a",
+      "size": 2047,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "lib/theme.ts",
+      "sha": "0e4d2d201865076de3341da037a800e72f4351f5",
+      "size": 2488,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "next.config.ts",
+      "sha": "e9ffa3083ad279ecf95fd8eae59cb253e9a539c4",
+      "size": 133,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "package.json",
+      "sha": "3eef287b9e8d6f1d62e76425582dc93a3edc4edc",
+      "size": 1636,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "sha": "0ed43ecacd4388073fd3e280edaded2aec35c47b",
+      "size": 211070,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "pnpm-workspace.yaml",
+      "sha": "ac1c599a25a65ea5c32a33f7951639df0c53cb9d",
+      "size": 1063,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "postcss.config.mjs",
+      "sha": "61e36849cf7cfa9f1f71b4a3964a4953e3e243d3",
+      "size": 94,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "public/_headers",
+      "sha": "e7d742e19f7a25748d45e159249ca099046a58af",
+      "size": 372,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "public/apple-touch-icon-v2.png",
+      "sha": "ba1799d3c6c7b14db55b60cb4f839456fd4d9e86",
+      "size": 9424,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/apple-touch-icon-v3.png",
+      "sha": "db8b8e1aa9343071187f90dc10d82a13c9b4678a",
+      "size": 7726,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/apple-touch-icon-v4.png",
+      "sha": "db8b8e1aa9343071187f90dc10d82a13c9b4678a",
+      "size": 7726,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/favicon-v2.svg",
+      "sha": "137bed97bf64e742616a6c221cd28471a43a2d67",
+      "size": 568,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "public/favicon-v3.svg",
+      "sha": "996ec0606b1603efc0a1c23dc1bda49f00e8f654",
+      "size": 601,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "public/favicon-v4.svg",
+      "sha": "996ec0606b1603efc0a1c23dc1bda49f00e8f654",
+      "size": 601,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "public/favicon.svg",
+      "sha": "f46793356fc1841ffb4c828d2461723c8a5dd258",
+      "size": 267,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "public/file.svg",
+      "sha": "16fe3d3a3ab9bd42e1616ec00066faba7e4aabe0",
+      "size": 392,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "public/globe.svg",
+      "sha": "c7215fe0f2634ae9f51d15dacc09184f5343941a",
+      "size": 1036,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "public/images/academy-icon-dark-v2-160.avif",
+      "sha": "004366d6d33a4cff4c45ab5bb7394245c3000035",
+      "size": 1574,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/academy-icon-dark-v2-160.jpg",
+      "sha": "bc099a4894352dc2992030292cdbed086de51bb2",
+      "size": 3164,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/academy-icon-dark-v2-320.avif",
+      "sha": "0c1751f2d2f31830f87b5a7b82e858f631711294",
+      "size": 3335,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/academy-icon-dark-v2-320.jpg",
+      "sha": "de427f575206aeb08d0eb407c1491732edd70c16",
+      "size": 8178,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/academy-icon-dark-v2-640.avif",
+      "sha": "491db6bdb4f39c7fb3fbb48cd44c50772dfd8c2a",
+      "size": 8571,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/academy-icon-dark-v2-640.jpg",
+      "sha": "b2a9743a843c5e23d42ec4be52e67e5712b63677",
+      "size": 23423,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/academy-icon-light-v2-160.avif",
+      "sha": "ddc3ff0c406385aaaec45088798c2a8f23b76234",
+      "size": 1308,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/academy-icon-light-v2-160.jpg",
+      "sha": "85671052bbefb0ffe2173fd60f2371219e05f5c2",
+      "size": 2775,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/academy-icon-light-v2-320.avif",
+      "sha": "9749ee23723cf0699a761dc187790ef3daca0f5a",
+      "size": 2979,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/academy-icon-light-v2-320.jpg",
+      "sha": "ab1ba5316888213a9ae25ae43f731af858d1db8f",
+      "size": 7456,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/academy-icon-light-v2-640.avif",
+      "sha": "899a1552bb4eaa07b564820df24cc60ae4d4cc26",
+      "size": 7959,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/academy-icon-light-v2-640.jpg",
+      "sha": "8be74913872909853919150fa67a2521065eba03",
+      "size": 22678,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/alerts-icon-dark-v2-160.avif",
+      "sha": "11ad87d81296ced959fb035c04c487ff8ad4a7b9",
+      "size": 1822,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/alerts-icon-dark-v2-160.jpg",
+      "sha": "60c0764085dbe1bb66bda4dc61193c5115f8508c",
+      "size": 3343,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/alerts-icon-dark-v2-320.avif",
+      "sha": "b28c19a936742a00d4de5c2c9c775d8ef1cf19d1",
+      "size": 3825,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/alerts-icon-dark-v2-320.jpg",
+      "sha": "b8a5a06fae09792ddee24d1b5753f78917e366cd",
+      "size": 8607,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/alerts-icon-dark-v2-640.avif",
+      "sha": "a86d190455f575a7fafb6d69e822a606a6e936bd",
+      "size": 9914,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/alerts-icon-dark-v2-640.jpg",
+      "sha": "c79644097b9224f85bd50383b1481083859bcaca",
+      "size": 24811,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/alerts-icon-light-v2-160.avif",
+      "sha": "281f8093ab89fbe1863764cbe80d3a52fa5bb60f",
+      "size": 1927,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/alerts-icon-light-v2-160.jpg",
+      "sha": "7e3cfb7ea65f12e922590a370798e4376f939de8",
+      "size": 3531,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/alerts-icon-light-v2-320.avif",
+      "sha": "209e9b79677945465c57d764b9dac7494aacd4e8",
+      "size": 4032,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/alerts-icon-light-v2-320.jpg",
+      "sha": "2f770a8579614c09b17bbd1179c88a3bffa92f7b",
+      "size": 9235,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/alerts-icon-light-v2-640.avif",
+      "sha": "769a998b69d9bc67410a3ccb63b9b0597ccad77a",
+      "size": 9873,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/alerts-icon-light-v2-640.jpg",
+      "sha": "618cd8a02d0c6a26f45fa918cc4d859cb1464bb1",
+      "size": 26163,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/archive-icon-dark-v2-160.avif",
+      "sha": "972ab5cad84109611fffc1c6e492629dfc53354b",
+      "size": 1756,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/archive-icon-dark-v2-160.jpg",
+      "sha": "6ca1028d5bc89cdfea29ca9ae15ff7b2f021aa6f",
+      "size": 3321,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/archive-icon-dark-v2-320.avif",
+      "sha": "996603801c953b0b08f7a4d581d6c399f85df5b7",
+      "size": 3673,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/archive-icon-dark-v2-320.jpg",
+      "sha": "42be4f587507f887f9fd8b45b4fc1a29df2e2edd",
+      "size": 8097,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/archive-icon-dark-v2-640.avif",
+      "sha": "194fdff9f37538e8f544548f49145a7310e6601f",
+      "size": 9577,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/archive-icon-dark-v2-640.jpg",
+      "sha": "5b787907c710e09f50d70ee1bb014a1f2f32087d",
+      "size": 22513,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/archive-icon-light-v2-160.avif",
+      "sha": "ca1bdc574aeb2396994d593e4364539e2e06cc99",
+      "size": 1682,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/archive-icon-light-v2-160.jpg",
+      "sha": "a635f72dc66d8af10e50204b8918a715635329e6",
+      "size": 3337,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/archive-icon-light-v2-320.avif",
+      "sha": "9c54098665ad38ee1defc5c85b7f4526e16dfada",
+      "size": 3600,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/archive-icon-light-v2-320.jpg",
+      "sha": "3a8b5ec444e9bcb8c0f3e42ef9ed905b082f8d81",
+      "size": 8160,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/archive-icon-light-v2-640.avif",
+      "sha": "9d87db76434e69fb5a0013d3aa4804e0e2324825",
+      "size": 9561,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/archive-icon-light-v2-640.jpg",
+      "sha": "e9411a219d48f102cbd465a8a59ff23d84b0a4a9",
+      "size": 23008,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/bitcoin-world-1440.avif",
+      "sha": "8d2d36899754a7d22fd3775b1a739e51ebe4d9ec",
+      "size": 54019,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/bitcoin-world-1440.jpg",
+      "sha": "39dfe8d807b11dc2745cd5460d7bce36b86a196e",
+      "size": 92223,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/bitcoin-world-480.avif",
+      "sha": "f8318cbe19df8ef2e1ff021425423347031be231",
+      "size": 7955,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/bitcoin-world-480.jpg",
+      "sha": "6226ff45098a06eb0a99300098ce0e502be03615",
+      "size": 12963,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/bitcoin-world-960.avif",
+      "sha": "696123ca2b93ea6eb53287ce0dc7f8efb70aa3ab",
+      "size": 27210,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/bitcoin-world-960.jpg",
+      "sha": "862cbec350f88d759134584b9c8fad6ee69aa29b",
+      "size": 44511,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/bitcoin-world-dark-v2-1440.avif",
+      "sha": "2d86d37ed22cab30bfd8cb35ad292a80636c6858",
+      "size": 178603,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/bitcoin-world-dark-v2-1440.jpg",
+      "sha": "4d3f5a7f47a6b229876d65d43b306fc1da8a540a",
+      "size": 249078,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/bitcoin-world-dark-v2-480.avif",
+      "sha": "6ea80125ed8151b73fcd7e177c168457150743dc",
+      "size": 26672,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/bitcoin-world-dark-v2-480.jpg",
+      "sha": "61fc31aa6bf952513404affe9581f52a3455856d",
+      "size": 32985,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/bitcoin-world-dark-v2-960.avif",
+      "sha": "79d08e0579631bea37831459209af34609fbd69c",
+      "size": 95842,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/bitcoin-world-dark-v2-960.jpg",
+      "sha": "e6d9d9f436e674a0f4a5abf7c0ab3f7c992984cb",
+      "size": 120495,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/bitcoin-world-light-v2-1440.avif",
+      "sha": "85a97795c57c636d07f71e2211c63708ccfe623f",
+      "size": 179351,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/bitcoin-world-light-v2-1440.jpg",
+      "sha": "bb657ef4338c04e40087a9dc065788b39f14db13",
+      "size": 254436,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/bitcoin-world-light-v2-480.avif",
+      "sha": "22f7f04ccb65cf0b67b44d9cbad4c5928cc79139",
+      "size": 27520,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/bitcoin-world-light-v2-480.jpg",
+      "sha": "6369b9ef7df7734faf97dd34c6fd61d7287a2302",
+      "size": 33804,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/bitcoin-world-light-v2-960.avif",
+      "sha": "567cfd9b9564644e6485d0cdddbfcdd40fd5dff8",
+      "size": 97651,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/bitcoin-world-light-v2-960.jpg",
+      "sha": "c778047c5c87c9dda00662d06e777b5813061697",
+      "size": 123111,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/changes-icon-dark-v2-160.avif",
+      "sha": "8f6c1d69b7c7e4434ad7267357aae01d00de7691",
+      "size": 1245,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/changes-icon-dark-v2-160.jpg",
+      "sha": "8e3852f903d694a6fb1859ceb025025d4aa7aa45",
+      "size": 2538,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/changes-icon-dark-v2-320.avif",
+      "sha": "b446a4625d1753a27777bd82ddefffc814b7b243",
+      "size": 2477,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/changes-icon-dark-v2-320.jpg",
+      "sha": "b2708ca79b221ed6b4247899756fe5a2b9546a84",
+      "size": 5801,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/changes-icon-dark-v2-640.avif",
+      "sha": "cbc5081307fe9ccaf308c78e51caea0e8ec16ed1",
+      "size": 6433,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/changes-icon-dark-v2-640.jpg",
+      "sha": "4d4a725e31bbd7b591d239c414fc90c73006a077",
+      "size": 16145,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/changes-icon-light-v2-160.avif",
+      "sha": "8a217772fa35a8942f786c944fef6b6095073c0b",
+      "size": 1289,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/changes-icon-light-v2-160.jpg",
+      "sha": "c891f884d9bbdefb3b74d356d6949739d3687cc6",
+      "size": 2569,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/changes-icon-light-v2-320.avif",
+      "sha": "75219e55f559f1935d02526bea81fba71ce69bde",
+      "size": 2595,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/changes-icon-light-v2-320.jpg",
+      "sha": "64c6733482b36c265127e8a457b6548bb42dccf5",
+      "size": 6096,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/changes-icon-light-v2-640.avif",
+      "sha": "46f33519debff5098cc1615a28090fa11626837e",
+      "size": 6364,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/changes-icon-light-v2-640.jpg",
+      "sha": "f534cddb85973ccca0e825532297ae5d73c4b2e1",
+      "size": 16409,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/citadel-classic-dark-v2-1440.avif",
+      "sha": "505ef3d89294b306023d4ce9220319fa23742d6a",
+      "size": 51630,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/citadel-classic-dark-v2-1440.jpg",
+      "sha": "b57f100f3f76271722a08553595e02ea496d0058",
+      "size": 94559,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/citadel-classic-dark-v2-160.avif",
+      "sha": "32c816612ce5f29170951a52c80b81f3ebde0b1a",
+      "size": 1582,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/citadel-classic-dark-v2-160.jpg",
+      "sha": "1b8bb4decb8b189016c16837b509cf971251e681",
+      "size": 2242,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/citadel-classic-dark-v2-320.avif",
+      "sha": "dfcde15644d362dd1bbbb02971b20e0949681b5a",
+      "size": 4104,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/citadel-classic-dark-v2-320.jpg",
+      "sha": "d543c30c40138ffc57ecbabb36a98d61180f81fe",
+      "size": 6595,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/citadel-classic-dark-v2-480.avif",
+      "sha": "97276af89652231b03db0501b130ab126b274827",
+      "size": 7864,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/citadel-classic-dark-v2-480.jpg",
+      "sha": "17751cc48f1c56e5f30b6d669c8ea52cf260ea29",
+      "size": 13290,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/citadel-classic-dark-v2-640.avif",
+      "sha": "5b8e41678d8626465c93f4ad4ce89cc1b9571cc5",
+      "size": 12546,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/citadel-classic-dark-v2-640.jpg",
+      "sha": "d6debb1470a3c8af3f96126e5d2f98b57c03a56d",
+      "size": 21967,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/citadel-classic-dark-v2-960.avif",
+      "sha": "777600e3c60adfb994f0e2d8e26a9c3ace09b944",
+      "size": 25800,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/citadel-classic-dark-v2-960.jpg",
+      "sha": "8cb2209c2f1aac3bb5487299b6275cb9a1b94f53",
+      "size": 45518,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/citadel-classic-light-v2-1440.avif",
+      "sha": "90e7fffd3cd2292582322619a7e2a5606c1aa906",
+      "size": 60819,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/citadel-classic-light-v2-1440.jpg",
+      "sha": "ea653a4d33e4692763c1790bc3edb4f02d7494b2",
+      "size": 116596,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/citadel-classic-light-v2-160.avif",
+      "sha": "a39a50c472bf130642c3636e32edb804114d9bc0",
+      "size": 1742,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/citadel-classic-light-v2-160.jpg",
+      "sha": "21686d42cce3fe8e52d4ce51cf79b7f03fedbc7f",
+      "size": 2599,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/citadel-classic-light-v2-320.avif",
+      "sha": "d8d10da75db06723b4c82bd8381ffacc48c98d95",
+      "size": 4778,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/citadel-classic-light-v2-320.jpg",
+      "sha": "d0e09612020005b08d36a39c73640ec2b440d607",
+      "size": 7924,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/citadel-classic-light-v2-480.avif",
+      "sha": "e64e8f10fa81bee7808ba34a09213b0d722162d9",
+      "size": 9338,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/citadel-classic-light-v2-480.jpg",
+      "sha": "3a315c622f52cf6105f28ace8374bcac2b256d91",
+      "size": 16031,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/citadel-classic-light-v2-640.avif",
+      "sha": "fdfd28c189247964beb7726f1223779dcf2f58b0",
+      "size": 14398,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/citadel-classic-light-v2-640.jpg",
+      "sha": "7beff62d8e5f566f0c1ddb3c1e120c461ec6566d",
+      "size": 26651,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/citadel-classic-light-v2-960.avif",
+      "sha": "8df648785948cc35847ebfc0f7606e2f6ce5baf0",
+      "size": 29964,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/citadel-classic-light-v2-960.jpg",
+      "sha": "ed946a7f6183f7f60e9233ee3607e37cd56a6444",
+      "size": 55750,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/citadel-dark-v2-1440.avif",
+      "sha": "91ed84635b27a96d4a8fa4a7a6c0cd5fb408746d",
+      "size": 63943,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/citadel-dark-v2-1440.jpg",
+      "sha": "18c73b66054ad0e5b7f9ca442822a659f1b7beee",
+      "size": 112937,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/citadel-dark-v2-480.avif",
+      "sha": "0d2d2e9b7f2331285999c346b3eae7966d0d3403",
+      "size": 10493,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/citadel-dark-v2-480.jpg",
+      "sha": "bc86de7f4d3f198886a3547cf5c691eead42b6af",
+      "size": 16855,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/citadel-dark-v2-960.avif",
+      "sha": "c24bf4477fae6bd3861e8f9b1359108e6779adcf",
+      "size": 33421,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/citadel-dark-v2-960.jpg",
+      "sha": "809aeee00c4117c297b4cd03b153ac5ce14f773e",
+      "size": 56425,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/citadel-light-v2-1440.avif",
+      "sha": "7e19a198afe606d8e10d6fb423a5f3c99cdb282c",
+      "size": 94240,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/citadel-light-v2-1440.jpg",
+      "sha": "cf4bf6fd6ceba6289e1c3ee913581e88529bda10",
+      "size": 169524,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/citadel-light-v2-480.avif",
+      "sha": "0185ab3d9b2fc728c7711d66b7d87708e735b16f",
+      "size": 16888,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/citadel-light-v2-480.jpg",
+      "sha": "f8f8fbcdcbe7fb9c6274b488c1d96f0aa5c6dfe4",
+      "size": 23892,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/citadel-light-v2-960.avif",
+      "sha": "2f7625b7d93b1a3f96bfec8e45a1d77140680779",
+      "size": 50088,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/citadel-light-v2-960.jpg",
+      "sha": "fe2c4e943247e0b34224c1812c13bdf17a9ca9a3",
+      "size": 83482,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/citadel-tower-dark-v2-1440.avif",
+      "sha": "071bf8874589f30a5c6e2be26f8f877ba78883e6",
+      "size": 79618,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/citadel-tower-dark-v2-1440.jpg",
+      "sha": "ce9ef637138dccea931748cfd58c8d5fd2b9c937",
+      "size": 136710,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/citadel-tower-dark-v2-480.avif",
+      "sha": "10b74b198e98517c569c273e9ff2ffc7230e29dc",
+      "size": 12345,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/citadel-tower-dark-v2-480.jpg",
+      "sha": "6362f668e8f2ead5c80a6d3083472471cb39c7b5",
+      "size": 18855,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/citadel-tower-dark-v2-960.avif",
+      "sha": "47b2a671fb6431511eafb4872f760a614be50fd4",
+      "size": 41224,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/citadel-tower-dark-v2-960.jpg",
+      "sha": "de0e1492592e19c1308a2bbc7e6b00d0b504ebb6",
+      "size": 66619,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/citadel-tower-light-v2-1440.avif",
+      "sha": "458256a89be4f689018bcb5dd173ab3a5342f9d8",
+      "size": 97894,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/citadel-tower-light-v2-1440.jpg",
+      "sha": "28eba5a340fd9144d37d6291f2085a131a0e3278",
+      "size": 167694,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/citadel-tower-light-v2-480.avif",
+      "sha": "d24bfd61ffd3a99ba798e45f84d5de657af7fb57",
+      "size": 15689,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/citadel-tower-light-v2-480.jpg",
+      "sha": "08f0428240bc8f4ebab35725834361692eebe77a",
+      "size": 22804,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/citadel-tower-light-v2-960.avif",
+      "sha": "b14f53bfbbf33b33aa452d2a6661a6f63c6ec9f6",
+      "size": 50526,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/citadel-tower-light-v2-960.jpg",
+      "sha": "f9977dcc78ca56b92eae5ef1595e2fc7f64673f2",
+      "size": 80928,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/exchange-dark-v2-1440.avif",
+      "sha": "ea39fe9b05a796fc7f3a91ec1d959b82c5a4aa7b",
+      "size": 47234,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/exchange-dark-v2-1440.jpg",
+      "sha": "86788036af09fcc38437e7388d613c490d99f963",
+      "size": 94931,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/exchange-dark-v2-480.avif",
+      "sha": "eb1c4fd456c52941d44095fe1ff81efae21e8d23",
+      "size": 8301,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/exchange-dark-v2-480.jpg",
+      "sha": "25f48a986b1661e1aed3055145fc3dd632c14d57",
+      "size": 14074,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/exchange-dark-v2-960.avif",
+      "sha": "bcdc8107910686a889627ec29d44d2adee66827f",
+      "size": 23928,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/exchange-dark-v2-960.jpg",
+      "sha": "52d6ad521d738afc977f1e785957dcc0ddd45d56",
+      "size": 46640,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/exchange-light-v2-1440.avif",
+      "sha": "32c4b1ed885246864df8d8b94c45c68aef90c75f",
+      "size": 50405,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/exchange-light-v2-1440.jpg",
+      "sha": "b89751d105a41a7ceb237431709c045edb94eff8",
+      "size": 100652,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/exchange-light-v2-480.avif",
+      "sha": "c4ae192694fc5ab555fd2c3e8cfaddff699d4d1a",
+      "size": 9577,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/exchange-light-v2-480.jpg",
+      "sha": "600776ed44de45902f9454748dcd5d18dc32f262",
+      "size": 15093,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/exchange-light-v2-960.avif",
+      "sha": "fe4671f801888deebc8b88bcd2739cbd23eb9e24",
+      "size": 27028,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/exchange-light-v2-960.jpg",
+      "sha": "d66185520fc7537b221071e85774259d7ea8f906",
+      "size": 49737,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/export-icon-dark-v2-160.avif",
+      "sha": "7d7a22718841d033cefa6120ca317d3cc4d4e35f",
+      "size": 1696,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/export-icon-dark-v2-160.jpg",
+      "sha": "7603349fe500e4ebad51b0898cc16f2b429dd56b",
+      "size": 3290,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/export-icon-dark-v2-320.avif",
+      "sha": "a1491c0eef85cad063dae2755ee344fdeede2868",
+      "size": 3407,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/export-icon-dark-v2-320.jpg",
+      "sha": "f4140becd94671541b92ddbbee4d32d8272dea2a",
+      "size": 7761,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/export-icon-dark-v2-640.avif",
+      "sha": "88e3202fbaad4b9caa41fbe2adbba9cd3d9d1530",
+      "size": 7914,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/export-icon-dark-v2-640.jpg",
+      "sha": "a5ee3deb5f805c52543808862eeec5c35bdf49ec",
+      "size": 20421,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/export-icon-light-v2-160.avif",
+      "sha": "e38d09b6a7b89f218287d8b041f89956540e2000",
+      "size": 1751,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/export-icon-light-v2-160.jpg",
+      "sha": "b4ceec2d9e70c4624dc594c8da140924d097e36a",
+      "size": 3254,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/export-icon-light-v2-320.avif",
+      "sha": "4a0c1577b177d4c5cd114d275d7ca287b36e1573",
+      "size": 3623,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/export-icon-light-v2-320.jpg",
+      "sha": "749c54fa2b84761252b2e5c1c2c1f8f38cf2a47b",
+      "size": 8044,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/export-icon-light-v2-640.avif",
+      "sha": "d6e3a4f0c09c09316f4af5e14cdad96cdd60b8cb",
+      "size": 8225,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/export-icon-light-v2-640.jpg",
+      "sha": "515ccbb405eac390c8eab5e608da2a8fa58716a6",
+      "size": 20839,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/method-icon-dark-v2-160.avif",
+      "sha": "4d049c4d6138da11d70d07d5923615bf318614be",
+      "size": 1753,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/method-icon-dark-v2-160.jpg",
+      "sha": "8bea7478d395cec2d049eb5c469d91f1c5097824",
+      "size": 2850,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/method-icon-dark-v2-320.avif",
+      "sha": "611bff64b55ac88dc60115e7aded8b36e3c5c024",
+      "size": 3749,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/method-icon-dark-v2-320.jpg",
+      "sha": "1a762475cfaa24d886b76a0c0497d2489e26e0c1",
+      "size": 7647,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/method-icon-dark-v2-640.avif",
+      "sha": "fd343bddabb3bee3ad42e03aea673cecf712838a",
+      "size": 9595,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/method-icon-dark-v2-640.jpg",
+      "sha": "46e74b831d575b9020af4fab9d9dc6e7d9125ac3",
+      "size": 21657,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/method-icon-light-v2-160.avif",
+      "sha": "11095702a2d9353c3b343cee09ab79c5cbe07790",
+      "size": 1579,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/method-icon-light-v2-160.jpg",
+      "sha": "cf6f78dda2084812d20f3b07d0adb9aaa9c7c4e7",
+      "size": 2440,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/method-icon-light-v2-320.avif",
+      "sha": "3d82e9289ab17bd3a8b1a627e09e3964314ce934",
+      "size": 3436,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/method-icon-light-v2-320.jpg",
+      "sha": "874618c7876327d9a7a891cb10521e288ad569f3",
+      "size": 6722,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/method-icon-light-v2-640.avif",
+      "sha": "71c69b61f12068c2dd724a387639387d92096427",
+      "size": 8538,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/method-icon-light-v2-640.jpg",
+      "sha": "bf392397cec14a8d2404036ccf6841b998ce52d7",
+      "size": 18866,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/radar-1440.avif",
+      "sha": "e78a66f5a1d5ea81e3c1492f4fa3e52b96401367",
+      "size": 34371,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/radar-1440.jpg",
+      "sha": "60b78747d6490ae52eb2e34cd81c57fbd41fceb7",
+      "size": 66608,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/radar-480.avif",
+      "sha": "9d7158ce8d536982bf68c77a570a9df916bbfdd4",
+      "size": 5446,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/radar-480.jpg",
+      "sha": "10256a107ae9326527710d4a530d7122f135718c",
+      "size": 10173,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/radar-960.avif",
+      "sha": "d3a75b17eb59d7f010c4fc76c104276d34571968",
+      "size": 17940,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/radar-960.jpg",
+      "sha": "5af2b740a4d4fe7a06718beae5b1a66b4bae8f8b",
+      "size": 33842,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/radar-dark-v2-1440.avif",
+      "sha": "61787d2f91ca714c862b2150572512efade11e2f",
+      "size": 95042,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/radar-dark-v2-1440.jpg",
+      "sha": "579d928123e82b2e2c5fff916d550acda35cfacf",
+      "size": 155106,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/radar-dark-v2-480.avif",
+      "sha": "421749c5229be4566ffadb02324cabd3ceafef9a",
+      "size": 16382,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/radar-dark-v2-480.jpg",
+      "sha": "fd4e17932dfea64f034a852ff8604221398cf0a4",
+      "size": 21842,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/radar-dark-v2-960.avif",
+      "sha": "1824a0d69a3c06143fc50dea86d3ca784f4d8bc2",
+      "size": 52329,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/radar-dark-v2-960.jpg",
+      "sha": "95ee60278340f9598865298652f0c65adcb40ac9",
+      "size": 78579,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/radar-icon-dark-v2-160.avif",
+      "sha": "8c9ea7c31fa623c771a3adb5bd05a91503da3fdf",
+      "size": 1997,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/radar-icon-dark-v2-160.jpg",
+      "sha": "b80baf9e7a04b9318bec6f46cfba021a12f8540b",
+      "size": 3661,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/radar-icon-dark-v2-320.avif",
+      "sha": "1ac4f3da71160f9a164c516c1ea1046188953591",
+      "size": 4767,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/radar-icon-dark-v2-320.jpg",
+      "sha": "5be6161673ad89ba6a4a2e61de100a70e3a5e47f",
+      "size": 10260,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/radar-icon-dark-v2-640.avif",
+      "sha": "d447d18bbcabc4b9260eb0da94caa00bcc25ccd1",
+      "size": 12141,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/radar-icon-dark-v2-640.jpg",
+      "sha": "3fc6aa27e8684aa4e7166e8f08fc27f82482074b",
+      "size": 29557,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/radar-icon-light-v2-160.avif",
+      "sha": "ea495c872ba002992f12e06f0c8d40d077971c4f",
+      "size": 2094,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/radar-icon-light-v2-160.jpg",
+      "sha": "f4a4f345849c85a75fe84dc2f48a07f376f1548c",
+      "size": 3848,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/radar-icon-light-v2-320.avif",
+      "sha": "e5b4f71fe30a975d3ffe5e919684535bf3623a74",
+      "size": 4989,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/radar-icon-light-v2-320.jpg",
+      "sha": "4f59b5d3ed3b7ff95419f8bffe9f31da57138920",
+      "size": 10879,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/radar-icon-light-v2-640.avif",
+      "sha": "91dad894b794e780d1460a5fdcd1ec775cae02cd",
+      "size": 12321,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/radar-icon-light-v2-640.jpg",
+      "sha": "51240719bb640e76ab9299e2d47145419a782942",
+      "size": 31393,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/radar-light-v2-1440.avif",
+      "sha": "779809298d1d8c35cc4ced0b867fb8d625a89bbc",
+      "size": 96663,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/radar-light-v2-1440.jpg",
+      "sha": "fb87f83bff6a8d77fc6d25e813c3768446878d0e",
+      "size": 163741,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/radar-light-v2-480.avif",
+      "sha": "0c361a573dd7e43a81f45f607e60f87e847fff79",
+      "size": 17594,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/radar-light-v2-480.jpg",
+      "sha": "7712c10df64151fd95856e70d580f30053521dbb",
+      "size": 22996,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/radar-light-v2-960.avif",
+      "sha": "d67c3c5f665360bce27d19a1f8cc9df5524723c1",
+      "size": 54308,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/radar-light-v2-960.jpg",
+      "sha": "5c82e0a0513f517b1b6d169eaf35d8f042d76fa1",
+      "size": 83875,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/signals-icon-dark-v2-160.avif",
+      "sha": "18084d7b875f3981b454cb9502dcb87d8afc3cf8",
+      "size": 1529,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/signals-icon-dark-v2-160.jpg",
+      "sha": "0faaa11b0554035897c08d72a2f4bd2aa2651598",
+      "size": 2800,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/signals-icon-dark-v2-320.avif",
+      "sha": "9b3d18e880242e25a9877a90712abdc16210ea28",
+      "size": 3060,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/signals-icon-dark-v2-320.jpg",
+      "sha": "abdc85308424e9f0077e624729ca1b256ea1b0c8",
+      "size": 7068,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/signals-icon-dark-v2-640.avif",
+      "sha": "3218a2d1b6213553fd74b3952fa304502dca059b",
+      "size": 7645,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/signals-icon-dark-v2-640.jpg",
+      "sha": "7e446fde22eb0134c3b64c50424b8f05a5aa8c97",
+      "size": 19037,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/signals-icon-light-v2-160.avif",
+      "sha": "b6050724fc82a78ef7a6e3cdcc1895481b255b62",
+      "size": 1471,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/signals-icon-light-v2-160.jpg",
+      "sha": "338bbbc630ee53217d8ef8a5fdd07dfe75f45109",
+      "size": 2736,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/signals-icon-light-v2-320.avif",
+      "sha": "ebf936b193d523ce06163ae7ab4792aa6bf26422",
+      "size": 3107,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/signals-icon-light-v2-320.jpg",
+      "sha": "5378b1532d2304fa5a412552d1625405eff46106",
+      "size": 7033,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/signals-icon-light-v2-640.avif",
+      "sha": "7a494da8c76362f06d5b3cf4812be91feb183d99",
+      "size": 7707,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/signals-icon-light-v2-640.jpg",
+      "sha": "d35f4c7eb6151ae2c3d08df4a22915c6e324ec2c",
+      "size": 19201,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/summit-1440.avif",
+      "sha": "11f6434385aa19515961dee28afdcd7920c1ad8f",
+      "size": 38082,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/summit-1440.jpg",
+      "sha": "80c82537ce1dfb3c98b910fc20a9f4890881dde2",
+      "size": 70311,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/summit-480.avif",
+      "sha": "7065536b3802bf7cc31e81977b621cd3eae6e67b",
+      "size": 5708,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/summit-480.jpg",
+      "sha": "a8d30ae95666f2470b2c9f430eba1008dce184c4",
+      "size": 10282,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/summit-960.avif",
+      "sha": "eed5ee46c9f82b500d20f0a11c4d841a4d31c38f",
+      "size": 18697,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/summit-960.jpg",
+      "sha": "cd0fc18046929d532dad0b51e45fc28fec547dee",
+      "size": 34396,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/summit-dark-v2-1440.avif",
+      "sha": "7163f0d1ae1015153dfb603503b662fc24cf045d",
+      "size": 96300,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/summit-dark-v2-1440.jpg",
+      "sha": "89c0ccdb18f1d7871a84f9f1abfeb9478efa4d74",
+      "size": 144043,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/summit-dark-v2-480.avif",
+      "sha": "27f492f48f667d57c74295a522c301672fbbf9d4",
+      "size": 14973,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/summit-dark-v2-480.jpg",
+      "sha": "ab86f24aa85cb751625c1ab0a9c33f55964fef9c",
+      "size": 20258,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/summit-dark-v2-960.avif",
+      "sha": "5c933b4f7da36e1fcd3eea98fc23edf40ad2b13b",
+      "size": 50289,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/summit-dark-v2-960.jpg",
+      "sha": "430745d9218974626481bb1bf45dd53e3b371d2a",
+      "size": 70586,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/summit-light-v2-1440.avif",
+      "sha": "125d729c40948f49b7e196afaee2d7255265423c",
+      "size": 101845,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/summit-light-v2-1440.jpg",
+      "sha": "cc99b962c2022e9012521e216e3778b23aff24ea",
+      "size": 150699,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/summit-light-v2-480.avif",
+      "sha": "c6abfca4f7d10fbc1e1dac57e91f9e8a14688d95",
+      "size": 15914,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/summit-light-v2-480.jpg",
+      "sha": "4ac53fef70f6c30df73857dbfc411ef13bbf87ef",
+      "size": 21904,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/summit-light-v2-960.avif",
+      "sha": "94ab5e483e712e176d6aa8aeb6d826ac3250bab4",
+      "size": 53672,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/summit-light-v2-960.jpg",
+      "sha": "61dfa89ad3a802ee1c649d498aba7851b565360e",
+      "size": 74432,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/verified-icon-dark-v2-160.avif",
+      "sha": "659c7bb4be87b7f8ee3acb225d8fbf655b4fe087",
+      "size": 1521,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/verified-icon-dark-v2-160.jpg",
+      "sha": "e2af3093920843bbeb0bfe6a6e39aca80d087d14",
+      "size": 3002,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/verified-icon-dark-v2-320.avif",
+      "sha": "6d92402eb7740a6c7966c12c379d25a7a58a7e37",
+      "size": 3570,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/verified-icon-dark-v2-320.jpg",
+      "sha": "aa9ec9660c5d9a64fc13e75a411f7905999f6b93",
+      "size": 8195,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/verified-icon-dark-v2-640.avif",
+      "sha": "186429122606e5ed2e7f0185a43e1a3cf06479a2",
+      "size": 9843,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/verified-icon-dark-v2-640.jpg",
+      "sha": "3a2a10f42f0680a628c147ef143648cf999be517",
+      "size": 24029,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/verified-icon-light-v2-160.avif",
+      "sha": "0f64e2724de5ef9ab6b1fa4beb34cab3ade03a70",
+      "size": 1689,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/verified-icon-light-v2-160.jpg",
+      "sha": "6a0d22808663aff337c9f7232119cebfff08207f",
+      "size": 3249,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/verified-icon-light-v2-320.avif",
+      "sha": "34244474a6031b0aed63f1ba13b9f5232af2a6d6",
+      "size": 3693,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/verified-icon-light-v2-320.jpg",
+      "sha": "5c5d61a0bf8c115cf9a8aa4f54c75a2423baaba4",
+      "size": 8678,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/verified-icon-light-v2-640.avif",
+      "sha": "8b2c0fd9c46a17b93836cfaaf8048250e060040c",
+      "size": 9284,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/images/verified-icon-light-v2-640.jpg",
+      "sha": "841c99fc4f77c0a1145ae54de578c63e6bc25031",
+      "size": 24033,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/logo-dark-v2.svg",
+      "sha": "2463c5cf150a18e299c18cdc0b99b571f93f8bff",
+      "size": 701,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "public/logo-dark-v3.svg",
+      "sha": "8c1fd95267cb91826c123523855f81e83b4fa41e",
+      "size": 733,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "public/logo-dark-v4.svg",
+      "sha": "256f702e99e790c267b873546913f11f25d9e946",
+      "size": 733,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "public/logo-light-v2.svg",
+      "sha": "d3f67fa0845c056ef3b6e0adff4c05e07e3905b7",
+      "size": 701,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "public/logo-light-v3.svg",
+      "sha": "3a8e1970d786d8d1e2dabd30059325edbd52dfe9",
+      "size": 733,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "public/logo-light-v4.svg",
+      "sha": "131d3952494d1a2921ae1cebbdafbbe44667440e",
+      "size": 733,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "public/logo-mono-v2.svg",
+      "sha": "ac45cd9549788412954531ca82cd5cedd5294450",
+      "size": 701,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "public/logo-mono-v3.svg",
+      "sha": "7d3a952026777a2433aea5fa8c7748eba1df1827",
+      "size": 730,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "public/logo-mono-v4.svg",
+      "sha": "7d3a952026777a2433aea5fa8c7748eba1df1827",
+      "size": 730,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "public/logo-mono.svg",
+      "sha": "0df234eaaad96d067b101dc8c12547d1c6d2f33c",
+      "size": 428,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "public/logo.svg",
+      "sha": "28b4f51d56ec0ae869282d4323d80df3a2e29aa1",
+      "size": 428,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "public/monogram-v2.svg",
+      "sha": "137bed97bf64e742616a6c221cd28471a43a2d67",
+      "size": 568,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "public/monogram-v3.svg",
+      "sha": "996ec0606b1603efc0a1c23dc1bda49f00e8f654",
+      "size": 601,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "public/monogram-v4.svg",
+      "sha": "996ec0606b1603efc0a1c23dc1bda49f00e8f654",
+      "size": 601,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "public/monogram.svg",
+      "sha": "714ab877e7f4dba4b1085119f363c27c4af3666d",
+      "size": 304,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "public/og-brand.png",
+      "sha": "25756e31057d7f1b6a4090adc9e83c34f7f6a62d",
+      "size": 38569,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/og-en-v2.png",
+      "sha": "f3e78c7bec5074e818b7d3dd3b492d07703e3df5",
+      "size": 190655,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/og-en-v3.png",
+      "sha": "deb1a0ec839c50af78f65c2be52e4a47ee98fe0e",
+      "size": 192855,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/og-en-v4.png",
+      "sha": "03a8404990359f4f4da9468d093ce3e354982521",
+      "size": 189390,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/og-es-v2.png",
+      "sha": "ecbd9237adc71f7772ad6e568811665dce3e41e8",
+      "size": 192788,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/og-es-v3.png",
+      "sha": "4839a47bbc6fce673a393fac801a067ee9404b9c",
+      "size": 191436,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/og-es-v4.png",
+      "sha": "74484610356e63e02d092e1d9b1a180cc05b449e",
+      "size": 193456,
+      "binary": true,
+      "excluded": false
+    },
+    {
+      "path": "public/window.svg",
+      "sha": "d05e7a1bc066341298657dcc304dbadc4ddcab9d",
+      "size": 386,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "release-manifest.json",
+      "sha": "51daec9c18ff1fabef43761b47a9088d72fe267e",
+      "size": 2664,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "scripts/assets.py",
+      "sha": "10bfdabd70945474837d541d0da251039ead82e4",
+      "size": 1877,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "scripts/audit-visual-system.mjs",
+      "sha": "e420df30e2bc23b737477a5919c305aafdde4858",
+      "size": 2768,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "scripts/build-bitcoin-theme-assets.mjs",
+      "sha": "2429742677b5a9015cf26b55e12431e4f957e489",
+      "size": 1258,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "scripts/build-brand-assets.mjs",
+      "sha": "54d4db2f23966c936841d19d9814b5dc1b42f5cd",
+      "size": 2434,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "scripts/build-citadel-art.mjs",
+      "sha": "ae6a6841e99d5fbc0b3fc0fd73b2abe9f97a0af8",
+      "size": 1029,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "scripts/build-learning-icons.mjs",
+      "sha": "eb44aa130cc8bef093a334c9d08af569fa5db638",
+      "size": 1365,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "scripts/build-radar-theme-assets.mjs",
+      "sha": "97f5d6d0d93f5695b131497da4a3de0b8d4a6797",
+      "size": 1240,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "scripts/build-section-art.mjs",
+      "sha": "98397f095947f2a6c7456950d794a3e5741cfc11",
+      "size": 2010,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "scripts/build-summit-theme-assets.mjs",
+      "sha": "df3281bb903ddb9db06db2a1dada2c5c45db93e2",
+      "size": 1243,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "scripts/build-vector-brand.mjs",
+      "sha": "b5bbb7474c8d464e20098dbc982a3b0f69f54b5e",
+      "size": 4824,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "scripts/build-verified.sh",
+      "sha": "6c69cf3ad6855c25c312b67f02fd1afffb97b63d",
+      "size": 661,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "scripts/check-brand-assets.mjs",
+      "sha": "023fee72cfef5f4cc20ba1f5445fd50f138d2e52",
+      "size": 2246,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "scripts/check-hosted-brand-theme.mjs",
+      "sha": "5b2f57d45429b136c71a709de9a2b9c123fd6040",
+      "size": 5687,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "scripts/check-hosted-visual-system.mjs",
+      "sha": "0e9ff269256ee01b442c6843f1d4ddc4c3a5f1f3",
+      "size": 7011,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "scripts/collect-source-sample.mjs",
+      "sha": "5f864995c9a3481b2bd4ab3ece8b105e3f2b5218",
+      "size": 811,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "scripts/connector-preview/connector-preview-session.mjs",
+      "sha": "aa2d2d92f663e547e4af956e3f0475a6198b1bf2",
+      "size": 6855,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "scripts/connector-preview/host-binding.mjs",
+      "sha": "88e6efb56e6ceb044dd3c9127d26960b5bb9c5e9",
+      "size": 7793,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "scripts/connector-preview/protocol.mjs",
+      "sha": "6476ba302de4ee408ba549fc0d790861185dd919",
+      "size": 1781,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "scripts/diagnose-private.mjs",
+      "sha": "3c1084aaba911bf62da65d24f79b3ad2e487cb01",
+      "size": 1364,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "scripts/execution-profile.mjs",
+      "sha": "f27aec211320d9a5fd0dbbb07f5c508222b2b8d4",
+      "size": 624,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "scripts/hosted-smoke.mjs",
+      "sha": "df7322d7be333bd773a127b39d7ee8813aa8622a",
+      "size": 11905,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "scripts/install-ci.mjs",
+      "sha": "22bd7d555c8f2a996d5bfe5be0ba9a5a43a1bf7f",
+      "size": 1685,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "scripts/install-ci.sh",
+      "sha": "7b4a810e1663afb4572d167eb78e09b3db07be10",
+      "size": 6783,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "scripts/install-pnpm.sh",
+      "sha": "573ecdb89461a5922386ec9ccf5a83504fa9caae",
+      "size": 9015,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "scripts/native-screenshot.mjs",
+      "sha": "2a9299e3d1399a6e5652615ade176bc565dcb954",
+      "size": 743,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "scripts/npm-install.mjs",
+      "sha": "64ade63f6092ed209b1a76718145d80de38b34f2",
+      "size": 7025,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "scripts/package-brand-assets.mjs",
+      "sha": "adb1b3c75ad24c6a934d526240adbf0bfb4fcf2c",
+      "size": 954,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "scripts/pnpm-install.mjs",
+      "sha": "ae92c9fe150ee780e46f590947ceacd03b7226ad",
+      "size": 10633,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "scripts/profile-private-reads.mjs",
+      "sha": "cec560dd938037951f78d602778748169d4d8bd5",
+      "size": 1957,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "scripts/render-brand-proof.mjs",
+      "sha": "b3d3a11e9280609dfd5b20f92867ddbd49e19125",
+      "size": 2971,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "scripts/restore-export.mjs",
+      "sha": "0c23ce602422533df66ad0eeebe8db5650624520",
+      "size": 1612,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "scripts/run-framework.mjs",
+      "sha": "166b0c2487819135ddfb30c9267e790ebb8c498f",
+      "size": 993,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "scripts/scan-secrets.mjs",
+      "sha": "5a283deacbb008d75d703d869e889755ace2397c",
+      "size": 1339,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "scripts/sites-env.mjs",
+      "sha": "1eeedb5e13e4b9af70d89446d981dfd4cd92a3fd",
+      "size": 906,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "scripts/sites-env.sh",
+      "sha": "728416424d5d2f4c9a746d53621668225645356c",
+      "size": 1530,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "styles/brangecycle.css",
+      "sha": "919e5e653318280cfdb1b07d5fc491b882dbc1f4",
+      "size": 38684,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "tests/brand-art-render.test.mjs",
+      "sha": "6cd41d1e16c81a4a2b028f847659fd018ee3af2d",
+      "size": 1568,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "tests/cache.test.mjs",
+      "sha": "f5919d34e4fe5b0f8cc592ceaa23ced4f540dd21",
+      "size": 1279,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "tests/change-archive.test.mjs",
+      "sha": "5eb2284ef1a6258a6c48412e7057e0828ac15a67",
+      "size": 1706,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "tests/chart-interpretation.test.mjs",
+      "sha": "2c15ce34ae4e19cf52465c47fec375aa90bb305a",
+      "size": 6458,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "tests/conditional-read.test.mjs",
+      "sha": "2f4e3c2596a535476e225dd04fc8fcefea19e5d2",
+      "size": 1039,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "tests/d1-adapter.mjs",
+      "sha": "f3270b09b9672d7bfea9527933267e8001ecddee",
+      "size": 958,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "tests/economics.test.mjs",
+      "sha": "4e7e7111867fed46dc84680907a62764bdd3916f",
+      "size": 7355,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "tests/edge-transport.test.mjs",
+      "sha": "df179c64772bd07d690417779361952c7e8eca7c",
+      "size": 545,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "tests/fixtures/canonical-segments.json",
+      "sha": "0797de7dbb82b2c9e4d37e9f4c863bd7c80f22a7",
+      "size": 22486,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "tests/job-request.test.mjs",
+      "sha": "697982969a6112c89a706d3f8ffcc516348c1d1e",
+      "size": 1536,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "tests/loader.mjs",
+      "sha": "756d68ae5ef51d22e2b8a953d402c45229baad6d",
+      "size": 1017,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "tests/operations.test.mjs",
+      "sha": "6b7a0e76672511283a4e91880a32e47b3d3ced25",
+      "size": 9709,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "tests/overview-render.test.mjs",
+      "sha": "349caa5eb4085762a8e8c3dea132c35366f5f06e",
+      "size": 2310,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "tests/read-view.test.mjs",
+      "sha": "64e9db4e7eac4beb12ac94e58980fe838170735d",
+      "size": 2298,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "tests/runtime.test.mjs",
+      "sha": "ee24062f1c8fc8d2a286755156c5106fa76d4aa7",
+      "size": 6463,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "tests/scheduled-ingestion.test.mjs",
+      "sha": "cda315452c3a172e1d71adb2ef88dc0ae4f97d9a",
+      "size": 842,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "tests/signal-search.test.mjs",
+      "sha": "50ea1a0e2d7457009434c66dac709a601e8ec52e",
+      "size": 1218,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "tests/snapshot-chart-api.test.mjs",
+      "sha": "2bbd60217eadaa2a58ffd402d6d70350ba0b94b5",
+      "size": 2807,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "tests/theme.test.mjs",
+      "sha": "7b2f8dacd230be520f93052334cf65c8ff30a9f7",
+      "size": 3853,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "tests/visual-system.test.mjs",
+      "sha": "f27fc4519092e0a4a43867bd0f8f4b6475da19ed",
+      "size": 2094,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "tsconfig.json",
+      "sha": "be170f57ec372cc118f2d343092a53b85fc189a4",
+      "size": 800,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "vendor/abcm/LICENSE",
+      "sha": "f1671c5e6c69fce93cc636a96980c7b25286a329",
+      "size": 1069,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "vendor/abcm/bitcoin-consensus.mjs",
+      "sha": "218739193a7804a6450cacdbb6e89dd3991c83f3",
+      "size": 1985,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "vendor/abcm/bitcoin-provider.mjs",
+      "sha": "172b6b29634661e1f9b7aac5403c325c15d705b0",
+      "size": 671,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "vendor/abcm/bitcoin-quote.mjs",
+      "sha": "52ff5005f193f780cd17047f8d43a1554da13d31",
+      "size": 488,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "vendor/abcm/chart-geometry.mjs",
+      "sha": "ff968315d1c24ca6c2d4798b860e9bf8307241bc",
+      "size": 1129,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "vendor/abcm/model.ts",
+      "sha": "fd2d726b699747ade6f616e4e7efb9fe692baa0a",
+      "size": 24545,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "vendor/abcm/observation-integrity.mjs",
+      "sha": "2afaa9061f9edbf6ebec0b21f68651814335aa70",
+      "size": 2623,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "vendor/abcm/quiz-engine.mjs",
+      "sha": "05a7e72610d4b6fc09c937bd91835e19b46980b9",
+      "size": 1015,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "vendor/abcm/series-quality.mjs",
+      "sha": "ddfb58c0de863341d59001def12bac3228a1b44f",
+      "size": 3845,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "vendor/abcm/source-policy.ts",
+      "sha": "910f0e1c0066205ffd9b891c0ecbce94ab79d521",
+      "size": 991,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "vendor/abcm/timestamp.mjs",
+      "sha": "1528eb41c98fc6b1faadee3593ae1f9424f0afee",
+      "size": 488,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "vendor/shadcn-tailwind-4.13.0.LICENSE.md",
+      "sha": "fad4d887a681dd49233e5ed01ee2c7a1513089a0",
+      "size": 1063,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "vendor/shadcn-tailwind-4.13.0.css",
+      "sha": "7807c58eb94de8b764b9b6b7b5d8cde6d012b17f",
+      "size": 16041,
+      "binary": false,
+      "excluded": false
+    },
+    {
+      "path": "vite.config.ts",
+      "sha": "62c760210840bf230b9738c8d20a51f48b7dd5f0",
+      "size": 3115,
+      "binary": false,
+      "excluded": false
+    }
+  ],
+  "excluded": [
+    {
+      "path": "assets/masters/academy-icon-dark-v2.png",
+      "sha": "14aac17c0d9e80e0e5ef05ff4d408a05ae9d136d",
+      "size": 1934502,
+      "binary": true,
+      "excluded": true
+    },
+    {
+      "path": "assets/masters/academy-icon-light-v2.png",
+      "sha": "2eb53a21144547b87f1e7aa30158884910728f3f",
+      "size": 1849804,
+      "binary": true,
+      "excluded": true
+    },
+    {
+      "path": "assets/masters/alerts-icon-dark-v2.png",
+      "sha": "a384b1cee453c0d13ac643b484a751d28ad8095a",
+      "size": 1746248,
+      "binary": true,
+      "excluded": true
+    },
+    {
+      "path": "assets/masters/alerts-icon-light-v2.png",
+      "sha": "82b137bc8e81ca6d474dbb55703c87f4edbe7ca1",
+      "size": 1579460,
+      "binary": true,
+      "excluded": true
+    },
+    {
+      "path": "assets/masters/archive-icon-dark-v2.png",
+      "sha": "ed522a40650faca13f03fe46ee3a3908f8e9d874",
+      "size": 1924320,
+      "binary": true,
+      "excluded": true
+    },
+    {
+      "path": "assets/masters/archive-icon-light-v2.png",
+      "sha": "792cc367197f1542654af54ce3645f73cc602db2",
+      "size": 1953422,
+      "binary": true,
+      "excluded": true
+    },
+    {
+      "path": "assets/masters/bitcoin-world-dark-v2.png",
+      "sha": "8073d2b8f44c6cc29e981009ca3ea9bced1ecc19",
+      "size": 2829468,
+      "binary": true,
+      "excluded": true
+    },
+    {
+      "path": "assets/masters/bitcoin-world-light-v2.png",
+      "sha": "d0faf59fe5f6ca60d862af9023f8ca639439d4be",
+      "size": 2895806,
+      "binary": true,
+      "excluded": true
+    },
+    {
+      "path": "assets/masters/changes-icon-dark-v2.png",
+      "sha": "9f1c7f70b66a98eb3e5300a4af104d90dea9dad0",
+      "size": 1740048,
+      "binary": true,
+      "excluded": true
+    },
+    {
+      "path": "assets/masters/changes-icon-light-v2.png",
+      "sha": "34cd4fef18011a78263cd7c1fc53774a747500ce",
+      "size": 1791617,
+      "binary": true,
+      "excluded": true
+    },
+    {
+      "path": "assets/masters/citadel-classic-dark-v2.png",
+      "sha": "8775d6707320891713df221c256149c5732e0724",
+      "size": 2107241,
+      "binary": true,
+      "excluded": true
+    },
+    {
+      "path": "assets/masters/citadel-classic-light-v2.png",
+      "sha": "eb585ea2aa7d304b47769d316377982792aa064c",
+      "size": 2328601,
+      "binary": true,
+      "excluded": true
+    },
+    {
+      "path": "assets/masters/citadel-dark-v2.png",
+      "sha": "999c171777fbdae0e442ce97b9dad99cc05f7114",
+      "size": 2179346,
+      "binary": true,
+      "excluded": true
+    },
+    {
+      "path": "assets/masters/citadel-light-v2.png",
+      "sha": "8e18938935ec7cee40e8a88b0fed53ff945f4bd6",
+      "size": 2692762,
+      "binary": true,
+      "excluded": true
+    },
+    {
+      "path": "assets/masters/citadel-tower-dark-v2.png",
+      "sha": "ff8ad28b35b5aaa7d542f6b46c70fe88f0f0db8a",
+      "size": 2336918,
+      "binary": true,
+      "excluded": true
+    },
+    {
+      "path": "assets/masters/citadel-tower-light-v2.png",
+      "sha": "29153b64c61df5c7d50c9347ca2fdc1e4349e984",
+      "size": 2564044,
+      "binary": true,
+      "excluded": true
+    },
+    {
+      "path": "assets/masters/exchange-dark-v2.png",
+      "sha": "fecb26fd83051ae8f19d025b4575a42b834ad1fe",
+      "size": 2151906,
+      "binary": true,
+      "excluded": true
+    },
+    {
+      "path": "assets/masters/exchange-light-v2.png",
+      "sha": "2bb83fd6f2905a4f75afdae459b8bb6664a63954",
+      "size": 2001747,
+      "binary": true,
+      "excluded": true
+    },
+    {
+      "path": "assets/masters/export-icon-dark-v2.png",
+      "sha": "19d96bf31116576a58d7a636386999a150f24d18",
+      "size": 1780967,
+      "binary": true,
+      "excluded": true
+    },
+    {
+      "path": "assets/masters/export-icon-light-v2.png",
+      "sha": "7342c22b6758a417cb6796065530b600e469fd0b",
+      "size": 1567786,
+      "binary": true,
+      "excluded": true
+    },
+    {
+      "path": "assets/masters/method-icon-dark-v2.png",
+      "sha": "3240b0e9fef34a942bf05a12fd5bd0ed55fb2ec9",
+      "size": 1795151,
+      "binary": true,
+      "excluded": true
+    },
+    {
+      "path": "assets/masters/method-icon-light-v2.png",
+      "sha": "f1de8e6d8d53ca589274293f6e9f2fd320a144b7",
+      "size": 1638287,
+      "binary": true,
+      "excluded": true
+    },
+    {
+      "path": "assets/masters/radar-dark-v2.png",
+      "sha": "227a5c84bfdb93de7900d53a125a2ddc31656326",
+      "size": 2098864,
+      "binary": true,
+      "excluded": true
+    },
+    {
+      "path": "assets/masters/radar-icon-dark-v2.png",
+      "sha": "2dbed480ed85cdf808b5303ad9e49376abc95f21",
+      "size": 1990494,
+      "binary": true,
+      "excluded": true
+    },
+    {
+      "path": "assets/masters/radar-icon-light-v2.png",
+      "sha": "6a0f52a13578061e3e8ba13455690adb3cc76262",
+      "size": 1927235,
+      "binary": true,
+      "excluded": true
+    },
+    {
+      "path": "assets/masters/radar-light-v2.png",
+      "sha": "5ed53aa45cf9a13e6bd9d3b296b08cce8fe6b80c",
+      "size": 2161238,
+      "binary": true,
+      "excluded": true
+    },
+    {
+      "path": "assets/masters/signals-icon-dark-v2.png",
+      "sha": "13eaa01fe3a24c5ff32f61441dd578c2d2316044",
+      "size": 1763514,
+      "binary": true,
+      "excluded": true
+    },
+    {
+      "path": "assets/masters/signals-icon-light-v2.png",
+      "sha": "14dbbea57410efb1e95629ddb7b82c9107d59930",
+      "size": 1511173,
+      "binary": true,
+      "excluded": true
+    },
+    {
+      "path": "assets/masters/summit-dark-v2.png",
+      "sha": "71d076608850b539954197f41112679377d86065",
+      "size": 2416534,
+      "binary": true,
+      "excluded": true
+    },
+    {
+      "path": "assets/masters/summit-light-v2.png",
+      "sha": "2551f02316077f14fccc3810e781428676d07a30",
+      "size": 2500778,
+      "binary": true,
+      "excluded": true
+    },
+    {
+      "path": "assets/masters/verified-icon-dark-v2.png",
+      "sha": "897d05b24616f0c21f31f3fb3690aa64e27a3ed3",
+      "size": 1945978,
+      "binary": true,
+      "excluded": true
+    },
+    {
+      "path": "assets/masters/verified-icon-light-v2.png",
+      "sha": "6b229fcbdc0b8a65145aa620a5e1ed7f6b724de0",
+      "size": 1689289,
+      "binary": true,
+      "excluded": true
+    },
+    {
+      "path": "evidence/hosted-d1-backup.json",
+      "sha": "0e8d9808079e39e844e301583a1bca028dc18118",
+      "size": 1209364,
+      "binary": false,
+      "excluded": true
+    },
+    {
+      "path": "evidence/v5/hosted-d1-backup.json",
+      "sha": "695190146db36561384c04ce3f7418ff02da0ab5",
+      "size": 1209364,
+      "binary": false,
+      "excluded": true
+    },
+    {
+      "path": "evidence/v6/hosted-d1-backup.json",
+      "sha": "02acf1f5b370d64637d34bfc9d78969ac588cfaa",
+      "size": 1210229,
+      "binary": false,
+      "excluded": true
+    },
+    {
+      "path": "exports/BrangeCycle-brand-assets-v2.zip",
+      "sha": "21a987d55cd72494388f1fb372a86a2fdee7122a",
+      "size": 7561914,
+      "binary": true,
+      "excluded": true
+    },
+    {
+      "path": "exports/BrangeCycle-brand-assets-v3.zip",
+      "sha": "b42a914990d182574e4e210301bf527a5046ed98",
+      "size": 7470311,
+      "binary": true,
+      "excluded": true
+    }
+  ],
+  "exclusionNote": "Large source-only image masters and historical/export duplicates retained in immutable Sites source; all runtime public imagery, code, tests and source sample included.",
+  "artifactWorkerHash": "81e56c07eda9bb96aecb99adf4e074f7906f0dd9b32776bad1d58c6c33fe21d7",
+  "artifactNote": "Hash of exact packaged Worker; tracked release manifest intentionally leaves final hash to post-build evidence because build encryption keys vary.",
+  "delivery": {
+    "version": 21,
+    "deploymentId": "appgdep_6ad1485f8c5881918c5d2d3ead38dfb5",
+    "status": "succeeded",
+    "ownerPrivate": true
+  },
+  "postBuildEvidence": [
+    "evidence/phase4-final-release.json",
+    "evidence/phase4-final-readback.json",
+    "evidence/phase4-recovery-readback.json"
+  ],
+  "postBuildNote": "These delivery records were collected after the deployed source commit; they are additional evidence, not claimed as files inside that source commit."
+}

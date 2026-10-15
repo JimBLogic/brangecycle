@@ -1,0 +1,113 @@
+{
+  "date": "2026-10-15",
+  "project": "BrangeCycle",
+  "scope": "private GitHub audit branch based on consolidated release; not deployed to private Sites",
+  "baseline": {
+    "branch": "release/brangecycle-0.1.0-rc.6",
+    "sha": "73dadbd66fced31a9816ca92e443131d10d737cc"
+  },
+  "initialScan": {
+    "run": 38720598206,
+    "url": "https://github.com/JimBLogic/brangecycle/actions/runs/38720598206",
+    "conclusion": "failure_due_to_audit",
+    "findings": [
+      {
+        "package": "braces",
+        "version": "3.0.3",
+        "severity": "high",
+        "ghsa": "GHSA-vfj7-8cjw-p6xm",
+        "cve": "CVE-2026-93687",
+        "fixed_version": null,
+        "chains": [
+          "eslint-config-next>@next/eslint-plugin-next>fast-glob>micromatch>braces",
+          "vinext>vite-plugin-commonjs>vite-plugin-dynamic-import>fast-glob>micromatch>braces"
+        ],
+        "exposure": "dev/build-time only in current known code; upstream no official patched release"
+      }
+    ],
+    "tests": {
+      "pass": 108,
+      "fail": 0
+    }
+  },
+  "patchCandidate": {
+    "packageManager": {
+      "from": "pnpm@11.25.0",
+      "to": "pnpm@11.28.5",
+      "patchNotes": "Oct 6 2026 supply-chain fixes; official https://pnpm.io/blog/releases/11.28.5"
+    },
+    "immutableActions": {
+      "checkout": {
+        "version": "7.0.1",
+        "sha": "3d3c42e5aac5ba805825da76410c181273ba90b1"
+      },
+      "setupNode": {
+        "version": "7.1.0",
+        "sha": "949feb2413d6458794dcd2491c4babbbce0c15c1"
+      },
+      "pnpmActionSetup": {
+        "version": "6.1.0",
+        "sha": "ea17c68df8912ef543352723c149a84f56e3d413"
+      }
+    },
+    "installer": "reads packageManager only after Sites has initialized Node; refuses binary/cache mismatches; external Site image support remains UNVERIFIED",
+    "removedFile": ".npmrc (contained audit=false)",
+    "auditPolicy": {
+      "production": "pnpm audit --prod --audit-level low ; zero exceptions",
+      "full": "pnpm audit --audit-level low --ignore GHSA-vfj7-8cjw-p6xm ; exactly one explicitly warned dev/build-time exception, no official fix"
+    },
+    "supplyChainPins": [
+      "minimumReleaseAge: 10080",
+      "trustLockfile: false",
+      "strictDepBuilds: true",
+      "frozen lockfile",
+      "read-only contents permission",
+      "disabled package-manager-cache"
+    ]
+  },
+  "candidateFirstPass": {
+    "run": 38721852789,
+    "url": "https://github.com/JimBLogic/brangecycle/actions/runs/38721852789",
+    "conclusion": "success",
+    "unitTests": 113,
+    "passedSignatures": 582
+  },
+  "finalVerification": {
+    "run": 38722138829,
+    "url": "https://github.com/JimBLogic/brangecycle/actions/runs/38722138829",
+    "testedSha": "9674dea8ee312768a8f79301713485889dfe47d5",
+    "conclusion": "success",
+    "productionAudit": "zero known vulnerabilities",
+    "fullAuditExceptOneDevGHSA": "pass",
+    "developmentGHSAstillOpen": true,
+    "registrySignatures": {
+      "packagesChecked": 582,
+      "verified": 582
+    },
+    "typecheck": "PASS",
+    "lint": {
+      "errors": 0,
+      "warnings": 2,
+      "source": "unchanged vendored reference"
+    },
+    "independentAbcmRuntime": "PASS",
+    "sitesHandoffManifest": "PASS",
+    "bootstrapSyntax": "PASS",
+    "tests": {
+      "passed": 113,
+      "failed": 0
+    },
+    "build": "PASS",
+    "note": "Later README/docs-only commits are outside this CI tested SHA, if any."
+  },
+  "releaseGate": {
+    "privateGitHubReview": "GO",
+    "latestSitesToolchainCompatibility": "BLOCKED until Sites image/bootstrap supports pnpm 11.28.5",
+    "deployingSites": false,
+    "mergingMain": false,
+    "publishingSite": false,
+    "grantingNewSecretOrPaidService": false,
+    "modifyingABCM": false,
+    "rewritingD1": false
+  }
+}

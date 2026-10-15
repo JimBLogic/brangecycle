@@ -1,0 +1,235 @@
+{
+  "startedAt": "2026-10-15T21:29:01.677Z",
+  "sourceCommit": "9cf07ddd4e9fec933696a3881b9ad5ec80a653ab",
+  "scope": "Read-only hosted HTTP validation; no browser execution",
+  "checks": [
+    {
+      "name": "stored provider evidence and actual scheduler state",
+      "status": "PASS",
+      "detail": {
+        "job": {
+          "startedAt": "2026-10-15T21:23:37.296Z",
+          "completedAt": "2026-10-15T21:23:54.688Z",
+          "status": "COMPLETED",
+          "snapshotId": "bc-851cad5feec29d62328b28ab",
+          "requests": 15,
+          "providerRecords": 35,
+          "failedProviderRecords": 1,
+          "unchanged": false,
+          "validatedSeries": 20,
+          "verificationComplete": true,
+          "changeTypes": [
+            "ECONOMIC_OBSERVATION_CHANGE",
+            "SOURCE_METADATA_CHANGE"
+          ]
+        },
+        "counts": {
+          "editions": 2,
+          "events": 17,
+          "runs": 3,
+          "firstEdition": "2026-10-13T16:26:11.711Z",
+          "firstEventRow": 1,
+          "lastEventRow": 17
+        }
+      }
+    },
+    {
+      "name": "SSR operational page /es/estado-datos",
+      "status": "PASS",
+      "detail": {
+        "snapshotVisible": true,
+        "validated": 20,
+        "schedulerWarning": true
+      }
+    },
+    {
+      "name": "SSR operational page /en/data-status",
+      "status": "PASS",
+      "detail": {
+        "snapshotVisible": true,
+        "validated": 20,
+        "schedulerWarning": true
+      }
+    },
+    {
+      "name": "real source search, no matches and invalid pagination",
+      "status": "PASS",
+      "detail": {
+        "filters": true,
+        "bounded": true
+      }
+    },
+    {
+      "name": "two actual editions compare in correct order",
+      "status": "PASS",
+      "detail": {
+        "total": 17,
+        "kinds": [
+          "MATERIAL_MOVE",
+          "NEW_OBSERVATION",
+          "SOURCE_FAILOVER"
+        ]
+      }
+    },
+    {
+      "name": "data, signal and health share current evidence",
+      "status": "PASS",
+      "detail": {
+        "id": "bc-851cad5feec29d62328b28ab",
+        "model": "PROVISIONAL"
+      }
+    },
+    {
+      "name": "fixed historical snapshots retain original timestamps",
+      "status": "PASS",
+      "detail": {
+        "immutable": true
+      }
+    },
+    {
+      "name": "bounded input and cross-origin rejection before writes",
+      "status": "PASS",
+      "detail": {
+        "protected": true
+      }
+    },
+    {
+      "name": "read-only pages did not change durable counts",
+      "status": "PASS",
+      "detail": {
+        "unchanged": true
+      }
+    }
+  ],
+  "completedAt": "2026-10-15T21:29:47.581Z",
+  "latency": [
+    {
+      "path": "/api/status",
+      "status": 200,
+      "totalMs": 3811,
+      "serverTiming": "app;dur=88.00",
+      "bytes": 14417
+    },
+    {
+      "path": "/es/estado-datos",
+      "status": 200,
+      "totalMs": 232,
+      "serverTiming": "app;dur=28.00",
+      "bytes": 113599
+    },
+    {
+      "path": "/en/data-status",
+      "status": 200,
+      "totalMs": 293,
+      "serverTiming": "app;dur=30.00",
+      "bytes": 112022
+    },
+    {
+      "path": "/es/estado-datos?q=zzzzzz",
+      "status": 200,
+      "totalMs": 190,
+      "serverTiming": "app;dur=30.00",
+      "bytes": 55044
+    },
+    {
+      "path": "/es/estado-datos?q=m2",
+      "status": 200,
+      "totalMs": 252,
+      "serverTiming": "app;dur=38.00",
+      "bytes": 57777
+    },
+    {
+      "path": "/api/status?offset=10001",
+      "status": 400,
+      "totalMs": 112,
+      "serverTiming": "app;dur=0.00",
+      "bytes": 49
+    },
+    {
+      "path": "/api/status?offset=-1",
+      "status": 400,
+      "totalMs": 4973,
+      "serverTiming": "app;dur=0.00",
+      "bytes": 49
+    },
+    {
+      "path": "/api/compare?before=bc-6c4fc95b33c1ac715ba44e43&after=bc-851cad5feec29d62328b28ab",
+      "status": 200,
+      "totalMs": 5362,
+      "serverTiming": "app;dur=89.00",
+      "bytes": 6173
+    },
+    {
+      "path": "/api/compare?before=bc-851cad5feec29d62328b28ab&after=bc-6c4fc95b33c1ac715ba44e43",
+      "status": 400,
+      "totalMs": 4969,
+      "serverTiming": "app;dur=60.00",
+      "bytes": 59
+    },
+    {
+      "path": "/api/compare?before=invalid&after=bc-851cad5feec29d62328b28ab",
+      "status": 400,
+      "totalMs": 4687,
+      "serverTiming": "app;dur=0.00",
+      "bytes": 53
+    },
+    {
+      "path": "/api/data",
+      "status": 200,
+      "totalMs": 5322,
+      "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=0.00",
+      "bytes": 27348
+    },
+    {
+      "path": "/api/signals/m2",
+      "status": 200,
+      "totalMs": 4956,
+      "serverTiming": "app;dur=214.00",
+      "bytes": 5907
+    },
+    {
+      "path": "/api/health",
+      "status": 200,
+      "totalMs": 218,
+      "serverTiming": "app;dur=40.00",
+      "bytes": 40098
+    },
+    {
+      "path": "/api/snapshots/bc-6c4fc95b33c1ac715ba44e43",
+      "status": 200,
+      "totalMs": 473,
+      "serverTiming": "app;dur=35.00",
+      "bytes": 973571
+    },
+    {
+      "path": "/api/jobs/check",
+      "status": 403,
+      "totalMs": 118,
+      "serverTiming": "app;dur=0.00",
+      "bytes": 62
+    },
+    {
+      "path": "/api/jobs/check",
+      "status": 400,
+      "totalMs": 156,
+      "serverTiming": "app;dur=0.00",
+      "bytes": 46
+    },
+    {
+      "path": "/api/jobs/check",
+      "status": 413,
+      "totalMs": 5107,
+      "serverTiming": "app;dur=0.00",
+      "bytes": 49
+    },
+    {
+      "path": "/api/status",
+      "status": 200,
+      "totalMs": 4662,
+      "serverTiming": "app;dur=35.00",
+      "bytes": 14417
+    }
+  ],
+  "passed": 9,
+  "failed": 0
+}

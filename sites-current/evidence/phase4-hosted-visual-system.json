@@ -1,0 +1,127 @@
+{
+  "startedAt": "2026-10-15T21:28:23.806Z",
+  "completedAt": "2026-10-15T21:29:24.452Z",
+  "scope": "HTTP SSR, CSS and exact asset bytes; no browser execution or browser visual QA",
+  "origin": "https://brangecycle.jimblogic.chatgpt.site",
+  "sourceCommit": "9cf07ddd4e9fec933696a3881b9ad5ec80a653ab",
+  "deployment": "appgdep_6ad145555a5c819181b1e4cdb4aabd26",
+  "checks": [
+    {
+      "name": "Owner-private boundary",
+      "status": "PASS",
+      "detail": {
+        "unauthenticatedStatus": 401
+      }
+    },
+    {
+      "name": "Independent healthy database",
+      "status": "PASS",
+      "detail": {
+        "edition": "bc-851cad5feec29d62328b28ab"
+      }
+    },
+    {
+      "name": "Joined accessible wordmark and theme bootstrap in es",
+      "status": "PASS",
+      "detail": {
+        "locale": "es",
+        "serverRendered": true
+      }
+    },
+    {
+      "name": "Joined accessible wordmark and theme bootstrap in en",
+      "status": "PASS",
+      "detail": {
+        "locale": "en",
+        "serverRendered": true
+      }
+    },
+    {
+      "name": "Hosted CSS follows system color and preserves compact logo spacing",
+      "status": "PASS",
+      "detail": {
+        "stylesheets": 1
+      }
+    },
+    {
+      "name": "Eight v4 identity resources match their hashes and native MIME",
+      "status": "PASS",
+      "detail": {
+        "resources": 8
+      }
+    },
+    {
+      "name": "Section /es/aprender",
+      "status": "PASS",
+      "detail": {
+        "route": "/es/aprender"
+      }
+    },
+    {
+      "name": "Section /es/aprender/austrian",
+      "status": "PASS",
+      "detail": {
+        "route": "/es/aprender/austrian"
+      }
+    },
+    {
+      "name": "Section /es/aprender/bitcoin",
+      "status": "PASS",
+      "detail": {
+        "route": "/es/aprender/bitcoin"
+      }
+    },
+    {
+      "name": "Section /es/senales",
+      "status": "PASS",
+      "detail": {
+        "route": "/es/senales"
+      }
+    },
+    {
+      "name": "Section /es/ciclo",
+      "status": "PASS",
+      "detail": {
+        "route": "/es/ciclo"
+      }
+    },
+    {
+      "name": "Section /es/bitcoin",
+      "status": "PASS",
+      "detail": {
+        "route": "/es/bitcoin"
+      }
+    },
+    {
+      "name": "Section /es/sobre",
+      "status": "PASS",
+      "detail": {
+        "route": "/es/sobre"
+      }
+    },
+    {
+      "name": "Active artwork bytes and MIME",
+      "status": "PASS",
+      "detail": {
+        "resources": 56
+      }
+    },
+    {
+      "name": "Read-only data and conditional 304 remain intact",
+      "status": "PASS",
+      "detail": {
+        "edition": "bc-851cad5feec29d62328b28ab",
+        "observations": 20
+      }
+    },
+    {
+      "name": "Theme/brand readback leaves macro check unchanged",
+      "status": "PASS",
+      "detail": {
+        "unchanged": true
+      }
+    }
+  ],
+  "passed": 16,
+  "failed": 0
+}

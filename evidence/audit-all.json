@@ -1,0 +1,117 @@
+{
+  "advisories": {
+    "1102341": {
+      "findings": [
+        {
+          "version": "0.18.20",
+          "paths": [
+            ".>drizzle-kit>@esbuild-kit/esm-loader>@esbuild-kit/core-utils>esbuild"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1102341,
+      "title": "esbuild enables any website to send any requests to the development server and read the response",
+      "module_name": "esbuild",
+      "vulnerable_versions": "<=0.24.2",
+      "patched_versions": ">=0.25.0",
+      "severity": "moderate",
+      "cwe": "CWE-346",
+      "github_advisory_id": "GHSA-67mh-4wv8-2f99",
+      "url": "https://github.com/advisories/GHSA-67mh-4wv8-2f99"
+    },
+    "1120680": {
+      "findings": [
+        {
+          "version": "0.28.0",
+          "paths": [
+            ".>@cloudflare/vite-plugin>vite>esbuild",
+            ".>@cloudflare/vite-plugin>vite>tsx>esbuild",
+            ".>@vitejs/plugin-react>vite>esbuild",
+            ".>@vitejs/plugin-react>vite>tsx>esbuild",
+            ".>@vitejs/plugin-rsc>vite>esbuild",
+            ".>@vitejs/plugin-rsc>vite>tsx>esbuild",
+            ".>@vitejs/plugin-rsc>vitefu>vite>esbuild",
+            ".>@vitejs/plugin-rsc>vitefu>vite>tsx>esbuild",
+            ".>@vitejs/plugin-rsc>react-server-dom-webpack>webpack>terser-webpack-plugin>esbuild",
+            ".>drizzle-kit>tsx>esbuild",
+            ".>react-server-dom-webpack>webpack>terser-webpack-plugin>esbuild",
+            ".>vinext>@vitejs/plugin-react>vite>esbuild",
+            ".>vinext>@vitejs/plugin-react>vite>tsx>esbuild",
+            ".>vinext>vite>esbuild",
+            ".>vinext>vite>tsx>esbuild",
+            ".>vinext>@vitejs/plugin-rsc>vite>esbuild",
+            ".>vinext>@vitejs/plugin-rsc>vite>tsx>esbuild",
+            ".>vinext>@vitejs/plugin-rsc>vitefu>vite>esbuild",
+            ".>vinext>@vitejs/plugin-rsc>vitefu>vite>tsx>esbuild",
+            ".>vinext>@vitejs/plugin-rsc>react-server-dom-webpack>webpack>terser-webpack-plugin>esbuild",
+            ".>vinext>react-server-dom-webpack>webpack>terser-webpack-plugin>esbuild",
+            ".>vite>esbuild",
+            ".>vite>tsx>esbuild"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        },
+        {
+          "version": "0.27.3",
+          "paths": [
+            ".>@cloudflare/vite-plugin>wrangler>esbuild",
+            ".>wrangler>esbuild"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1120680,
+      "title": "esbuild allows arbitrary file read when running the development server on Windows",
+      "module_name": "esbuild",
+      "vulnerable_versions": ">=0.27.3 <0.28.1",
+      "patched_versions": ">=0.28.1",
+      "severity": "low",
+      "cwe": "CWE-22",
+      "github_advisory_id": "GHSA-g7r4-m6w7-qqqr",
+      "url": "https://github.com/advisories/GHSA-g7r4-m6w7-qqqr"
+    },
+    "1240992": {
+      "findings": [
+        {
+          "version": "3.0.3",
+          "paths": [
+            ".>eslint-config-next>@next/eslint-plugin-next>fast-glob>micromatch>braces",
+            ".>vinext>vite-plugin-commonjs>vite-plugin-dynamic-import>fast-glob>micromatch>braces"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1240992,
+      "title": "braces vulnerable to stack-exhaustion denial of service through deeply nested patterns",
+      "module_name": "braces",
+      "vulnerable_versions": "<=3.0.3",
+      "patched_versions": null,
+      "severity": "high",
+      "cwe": "CWE-674",
+      "github_advisory_id": "GHSA-vfj7-8cjw-p6xm",
+      "url": "https://github.com/advisories/GHSA-vfj7-8cjw-p6xm",
+      "patched_versions_unpublished": true
+    }
+  },
+  "metadata": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 1,
+      "moderate": 1,
+      "high": 1,
+      "critical": 0
+    },
+    "dependencies": 67,
+    "devDependencies": 613,
+    "optionalDependencies": 215,
+    "totalDependencies": 715
+  }
+}

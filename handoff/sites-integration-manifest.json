@@ -1,0 +1,208 @@
+{
+  "schemaVersion": "1.1.0",
+  "product": "BrangeCycle",
+  "generatedFor": "private ChatGPT Sites source reconciliation",
+  "baseline": {
+    "privateSites": "authoritative latest live Site v1.1 / newer revisions; do not reset or overwrite",
+    "githubBase": "release/brangecycle-0.1.0-rc.6",
+    "githubBranches": [
+      "release/brangecycle-0.1.0-rc.6"
+    ],
+    "safePath": "cherry-pick/reimplement narrow feature files into newest Site source, not deploy stale GitHub",
+    "currentGitHubCandidate": "release/brangecycle-0.1.0-rc.6 (fully consolidated)"
+  },
+  "pullRequestOrder": [
+    {
+      "number": 2,
+      "type": "backend-and-data-status",
+      "merge": "MANUALLY MERGED TO RELEASE; NO AUTOMATIC MAIN MERGE",
+      "status": "MERGED_TO_RELEASE_MANUALLY"
+    },
+    {
+      "number": 3,
+      "type": "bitcoin-protocol",
+      "stackedOn": 2,
+      "merge": "MANUALLY MERGED TO RELEASE; NO AUTOMATIC MAIN MERGE",
+      "status": "MERGED_TO_RELEASE_MANUALLY"
+    },
+    {
+      "number": 4,
+      "type": "sites-handoff-ui-and-source-contract",
+      "stackedOn": 3,
+      "merge": "MANUALLY MERGED TO RELEASE; NO AUTOMATIC MAIN MERGE",
+      "status": "MERGED_TO_RELEASE_MANUALLY"
+    }
+  ],
+  "features": [
+    {
+      "id": "verification",
+      "name": "Check vs edition vs change; 36h verification",
+      "priority": "P0",
+      "sources": [
+        "lib/operations.ts",
+        "lib/economics/current-reading.ts",
+        "db/store.ts",
+        "app/api/health/route.ts",
+        "app/api/data/route.ts",
+        "app/api/signals/[slug]/route.ts",
+        "app/mcp/route.ts"
+      ],
+      "integration": "reconcile functions with actual newest Site DB/job schema; never replace newer page components",
+      "checks": [
+        "separate latest attempt and fully verified timestamp",
+        "failed/partial zero-call job never extends 36h window",
+        "immutable edition never rewritten"
+      ]
+    },
+    {
+      "id": "data-status",
+      "name": "Bilingual operational transparency",
+      "priority": "P0",
+      "sources": [
+        "components/data-status.tsx"
+      ],
+      "integration": "port into existing latest Sites /es/estado-datos and /en/data-status; adapt props, themes and D1 reads",
+      "checks": [
+        "no check and unchanged check visually distinct",
+        "unreadable D1 not presented as empty",
+        "no fake next schedule",
+        "source date ≠ provider check date"
+      ]
+    },
+    {
+      "id": "bitcoin-math",
+      "name": "Standalone Bitcoin Protocol Lab API",
+      "priority": "P1",
+      "sources": [
+        "lib/bitcoin/protocol-lab.ts",
+        "app/api/bitcoin/protocol-lab/route.ts"
+      ],
+      "integration": "add as independent, read-only and no-provider tools after Sites backend checks",
+      "checks": [
+        "height 840000 subsidy 3.125 BTC",
+        "ceil(141 vB×2.5 sat/vB)=353 sats",
+        "no wallet/node/exchange calls",
+        "no economic edition writes"
+      ]
+    },
+    {
+      "id": "bitcoin-ui",
+      "name": "Premium ES/EN lab component",
+      "priority": "P1",
+      "sources": [
+        "components/bitcoin-protocol-lab.tsx"
+      ],
+      "integration": "insert small component into latest Bitcoin page manually; port only .bc-lab styles from styles/brangecycle.css; preserve existing assets and current 160ms theme",
+      "checks": [
+        "mobile + light and dark theme",
+        "labels, reduced motion, keyboard inputs, aria-live",
+        "default height 840000 explicitly historical",
+        "no misleading live price or fee claims"
+      ]
+    },
+    {
+      "id": "coingecko-mock",
+      "name": "Optional CoinGecko BTC-only adapter (disabled)",
+      "priority": "P2",
+      "sources": [
+        "lib/bitcoin/reference-quotes.ts"
+      ],
+      "integration": "pure offline parser only; DO NOT add live calls, keys or caching before written redistribution/commercial review",
+      "checks": [
+        "BTC/USD and EUR valid",
+        "future/old timestamps flagged",
+        "cannot claim Demo allows sponsors",
+        "10min interval 4320 estimated monthly requests"
+      ]
+    },
+    {
+      "id": "independence",
+      "name": "Offline ABCM provenance",
+      "priority": "P0",
+      "sources": [
+        "lib/economics/engine.ts",
+        "scripts/check-independent-runtime.mjs",
+        "docs/INDEPENDENCE_CONTRACT.md"
+      ],
+      "integration": "keep local MIT-licensed archived baseline and references only; never import live ABCM API",
+      "checks": [
+        "no ABCM network or D1 dependency",
+        "no Git submodule",
+        "sources unchanged until model versioned"
+      ]
+    },
+    {
+      "id": "rights",
+      "name": "Provider/commercial data rights and editorial charter",
+      "priority": "P0",
+      "sources": [
+        "docs/CLARK_MOODY_CLEAN_ROOM_RIGHTS_AUDIT.md",
+        "docs/COINGECKO_FREE_COMMERCIAL_REVIEW.md",
+        "docs/BITCOIN_FIRST_EDITORIAL_CHARTER.md"
+      ],
+      "integration": "use as policy and review; do not turn research conclusions into new API calls",
+      "checks": [
+        "no unofficial Clark Moody API",
+        "separate free to query vs display/store/export/commercial rights",
+        "future sponsorship independent of editorial calculations"
+      ]
+    }
+  ],
+  "nonNegotiable": {
+    "privateSite": true,
+    "doNotPublish": true,
+    "doNotMergeMain": true,
+    "abcmReadOnly": true,
+    "doNotTouchPersonalAutomations": true,
+    "noNewPaidProviders": true,
+    "noPublicUnauthenticatedWrites": true,
+    "noSecretInBrowserOrGit": true,
+    "noNewProviderWithoutRightsReview": true,
+    "noFakeEditsOrChangeEvents": true
+  },
+  "knownBlockers": [
+    "latest private Site v1.1 source not yet reconciled",
+    "autonomous authenticated macro and BTC ingestion not proven",
+    "hosted D1 no-change readback not confirmed",
+    "browser/device visual QA unavailable in prior Work runs",
+    "rights for some retained historic market datasets not cleared",
+    "CoinGecko Demo future sponsorship rights unclear"
+  ],
+  "qa": {
+    "localCommandSequence": [
+      "npm run check:independence",
+      "npm run check:handoff",
+      "npm run typecheck",
+      "npm run lint",
+      "npm test",
+      "npm run build"
+    ],
+    "doNotInferHostingFromTests": true,
+    "requestRealJobReadbackBeforeAutonomousClaim": true,
+    "requirePrivateDesktopAndMobileVisualQA": true,
+    "requiredReportLanguages": [
+      "es",
+      "en"
+    ]
+  },
+  "consolidation": {
+    "status": "MANUALLY_MERGED_TO_RELEASE",
+    "releaseBranch": "release/brangecycle-0.1.0-rc.6",
+    "integrationMergeCommit": "a73fcd9948ba3446a23a6c8d38c835c20b46405f",
+    "previousReleaseBackup": "backup/release-rc6-pre-consolidation-20261015",
+    "originalReleaseCommit": "cb6063d3a968e01baf034695ee68786d8460280a",
+    "historicPrs": [
+      2,
+      3,
+      4
+    ],
+    "mergedInOrder": [
+      4,
+      3,
+      2
+    ],
+    "githubMainMergeAllowed": false,
+    "sitesDeploymentAllowed": false,
+    "note": "Release is a GitHub-only candidate; the deployed private Site has newer source that must be diffed."
+  }
+}

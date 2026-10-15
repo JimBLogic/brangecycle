@@ -1,0 +1,75 @@
+{
+  "product": "BrangeCycle",
+  "recorded_at": "2026-10-15",
+  "scope": "GITHUB-ONLY RELEASE CONSOLIDATION. Newer private ChatGPT Site remains untouched.",
+  "release_branch": "release/brangecycle-0.1.0-rc.6",
+  "release_integration_merge_sha": "a73fcd9948ba3446a23a6c8d38c835c20b46405f",
+  "release_ci_tested_sha": "28df27623fb4e3412d6b21cfbaf73c6023e73f68",
+  "initial_release_sha": "cb6063d3a968e01baf034695ee68786d8460280a",
+  "backup_branch": "backup/release-rc6-pre-consolidation-20261015",
+  "main_unchanged_sha": "f12f0ca3ec41a89cde4b52a63dac45f7b454a54b",
+  "merged_prs": [
+    {
+      "pr": 4,
+      "destination": "feature/bitcoin-first-protocol-lab-20261015",
+      "merge_sha": "6ed94cd9651b14ae0fd3ab54b9e7cf64a5405019"
+    },
+    {
+      "pr": 3,
+      "destination": "fix/data-health-verification-20261015",
+      "merge_sha": "2298d7a2e7b1ca78ce4c7cd36673da4ba74be7c3"
+    },
+    {
+      "pr": 2,
+      "destination": "release/brangecycle-0.1.0-rc.6",
+      "merge_sha": "a73fcd9948ba3446a23a6c8d38c835c20b46405f"
+    }
+  ],
+  "ci": {
+    "run_id": 38716117050,
+    "url": "https://github.com/JimBLogic/brangecycle/actions/runs/38716117050",
+    "conclusion": "success",
+    "frozen_install": "PASS",
+    "abc_m_independence": {
+      "passed": true,
+      "files_scanned": 69
+    },
+    "sites_handoff": {
+      "passed": true,
+      "feature_groups": 7,
+      "referenced_source_files": 18,
+      "errors": []
+    },
+    "typescript": "PASS",
+    "eslint": {
+      "errors": 0,
+      "warnings": 2,
+      "origin": "pre-existing reference"
+    },
+    "tests": {
+      "passed": 108,
+      "failed": 0
+    },
+    "production_build": "PASS",
+    "external_sources_fetched": false,
+    "hosted_sites_deployment": false
+  },
+  "gate": {
+    "github_release_consolidation": "GO",
+    "deploy_over_newer_Sites": "NO-GO UNTIL SOURCE RECONCILIATION",
+    "merge_into_main": "NOT AUTHORIZED",
+    "public_site_publish": "NOT AUTHORIZED",
+    "autonomous_D1_ingestion": "UNPROVEN / SEPARATELY BLOCKED",
+    "data_redistribution_and_sponsorship": "UNCLEARED FOR SOME PROVIDERS",
+    "visual_browser_QA": "NOT EXECUTED FOR LATEST SITES"
+  },
+  "preserves": {
+    "site_version_v1_1_or_newer": true,
+    "existing_hosted_D1": true,
+    "main_branch": true,
+    "ABCM_repository": true,
+    "five_personal_automations": true,
+    "GitHub_Actions_zero_overage_budget": true
+  },
+  "note": "Later documentation-only evidence commits may advance the release branch beyond the CI tested SHA; no source code is implied tested beyond the recorded head."
+}

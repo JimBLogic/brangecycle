@@ -1,0 +1,101 @@
+# SAFETY: manual dispatch or one-shot marker on this private branch only. No scheduled collection or deployment.
+# Until the GitHub account Actions hard-stop $0 budget is independently verified, DO NOT dispatch.
+# workflow_dispatch on a non-default branch is not normally exposed until on main; marker push avoids editing main.
+name: BrangeCycle · manual offline QA
+
+on:
+  workflow_dispatch:
+  # One-shot branch-only trigger. It runs ONLY when the special marker is committed.
+  # Never create the marker until the $0 hard billing stop has been independently confirmed.
+  push:
+    branches:
+      - fix/data-health-verification-20261015
+      - feature/bitcoin-first-protocol-lab-20261015
+      - feature/sites-handoff-ready-20261015
+      - release/brangecycle-0.1.0-rc.6
+      - audit/security-deps-20261015
+    paths:
+      - .github/qa-trigger.txt
+
+permissions:
+  contents: read
+
+concurrency:
+  group: brangecycle-manual-qa-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  offline-qa:
+    if: github.repository == 'JimBLogic/brangecycle'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CI: "true"
+      NO_COLOR: "1"
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - name: Check out the selected private branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 (Node 24)
+        with:
+          persist-credentials: false
+
+      - name: Use Node.js 24
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0 (Node 24)
+        with:
+          node-version: "24"
+          package-manager-cache: false
+
+      - name: Use the exact pnpm version in package.json
+        uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0 (Node 24)
+        with:
+          version: "11.28.5"
+          run_install: false
+
+      - name: Install from committed lockfile
+        id: install
+        run: pnpm install --frozen-lockfile
+
+      - name: Verify ABCM independence offline
+        run: npm run check:independence
+
+      - name: Verify portable Sites handoff contract
+        run: npm run check:handoff
+
+      - name: Audit production dependencies — no exceptions
+        if: always() && steps.install.outcome == 'success'
+        run: pnpm audit --prod --audit-level low
+
+      # GHSA-vfj7-8cjw-p6xm has NO official patched version as of 2026-10-15.
+      # This exception is restricted to two build/lint transitives, never runtime.
+      # No OTHER vulnerability is waived. See docs/SECURITY_DEPENDENCIES_20261015.md.
+      - name: Audit full dependency tree — only documented unpatched build-time exception
+        if: always() && steps.install.outcome == 'success'
+        run: |
+          echo "::warning title=Unpatched dev-only advisory::braces <=3.0.3 GHSA-vfj7-8cjw-p6xm remains unresolved upstream. Review docs/SECURITY_DEPENDENCIES_20261015.md; production tree has no known alerts."
+          pnpm audit --audit-level low --ignore GHSA-vfj7-8cjw-p6xm
+
+      - name: Validate Sites bootstrap script syntax
+        if: always() && steps.install.outcome == 'success'
+        run: |
+          bash -n scripts/install-pnpm.sh
+          node --check scripts/pnpm-install.mjs
+
+      - name: Verify npm package signatures against registry signing keys
+        if: always() && steps.install.outcome == 'success'
+        run: pnpm audit signatures
+
+      - name: Strict TypeScript typecheck
+        if: always() && steps.install.outcome == 'success'
+        run: npm run typecheck
+
+      - name: Lint
+        if: always() && steps.install.outcome == 'success'
+        run: npm run lint
+
+      - name: Offline unit, D1 and bilingual SSR regressions
+        if: always() && steps.install.outcome == 'success'
+        run: npm test
+
+      - name: Production build (no deployment)
+        if: always() && steps.install.outcome == 'success'
+        run: npm run build

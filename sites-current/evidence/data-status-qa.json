@@ -1,0 +1,54 @@
+{
+  "phase": 4,
+  "unit": {
+    "passed": 98,
+    "failed": 0,
+    "command": "npm test",
+    "evidence": "phase4-tests.tap"
+  },
+  "typecheck": "PASS",
+  "lint": {
+    "errors": 0,
+    "unchangedVendorWarnings": 2
+  },
+  "browser": "BLOCKED_CONTROL_BROWSER_UNAVAILABLE",
+  "hosted": {
+    "passed": 9,
+    "failed": 0,
+    "evidence": "phase4-hosted-readback.json"
+  },
+  "autonomousIngestion": "BLOCKED_PENDING_HOST_TRIGGER",
+  "supervision": "EXISTING_WEEKLY_QA_READ_ONLY",
+  "priorEvidence": "phase4-live-before.json",
+  "timestamp": "2026-10-15T21:32:36.301294+00:00",
+  "build": "PASS",
+  "visualBaselineHTTP": {
+    "passed": 16,
+    "failed": 0,
+    "evidence": "phase4-hosted-visual-system.json"
+  },
+  "liveIngestion": {
+    "mode": "MANUAL_NOT_AUTONOMOUS",
+    "status": "COMPLETED",
+    "requests": 15,
+    "validatedSeries": 20,
+    "snapshotId": "bc-851cad5feec29d62328b28ab",
+    "nativeD1Evidence": "phase4-native-d1-readback.json"
+  },
+  "sourceTested": "a6fd133a7bec5e6fe4c8b7a76e0e7ea301157705",
+  "privacy": {
+    "status": "PASS_PATTERN_SCAN",
+    "evidence": "secret-scan-v5.json"
+  },
+  "initialHTTPAssertionIssues": "phase4-live-execution.json retains 3 initial assertion failures caused by React comment boundaries; corrected read-only assertions pass in phase4-hosted-readback.json",
+  "autonomousRecovery": "BLOCKED_PENDING_HOST_TRIGGER",
+  "conditionalRecovery": "FIXTURE_TESTED_ONLY",
+  "finalChange": "Independent observation-age regression caught and fixed before final packaging; recent checks cannot revive aged-out inputs.",
+  "performance": {
+    "evidence": "phasefour-read-profile.json",
+    "scope": "12 HTTP reads at concurrency 1 and 5, not browser/CWV; all 200; private whole-request p95 up to 6.41s",
+    "slo400ms": "NOT_MET_END_TO_END"
+  },
+  "previousBuiltWorkerHash": "38b0ac81c8cd147a5f326656445b1c370d125089e3a3e36809f26ee8be3bcc90",
+  "finalWorkerHash": "POST_BUILD_EVIDENCE"
+}

@@ -1,0 +1,65 @@
+{
+  "date": "2026-10-15",
+  "branch": "feature/sites-handoff-ready-20261015",
+  "siteDeployed": false,
+  "sitePublic": false,
+  "githubMainModified": false,
+  "ABCMModified": false,
+  "personalAutomationsModified": false,
+  "paidProvidersActivated": false,
+  "secretsAdded": false,
+  "d1Written": false,
+  "productionModelChanged": false,
+  "testedCommit": "01ef6fef024754fa25c15be96642a03ea22601ef",
+  "ci": {
+    "url": "https://github.com/JimBLogic/brangecycle/actions/runs/38714648764",
+    "runId": 38714648764,
+    "jobId": 116354265520,
+    "conclusion": "success",
+    "stages": {
+      "frozenInstall": "PASS",
+      "independenceAudit": {
+        "ok": true,
+        "files": 69,
+        "localVendorModules": 8,
+        "failures": []
+      },
+      "sitesHandoffAudit": {
+        "ok": true,
+        "features": 7,
+        "portableSourceFiles": 18,
+        "errors": []
+      },
+      "typecheck": "PASS",
+      "lint": "PASS with 0 errors and 2 inherited vendor warnings",
+      "unitAndSSRTests": {
+        "count": 108,
+        "passed": 108,
+        "failed": 0
+      },
+      "productionBuild": "PASS"
+    }
+  },
+  "newlyPrepared": [
+    "components/bitcoin-protocol-lab.tsx",
+    "lib/bitcoin/reference-quotes.ts",
+    "styles/brangecycle.css scoped .bc-lab additions",
+    "components/pages.tsx isolated lab insertion",
+    "handoff/sites-integration-manifest.json",
+    "scripts/check-sites-handoff.mjs",
+    "docs/SITES_HANDOFF_PLAYBOOK.md",
+    "docs/SITES_WORK_IMPLEMENTATION_PROMPT.md",
+    "tests/sites-handoff-ui.test.mjs",
+    "tests/sites-handoff-manifest.test.mjs"
+  ],
+  "importantLimits": [
+    "Github branch descends from an older release candidate; newer Sites v1.1 source must be reconciled.",
+    "This is offline CI and server-rendered tests, not real browser visual QA or hosted Site verification.",
+    "CoinGecko parser is MOCK ONLY; no live API calls and no commercial rights approval.",
+    "Private D1 macro ingester/scheduler remains unverified and blocked by platform/account limitations.",
+    "No public or private Site deployment performed.",
+    "No direct Clark Moody API access or proprietary code reused."
+  ],
+  "sourceRights": "See docs/CLARK_MOODY_CLEAN_ROOM_RIGHTS_AUDIT.md and docs/COINGECKO_FREE_COMMERCIAL_REVIEW.md",
+  "releaseDisposition": "REVIEW_GO; PRIVATE_SITE_DEPLOY_BLOCKED_ON_SOURCE_RECONCILIATION; PUBLIC_NO_GO"
+}

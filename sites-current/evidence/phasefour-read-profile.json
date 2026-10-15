@@ -1,0 +1,123 @@
+{
+  "timestamp": "2026-10-15T21:34:11.382Z",
+  "origin": "https://brangecycle.jimblogic.chatgpt.site",
+  "scope": "Synthetic HTTP from this development region, including private dispatcher/network; server-timing app covers handler until headers, not transport or streamed body. Not browser or field CWV.",
+  "groups": [
+    {
+      "path": "/api/data",
+      "concurrency": 1,
+      "p50Ms": 6406.344532000001,
+      "p95Ms": 6406.344532000001,
+      "samples": [
+        {
+          "status": 200,
+          "ttfbMs": 6402.714330000001,
+          "totalMs": 6406.344532000001,
+          "bytes": 27354,
+          "serverTiming": "read;dur=242.00, validate;dur=0.00, app;dur=242.00"
+        }
+      ]
+    },
+    {
+      "path": "/api/status",
+      "concurrency": 1,
+      "p50Ms": 264.67485599999964,
+      "p95Ms": 264.67485599999964,
+      "samples": [
+        {
+          "status": 200,
+          "ttfbMs": 221.42716099999961,
+          "totalMs": 264.67485599999964,
+          "bytes": 14443,
+          "serverTiming": "app;dur=42.00"
+        }
+      ]
+    },
+    {
+      "path": "/api/data",
+      "concurrency": 5,
+      "p50Ms": 4898.4935239999995,
+      "p95Ms": 4917.043606000001,
+      "samples": [
+        {
+          "status": 200,
+          "ttfbMs": 108.57355199999984,
+          "totalMs": 156.3837540000004,
+          "bytes": 27354,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 4870.507957,
+          "totalMs": 4914.230978999998,
+          "bytes": 27354,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 4856.794208000001,
+          "totalMs": 4898.4935239999995,
+          "bytes": 27354,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 4817.899488000001,
+          "totalMs": 4861.959721000001,
+          "bytes": 27354,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=0.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 4874.758591,
+          "totalMs": 4917.043606000001,
+          "bytes": 27354,
+          "serverTiming": "read;dur=0.00, validate;dur=0.00, app;dur=1.00"
+        }
+      ]
+    },
+    {
+      "path": "/api/status",
+      "concurrency": 5,
+      "p50Ms": 5211.338170999999,
+      "p95Ms": 5416.454511,
+      "samples": [
+        {
+          "status": 200,
+          "ttfbMs": 5375.4144449999985,
+          "totalMs": 5416.454511,
+          "bytes": 14443,
+          "serverTiming": "app;dur=87.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 5167.201593999998,
+          "totalMs": 5211.338170999999,
+          "bytes": 14443,
+          "serverTiming": "app;dur=73.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 5161.655748000001,
+          "totalMs": 5202.953036999999,
+          "bytes": 14443,
+          "serverTiming": "app;dur=94.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 5173.745834999998,
+          "totalMs": 5175.4423849999985,
+          "bytes": 14443,
+          "serverTiming": "app;dur=79.00"
+        },
+        {
+          "status": 200,
+          "ttfbMs": 5170.615183999998,
+          "totalMs": 5213.857802999999,
+          "bytes": 14443,
+          "serverTiming": "app;dur=95.00"
+        }
+      ]
+    }
+  ]
+}

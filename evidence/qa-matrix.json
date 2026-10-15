@@ -1,0 +1,83 @@
+{
+  "timestamp": "2026-10-14T09:15:48.948458+00:00",
+  "backendTests": {
+    "status": "PASS",
+    "executed": 55
+  },
+  "httpSmoke": {
+    "status": "PASS",
+    "pass": 28,
+    "fail": 0,
+    "kind": "HTTP only, native hosted Worker/D1",
+    "scope": "Prior candidate v7; pre brand/theme v3"
+  },
+  "runtimeAudit": {
+    "status": "PASS",
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0
+    }
+  },
+  "allDependencies": {
+    "status": "BLOCKER_FOR_PUBLIC_REVIEW",
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 1,
+      "critical": 0
+    }
+  },
+  "contrast": {
+    "status": "PASS",
+    "tokenPairs": 24,
+    "kind": "calculation, not rendered/browser certification"
+  },
+  "performance": {
+    "status": "FAIL_TARGET",
+    "p95Ms": 7608.370229000007,
+    "targetMs": 400,
+    "scope": "100 concurrent private HTTP reads; includes dispatch/network, not CWV",
+    "separateProfileAppHeaderP95Ms": 239
+  },
+  "browserMatrix": {
+    "status": "BLOCKED",
+    "reason": "Compatible control-browser unavailable; native publication screenshot is one 1200x750 image"
+  },
+  "scheduling": {
+    "status": "BLOCKED",
+    "reason": "Plan permits 5 tasks; attempted linked schedule disabled"
+  },
+  "decision": {
+    "privateReview": "GO",
+    "publicRelease": "NO-GO"
+  },
+  "brandAssets": {
+    "status": "PASS",
+    "fileChecks": 35,
+    "servedResources": 26,
+    "servedMimeAndHashes": "PASS"
+  },
+  "github": {
+    "private": true,
+    "importStatus": "PASS",
+    "importedFiles": 255,
+    "hashesMatched": true,
+    "draftPullRequest": "https://github.com/JimBLogic/brangecycle/pull/1",
+    "mainImplementationMerged": false
+  },
+  "brandThemeV3": {
+    "unitThemeRegressions": 7,
+    "assetChecks": 35,
+    "sourceContrastChecks": 40,
+    "sourceContrastStatus": "PASS",
+    "browserStatus": "BLOCKED_CONTROL_BROWSER_UNAVAILABLE",
+    "hostedFocusStatus": "PASS",
+    "hostedFocusChecks": 8,
+    "hostedResources": 8,
+    "hostedScope": "HTTP SSR, CSS and exact asset bytes; no browser execution or browser visual QA"
+  }
+}

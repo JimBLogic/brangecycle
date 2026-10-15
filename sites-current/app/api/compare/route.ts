@@ -1,0 +1,5 @@
+import {getStore} from '../../../lib/server';
+import {diffEditions} from '../../../lib/economics/changes';
+import {readResponse,errorResponse} from '../../../lib/http';
+export const dynamic='force-dynamic';
+export async function GET(request:Request){const q=new URL(request.url).searchParams,before=q.get('before'),after=q.get('after'),offset=Number(q.get('offset')??0);if(!before||!after||![before,after].every(id=>/^bc-[a-f0-9]{24}$/.test(id))||!Number.isInteger(offset)||offset<0||offset>10000)return errorResponse('INVALID_COMPARISON',400);try{const store=getStore(),[a,b]=await Promise.all([store.edition(before),store.edition(after)]);if(!a||!b)return errorResponse('SNAPSHOT_NOT_FOUND',404);if(a.committedAt>b.committedAt)return errorResponse('INVALID_COMPARISON_ORDER',400);const events=diffEditions(a,b);return readResponse(request,{before:a.id,after:b.id,beforeCoverage:a.inputsCoverage,afterCoverage:b.inputsCoverage,beforeModel:a.modelVersion,afterModel:b.modelVersion,events:events.slice(offset,offset+50),total:events.length,hasMore:events.length>offset+50,offset},30);}catch{return errorResponse('DATABASE_UNAVAILABLE');}}
