@@ -12,6 +12,7 @@ on:
       - fix/data-health-verification-20261015
       - feature/bitcoin-first-protocol-lab-20261015
       - feature/sites-handoff-ready-20261015
+      - release/brangecycle-0.1.0-rc.6
     paths:
       - .github/qa-trigger.txt
 
