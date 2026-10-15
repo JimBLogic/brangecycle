@@ -1,0 +1,5 @@
+BrangeCycle isolated offline QA trigger
+Owner authorization: yes, conditional on verified $0 hard-stop.
+Billing guard: GitHub Actions account budget $0.00 / $0.00, 100% Usage blocked (user screenshot 2026-10-15).
+No Site deployment, no ingestion, no secrets.
+Requested one-shot CI trial: 2026-10-15.
