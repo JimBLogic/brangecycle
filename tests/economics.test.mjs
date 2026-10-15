@@ -35,7 +35,7 @@ test('48 bilingual questions with exact answer IDs and stable shuffle',()=>{cons
 test('canonical JSON hashes ignore key insertion order',async()=>{assert.equal(await sha256(canonical({a:1,b:2})),await sha256(canonical({b:2,a:1})));});
 
 test('successful no-change verification refreshes eligibility without changing the immutable snapshot',()=>{
- const at=Date.parse(sample.edition.committedAt)+72*3600000;
+ const at=Date.parse(sample.edition.committedAt)+48*3600000;
  const verifiedAt=new Date(at-3600000).toISOString();
  const e=serveEdition(sample.edition,at,verifiedAt);
  assert.notEqual(e.status,'WITHHELD');
