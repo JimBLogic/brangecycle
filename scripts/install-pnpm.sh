@@ -2,6 +2,8 @@
 set -euo pipefail
 
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# Match the current repository lockfile and package manager, not an obsolete image pin.
+required_pnpm_version="$(node -p "const pm=JSON.parse(require('fs').readFileSync(process.argv[1],'utf8')).packageManager; if (!/^pnpm@\\d+\\.\\d+\\.\\d+$/.test(pm)) process.exit(64); pm.slice(5)" "${script_dir}/../package.json")"
 if [[ "${SITES_ENV_READY:-}" != "1" ]]; then
   exec "${script_dir}/sites-env.sh" -- "$0" "$@"
 fi
@@ -40,7 +42,7 @@ elif command -v corepack >/dev/null; then
 elif command -v pnpm >/dev/null; then
   pnpm_command=(pnpm)
 else
-  echo "This pnpm project requires pnpm 11.25.0 or Corepack." >&2
+  echo "This pnpm project requires pnpm ${required_pnpm_version} or Corepack." >&2
   exit 69
 fi
 
@@ -77,8 +79,8 @@ export XDG_CACHE_HOME="${runtime_root}/xdg-cache" XDG_DATA_HOME="${runtime_root}
 mkdir -p "${XDG_CACHE_HOME}" "${XDG_DATA_HOME}" || exit 70
 pnpm_version="$(timeout --signal=TERM --kill-after="${SITES_INSTALL_KILL_AFTER:-15s}" \
   "${SITES_PNPM_BOOTSTRAP_TIMEOUT:-30s}" "${pnpm_command[@]}" --version)"
-if [[ "${pnpm_version}" != "11.25.0" ]]; then
-  echo "This project requires pnpm 11.25.0 and its v11 store format." >&2
+if [[ "${pnpm_version}" != "${required_pnpm_version}" ]]; then
+  echo "This project requires pnpm ${required_pnpm_version} and its v11 store format. Update the pinned Sites image/bootstrap before integrating this branch." >&2
   exit 69
 fi
 
@@ -149,13 +151,13 @@ if [[ -d "${writable_store}" ]]; then
   if [[ -f "${writable_store}/.sites-pnpm-seed-applied.json" ]]; then cache_seed=seed_used; fi
 else
   seed_compatible=0
-  if [[ -n "${seed}" && -d "${seed}/v11" ]] && node --input-type=module - "${seed}/.sites-pnpm-seed.json" <<'NODE'
+  if [[ -n "${seed}" && -d "${seed}/v11" ]] && PNPM_REQUIRED_VERSION="${required_pnpm_version}" node --input-type=module - "${seed}/.sites-pnpm-seed.json" <<'NODE'
 import { readFileSync, statSync } from "node:fs";
 try {
   const filename = process.argv[2];
   if (statSync(filename).size > 4096) process.exit(1);
   const seed = JSON.parse(readFileSync(filename, "utf8"));
-  process.exit(seed.version === 1 && seed.pnpm_version === "11.25.0" &&
+  process.exit(seed.version === 1 && seed.pnpm_version === process.env.PNPM_REQUIRED_VERSION &&
     seed.store_version === "v11" && /^[a-f0-9]{64}$/.test(seed.lockfile_sha256) ? 0 : 1);
 } catch { process.exit(1); }
 NODE
