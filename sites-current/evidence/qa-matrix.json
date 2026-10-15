@@ -1,0 +1,152 @@
+{
+  "timestamp": "2026-10-14T09:15:48.948458+00:00",
+  "backendTests": {
+    "status": "PASS",
+    "executed": 55
+  },
+  "httpSmoke": {
+    "status": "PASS",
+    "pass": 28,
+    "fail": 0,
+    "kind": "HTTP only, native hosted Worker/D1",
+    "scope": "Prior candidate v7; pre brand/theme v3"
+  },
+  "runtimeAudit": {
+    "status": "PASS",
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0
+    }
+  },
+  "allDependencies": {
+    "status": "BLOCKER_FOR_PUBLIC_REVIEW",
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 1,
+      "critical": 0
+    }
+  },
+  "contrast": {
+    "status": "PASS",
+    "tokenPairs": 24,
+    "kind": "calculation, not rendered/browser certification"
+  },
+  "performance": {
+    "status": "FAIL_TARGET",
+    "p95Ms": 7608.370229000007,
+    "targetMs": 400,
+    "scope": "100 concurrent private HTTP reads; includes dispatch/network, not CWV",
+    "separateProfileAppHeaderP95Ms": 239
+  },
+  "browserMatrix": {
+    "status": "BLOCKED",
+    "reason": "Compatible control-browser unavailable; native publication screenshot is one 1200x750 image"
+  },
+  "scheduling": {
+    "status": "BLOCKED",
+    "reason": "Plan permits 5 tasks; attempted linked schedule disabled"
+  },
+  "decision": {
+    "privateReview": "GO",
+    "publicRelease": "NO-GO"
+  },
+  "brandAssets": {
+    "status": "PASS",
+    "fileChecks": 35,
+    "servedResources": 26,
+    "servedMimeAndHashes": "PASS"
+  },
+  "github": {
+    "private": true,
+    "importStatus": "PASS",
+    "importedFiles": 255,
+    "hashesMatched": true,
+    "draftPullRequest": "https://github.com/JimBLogic/brangecycle/pull/1",
+    "mainImplementationMerged": false
+  },
+  "brandThemeV3": {
+    "unitThemeRegressions": 7,
+    "assetChecks": 35,
+    "sourceContrastChecks": 40,
+    "sourceContrastStatus": "PASS",
+    "browserStatus": "BLOCKED_CONTROL_BROWSER_UNAVAILABLE",
+    "hostedFocusStatus": "PASS",
+    "hostedFocusChecks": 8,
+    "hostedResources": 8,
+    "hostedScope": "HTTP SSR, CSS and exact asset bytes; no browser execution or browser visual QA"
+  },
+  "visualSystemV12": {
+    "at": "2026-10-15",
+    "automatedTests": 78,
+    "typecheck": "PASS",
+    "assetChecks": 168,
+    "contrastPairs": 24,
+    "minimumCalculatedContrast": 4.890158607187471,
+    "browser": "BLOCKED_CONTROL_BROWSER_UNAVAILABLE",
+    "hostedHTTP": "PASS",
+    "scope": "Other sections are historical and were not re-certified in this pass",
+    "hostedChecks": 16,
+    "hostedResources": 64,
+    "hostedEvidence": "evidence/hosted-visual-system.json",
+    "build": "PASS"
+  },
+  "phase4": {
+    "phase": 4,
+    "unit": {
+      "passed": 98,
+      "failed": 0,
+      "command": "npm test",
+      "evidence": "phase4-tests.tap"
+    },
+    "typecheck": "PASS",
+    "lint": {
+      "errors": 0,
+      "unchangedVendorWarnings": 2
+    },
+    "browser": "BLOCKED_CONTROL_BROWSER_UNAVAILABLE",
+    "hosted": {
+      "passed": 9,
+      "failed": 0,
+      "evidence": "phase4-hosted-readback.json"
+    },
+    "autonomousIngestion": "BLOCKED_PENDING_HOST_TRIGGER",
+    "supervision": "EXISTING_WEEKLY_QA_READ_ONLY",
+    "priorEvidence": "phase4-live-before.json",
+    "timestamp": "2026-10-15T21:32:36.301294+00:00",
+    "build": "PASS",
+    "visualBaselineHTTP": {
+      "passed": 16,
+      "failed": 0,
+      "evidence": "phase4-hosted-visual-system.json"
+    },
+    "liveIngestion": {
+      "mode": "MANUAL_NOT_AUTONOMOUS",
+      "status": "COMPLETED",
+      "requests": 15,
+      "validatedSeries": 20,
+      "snapshotId": "bc-851cad5feec29d62328b28ab",
+      "nativeD1Evidence": "phase4-native-d1-readback.json"
+    },
+    "sourceTested": "a6fd133a7bec5e6fe4c8b7a76e0e7ea301157705",
+    "privacy": {
+      "status": "PASS_PATTERN_SCAN",
+      "evidence": "secret-scan-v5.json"
+    },
+    "initialHTTPAssertionIssues": "phase4-live-execution.json retains 3 initial assertion failures caused by React comment boundaries; corrected read-only assertions pass in phase4-hosted-readback.json",
+    "autonomousRecovery": "BLOCKED_PENDING_HOST_TRIGGER",
+    "conditionalRecovery": "FIXTURE_TESTED_ONLY",
+    "finalChange": "Independent observation-age regression caught and fixed before final packaging; recent checks cannot revive aged-out inputs.",
+    "performance": {
+      "evidence": "phasefour-read-profile.json",
+      "scope": "12 HTTP reads at concurrency 1 and 5, not browser/CWV; all 200; private whole-request p95 up to 6.41s",
+      "slo400ms": "NOT_MET_END_TO_END"
+    },
+    "previousBuiltWorkerHash": "38b0ac81c8cd147a5f326656445b1c370d125089e3a3e36809f26ee8be3bcc90",
+    "finalWorkerHash": "POST_BUILD_EVIDENCE"
+  }
+}

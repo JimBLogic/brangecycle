@@ -1,0 +1,1989 @@
+{
+  "at": "2026-10-15T06:23:46.673Z",
+  "source": "7108343e96132838fb2b5b309f7bfab4fe50fff5",
+  "/api/health": {
+    "service": "BrangeCycle",
+    "release": "brangecycle-0.1.0-rc.6",
+    "modelVersion": "abcm-sites-7-ten-signal",
+    "servedAt": "2026-10-15T06:23:54.422Z",
+    "audience": "owner-private",
+    "components": {
+      "frontend": "BUILT",
+      "api": "READY",
+      "database": "READY",
+      "observations": "AVAILABLE",
+      "model": "WITHHELD",
+      "sourceCheck": "OVERDUE"
+    },
+    "schedulerVerified": false,
+    "schedulerStatus": "BLOCKED_PLAN_TASK_LIMIT",
+    "schedulerNote": "Runtime clock freshness is separate from a proven scheduled invocation.",
+    "lastCompletedCheck": {
+      "id": "daily:2026-10-13:recovery-evening:brangecycle-0.1.0-rc.2",
+      "started_at": "2026-10-13T16:26:08.001Z",
+      "completed_at": "2026-10-13T16:26:11.711Z",
+      "status": "COMPLETED",
+      "snapshot_id": "bc-6c4fc95b33c1ac715ba44e43",
+      "upstream_requests": 12,
+      "payload_json": "{\"providers\":32,\"failed\":1,\"unchanged\":false}"
+    },
+    "lastEdition": {
+      "id": "bc-6c4fc95b33c1ac715ba44e43",
+      "hash": "6c4fc95b33c1ac715ba44e43ce96ff9110dd10fec1791c382cf2cf03c467a4d4",
+      "committedAt": "2026-10-13T16:26:11.711Z",
+      "effectiveAsOf": "2026-10-13",
+      "coverage": {
+        "available": 12,
+        "total": 14,
+        "usableWeight": 0.8499999999999999
+      }
+    },
+    "providers": [
+      {
+        "id": "1d1f5805-9b60-407b-b544-755937ea2cb4",
+        "providerId": "observation:m2",
+        "seriesKeys": [
+          "m2"
+        ],
+        "checkedAt": "2026-10-13T16:26:11.711Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": "af80a62441a6527524f7d60361d57005047ee04d52248d8a8a63ac2ce06d8659",
+        "status": null
+      },
+      {
+        "id": "82a837ec-3403-4e00-b349-69c047244efa",
+        "providerId": "observation:fedFunds",
+        "seriesKeys": [
+          "fedFunds"
+        ],
+        "checkedAt": "2026-10-13T16:26:11.711Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": "1c8cae346808211b1fd50bd6cf4f4854c3a1add7968a8a968bca51123d760983",
+        "status": null
+      },
+      {
+        "id": "5e133730-080c-4ff4-b97f-63938ad7fbf2",
+        "providerId": "observation:treasury10y",
+        "seriesKeys": [
+          "treasury10y"
+        ],
+        "checkedAt": "2026-10-13T16:26:11.711Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": "c4fca70a44f95e39acadd77ef1c04352d693e767052230146a23a98a56decbef",
+        "status": null
+      },
+      {
+        "id": "f682079a-c5ed-41f3-a764-5e2ad4cd3975",
+        "providerId": "observation:treasury2y",
+        "seriesKeys": [
+          "treasury2y"
+        ],
+        "checkedAt": "2026-10-13T16:26:11.711Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": "b97dec655adcc5d9034d26ab386d6e4cac51205b6da26b33f39f1ef413639c31",
+        "status": null
+      },
+      {
+        "id": "b7b907f8-fe7b-4b00-9a6f-cbd5606c8034",
+        "providerId": "observation:yieldCurve",
+        "seriesKeys": [
+          "yieldCurve"
+        ],
+        "checkedAt": "2026-10-13T16:26:11.711Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": "bf3af124e167d26ad6589bf0bdf01f867db44e7195c32430a73dc720a726c648",
+        "status": null
+      },
+      {
+        "id": "63488b39-21e7-4ebd-8f5e-45fb09264ae5",
+        "providerId": "observation:creditSpread",
+        "seriesKeys": [
+          "creditSpread"
+        ],
+        "checkedAt": "2026-10-13T16:26:11.711Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": "4554ac9e7cfa9e92469f9f28c31d34e1797c7763c2f1fbddf828e8c50945c079",
+        "status": null
+      },
+      {
+        "id": "abf1a8ab-131f-4d53-ad8a-985aaa72fc4f",
+        "providerId": "observation:cpi",
+        "seriesKeys": [
+          "cpi"
+        ],
+        "checkedAt": "2026-10-13T16:26:11.711Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": "16b15290eec933bd6d2ab8f9ad233bc9d38937e89b93012f443dfb69f0215816",
+        "status": null
+      },
+      {
+        "id": "9c6bf7ae-76c2-4533-a65f-ac1051a2ce09",
+        "providerId": "observation:unemployment",
+        "seriesKeys": [
+          "unemployment"
+        ],
+        "checkedAt": "2026-10-13T16:26:11.711Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": "15d287b592bb4dea26e305bc3e92a041b7f05a831af2517e87f5de30fd054c07",
+        "status": null
+      },
+      {
+        "id": "9ae3861d-9bed-4d76-b71d-6e1fb0e7c065",
+        "providerId": "observation:federalDebt",
+        "seriesKeys": [
+          "federalDebt"
+        ],
+        "checkedAt": "2026-10-13T16:26:11.711Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": "1169a018a8a574a914e60bcc7950f150e9f19f8c7c5e705ebc1bc815427d6b4b",
+        "status": null
+      },
+      {
+        "id": "f0ac585a-a54a-44ff-8ab6-995aa6ee34e7",
+        "providerId": "observation:debtToGdp",
+        "seriesKeys": [
+          "debtToGdp"
+        ],
+        "checkedAt": "2026-10-13T16:26:11.711Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": "81b6d48eb942f220f38926db3a7472e740d48c532097d1946768ffc88f5271c3",
+        "status": null
+      },
+      {
+        "id": "a804e760-9739-404b-8920-0f0f53e3b001",
+        "providerId": "observation:oil",
+        "seriesKeys": [
+          "oil"
+        ],
+        "checkedAt": "2026-10-13T16:26:11.711Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": "777e04db91ec064ac42273e08ad2fd694f2cdf43aa2896b9ce9ee0f3626ec9c5",
+        "status": null
+      },
+      {
+        "id": "1283076f-c7db-4c5c-a18d-a63fa9ceab3d",
+        "providerId": "observation:gold",
+        "seriesKeys": [
+          "gold"
+        ],
+        "checkedAt": "2026-10-13T16:26:11.711Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": "82b88601a150cf96a0ec5eb8a4946cc2108fb53629b74300c3ec230550e3892d",
+        "status": null
+      },
+      {
+        "id": "da94c718-4bf7-4b02-8c88-45a1044d0874",
+        "providerId": "observation:dollar",
+        "seriesKeys": [
+          "dollar"
+        ],
+        "checkedAt": "2026-10-13T16:26:11.711Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": "9b5a8625f9f72a85b9a9e2fa3caef4c98967a3d7cb481e6bd5d8ad5d6262c75c",
+        "status": null
+      },
+      {
+        "id": "e8e5667f-de33-4ec5-92ac-9cf4afb0ee44",
+        "providerId": "observation:sp500",
+        "seriesKeys": [
+          "sp500"
+        ],
+        "checkedAt": "2026-10-13T16:26:11.711Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": "9040319ce681ddbb776deb69368bb1f0a7fe83fba0eb2c4d3e72bef48f246674",
+        "status": null
+      },
+      {
+        "id": "f6654f0d-4a2e-4fd4-814d-1a4cb0aff904",
+        "providerId": "observation:vix",
+        "seriesKeys": [
+          "vix"
+        ],
+        "checkedAt": "2026-10-13T16:26:11.711Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": "5975dd0023b5f253f34416cc3b5ea0ebd98f56585818418fc628cbda2f9f1790",
+        "status": null
+      },
+      {
+        "id": "d1d99277-e87f-4e6d-9ba7-d53ef8c881ec",
+        "providerId": "observation:industrialProduction",
+        "seriesKeys": [
+          "industrialProduction"
+        ],
+        "checkedAt": "2026-10-13T16:26:11.711Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": "10f6282f9a382d38dc98e18c32cd8558869da3c30249bb1a170fa7a128c71ec5",
+        "status": null
+      },
+      {
+        "id": "2fb351a1-f4d5-4825-b31d-444051291ccd",
+        "providerId": "observation:capacityUtilization",
+        "seriesKeys": [
+          "capacityUtilization"
+        ],
+        "checkedAt": "2026-10-13T16:26:11.711Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": "69b9286db0c06e24b75231e4775948e2f10ce1839398968e70881e971fd011a7",
+        "status": null
+      },
+      {
+        "id": "92e4cd6a-fc83-4890-b00f-941db93e6ca2",
+        "providerId": "observation:realGdpGrowth",
+        "seriesKeys": [
+          "realGdpGrowth"
+        ],
+        "checkedAt": "2026-10-13T16:26:11.711Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": "21db8bc0e35c0e576f131c97b30a4824184110b65fa54caa2011597efd3ffa5e",
+        "status": null
+      },
+      {
+        "id": "f56ce5e6-c427-465c-98e9-222f117a9610",
+        "providerId": "observation:manufacturingSurvey",
+        "seriesKeys": [
+          "manufacturingSurvey"
+        ],
+        "checkedAt": "2026-10-13T16:26:11.711Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": "ad1d0a60dfac335dce1decd6216e38fc90b6743ed8418ce5409d117b185fcdfb",
+        "status": null
+      },
+      {
+        "id": "2ebce13b-6565-46e2-8774-6dfbdcec9a8b",
+        "providerId": "observation:bitcoin",
+        "seriesKeys": [
+          "bitcoin"
+        ],
+        "checkedAt": "2026-10-13T16:26:11.711Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": "65b59196ed35ec806e29b22d4b118b64a3ad95637cfc1ef994e6cc40f643834e",
+        "status": null
+      },
+      {
+        "id": "311636f9-bed2-4831-9095-a0ffeb2eacd2",
+        "providerId": "coinbase",
+        "seriesKeys": [
+          "bitcoinSpot"
+        ],
+        "checkedAt": "2026-10-13T16:26:10.984Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 1,
+        "latencyMs": 52,
+        "bodyHash": "26791ae7634a39c9db68feff7b70bfcc8be1322a59d53d8e57ffd0f109f75a57",
+        "status": 200
+      },
+      {
+        "id": "27a103af-9b0b-47b6-a560-b3ead253fd0a",
+        "providerId": "kraken",
+        "seriesKeys": [
+          "bitcoinSpot"
+        ],
+        "checkedAt": "2026-10-13T16:26:10.984Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 1,
+        "latencyMs": 71,
+        "bodyHash": "fe9a39b4906b71e4b8435215f763ef52103343a6f4d32f25984ef9401c9c13c0",
+        "status": 200
+      },
+      {
+        "id": "ef3f80e2-c3d5-457c-aeca-e8072af46116",
+        "providerId": "treasury",
+        "seriesKeys": [
+          "treasuryDebt"
+        ],
+        "checkedAt": "2026-10-13T16:26:10.984Z",
+        "success": false,
+        "errorCode": "HTTP_525",
+        "attempts": 1,
+        "latencyMs": 414,
+        "bodyHash": null,
+        "status": 525
+      },
+      {
+        "id": "a7a8bc60-b95d-4e7c-bd7c-53e4f9e59a03",
+        "providerId": "blockchain-charts",
+        "seriesKeys": [
+          "bitcoin"
+        ],
+        "checkedAt": "2026-10-13T16:26:10.984Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 1,
+        "latencyMs": 727,
+        "bodyHash": "cd3062d2e6c99838d632d4b2edb114fa3220011ee46fa992cfd74cd8c00b7038",
+        "status": 200
+      },
+      {
+        "id": "ad1a134f-d2f2-4474-9bf9-c064fae606c8",
+        "providerId": "worldbank-pink-sheet",
+        "seriesKeys": [
+          "gold"
+        ],
+        "checkedAt": "2026-10-13T16:26:10.801Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 1,
+        "latencyMs": 183,
+        "bodyHash": "ea1c350827878ea3bbe30e3cda16a13fd3bd5b409b8458940dc94a36b5a33154",
+        "status": 200
+      },
+      {
+        "id": "e26c4f76-d4d8-4f28-8eec-0e162c340fff",
+        "providerId": "fred-manufacturingSurvey",
+        "seriesKeys": [
+          "manufacturingSurvey"
+        ],
+        "checkedAt": "2026-10-13T16:26:10.194Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 1,
+        "latencyMs": 607,
+        "bodyHash": "23a203c723222ccaddf234d939da736d726dfbbda7372bd977b746c78e47b504",
+        "status": 200
+      },
+      {
+        "id": "6fce24ab-b73b-4b87-a1d3-d4e6e57ed0ef",
+        "providerId": "fred-realGdpGrowth",
+        "seriesKeys": [
+          "realGdpGrowth"
+        ],
+        "checkedAt": "2026-10-13T16:26:09.633Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 1,
+        "latencyMs": 561,
+        "bodyHash": "ca5bc6813c98a4e72da92ec2a2242e48a71d376b55c2e96c0c142030f47682ab",
+        "status": 200
+      },
+      {
+        "id": "1a9bd3f8-0975-4398-a279-6939c4f633d6",
+        "providerId": "fred-capacityUtilization",
+        "seriesKeys": [
+          "capacityUtilization"
+        ],
+        "checkedAt": "2026-10-13T16:26:09.434Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 1,
+        "latencyMs": 825,
+        "bodyHash": "21f8ed4285a3d04f40cf6e4275399aad3cd10b90e931efae4b17b449fcf8b991",
+        "status": 200
+      },
+      {
+        "id": "f3a459c1-c22d-48a0-bd6d-8f4fddba53c2",
+        "providerId": "fred-vix",
+        "seriesKeys": [
+          "vix"
+        ],
+        "checkedAt": "2026-10-13T16:26:09.059Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 1,
+        "latencyMs": 375,
+        "bodyHash": "c8299d9d7231096d237aee59b932526a74d9562a3013233d4bbda529a6656c17",
+        "status": 200
+      },
+      {
+        "id": "04b2b400-e51b-4e99-bba4-848fca425752",
+        "providerId": "fred-industrialProduction",
+        "seriesKeys": [
+          "industrialProduction"
+        ],
+        "checkedAt": "2026-10-13T16:26:09.059Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 1,
+        "latencyMs": 574,
+        "bodyHash": "028a234b407f41350053c34a76b320caf52ebe92a396d8629377b517503aa430",
+        "status": 200
+      },
+      {
+        "id": "7938ac4d-a162-421c-ba6c-46f29ed6de99",
+        "providerId": "fred-sp500",
+        "seriesKeys": [
+          "sp500"
+        ],
+        "checkedAt": "2026-10-13T16:26:09.059Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 1,
+        "latencyMs": 1209,
+        "bodyHash": "59990d549a3fc4f67993a9d8600585cf4e611081ed032a1ea095ab4fa14abeed",
+        "status": 200
+      },
+      {
+        "id": "956f5bf9-28e1-4a2e-a772-a705d92a92cd",
+        "providerId": "fred-csv",
+        "seriesKeys": [
+          "m2",
+          "fedFunds",
+          "treasury10y",
+          "treasury2y",
+          "yieldCurve",
+          "creditSpread",
+          "cpi",
+          "unemployment",
+          "federalDebt",
+          "debtToGdp",
+          "oil",
+          "dollar",
+          "sp500",
+          "vix",
+          "industrialProduction",
+          "capacityUtilization",
+          "realGdpGrowth",
+          "manufacturingSurvey"
+        ],
+        "checkedAt": "2026-10-13T16:26:08.241Z",
+        "success": true,
+        "errorCode": null,
+        "attempts": 1,
+        "latencyMs": 818,
+        "bodyHash": "112ffedb2346d390e9cd8f2580d83414f4be29fe1567f2e3213ad5ef4239b765",
+        "status": 200
+      },
+      {
+        "id": "ede83a9c-b391-49d9-9541-da7cb7c7cc43",
+        "providerId": "fred-csv",
+        "seriesKeys": [
+          "m2",
+          "fedFunds",
+          "treasury10y",
+          "treasury2y",
+          "yieldCurve",
+          "creditSpread",
+          "cpi",
+          "unemployment",
+          "federalDebt",
+          "debtToGdp",
+          "oil",
+          "dollar",
+          "sp500",
+          "vix",
+          "industrialProduction",
+          "capacityUtilization",
+          "realGdpGrowth",
+          "manufacturingSurvey"
+        ],
+        "checkedAt": "2026-10-13T16:17:09.368Z",
+        "success": false,
+        "errorCode": "Invalid redirect value, must be one of \"follow\" or \"manual\" (\"error\" won't be implemented since it does not make sense at the edge; use \"manual\" and check the response status code).",
+        "attempts": 1,
+        "latencyMs": 0,
+        "bodyHash": null,
+        "status": null
+      },
+      {
+        "id": "248686dd-da2d-461f-a1ec-d8d5e532cb02",
+        "providerId": "fred-m2",
+        "seriesKeys": [
+          "m2"
+        ],
+        "checkedAt": "2026-10-13T16:17:09.368Z",
+        "success": false,
+        "errorCode": "Invalid redirect value, must be one of \"follow\" or \"manual\" (\"error\" won't be implemented since it does not make sense at the edge; use \"manual\" and check the response status code).",
+        "attempts": 1,
+        "latencyMs": 0,
+        "bodyHash": null,
+        "status": null
+      },
+      {
+        "id": "b069e283-ba50-4d67-a7a7-5fc9177197fb",
+        "providerId": "fred-fedFunds",
+        "seriesKeys": [
+          "fedFunds"
+        ],
+        "checkedAt": "2026-10-13T16:17:09.368Z",
+        "success": false,
+        "errorCode": "Invalid redirect value, must be one of \"follow\" or \"manual\" (\"error\" won't be implemented since it does not make sense at the edge; use \"manual\" and check the response status code).",
+        "attempts": 1,
+        "latencyMs": 0,
+        "bodyHash": null,
+        "status": null
+      },
+      {
+        "id": "0f08dd5c-c2bb-4e5a-ac40-e255e5fbbb08",
+        "providerId": "fred-treasury10y",
+        "seriesKeys": [
+          "treasury10y"
+        ],
+        "checkedAt": "2026-10-13T16:17:09.368Z",
+        "success": false,
+        "errorCode": "Invalid redirect value, must be one of \"follow\" or \"manual\" (\"error\" won't be implemented since it does not make sense at the edge; use \"manual\" and check the response status code).",
+        "attempts": 1,
+        "latencyMs": 0,
+        "bodyHash": null,
+        "status": null
+      },
+      {
+        "id": "e7a3feb1-35dd-4774-8bd9-86505e1162dd",
+        "providerId": "fred-treasury2y",
+        "seriesKeys": [
+          "treasury2y"
+        ],
+        "checkedAt": "2026-10-13T16:17:09.368Z",
+        "success": false,
+        "errorCode": "Invalid redirect value, must be one of \"follow\" or \"manual\" (\"error\" won't be implemented since it does not make sense at the edge; use \"manual\" and check the response status code).",
+        "attempts": 1,
+        "latencyMs": 0,
+        "bodyHash": null,
+        "status": null
+      },
+      {
+        "id": "13d41349-ce0e-4cf8-8686-284bf6364f1e",
+        "providerId": "fred-yieldCurve",
+        "seriesKeys": [
+          "yieldCurve"
+        ],
+        "checkedAt": "2026-10-13T16:17:09.368Z",
+        "success": false,
+        "errorCode": "Invalid redirect value, must be one of \"follow\" or \"manual\" (\"error\" won't be implemented since it does not make sense at the edge; use \"manual\" and check the response status code).",
+        "attempts": 1,
+        "latencyMs": 0,
+        "bodyHash": null,
+        "status": null
+      },
+      {
+        "id": "9b6016e8-5413-4039-bf7b-e7336e952e6c",
+        "providerId": "fred-creditSpread",
+        "seriesKeys": [
+          "creditSpread"
+        ],
+        "checkedAt": "2026-10-13T16:17:09.368Z",
+        "success": false,
+        "errorCode": "Invalid redirect value, must be one of \"follow\" or \"manual\" (\"error\" won't be implemented since it does not make sense at the edge; use \"manual\" and check the response status code).",
+        "attempts": 1,
+        "latencyMs": 0,
+        "bodyHash": null,
+        "status": null
+      },
+      {
+        "id": "dca76d7a-631b-4b77-b1ac-b24ef6226fd2",
+        "providerId": "fred-cpi",
+        "seriesKeys": [
+          "cpi"
+        ],
+        "checkedAt": "2026-10-13T16:17:09.368Z",
+        "success": false,
+        "errorCode": "Invalid redirect value, must be one of \"follow\" or \"manual\" (\"error\" won't be implemented since it does not make sense at the edge; use \"manual\" and check the response status code).",
+        "attempts": 1,
+        "latencyMs": 0,
+        "bodyHash": null,
+        "status": null
+      },
+      {
+        "id": "34301527-a19e-4776-be30-9caec6b99bfc",
+        "providerId": "fred-unemployment",
+        "seriesKeys": [
+          "unemployment"
+        ],
+        "checkedAt": "2026-10-13T16:17:09.368Z",
+        "success": false,
+        "errorCode": "Invalid redirect value, must be one of \"follow\" or \"manual\" (\"error\" won't be implemented since it does not make sense at the edge; use \"manual\" and check the response status code).",
+        "attempts": 1,
+        "latencyMs": 0,
+        "bodyHash": null,
+        "status": null
+      },
+      {
+        "id": "3e3a53c7-e0bc-4b3b-9b51-b5855d42fa72",
+        "providerId": "fred-federalDebt",
+        "seriesKeys": [
+          "federalDebt"
+        ],
+        "checkedAt": "2026-10-13T16:17:09.368Z",
+        "success": false,
+        "errorCode": "Invalid redirect value, must be one of \"follow\" or \"manual\" (\"error\" won't be implemented since it does not make sense at the edge; use \"manual\" and check the response status code).",
+        "attempts": 1,
+        "latencyMs": 0,
+        "bodyHash": null,
+        "status": null
+      },
+      {
+        "id": "8af4ed1e-e006-4b1c-a270-1dd6edcdf6d6",
+        "providerId": "fred-debtToGdp",
+        "seriesKeys": [
+          "debtToGdp"
+        ],
+        "checkedAt": "2026-10-13T16:17:09.368Z",
+        "success": false,
+        "errorCode": "Invalid redirect value, must be one of \"follow\" or \"manual\" (\"error\" won't be implemented since it does not make sense at the edge; use \"manual\" and check the response status code).",
+        "attempts": 1,
+        "latencyMs": 0,
+        "bodyHash": null,
+        "status": null
+      },
+      {
+        "id": "5216fbeb-3f3c-481c-83f8-c479c73d278b",
+        "providerId": "fred-oil",
+        "seriesKeys": [
+          "oil"
+        ],
+        "checkedAt": "2026-10-13T16:17:09.368Z",
+        "success": false,
+        "errorCode": "Invalid redirect value, must be one of \"follow\" or \"manual\" (\"error\" won't be implemented since it does not make sense at the edge; use \"manual\" and check the response status code).",
+        "attempts": 1,
+        "latencyMs": 0,
+        "bodyHash": null,
+        "status": null
+      },
+      {
+        "id": "c152c417-cc83-4f19-8418-e9e39a2e3113",
+        "providerId": "fred-dollar",
+        "seriesKeys": [
+          "dollar"
+        ],
+        "checkedAt": "2026-10-13T16:17:09.368Z",
+        "success": false,
+        "errorCode": "Invalid redirect value, must be one of \"follow\" or \"manual\" (\"error\" won't be implemented since it does not make sense at the edge; use \"manual\" and check the response status code).",
+        "attempts": 1,
+        "latencyMs": 0,
+        "bodyHash": null,
+        "status": null
+      },
+      {
+        "id": "9278e88b-a9b8-484b-aad7-ca1e80f13845",
+        "providerId": "fred-sp500",
+        "seriesKeys": [
+          "sp500"
+        ],
+        "checkedAt": "2026-10-13T16:17:09.368Z",
+        "success": false,
+        "errorCode": "Invalid redirect value, must be one of \"follow\" or \"manual\" (\"error\" won't be implemented since it does not make sense at the edge; use \"manual\" and check the response status code).",
+        "attempts": 1,
+        "latencyMs": 0,
+        "bodyHash": null,
+        "status": null
+      },
+      {
+        "id": "99aa6886-fbbf-46b4-92db-5e26987cd83c",
+        "providerId": "fred-vix",
+        "seriesKeys": [
+          "vix"
+        ],
+        "checkedAt": "2026-10-13T16:17:09.368Z",
+        "success": false,
+        "errorCode": "Invalid redirect value, must be one of \"follow\" or \"manual\" (\"error\" won't be implemented since it does not make sense at the edge; use \"manual\" and check the response status code).",
+        "attempts": 1,
+        "latencyMs": 0,
+        "bodyHash": null,
+        "status": null
+      },
+      {
+        "id": "0c0345a2-b3b8-4fd9-a047-88e3e1644fb4",
+        "providerId": "fred-industrialProduction",
+        "seriesKeys": [
+          "industrialProduction"
+        ],
+        "checkedAt": "2026-10-13T16:17:09.368Z",
+        "success": false,
+        "errorCode": "Invalid redirect value, must be one of \"follow\" or \"manual\" (\"error\" won't be implemented since it does not make sense at the edge; use \"manual\" and check the response status code).",
+        "attempts": 1,
+        "latencyMs": 0,
+        "bodyHash": null,
+        "status": null
+      },
+      {
+        "id": "191a2743-1dd6-4412-a57a-026c2223f8af",
+        "providerId": "fred-capacityUtilization",
+        "seriesKeys": [
+          "capacityUtilization"
+        ],
+        "checkedAt": "2026-10-13T16:17:09.368Z",
+        "success": false,
+        "errorCode": "Invalid redirect value, must be one of \"follow\" or \"manual\" (\"error\" won't be implemented since it does not make sense at the edge; use \"manual\" and check the response status code).",
+        "attempts": 1,
+        "latencyMs": 0,
+        "bodyHash": null,
+        "status": null
+      },
+      {
+        "id": "0bd28794-e89a-416b-a619-bcac4fe7a1bd",
+        "providerId": "fred-realGdpGrowth",
+        "seriesKeys": [
+          "realGdpGrowth"
+        ],
+        "checkedAt": "2026-10-13T16:17:09.368Z",
+        "success": false,
+        "errorCode": "Invalid redirect value, must be one of \"follow\" or \"manual\" (\"error\" won't be implemented since it does not make sense at the edge; use \"manual\" and check the response status code).",
+        "attempts": 1,
+        "latencyMs": 0,
+        "bodyHash": null,
+        "status": null
+      },
+      {
+        "id": "e9df9ff9-be59-484e-919f-fa0fb6abe3ba",
+        "providerId": "fred-manufacturingSurvey",
+        "seriesKeys": [
+          "manufacturingSurvey"
+        ],
+        "checkedAt": "2026-10-13T16:17:09.368Z",
+        "success": false,
+        "errorCode": "Invalid redirect value, must be one of \"follow\" or \"manual\" (\"error\" won't be implemented since it does not make sense at the edge; use \"manual\" and check the response status code).",
+        "attempts": 1,
+        "latencyMs": 0,
+        "bodyHash": null,
+        "status": null
+      },
+      {
+        "id": "9ba0f39f-f391-41b8-9e6b-d0412da8edc7",
+        "providerId": "dbnomics-m2",
+        "seriesKeys": [
+          "m2"
+        ],
+        "checkedAt": "2026-10-13T16:17:09.368Z",
+        "success": false,
+        "errorCode": "Invalid redirect value, must be one of \"follow\" or \"manual\" (\"error\" won't be implemented since it does not make sense at the edge; use \"manual\" and check the response status code).",
+        "attempts": 1,
+        "latencyMs": 0,
+        "bodyHash": null,
+        "status": null
+      },
+      {
+        "id": "88eb1f6a-d930-4a36-aee5-9f663e4d1748",
+        "providerId": "dbnomics-fedFunds",
+        "seriesKeys": [
+          "fedFunds"
+        ],
+        "checkedAt": "2026-10-13T16:17:09.368Z",
+        "success": false,
+        "errorCode": "Invalid redirect value, must be one of \"follow\" or \"manual\" (\"error\" won't be implemented since it does not make sense at the edge; use \"manual\" and check the response status code).",
+        "attempts": 1,
+        "latencyMs": 0,
+        "bodyHash": null,
+        "status": null
+      },
+      {
+        "id": "28103771-9de1-45ce-85ec-d64dadae59c5",
+        "providerId": "dbnomics-treasury10y",
+        "seriesKeys": [
+          "treasury10y"
+        ],
+        "checkedAt": "2026-10-13T16:17:09.368Z",
+        "success": false,
+        "errorCode": "Invalid redirect value, must be one of \"follow\" or \"manual\" (\"error\" won't be implemented since it does not make sense at the edge; use \"manual\" and check the response status code).",
+        "attempts": 1,
+        "latencyMs": 0,
+        "bodyHash": null,
+        "status": null
+      },
+      {
+        "id": "9e561f1b-e75c-420e-b9ba-2f277dfdda11",
+        "providerId": "dbnomics-treasury2y",
+        "seriesKeys": [
+          "treasury2y"
+        ],
+        "checkedAt": "2026-10-13T16:17:09.368Z",
+        "success": false,
+        "errorCode": "Invalid redirect value, must be one of \"follow\" or \"manual\" (\"error\" won't be implemented since it does not make sense at the edge; use \"manual\" and check the response status code).",
+        "attempts": 1,
+        "latencyMs": 0,
+        "bodyHash": null,
+        "status": null
+      },
+      {
+        "id": "46519ae1-b6e5-4c9f-a491-dc02850c655e",
+        "providerId": "dbnomics-dollar",
+        "seriesKeys": [
+          "dollar"
+        ],
+        "checkedAt": "2026-10-13T16:17:09.368Z",
+        "success": false,
+        "errorCode": "Invalid redirect value, must be one of \"follow\" or \"manual\" (\"error\" won't be implemented since it does not make sense at the edge; use \"manual\" and check the response status code).",
+        "attempts": 1,
+        "latencyMs": 0,
+        "bodyHash": null,
+        "status": null
+      },
+      {
+        "id": "e2c180fc-167e-4b04-90e5-8df8cac815df",
+        "providerId": "dbnomics-industrialProduction",
+        "seriesKeys": [
+          "industrialProduction"
+        ],
+        "checkedAt": "2026-10-13T16:17:09.368Z",
+        "success": false,
+        "errorCode": "Invalid redirect value, must be one of \"follow\" or \"manual\" (\"error\" won't be implemented since it does not make sense at the edge; use \"manual\" and check the response status code).",
+        "attempts": 1,
+        "latencyMs": 0,
+        "bodyHash": null,
+        "status": null
+      },
+      {
+        "id": "5d2ed141-3ca3-4d10-8a46-84a8d4176091",
+        "providerId": "dbnomics-capacityUtilization",
+        "seriesKeys": [
+          "capacityUtilization"
+        ],
+        "checkedAt": "2026-10-13T16:17:09.368Z",
+        "success": false,
+        "errorCode": "Invalid redirect value, must be one of \"follow\" or \"manual\" (\"error\" won't be implemented since it does not make sense at the edge; use \"manual\" and check the response status code).",
+        "attempts": 1,
+        "latencyMs": 0,
+        "bodyHash": null,
+        "status": null
+      },
+      {
+        "id": "cd90f9ab-25b0-4c90-a5f3-e56bcdb674ab",
+        "providerId": "dbnomics-oil",
+        "seriesKeys": [
+          "oil"
+        ],
+        "checkedAt": "2026-10-13T16:17:09.368Z",
+        "success": false,
+        "errorCode": "Invalid redirect value, must be one of \"follow\" or \"manual\" (\"error\" won't be implemented since it does not make sense at the edge; use \"manual\" and check the response status code).",
+        "attempts": 1,
+        "latencyMs": 0,
+        "bodyHash": null,
+        "status": null
+      },
+      {
+        "id": "e50c5b4d-782d-4864-8def-3ab4bd80a5cc",
+        "providerId": "bls",
+        "seriesKeys": [
+          "cpi",
+          "unemployment"
+        ],
+        "checkedAt": "2026-10-13T16:17:09.368Z",
+        "success": false,
+        "errorCode": "Invalid redirect value, must be one of \"follow\" or \"manual\" (\"error\" won't be implemented since it does not make sense at the edge; use \"manual\" and check the response status code).",
+        "attempts": 1,
+        "latencyMs": 0,
+        "bodyHash": null,
+        "status": null
+      },
+      {
+        "id": "5d5ff1c1-889d-4ffe-8330-c242d7612092",
+        "providerId": "worldbank-pink-sheet",
+        "seriesKeys": [
+          "gold"
+        ],
+        "checkedAt": "2026-10-13T16:17:09.368Z",
+        "success": false,
+        "errorCode": "Invalid redirect value, must be one of \"follow\" or \"manual\" (\"error\" won't be implemented since it does not make sense at the edge; use \"manual\" and check the response status code).",
+        "attempts": 1,
+        "latencyMs": 0,
+        "bodyHash": null,
+        "status": null
+      },
+      {
+        "id": "1991f67f-6171-43be-b660-20151d97d151",
+        "providerId": "cboe-VIX",
+        "seriesKeys": [
+          "vix"
+        ],
+        "checkedAt": "2026-10-13T16:17:09.368Z",
+        "success": false,
+        "errorCode": "Invalid redirect value, must be one of \"follow\" or \"manual\" (\"error\" won't be implemented since it does not make sense at the edge; use \"manual\" and check the response status code).",
+        "attempts": 1,
+        "latencyMs": 0,
+        "bodyHash": null,
+        "status": null
+      },
+      {
+        "id": "22f81189-de05-4a0a-b84c-382ca2c0182b",
+        "providerId": "cboe-SPX",
+        "seriesKeys": [
+          "sp500"
+        ],
+        "checkedAt": "2026-10-13T16:17:09.368Z",
+        "success": false,
+        "errorCode": "Invalid redirect value, must be one of \"follow\" or \"manual\" (\"error\" won't be implemented since it does not make sense at the edge; use \"manual\" and check the response status code).",
+        "attempts": 1,
+        "latencyMs": 0,
+        "bodyHash": null,
+        "status": null
+      },
+      {
+        "id": "4130d8dc-f347-470f-a801-4ec8be9e6737",
+        "providerId": "blockchain-charts",
+        "seriesKeys": [
+          "bitcoin"
+        ],
+        "checkedAt": "2026-10-13T16:17:09.368Z",
+        "success": false,
+        "errorCode": "REQUEST_BUDGET",
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": null,
+        "status": null
+      },
+      {
+        "id": "6fea47b2-d227-42b0-b869-b3089eb86564",
+        "providerId": "coinbase",
+        "seriesKeys": [
+          "bitcoinSpot"
+        ],
+        "checkedAt": "2026-10-13T16:17:09.368Z",
+        "success": false,
+        "errorCode": "REQUEST_BUDGET",
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": null,
+        "status": null
+      },
+      {
+        "id": "77fc8c48-dc72-4ca6-ab07-2e20221c9811",
+        "providerId": "kraken",
+        "seriesKeys": [
+          "bitcoinSpot"
+        ],
+        "checkedAt": "2026-10-13T16:17:09.368Z",
+        "success": false,
+        "errorCode": "REQUEST_BUDGET",
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": null,
+        "status": null
+      },
+      {
+        "id": "c71cdab3-f1bb-4ea2-8df2-ae1689a2e614",
+        "providerId": "treasury",
+        "seriesKeys": [
+          "treasuryDebt"
+        ],
+        "checkedAt": "2026-10-13T16:17:09.368Z",
+        "success": false,
+        "errorCode": "Invalid redirect value, must be one of \"follow\" or \"manual\" (\"error\" won't be implemented since it does not make sense at the edge; use \"manual\" and check the response status code).",
+        "attempts": 1,
+        "latencyMs": 0,
+        "bodyHash": null,
+        "status": null
+      },
+      {
+        "id": "7f43ee39-f15f-4f1a-aa7b-3aba718eeab6",
+        "providerId": "observation:m2",
+        "seriesKeys": [
+          "m2"
+        ],
+        "checkedAt": "2026-10-13T16:17:09.368Z",
+        "success": false,
+        "errorCode": "NO_VALID_OBSERVATION",
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": null,
+        "status": null
+      },
+      {
+        "id": "8b567f60-710b-49a7-b6ca-3138ddf8b3d8",
+        "providerId": "observation:fedFunds",
+        "seriesKeys": [
+          "fedFunds"
+        ],
+        "checkedAt": "2026-10-13T16:17:09.368Z",
+        "success": false,
+        "errorCode": "NO_VALID_OBSERVATION",
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": null,
+        "status": null
+      },
+      {
+        "id": "1a24dbbc-7fdc-4125-a323-ec4936b391e6",
+        "providerId": "observation:treasury10y",
+        "seriesKeys": [
+          "treasury10y"
+        ],
+        "checkedAt": "2026-10-13T16:17:09.368Z",
+        "success": false,
+        "errorCode": "NO_VALID_OBSERVATION",
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": null,
+        "status": null
+      },
+      {
+        "id": "38cfe4e8-ef6d-4518-80e8-a4693d4691d2",
+        "providerId": "observation:treasury2y",
+        "seriesKeys": [
+          "treasury2y"
+        ],
+        "checkedAt": "2026-10-13T16:17:09.368Z",
+        "success": false,
+        "errorCode": "NO_VALID_OBSERVATION",
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": null,
+        "status": null
+      },
+      {
+        "id": "2f4fbda7-94c0-4531-96c0-cc3e2fd99afa",
+        "providerId": "observation:yieldCurve",
+        "seriesKeys": [
+          "yieldCurve"
+        ],
+        "checkedAt": "2026-10-13T16:17:09.368Z",
+        "success": false,
+        "errorCode": "NO_VALID_OBSERVATION",
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": null,
+        "status": null
+      },
+      {
+        "id": "570e2728-e5d1-4ebf-b1f0-756095cd6dec",
+        "providerId": "observation:creditSpread",
+        "seriesKeys": [
+          "creditSpread"
+        ],
+        "checkedAt": "2026-10-13T16:17:09.368Z",
+        "success": false,
+        "errorCode": "NO_VALID_OBSERVATION",
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": null,
+        "status": null
+      },
+      {
+        "id": "ce3dd04c-c4cd-4419-962b-d5af60843070",
+        "providerId": "observation:cpi",
+        "seriesKeys": [
+          "cpi"
+        ],
+        "checkedAt": "2026-10-13T16:17:09.368Z",
+        "success": false,
+        "errorCode": "NO_VALID_OBSERVATION",
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": null,
+        "status": null
+      },
+      {
+        "id": "a6d921a3-9d95-4cea-bd86-edf132c808e0",
+        "providerId": "observation:unemployment",
+        "seriesKeys": [
+          "unemployment"
+        ],
+        "checkedAt": "2026-10-13T16:17:09.368Z",
+        "success": false,
+        "errorCode": "NO_VALID_OBSERVATION",
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": null,
+        "status": null
+      },
+      {
+        "id": "e6a80a31-d9d7-4025-865c-0829b3be6477",
+        "providerId": "observation:federalDebt",
+        "seriesKeys": [
+          "federalDebt"
+        ],
+        "checkedAt": "2026-10-13T16:17:09.368Z",
+        "success": false,
+        "errorCode": "NO_VALID_OBSERVATION",
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": null,
+        "status": null
+      },
+      {
+        "id": "4ff243fb-36fc-4413-b085-32d95793355b",
+        "providerId": "observation:debtToGdp",
+        "seriesKeys": [
+          "debtToGdp"
+        ],
+        "checkedAt": "2026-10-13T16:17:09.368Z",
+        "success": false,
+        "errorCode": "NO_VALID_OBSERVATION",
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": null,
+        "status": null
+      },
+      {
+        "id": "b5ef14c3-37d7-4d6a-b4e7-7e71315d618a",
+        "providerId": "observation:oil",
+        "seriesKeys": [
+          "oil"
+        ],
+        "checkedAt": "2026-10-13T16:17:09.368Z",
+        "success": false,
+        "errorCode": "NO_VALID_OBSERVATION",
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": null,
+        "status": null
+      },
+      {
+        "id": "da74af19-29fd-4b32-a24c-70cd3c3ed397",
+        "providerId": "observation:gold",
+        "seriesKeys": [
+          "gold"
+        ],
+        "checkedAt": "2026-10-13T16:17:09.368Z",
+        "success": false,
+        "errorCode": "NO_VALID_OBSERVATION",
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": null,
+        "status": null
+      },
+      {
+        "id": "8890ae5d-c941-43ba-886a-e56e94af5a0d",
+        "providerId": "observation:dollar",
+        "seriesKeys": [
+          "dollar"
+        ],
+        "checkedAt": "2026-10-13T16:17:09.368Z",
+        "success": false,
+        "errorCode": "NO_VALID_OBSERVATION",
+        "attempts": 0,
+        "latencyMs": 0,
+        "bodyHash": null,
+        "status": null
+      }
+    ],
+    "macroUpstreamRequestsForThisRead": 0
+  },
+  "/api/data": {
+    "id": "bc-6c4fc95b33c1ac715ba44e43",
+    "schemaVersion": "brangecycle-1.0",
+    "modelVersion": "abcm-sites-7-ten-signal",
+    "sourcePolicyVersion": "brangecycle-source-1.0.0",
+    "checkedAt": "2026-10-13T16:26:08.241Z",
+    "committedAt": "2026-10-13T16:26:11.711Z",
+    "effectiveAsOf": "2026-10-13",
+    "contentHash": "6c4fc95b33c1ac715ba44e43ce96ff9110dd10fec1791c382cf2cf03c467a4d4",
+    "inputsCoverage": {
+      "available": 12,
+      "total": 14,
+      "usableWeight": 0.8499999999999999
+    },
+    "status": "WITHHELD",
+    "observations": {
+      "m2": {
+        "seriesId": "m2",
+        "providerId": "fred-csv",
+        "providerSeriesId": "M2SL",
+        "sourceUrl": "https://fred.stlouisfed.org/series/M2SL",
+        "licenseNote": "Original provider attribution required; rights reviewed separately from code.",
+        "value": 23342.8,
+        "unit": "USD billions",
+        "frequency": "monthly",
+        "periodStart": "2026-08-01",
+        "periodEnd": "2026-08-31",
+        "observationDate": "2026-08-01",
+        "releasedAt": null,
+        "checkedAt": "2026-10-13T16:26:11.711Z",
+        "lastSuccessfulCheckAt": "2026-10-13T16:26:11.711Z",
+        "fetchedAt": "2026-10-13T16:26:08.241Z",
+        "validatedAt": "2026-10-13T16:26:08.241Z",
+        "vintageId": "7c3ec886806cd94bbcc61507d67afe04b040cbabe0080b08b3bd4cf0387170d1",
+        "revisionOf": null,
+        "validationStatus": "VALID",
+        "freshnessStatus": "STALE",
+        "fallbackRole": "PRIMARY",
+        "errorCode": null
+      },
+      "fedFunds": {
+        "seriesId": "fedFunds",
+        "providerId": "fred-csv",
+        "providerSeriesId": "FEDFUNDS",
+        "sourceUrl": "https://fred.stlouisfed.org/series/FEDFUNDS",
+        "licenseNote": "Original provider attribution required; rights reviewed separately from code.",
+        "value": 3.75,
+        "unit": "%",
+        "frequency": "monthly",
+        "periodStart": "2026-09-01",
+        "periodEnd": "2026-09-30",
+        "observationDate": "2026-09-01",
+        "releasedAt": null,
+        "checkedAt": "2026-10-13T16:26:11.711Z",
+        "lastSuccessfulCheckAt": "2026-10-13T16:26:11.711Z",
+        "fetchedAt": "2026-10-13T16:26:08.241Z",
+        "validatedAt": "2026-10-13T16:26:08.241Z",
+        "vintageId": "7072b5668d963e7d7cb626f2fb5736539b8f22e6c7dd57cab090996d29cc4ad1",
+        "revisionOf": null,
+        "validationStatus": "VALID",
+        "freshnessStatus": "CURRENT",
+        "fallbackRole": "PRIMARY",
+        "errorCode": null
+      },
+      "treasury10y": {
+        "seriesId": "treasury10y",
+        "providerId": "fred-csv",
+        "providerSeriesId": "DGS10",
+        "sourceUrl": "https://fred.stlouisfed.org/series/DGS10",
+        "licenseNote": "Original provider attribution required; rights reviewed separately from code.",
+        "value": 5.22,
+        "unit": "%",
+        "frequency": "daily",
+        "periodStart": "2026-10-08",
+        "periodEnd": "2026-10-08",
+        "observationDate": "2026-10-08",
+        "releasedAt": null,
+        "checkedAt": "2026-10-13T16:26:11.711Z",
+        "lastSuccessfulCheckAt": "2026-10-13T16:26:11.711Z",
+        "fetchedAt": "2026-10-13T16:26:08.241Z",
+        "validatedAt": "2026-10-13T16:26:08.241Z",
+        "vintageId": "8242f32be6ed839feb3450af7035e1f9a294ed736c51a4048a288b9827a81d66",
+        "revisionOf": null,
+        "validationStatus": "VALID",
+        "freshnessStatus": "CURRENT",
+        "fallbackRole": "PRIMARY",
+        "errorCode": null
+      },
+      "treasury2y": {
+        "seriesId": "treasury2y",
+        "providerId": "fred-csv",
+        "providerSeriesId": "DGS2",
+        "sourceUrl": "https://fred.stlouisfed.org/series/DGS2",
+        "licenseNote": "Original provider attribution required; rights reviewed separately from code.",
+        "value": 4.75,
+        "unit": "%",
+        "frequency": "daily",
+        "periodStart": "2026-10-08",
+        "periodEnd": "2026-10-08",
+        "observationDate": "2026-10-08",
+        "releasedAt": null,
+        "checkedAt": "2026-10-13T16:26:11.711Z",
+        "lastSuccessfulCheckAt": "2026-10-13T16:26:11.711Z",
+        "fetchedAt": "2026-10-13T16:26:08.241Z",
+        "validatedAt": "2026-10-13T16:26:08.241Z",
+        "vintageId": "f56c1debc73b5107dd4c7b588b13c40847e12619eb00226cc2fd68d36a221645",
+        "revisionOf": null,
+        "validationStatus": "VALID",
+        "freshnessStatus": "CURRENT",
+        "fallbackRole": "PRIMARY",
+        "errorCode": null
+      },
+      "yieldCurve": {
+        "seriesId": "yieldCurve",
+        "providerId": "fred-csv",
+        "providerSeriesId": "T10Y2Y",
+        "sourceUrl": "https://fred.stlouisfed.org/series/T10Y2Y",
+        "licenseNote": "Original provider attribution required; rights reviewed separately from code.",
+        "value": 0.44,
+        "unit": "percentage points",
+        "frequency": "daily",
+        "periodStart": "2026-10-09",
+        "periodEnd": "2026-10-09",
+        "observationDate": "2026-10-09",
+        "releasedAt": null,
+        "checkedAt": "2026-10-13T16:26:11.711Z",
+        "lastSuccessfulCheckAt": "2026-10-13T16:26:11.711Z",
+        "fetchedAt": "2026-10-13T16:26:08.241Z",
+        "validatedAt": "2026-10-13T16:26:08.241Z",
+        "vintageId": "3fcce250b565289e6187d1d45205148ad94eabc9d8265f8670dbea3f9119d614",
+        "revisionOf": null,
+        "validationStatus": "VALID",
+        "freshnessStatus": "CURRENT",
+        "fallbackRole": "PRIMARY",
+        "errorCode": null
+      },
+      "creditSpread": {
+        "seriesId": "creditSpread",
+        "providerId": "fred-csv",
+        "providerSeriesId": "BAA10Y",
+        "sourceUrl": "https://fred.stlouisfed.org/series/BAA10Y",
+        "licenseNote": "Third-party rights; CSV redistribution disabled pending clearance.",
+        "value": 1.48,
+        "unit": "percentage points",
+        "frequency": "daily",
+        "periodStart": "2026-10-08",
+        "periodEnd": "2026-10-08",
+        "observationDate": "2026-10-08",
+        "releasedAt": null,
+        "checkedAt": "2026-10-13T16:26:11.711Z",
+        "lastSuccessfulCheckAt": "2026-10-13T16:26:11.711Z",
+        "fetchedAt": "2026-10-13T16:26:08.241Z",
+        "validatedAt": "2026-10-13T16:26:08.241Z",
+        "vintageId": "640f155d6606fc28d7f84919dfd0d8d90670d86522a695d3084454b97f0f482d",
+        "revisionOf": null,
+        "validationStatus": "VALID",
+        "freshnessStatus": "CURRENT",
+        "fallbackRole": "PRIMARY",
+        "errorCode": null
+      },
+      "cpi": {
+        "seriesId": "cpi",
+        "providerId": "fred-csv",
+        "providerSeriesId": "CPIAUCSL",
+        "sourceUrl": "https://fred.stlouisfed.org/series/CPIAUCSL",
+        "licenseNote": "Original provider attribution required; rights reviewed separately from code.",
+        "value": 334.131,
+        "unit": "index · 1982–84 = 100",
+        "frequency": "monthly",
+        "periodStart": "2026-08-01",
+        "periodEnd": "2026-08-31",
+        "observationDate": "2026-08-01",
+        "releasedAt": null,
+        "checkedAt": "2026-10-13T16:26:11.711Z",
+        "lastSuccessfulCheckAt": "2026-10-13T16:26:11.711Z",
+        "fetchedAt": "2026-10-13T16:26:08.241Z",
+        "validatedAt": "2026-10-13T16:26:08.241Z",
+        "vintageId": "95aa291b133e2165ee2da123f97da2b110f2b6230ab1739592394111f9c7b006",
+        "revisionOf": null,
+        "validationStatus": "VALID",
+        "freshnessStatus": "STALE",
+        "fallbackRole": "PRIMARY",
+        "errorCode": null
+      },
+      "unemployment": {
+        "seriesId": "unemployment",
+        "providerId": "fred-csv",
+        "providerSeriesId": "UNRATE",
+        "sourceUrl": "https://fred.stlouisfed.org/series/UNRATE",
+        "licenseNote": "Original provider attribution required; rights reviewed separately from code.",
+        "value": 4.2,
+        "unit": "%",
+        "frequency": "monthly",
+        "periodStart": "2026-09-01",
+        "periodEnd": "2026-09-30",
+        "observationDate": "2026-09-01",
+        "releasedAt": null,
+        "checkedAt": "2026-10-13T16:26:11.711Z",
+        "lastSuccessfulCheckAt": "2026-10-13T16:26:11.711Z",
+        "fetchedAt": "2026-10-13T16:26:08.241Z",
+        "validatedAt": "2026-10-13T16:26:08.241Z",
+        "vintageId": "58865cc105ae10b02f7a5cf2ce49ef011b3eb72b057b0d2b1aad4458858ec484",
+        "revisionOf": null,
+        "validationStatus": "VALID",
+        "freshnessStatus": "CURRENT",
+        "fallbackRole": "PRIMARY",
+        "errorCode": null
+      },
+      "federalDebt": {
+        "seriesId": "federalDebt",
+        "providerId": "fred-csv",
+        "providerSeriesId": "GFDEBTN",
+        "sourceUrl": "https://fred.stlouisfed.org/series/GFDEBTN",
+        "licenseNote": "Original provider attribution required; rights reviewed separately from code.",
+        "value": 39462398,
+        "unit": "USD millions",
+        "frequency": "quarterly",
+        "periodStart": "2026-04-01",
+        "periodEnd": "2026-06-30",
+        "observationDate": "2026-04-01",
+        "releasedAt": null,
+        "checkedAt": "2026-10-13T16:26:11.711Z",
+        "lastSuccessfulCheckAt": "2026-10-13T16:26:11.711Z",
+        "fetchedAt": "2026-10-13T16:26:08.241Z",
+        "validatedAt": "2026-10-13T16:26:08.241Z",
+        "vintageId": "8c7e549dc5557467a2a908197d4ad73a334054626dceab386adb2dc37690bac5",
+        "revisionOf": null,
+        "validationStatus": "VALID",
+        "freshnessStatus": "STALE",
+        "fallbackRole": "PRIMARY",
+        "errorCode": null
+      },
+      "debtToGdp": {
+        "seriesId": "debtToGdp",
+        "providerId": "fred-csv",
+        "providerSeriesId": "GFDEGDQ188S",
+        "sourceUrl": "https://fred.stlouisfed.org/series/GFDEGDQ188S",
+        "licenseNote": "Original provider attribution required; rights reviewed separately from code.",
+        "value": 122.59387,
+        "unit": "%",
+        "frequency": "quarterly",
+        "periodStart": "2026-01-01",
+        "periodEnd": "2026-03-31",
+        "observationDate": "2026-01-01",
+        "releasedAt": null,
+        "checkedAt": "2026-10-13T16:26:11.711Z",
+        "lastSuccessfulCheckAt": "2026-10-13T16:26:11.711Z",
+        "fetchedAt": "2026-10-13T16:26:08.241Z",
+        "validatedAt": "2026-10-13T16:26:08.241Z",
+        "vintageId": "92712196359d12696b874ba22669aa8756969f393ce979aff04d5120b1199dee",
+        "revisionOf": null,
+        "validationStatus": "VALID",
+        "freshnessStatus": "STALE",
+        "fallbackRole": "PRIMARY",
+        "errorCode": null
+      },
+      "oil": {
+        "seriesId": "oil",
+        "providerId": "fred-csv",
+        "providerSeriesId": "DCOILWTICO",
+        "sourceUrl": "https://fred.stlouisfed.org/series/DCOILWTICO",
+        "licenseNote": "Original provider attribution required; rights reviewed separately from code.",
+        "value": 96.24,
+        "unit": "USD / barrel",
+        "frequency": "daily",
+        "periodStart": "2026-10-06",
+        "periodEnd": "2026-10-06",
+        "observationDate": "2026-10-06",
+        "releasedAt": null,
+        "checkedAt": "2026-10-13T16:26:11.711Z",
+        "lastSuccessfulCheckAt": "2026-10-13T16:26:11.711Z",
+        "fetchedAt": "2026-10-13T16:26:08.241Z",
+        "validatedAt": "2026-10-13T16:26:08.241Z",
+        "vintageId": "0c5d4100cc5e27a895ff7d64f2643baa27a9b6883c3ca72b995190d299b79ae9",
+        "revisionOf": null,
+        "validationStatus": "VALID",
+        "freshnessStatus": "CURRENT",
+        "fallbackRole": "PRIMARY",
+        "errorCode": null
+      },
+      "gold": {
+        "seriesId": "gold",
+        "providerId": "worldbank-pink-sheet",
+        "providerSeriesId": "WorldBankGoldMonthly",
+        "sourceUrl": "https://www.worldbank.org/en/research/commodity-markets",
+        "licenseNote": "Original provider attribution required; rights reviewed separately from code.",
+        "value": 4319,
+        "unit": "USD / troy ounce · monthly mean",
+        "frequency": "monthly",
+        "periodStart": "2026-09-01",
+        "periodEnd": "2026-09-30",
+        "observationDate": "2026-09-01",
+        "releasedAt": null,
+        "checkedAt": "2026-10-13T16:26:11.711Z",
+        "lastSuccessfulCheckAt": "2026-10-13T16:26:11.711Z",
+        "fetchedAt": "2026-10-13T16:26:08.241Z",
+        "validatedAt": "2026-10-13T16:26:08.241Z",
+        "vintageId": "f5e60c52d080366f4379a73e0c7c5584c01f35b929ede03e0009f8d49dc91a09",
+        "revisionOf": null,
+        "validationStatus": "VALID",
+        "freshnessStatus": "CURRENT",
+        "fallbackRole": "PRIMARY",
+        "errorCode": null
+      },
+      "dollar": {
+        "seriesId": "dollar",
+        "providerId": "fred-csv",
+        "providerSeriesId": "DTWEXBGS",
+        "sourceUrl": "https://fred.stlouisfed.org/series/DTWEXBGS",
+        "licenseNote": "Original provider attribution required; rights reviewed separately from code.",
+        "value": 121.3848,
+        "unit": "index · Jan 2006 = 100",
+        "frequency": "daily",
+        "periodStart": "2026-10-02",
+        "periodEnd": "2026-10-02",
+        "observationDate": "2026-10-02",
+        "releasedAt": null,
+        "checkedAt": "2026-10-13T16:26:11.711Z",
+        "lastSuccessfulCheckAt": "2026-10-13T16:26:11.711Z",
+        "fetchedAt": "2026-10-13T16:26:08.241Z",
+        "validatedAt": "2026-10-13T16:26:08.241Z",
+        "vintageId": "22fabf397297baed594dca20f96cd93efe46d8712c22caa4b5f5c48c77eac7e2",
+        "revisionOf": null,
+        "validationStatus": "VALID",
+        "freshnessStatus": "CURRENT",
+        "fallbackRole": "PRIMARY",
+        "errorCode": null
+      },
+      "sp500": {
+        "seriesId": "sp500",
+        "providerId": "fred-csv",
+        "providerSeriesId": "SP500",
+        "sourceUrl": "https://fred.stlouisfed.org/series/SP500",
+        "licenseNote": "Third-party rights; CSV redistribution disabled pending clearance.",
+        "value": 7807.24,
+        "unit": "index points",
+        "frequency": "daily",
+        "periodStart": "2026-10-12",
+        "periodEnd": "2026-10-12",
+        "observationDate": "2026-10-12",
+        "releasedAt": null,
+        "checkedAt": "2026-10-13T16:26:11.711Z",
+        "lastSuccessfulCheckAt": "2026-10-13T16:26:11.711Z",
+        "fetchedAt": "2026-10-13T16:26:08.241Z",
+        "validatedAt": "2026-10-13T16:26:08.241Z",
+        "vintageId": "248b5f957565e2be65ca8e39bfacd1c5c3eaf769b448c4c55e21f28ba33bf44a",
+        "revisionOf": null,
+        "validationStatus": "VALID",
+        "freshnessStatus": "CURRENT",
+        "fallbackRole": "PRIMARY",
+        "errorCode": null
+      },
+      "vix": {
+        "seriesId": "vix",
+        "providerId": "fred-csv",
+        "providerSeriesId": "VIXCLS",
+        "sourceUrl": "https://fred.stlouisfed.org/series/VIXCLS",
+        "licenseNote": "Third-party rights; CSV redistribution disabled pending clearance.",
+        "value": 15.21,
+        "unit": "index points",
+        "frequency": "daily",
+        "periodStart": "2026-10-12",
+        "periodEnd": "2026-10-12",
+        "observationDate": "2026-10-12",
+        "releasedAt": null,
+        "checkedAt": "2026-10-13T16:26:11.711Z",
+        "lastSuccessfulCheckAt": "2026-10-13T16:26:11.711Z",
+        "fetchedAt": "2026-10-13T16:26:08.241Z",
+        "validatedAt": "2026-10-13T16:26:08.241Z",
+        "vintageId": "d51e6778627226e0851cf19456e252b11ea3461313e8a9f631852105cc060ecc",
+        "revisionOf": null,
+        "validationStatus": "VALID",
+        "freshnessStatus": "CURRENT",
+        "fallbackRole": "PRIMARY",
+        "errorCode": null
+      },
+      "industrialProduction": {
+        "seriesId": "industrialProduction",
+        "providerId": "fred-csv",
+        "providerSeriesId": "INDPRO",
+        "sourceUrl": "https://fred.stlouisfed.org/series/INDPRO",
+        "licenseNote": "Original provider attribution required; rights reviewed separately from code.",
+        "value": 103.0682,
+        "unit": "index · 2017 = 100",
+        "frequency": "monthly",
+        "periodStart": "2026-08-01",
+        "periodEnd": "2026-08-31",
+        "observationDate": "2026-08-01",
+        "releasedAt": null,
+        "checkedAt": "2026-10-13T16:26:11.711Z",
+        "lastSuccessfulCheckAt": "2026-10-13T16:26:11.711Z",
+        "fetchedAt": "2026-10-13T16:26:08.241Z",
+        "validatedAt": "2026-10-13T16:26:08.241Z",
+        "vintageId": "0c399f61a166063d9d5d684a92d9b2c47d2cef02121be4a9ec93ed6d4c5596bb",
+        "revisionOf": null,
+        "validationStatus": "VALID",
+        "freshnessStatus": "STALE",
+        "fallbackRole": "PRIMARY",
+        "errorCode": null
+      },
+      "capacityUtilization": {
+        "seriesId": "capacityUtilization",
+        "providerId": "fred-csv",
+        "providerSeriesId": "TCU",
+        "sourceUrl": "https://fred.stlouisfed.org/series/TCU",
+        "licenseNote": "Original provider attribution required; rights reviewed separately from code.",
+        "value": 76.2717,
+        "unit": "%",
+        "frequency": "monthly",
+        "periodStart": "2026-08-01",
+        "periodEnd": "2026-08-31",
+        "observationDate": "2026-08-01",
+        "releasedAt": null,
+        "checkedAt": "2026-10-13T16:26:11.711Z",
+        "lastSuccessfulCheckAt": "2026-10-13T16:26:11.711Z",
+        "fetchedAt": "2026-10-13T16:26:08.241Z",
+        "validatedAt": "2026-10-13T16:26:08.241Z",
+        "vintageId": "52a8b3922fc503d6eef608e9396cb3312b066c750a0d36851d34f596bb022c72",
+        "revisionOf": null,
+        "validationStatus": "VALID",
+        "freshnessStatus": "STALE",
+        "fallbackRole": "PRIMARY",
+        "errorCode": null
+      },
+      "realGdpGrowth": {
+        "seriesId": "realGdpGrowth",
+        "providerId": "fred-csv",
+        "providerSeriesId": "A191RL1Q225SBEA",
+        "sourceUrl": "https://fred.stlouisfed.org/series/A191RL1Q225SBEA",
+        "licenseNote": "Original provider attribution required; rights reviewed separately from code.",
+        "value": 2.2,
+        "unit": "% annualized",
+        "frequency": "quarterly",
+        "periodStart": "2026-04-01",
+        "periodEnd": "2026-06-30",
+        "observationDate": "2026-04-01",
+        "releasedAt": null,
+        "checkedAt": "2026-10-13T16:26:11.711Z",
+        "lastSuccessfulCheckAt": "2026-10-13T16:26:11.711Z",
+        "fetchedAt": "2026-10-13T16:26:08.241Z",
+        "validatedAt": "2026-10-13T16:26:08.241Z",
+        "vintageId": "8574d9ff3fb81ecbcbd64e9384d48b7488a1bd112453d20202d78151961889b7",
+        "revisionOf": null,
+        "validationStatus": "VALID",
+        "freshnessStatus": "STALE",
+        "fallbackRole": "PRIMARY",
+        "errorCode": null
+      },
+      "manufacturingSurvey": {
+        "seriesId": "manufacturingSurvey",
+        "providerId": "fred-csv",
+        "providerSeriesId": "CFSBCACTIVITYMFG",
+        "sourceUrl": "https://fred.stlouisfed.org/series/CFSBCACTIVITYMFG",
+        "licenseNote": "Original provider attribution required; rights reviewed separately from code.",
+        "value": 25,
+        "unit": "regional survey balance",
+        "frequency": "monthly",
+        "periodStart": "2026-09-01",
+        "periodEnd": "2026-09-30",
+        "observationDate": "2026-09-01",
+        "releasedAt": null,
+        "checkedAt": "2026-10-13T16:26:11.711Z",
+        "lastSuccessfulCheckAt": "2026-10-13T16:26:11.711Z",
+        "fetchedAt": "2026-10-13T16:26:08.241Z",
+        "validatedAt": "2026-10-13T16:26:08.241Z",
+        "vintageId": "6ecac0a09475f258b70709df74a13311f13009fadccf74087d980142717281fe",
+        "revisionOf": null,
+        "validationStatus": "VALID",
+        "freshnessStatus": "CURRENT",
+        "fallbackRole": "PRIMARY",
+        "errorCode": null
+      },
+      "bitcoin": {
+        "seriesId": "bitcoin",
+        "providerId": "blockchain-charts",
+        "providerSeriesId": "market-price",
+        "sourceUrl": "https://www.blockchain.com/explorer/charts/market-price",
+        "licenseNote": "Original provider attribution required; rights reviewed separately from code.",
+        "value": 81751.9,
+        "unit": "USD / BTC",
+        "frequency": "daily",
+        "periodStart": "2026-10-13",
+        "periodEnd": "2026-10-13",
+        "observationDate": "2026-10-13",
+        "releasedAt": null,
+        "checkedAt": "2026-10-13T16:26:11.711Z",
+        "lastSuccessfulCheckAt": "2026-10-13T16:26:11.711Z",
+        "fetchedAt": "2026-10-13T16:26:08.241Z",
+        "validatedAt": "2026-10-13T16:26:08.241Z",
+        "vintageId": "32653d7064aa0335b2c64b9a4991530c7e026e36b858edebd54b8160d4418220",
+        "revisionOf": null,
+        "validationStatus": "VALID",
+        "freshnessStatus": "CURRENT",
+        "fallbackRole": "PRIMARY",
+        "errorCode": null
+      }
+    },
+    "model": {
+      "modelStatus": "withheld",
+      "modelInputsAvailable": 12,
+      "modelInputsTotal": 14,
+      "modelReady": false,
+      "engineReady": {
+        "liquidity": true,
+        "credit": true,
+        "realEconomy": true,
+        "inflation": true,
+        "fiscal": false
+      },
+      "signalReady": {
+        "money": true,
+        "monetaryStance": true,
+        "creditRisk": true,
+        "termStructure": true,
+        "production": true,
+        "labour": true,
+        "consumerPrices": true,
+        "resourcesFx": true,
+        "debtBurden": false,
+        "fiscalImpulse": false
+      },
+      "availableWeight": 0.8499999999999999,
+      "regime": "liquidity-led-expansion",
+      "scores": {
+        "liquidity": null,
+        "credit": null,
+        "realEconomy": null,
+        "inflation": null,
+        "fiscal": null,
+        "money": null,
+        "monetaryStance": null,
+        "creditRisk": null,
+        "termStructure": null,
+        "production": null,
+        "labour": null,
+        "consumerPrices": null,
+        "resourcesFx": null,
+        "debtBurden": null,
+        "fiscalImpulse": null,
+        "composite": null
+      },
+      "signals": [
+        {
+          "key": "money",
+          "value": 84
+        },
+        {
+          "key": "monetaryStance",
+          "value": 48
+        },
+        {
+          "key": "creditRisk",
+          "value": 54
+        },
+        {
+          "key": "termStructure",
+          "value": 35
+        },
+        {
+          "key": "production",
+          "value": 36
+        },
+        {
+          "key": "labour",
+          "value": 30
+        },
+        {
+          "key": "consumerPrices",
+          "value": 65
+        },
+        {
+          "key": "resourcesFx",
+          "value": 56
+        },
+        {
+          "key": "debtBurden",
+          "value": null
+        },
+        {
+          "key": "fiscalImpulse",
+          "value": null
+        }
+      ],
+      "correlations": {
+        "m2_sp500": 0.16597530835199167,
+        "dollar_gold": -0.35335578325641387,
+        "oil_cpi": 0.3298591548102802,
+        "bitcoin_m2": -0.04468568665343979,
+        "bitcoin_gold": 0.07873537957876942,
+        "sp500_gold": 0.021414849299289086
+      },
+      "correlationEvidence": {
+        "m2_sp500": {
+          "observations": 60,
+          "startMonth": "2021-08",
+          "endMonth": "2026-08"
+        },
+        "dollar_gold": {
+          "observations": 60,
+          "startMonth": "2021-09",
+          "endMonth": "2026-09"
+        },
+        "oil_cpi": {
+          "observations": 60,
+          "startMonth": "2021-06",
+          "endMonth": "2026-08"
+        },
+        "bitcoin_m2": {
+          "observations": 58,
+          "startMonth": "2021-10",
+          "endMonth": "2026-08"
+        },
+        "bitcoin_gold": {
+          "observations": 59,
+          "startMonth": "2021-10",
+          "endMonth": "2026-09"
+        },
+        "sp500_gold": {
+          "observations": 60,
+          "startMonth": "2021-09",
+          "endMonth": "2026-09"
+        }
+      },
+      "ratios": {
+        "bitcoinGoldOunces": 18.594157443852744,
+        "sp500Gold": 1.7757384315152316,
+        "debtToM2": null,
+        "realRate": 0.2769836772443579
+      },
+      "ratioEvidence": {
+        "bitcoinGoldOunces": {
+          "status": "available",
+          "observationMonth": "2026-09",
+          "numerator": 80308.166,
+          "denominator": 4319,
+          "numeratorObservations": 30,
+          "denominatorObservations": 1
+        },
+        "sp500Gold": {
+          "status": "available",
+          "observationMonth": "2026-09",
+          "numerator": 7669.414285714285,
+          "denominator": 4319,
+          "numeratorObservations": 21,
+          "denominatorObservations": 1
+        },
+        "debtToM2": {
+          "status": "stale",
+          "observationMonth": "2026-06",
+          "numerator": 39462.398,
+          "denominator": 23114.9,
+          "numeratorObservations": 1,
+          "denominatorObservations": 1
+        },
+        "realRate": {
+          "status": "available",
+          "observationMonth": "2026-08",
+          "numerator": 3.63,
+          "denominator": 3.353016322755642,
+          "numeratorObservations": 1,
+          "denominatorObservations": 1
+        }
+      },
+      "sixForce": {
+        "modelVersion": "abcm-six-force-2",
+        "status": "partial",
+        "available": 5,
+        "total": 6,
+        "synthesis": "cross-market-divergence",
+        "activePatterns": [],
+        "divergences": [
+          "rising-yields-and-rising-bitcoin"
+        ],
+        "forces": {
+          "treasury": {
+            "state": "yields-rising",
+            "value": 5.22,
+            "change": 0.6600000000000001,
+            "secondaryValue": 0.44,
+            "observedAt": "2026-10-08",
+            "sourceKey": "treasury10y",
+            "available": true
+          },
+          "debt": {
+            "state": "unavailable",
+            "value": null,
+            "change": null,
+            "secondaryValue": null,
+            "observedAt": null,
+            "sourceKey": "federalDebt",
+            "available": false
+          },
+          "oil": {
+            "state": "oil-rising",
+            "value": 96.24,
+            "change": 29.077253218884103,
+            "secondaryValue": null,
+            "observedAt": "2026-10-06",
+            "sourceKey": "oil",
+            "available": true
+          },
+          "manufacturing": {
+            "state": "above-trend",
+            "value": 25,
+            "change": 5.9523811339999995,
+            "secondaryValue": null,
+            "observedAt": "2026-09-01",
+            "sourceKey": "manufacturingSurvey",
+            "available": true
+          },
+          "dollar": {
+            "state": "dollar-range-bound",
+            "value": 121.3848,
+            "change": 0.5755231162099195,
+            "secondaryValue": null,
+            "observedAt": "2026-10-02",
+            "sourceKey": "dollar",
+            "available": true
+          },
+          "bitcoin": {
+            "state": "bitcoin-rising",
+            "value": 81751.9,
+            "change": 25.84942539334536,
+            "secondaryValue": null,
+            "observedAt": "2026-10-13",
+            "sourceKey": "bitcoin",
+            "available": true
+          }
+        }
+      }
+    },
+    "sourceChecks": [
+      "956f5bf9-28e1-4a2e-a772-a705d92a92cd",
+      "f3a459c1-c22d-48a0-bd6d-8f4fddba53c2",
+      "04b2b400-e51b-4e99-bba4-848fca425752",
+      "6fce24ab-b73b-4b87-a1d3-d4e6e57ed0ef",
+      "1a9bd3f8-0975-4398-a279-6939c4f633d6",
+      "7938ac4d-a162-421c-ba6c-46f29ed6de99",
+      "e26c4f76-d4d8-4f28-8eec-0e162c340fff",
+      "ad1a134f-d2f2-4474-9bf9-c064fae606c8",
+      "311636f9-bed2-4831-9095-a0ffeb2eacd2",
+      "27a103af-9b0b-47b6-a560-b3ead253fd0a",
+      "ef3f80e2-c3d5-457c-aeca-e8072af46116",
+      "a7a8bc60-b95d-4e7c-bd7c-53e4f9e59a03",
+      "1d1f5805-9b60-407b-b544-755937ea2cb4",
+      "82a837ec-3403-4e00-b349-69c047244efa",
+      "5e133730-080c-4ff4-b97f-63938ad7fbf2",
+      "f682079a-c5ed-41f3-a764-5e2ad4cd3975",
+      "b7b907f8-fe7b-4b00-9a6f-cbd5606c8034",
+      "63488b39-21e7-4ebd-8f5e-45fb09264ae5",
+      "abf1a8ab-131f-4d53-ad8a-985aaa72fc4f",
+      "9c6bf7ae-76c2-4533-a65f-ac1051a2ce09",
+      "9ae3861d-9bed-4d76-b71d-6e1fb0e7c065",
+      "f0ac585a-a54a-44ff-8ab6-995aa6ee34e7",
+      "a804e760-9739-404b-8920-0f0f53e3b001",
+      "1283076f-c7db-4c5c-a18d-a63fa9ceab3d",
+      "da94c718-4bf7-4b02-8c88-45a1044d0874",
+      "e8e5667f-de33-4ec5-92ac-9cf4afb0ee44",
+      "f6654f0d-4a2e-4fd4-814d-1a4cb0aff904",
+      "d1d99277-e87f-4e6d-9ba7-d53ef8c881ec",
+      "2fb351a1-f4d5-4825-b31d-444051291ccd",
+      "92e4cd6a-fc83-4890-b00f-941db93e6ca2",
+      "f56ce5e6-c427-465c-98e9-222f117a9610",
+      "2ebce13b-6565-46e2-8774-6dfbdcec9a8b"
+    ],
+    "events": [],
+    "previousSnapshotId": null,
+    "lastCheck": {
+      "id": "daily:2026-10-13:recovery-evening:brangecycle-0.1.0-rc.2",
+      "started_at": "2026-10-13T16:26:08.001Z",
+      "completed_at": "2026-10-13T16:26:11.711Z",
+      "status": "COMPLETED",
+      "snapshot_id": "bc-6c4fc95b33c1ac715ba44e43",
+      "upstream_requests": 12,
+      "payload_json": "{\"providers\":32,\"failed\":1,\"unchanged\":false}"
+    }
+  },
+  "/api/changes": {
+    "events": [],
+    "hasMore": false,
+    "limit": 50,
+    "offset": 0,
+    "filters": {
+      "kind": null,
+      "series": null,
+      "from": null,
+      "to": null
+    }
+  }
+}

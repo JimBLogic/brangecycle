@@ -1,0 +1,106 @@
+{
+  "readAt": "2026-10-15T21:26:19.732Z",
+  "overview": {
+    "project_id": "appgprj_6ace4c9cb44881918b979e11d440c586",
+    "bindings": [
+      "DB"
+    ],
+    "selected_binding_name": "DB",
+    "tables": [
+      "bitcoin_quotes",
+      "brief_revisions",
+      "change_events",
+      "editions",
+      "job_leases",
+      "job_runs",
+      "latest_pointer",
+      "observation_vintages",
+      "provider_checks"
+    ],
+    "model_projection": {
+      "truncated": false,
+      "omitted_project_id": false,
+      "omitted_selected_binding": false,
+      "omitted_bindings": 0,
+      "omitted_tables": 0
+    }
+  },
+  "job_runs": {
+    "project_id": "appgprj_6ace4c9cb44881918b979e11d440c586",
+    "binding_name": "DB",
+    "table_name": "job_runs",
+    "columns": [
+      "id",
+      "started_at",
+      "completed_at",
+      "status",
+      "snapshot_id",
+      "upstream_requests",
+      "payload_json"
+    ],
+    "rows": [
+      {
+        "id": "daily:2026-10-13:recovery-evening",
+        "started_at": "2026-10-13T16:17:09.115Z",
+        "completed_at": "2026-10-13T16:17:09.368Z",
+        "status": "DEGRADED",
+        "snapshot_id": null,
+        "upstream_requests": 32,
+        "payload_json": "{\"providers\":55,\"failed\":55,\"unchanged\":true}"
+      },
+      {
+        "id": "daily:2026-10-13:recovery-evening:brangecycle-0.1.0-rc.2",
+        "started_at": "2026-10-13T16:26:08.001Z",
+        "completed_at": "2026-10-13T16:26:11.711Z",
+        "status": "COMPLETED",
+        "snapshot_id": "bc-6c4fc95b33c1ac715ba44e43",
+        "upstream_requests": 12,
+        "payload_json": "{\"providers\":32,\"failed\":1,\"unchanged\":false}"
+      },
+      {
+        "id": "daily:2026-10-15:recovery-evening:brangecycle-0.1.0-rc.6",
+        "started_at": "2026-10-15T21:23:37.296Z",
+        "completed_at": "2026-10-15T21:23:54.688Z",
+        "status": "COMPLETED",
+        "snapshot_id": "bc-851cad5feec29d62328b28ab",
+        "upstream_requests": 15,
+        "payload_json": "{\"providers\":35,\"failed\":1,\"unchanged\":false,\"changeTypes\":[\"ECONOMIC_OBSERVATION_CHANGE\",\"SOURCE_METADATA_CHANGE\"],\"verification\":{\"expected\":20,\"validated\":20,\"complete\":true}}"
+      }
+    ],
+    "limit": 25,
+    "offset": 0,
+    "has_more": false,
+    "model_projection": {
+      "truncated": false,
+      "truncated_values": 0,
+      "omitted_columns": 0,
+      "omitted_rows": 0,
+      "next_offset": null
+    }
+  },
+  "latest_pointer": {
+    "project_id": "appgprj_6ace4c9cb44881918b979e11d440c586",
+    "binding_name": "DB",
+    "table_name": "latest_pointer",
+    "columns": [
+      "key",
+      "snapshot_id"
+    ],
+    "rows": [
+      {
+        "key": "macro",
+        "snapshot_id": "bc-851cad5feec29d62328b28ab"
+      }
+    ],
+    "limit": 25,
+    "offset": 0,
+    "has_more": false,
+    "model_projection": {
+      "truncated": false,
+      "truncated_values": 0,
+      "omitted_columns": 0,
+      "omitted_rows": 0,
+      "next_offset": null
+    }
+  }
+}

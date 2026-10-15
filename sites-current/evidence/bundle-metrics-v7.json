@@ -1,0 +1,94 @@
+{
+  "timestamp": "2026-10-14T05:36:09.479Z",
+  "kind": "All build chunks; not initial route or field CWV",
+  "totalJsBytes": 498002,
+  "totalJsGzipBytes": 154149,
+  "totalCssBytes": 24691,
+  "entries": [
+    {
+      "path": "dist/client/_next/static/chunks/academy-DlVT2KZ1.js",
+      "bytes": 71502,
+      "gzipBytes": 21718
+    },
+    {
+      "path": "dist/client/_next/static/chunks/app-route-prefetch-policy-C_-te4L4.js",
+      "bytes": 937,
+      "gzipBytes": 485
+    },
+    {
+      "path": "dist/client/_next/static/chunks/change-archive-DHJzjC4v.js",
+      "bytes": 5018,
+      "gzipBytes": 2188
+    },
+    {
+      "path": "dist/client/_next/static/chunks/chart-Dg6k70I-.js",
+      "bytes": 7974,
+      "gzipBytes": 3331
+    },
+    {
+      "path": "dist/client/_next/static/chunks/framework-JGc2HF7T.js",
+      "bytes": 190152,
+      "gzipBytes": 59097
+    },
+    {
+      "path": "dist/client/_next/static/chunks/index-eYqtUsXY.js",
+      "bytes": 199367,
+      "gzipBytes": 56753
+    },
+    {
+      "path": "dist/client/_next/static/chunks/layout-segment-context-VKui-40f.js",
+      "bytes": 494,
+      "gzipBytes": 340
+    },
+    {
+      "path": "dist/client/_next/static/chunks/local-radar-CruM9mbj.js",
+      "bytes": 6461,
+      "gzipBytes": 2768
+    },
+    {
+      "path": "dist/client/_next/static/chunks/registry-B3iYbTAk.js",
+      "bytes": 6680,
+      "gzipBytes": 2750
+    },
+    {
+      "path": "dist/client/_next/static/chunks/rolldown-runtime-QTnfLwEv.js",
+      "bytes": 694,
+      "gzipBytes": 422
+    },
+    {
+      "path": "dist/client/_next/static/chunks/routes-C7KV-Pwp.js",
+      "bytes": 3575,
+      "gzipBytes": 1634
+    },
+    {
+      "path": "dist/client/_next/static/chunks/shell-controls-CGOIxeSD.js",
+      "bytes": 595,
+      "gzipBytes": 403
+    },
+    {
+      "path": "dist/client/_next/static/chunks/signals-explorer-Cqs6sb1F.js",
+      "bytes": 3546,
+      "gzipBytes": 1590
+    },
+    {
+      "path": "dist/client/_next/static/chunks/streamed-icons-BfkstFTP.js",
+      "bytes": 772,
+      "gzipBytes": 489
+    },
+    {
+      "path": "dist/client/_next/static/css/index.aI6bvzhQ.css",
+      "bytes": 24691,
+      "gzipBytes": 5715
+    },
+    {
+      "path": "dist/client/_next/static/d2f7a24b-63ee-4d4b-b8e2-e99e0df7cb48/_buildManifest.js",
+      "bytes": 159,
+      "gzipBytes": 121
+    },
+    {
+      "path": "dist/client/_next/static/d2f7a24b-63ee-4d4b-b8e2-e99e0df7cb48/_ssgManifest.js",
+      "bytes": 76,
+      "gzipBytes": 60
+    }
+  ]
+}

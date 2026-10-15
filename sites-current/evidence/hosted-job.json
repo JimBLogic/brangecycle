@@ -1,0 +1,15 @@
+{
+  "timestamp": "2026-10-13T16:49:21.239Z",
+  "bodies": [
+    {
+      "status": "RECOVERY_NOT_NEEDED",
+      "snapshotId": "bc-6c4fc95b33c1ac715ba44e43",
+      "runId": "daily:2026-10-13:recovery-evening:brangecycle-0.1.0-rc.3"
+    },
+    {
+      "status": "RECOVERY_NOT_NEEDED",
+      "snapshotId": "bc-6c4fc95b33c1ac715ba44e43",
+      "runId": "daily:2026-10-13:recovery-evening:brangecycle-0.1.0-rc.3"
+    }
+  ]
+}

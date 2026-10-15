@@ -1,0 +1,11 @@
+# Source reconciliation — 15 October 2026
+
+The private Site advanced from saved v17 / `7108343e96132838fb2b5b309f7bfab4fe50fff5` while the GitHub release advanced independently to `88863a500706dfb8ed8bd31349e9d33bb52b5307`. The latter includes PR2–5, Bitcoin Lab, offline source contracts, independent engine, verification fixes and pnpm 11.28.5 security/toolchain changes. It is not an obsolete mirror anymore.
+
+Do not overwrite either branch with the other. The canonical deployed Site implementation is saved under `sites-current/` in the EXISTING private draft PR1, with exact Git blob hashes and exclusions recorded in `sites-current/SOURCE_SYNC_MANIFEST.json`. The repository root retains the consolidated GitHub candidate intact. This is explicit path-mapped parity, NOT a claim that the root candidate and Site are identical or that all GitHub-only features have been deployed.
+
+P0 overlapping integrity changes were reviewed and reconciled into the Site implementation: failed/partial/zero-call/future checks cannot certify source freshness; last attempt and complete verification are separate; immutable age is independent; current signal, data, MCP and SSR use shared verified projection. The Site adds semantic hash separation, real D1 status, comparison and its newer visual assets.
+
+The managed environment actually reports pnpm 11.25.0 at `/opt/codex/tools/pnpm/bin/pnpm.cjs`. The root candidate's pnpm 11.28.5 migration remains BLOCKED_TOOLCHAIN_COMPATIBILITY for Sites, as its reviewed handoff requires. The root security patches, pinned Actions, workflow gates and 113-test historical evidence are preserved, not replaced or represented as Site test results. Bitcoin Protocol Lab, rights research and offline adapters remain available in root, pending a separate compatible narrow port.
+
+Source omissions are reproducible/historical bulk files only: generated master PNGs not used at runtime, prior repeated SSR/backups and export ZIPs. They remain in the immutable Sites source checkpoints; all public runtime imagery, source code, formulas, tests, lockfile, source sample and latest evidence are mirrored. Nothing is removed from the existing GitHub tree. No main merge, force push or paid Actions run.

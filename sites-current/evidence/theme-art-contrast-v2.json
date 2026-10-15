@@ -1,0 +1,26 @@
+[
+  {
+    "name": "dark text",
+    "ratio": 17.888667188968686
+  },
+  {
+    "name": "dark muted",
+    "ratio": 8.199404442808921
+  },
+  {
+    "name": "dark link",
+    "ratio": 9.369953071945123
+  },
+  {
+    "name": "light text",
+    "ratio": 15.199132522773082
+  },
+  {
+    "name": "light muted",
+    "ratio": 5.898345931992374
+  },
+  {
+    "name": "light link",
+    "ratio": 5.741389576155864
+  }
+]

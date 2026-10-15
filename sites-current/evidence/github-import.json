@@ -1,0 +1,1556 @@
+{
+  "files": 255,
+  "hashesMatched": true,
+  "modesMatched": true,
+  "private": true,
+  "verifiedAt": "2026-10-14T08:32:13.689Z",
+  "tree": "0dd9ff99c632a0ec7a88060b629346246a35edd6",
+  "repository": "JimBLogic/brangecycle",
+  "branch": "release/brangecycle-0.1.0-rc.6",
+  "seedCommit": "f12f0ca3ec41a89cde4b52a63dac45f7b454a54b",
+  "coreCommit": "80c24f76a01ba825e6548ca6b07b730d0b8c0f1f",
+  "sitesValidatedCoreCommit": "5a2b14ade36c4b3aeaf1258c53e81259f1b0c64a",
+  "pullRequest": {
+    "number": 1,
+    "url": "https://github.com/JimBLogic/brangecycle/pull/1",
+    "draft": true,
+    "merged": false
+  },
+  "mainImplementationMerged": false,
+  "actionsActivated": false,
+  "audienceChanged": false,
+  "abcmModified": false,
+  "scope": "255-file initial import. Subsequent release metadata is committed separately.",
+  "sourceFiles": [
+    {
+      "path": ".gitignore",
+      "sha": "5377c23a04960082866dee6657ef7dcef5db480e",
+      "mode": "100644",
+      "bytes": 839
+    },
+    {
+      "path": ".npmrc",
+      "sha": "9f274d6425b9792ae0a70cb0b96a29fd98ec6ed6",
+      "mode": "100644",
+      "bytes": 45
+    },
+    {
+      "path": ".openai/hosting.json",
+      "sha": "7e673f81df4a947b84b8d3dfee69b0c2cec8a66c",
+      "mode": "100644",
+      "bytes": 118
+    },
+    {
+      "path": "README.md",
+      "sha": "2d673b7626767b9dd10a1e13dc4cb3eec589dd92",
+      "mode": "100644",
+      "bytes": 4107
+    },
+    {
+      "path": "app/[locale]/[[...path]]/page.tsx",
+      "sha": "67767d8057e19720664a53dd6f186748a7fa8eb6",
+      "mode": "100644",
+      "bytes": 3670
+    },
+    {
+      "path": "app/api/bitcoin/route.ts",
+      "sha": "2fa4b9fc0282c1ef1d070f9056ae5ffbfd94f5c3",
+      "mode": "100644",
+      "bytes": 435
+    },
+    {
+      "path": "app/api/changes/route.ts",
+      "sha": "a3a3afd489f00a29d61b0845a9971dc09c6ac7ad",
+      "mode": "100644",
+      "bytes": 821
+    },
+    {
+      "path": "app/api/data/route.ts",
+      "sha": "aab3b41d5bd9e36025d4118667eb2f6d7339158d",
+      "mode": "100644",
+      "bytes": 960
+    },
+    {
+      "path": "app/api/export/route.ts",
+      "sha": "2e6428d86de87344811a9a865e5c707afc1ebdfd",
+      "mode": "100644",
+      "bytes": 975
+    },
+    {
+      "path": "app/api/health/route.ts",
+      "sha": "47cc1ddf833020057b70d195d474d6bab88388ac",
+      "mode": "100644",
+      "bytes": 1352
+    },
+    {
+      "path": "app/api/jobs/check/route.ts",
+      "sha": "68b7a967ee5b6bef475f2bc3819faadefb6783e7",
+      "mode": "100644",
+      "bytes": 1182
+    },
+    {
+      "path": "app/api/signals/[slug]/route.ts",
+      "sha": "35bd89e5c7d2c55e55684e3725c5c9f7c086a48d",
+      "mode": "100644",
+      "bytes": 2112
+    },
+    {
+      "path": "app/api/snapshots/[id]/route.ts",
+      "sha": "0367c6c762afb8bd4ab1cc9bf43913805d20e699",
+      "mode": "100644",
+      "bytes": 581
+    },
+    {
+      "path": "app/chatgpt-auth.ts",
+      "sha": "a0ae2ed9a9771b5fc36a06af554a05c18b2a13b3",
+      "mode": "100644",
+      "bytes": 2550
+    },
+    {
+      "path": "app/globals.css",
+      "sha": "48c8fadad9dd7abc10dd8d0303744bf82e3ba434",
+      "mode": "100644",
+      "bytes": 37
+    },
+    {
+      "path": "app/layout.tsx",
+      "sha": "1025bcfe753439c591c87b76309e8e270d6913b1",
+      "mode": "100644",
+      "bytes": 847
+    },
+    {
+      "path": "app/mcp/route.ts",
+      "sha": "5d0d9cd3d9f0fc12bb4ca529d3952d45c2f3a64a",
+      "mode": "100644",
+      "bytes": 2666
+    },
+    {
+      "path": "app/page.tsx",
+      "sha": "8672994c8c858f888bdf57a4cce033aea2450f56",
+      "mode": "100644",
+      "bytes": 92
+    },
+    {
+      "path": "app/robots.ts",
+      "sha": "87fcde0e9a414f1448a227ccb0d37e9312aad6ec",
+      "mode": "100644",
+      "bytes": 79
+    },
+    {
+      "path": "app/rss/[locale]/route.ts",
+      "sha": "f97954ac68050630463c2a2aee4a96df8febdc2a",
+      "mode": "100644",
+      "bytes": 1380
+    },
+    {
+      "path": "app/sitemap.xml/route.ts",
+      "sha": "cfc412b9626cf123d374b2ee1a1788b615844cbd",
+      "mode": "100644",
+      "bytes": 311
+    },
+    {
+      "path": "assets/downloads/bitcoin-world-1440.webp",
+      "sha": "eb0ad611dd58281c292805f00db6af01de53893d",
+      "mode": "100644",
+      "bytes": 93662
+    },
+    {
+      "path": "assets/downloads/bitcoin-world-480.webp",
+      "sha": "94e934179a2a84af1d51c45719836ac778cbedcf",
+      "mode": "100644",
+      "bytes": 13704
+    },
+    {
+      "path": "assets/downloads/bitcoin-world-960.webp",
+      "sha": "0f03f763dd1e0bb80af5942b0c3185e2ca759e5e",
+      "mode": "100644",
+      "bytes": 47394
+    },
+    {
+      "path": "assets/downloads/radar-1440.webp",
+      "sha": "67e440154022419b7231097014b45200811e5109",
+      "mode": "100644",
+      "bytes": 60000
+    },
+    {
+      "path": "assets/downloads/radar-480.webp",
+      "sha": "a1a2f2cb617b69d37bc73d132c192670c2350b34",
+      "mode": "100644",
+      "bytes": 9536
+    },
+    {
+      "path": "assets/downloads/radar-960.webp",
+      "sha": "6a7ae98c6344fd1532f7f70fdb0dfd2a6016efa3",
+      "mode": "100644",
+      "bytes": 31638
+    },
+    {
+      "path": "assets/downloads/summit-1440.webp",
+      "sha": "983152217e749268f833ac8491eaa85305cf923f",
+      "mode": "100644",
+      "bytes": 68930
+    },
+    {
+      "path": "assets/downloads/summit-480.webp",
+      "sha": "7466ba981b63fde7fdd5da7a11bf4804902d9b1a",
+      "mode": "100644",
+      "bytes": 10352
+    },
+    {
+      "path": "assets/downloads/summit-960.webp",
+      "sha": "b49d4be76bb95c487f0bb476ff35e6e1a4daa11e",
+      "mode": "100644",
+      "bytes": 35382
+    },
+    {
+      "path": "assets/image-prompts.json",
+      "sha": "201d0af35231f1e4970fb537dc22ee93b10528d2",
+      "mode": "100644",
+      "bytes": 3536
+    },
+    {
+      "path": "assets/manifest.json",
+      "sha": "7160059ce4f820ed736fb1a6846e7216dffceee9",
+      "mode": "100644",
+      "bytes": 7483
+    },
+    {
+      "path": "assets/masters/bitcoin-world-v1.png",
+      "sha": "227b48de424d841f6ab82ba58f27c3242f48f382",
+      "mode": "100644",
+      "bytes": 2313979
+    },
+    {
+      "path": "assets/masters/radar-v1.png",
+      "sha": "0b69f61f7130b43015eb367a1971f36dadfdc272",
+      "mode": "100644",
+      "bytes": 1880278
+    },
+    {
+      "path": "assets/masters/summit-v1.png",
+      "sha": "92b6cebc28e6b8c718496f8f16efaf9321c1e5d5",
+      "mode": "100644",
+      "bytes": 2108100
+    },
+    {
+      "path": "assets/social-card-en-v2.svg",
+      "sha": "6f2db7cc8e3ed9fefdbc486818018096005b13f8",
+      "mode": "100644",
+      "bytes": 206908
+    },
+    {
+      "path": "assets/social-card-es-v2.svg",
+      "sha": "74627c0be516166fadcc3ec751768d8de8f314fb",
+      "mode": "100644",
+      "bytes": 206926
+    },
+    {
+      "path": "build/connector-preview-plugin.mjs",
+      "sha": "f29e9953bdac6f25be5f1b58e5a02ef0457bafbe",
+      "mode": "100644",
+      "bytes": 7211
+    },
+    {
+      "path": "build/connector-preview-worker.mjs",
+      "sha": "f4d5f1974728c4b295d05a1422d7e2bce75635e5",
+      "mode": "100644",
+      "bytes": 594
+    },
+    {
+      "path": "build/sites-vite-plugin.LICENSE",
+      "sha": "4243cb4a9aaa50f954498e54c850773e9ba13eea",
+      "mode": "100644",
+      "bytes": 1063
+    },
+    {
+      "path": "build/sites-vite-plugin.ts",
+      "sha": "2ece1b96530b40a7ea4981e6341b52771a07813e",
+      "mode": "100644",
+      "bytes": 7185
+    },
+    {
+      "path": "build/sites-worker.ts",
+      "sha": "3524bbac962dc637fd96b8d09b9b775369ee23b7",
+      "mode": "100644",
+      "bytes": 2503
+    },
+    {
+      "path": "cloudflare-env.d.ts",
+      "sha": "96d414b67ae4c13f4579efe18049f4e3ed6ede34",
+      "mode": "100644",
+      "bytes": 134
+    },
+    {
+      "path": "components.json",
+      "sha": "c8f5bb16f79ed774f67415a8dc2b4a38243e3e90",
+      "mode": "100644",
+      "bytes": 420
+    },
+    {
+      "path": "components/academy.tsx",
+      "sha": "cc6a9676aed9b458a3459fc1ef87acc3c9fe049f",
+      "mode": "100644",
+      "bytes": 3435
+    },
+    {
+      "path": "components/brand-art.tsx",
+      "sha": "d9ad3207d59b9d2ba565f847a32837a82425483d",
+      "mode": "100644",
+      "bytes": 931
+    },
+    {
+      "path": "components/brand-mark.tsx",
+      "sha": "04d8158a81fbc88669303384b52ce2e696a23b9c",
+      "mode": "100644",
+      "bytes": 658
+    },
+    {
+      "path": "components/change-archive.tsx",
+      "sha": "e37c0604bfdab5cf7778352d783c5ddb3470c137",
+      "mode": "100644",
+      "bytes": 5285
+    },
+    {
+      "path": "components/chart.tsx",
+      "sha": "8236c27bad1dc649a2c3053853ad5c6250efce8c",
+      "mode": "100644",
+      "bytes": 8640
+    },
+    {
+      "path": "components/local-radar.tsx",
+      "sha": "99b5cba86e4294255dd837f07c756eab1f064367",
+      "mode": "100644",
+      "bytes": 7310
+    },
+    {
+      "path": "components/pages.tsx",
+      "sha": "1a51d24c4c6059634be3b4ef08b9c2a98024610e",
+      "mode": "100644",
+      "bytes": 37003
+    },
+    {
+      "path": "components/shell-controls.tsx",
+      "sha": "bd4e845245851cd3a40d4c9c00b79b5964f1fae1",
+      "mode": "100644",
+      "bytes": 647
+    },
+    {
+      "path": "components/shell.tsx",
+      "sha": "da4324a8e6fbf334c27c0526eced7f265e1e710e",
+      "mode": "100644",
+      "bytes": 2865
+    },
+    {
+      "path": "components/signal-card.tsx",
+      "sha": "fba9176fba60cc0730d8033c14dc079360aefc99",
+      "mode": "100644",
+      "bytes": 1559
+    },
+    {
+      "path": "components/signals-explorer.tsx",
+      "sha": "b0756e3e0b225d4d9adfcd6874a01a2334c5c66b",
+      "mode": "100644",
+      "bytes": 2465
+    },
+    {
+      "path": "components/status.tsx",
+      "sha": "018e79aaf6feed7a61fef7daabeebc46777ba50f",
+      "mode": "100644",
+      "bytes": 968
+    },
+    {
+      "path": "content/lessons.ts",
+      "sha": "342e601935f33ef134bfb638b468319dab98bc25",
+      "mode": "100644",
+      "bytes": 19185
+    },
+    {
+      "path": "content/library.ts",
+      "sha": "29af24be5fc9b6f1ee53b0cf60c4f30fbe581166",
+      "mode": "100644",
+      "bytes": 15947
+    },
+    {
+      "path": "content/question-bank.json",
+      "sha": "648acfbf70956d02ee9fe8c6af1bb63500cc34f8",
+      "mode": "100644",
+      "bytes": 73985
+    },
+    {
+      "path": "db/index.ts",
+      "sha": "19b379900d94124b674f07ffe2dbba8f70bd8d6d",
+      "mode": "100644",
+      "bytes": 423
+    },
+    {
+      "path": "db/schema.ts",
+      "sha": "957b6e1f2cf9f4677f5e201dfd24075897136d7b",
+      "mode": "100644",
+      "bytes": 2494
+    },
+    {
+      "path": "db/store.ts",
+      "sha": "2f242415bcd69c35a7068edb42585d21045e7715",
+      "mode": "100644",
+      "bytes": 9011
+    },
+    {
+      "path": "docs/BRAND_ASSETS.md",
+      "sha": "b9e265dbc1198f79afffb19fdc824aad3f8aa54b",
+      "mode": "100644",
+      "bytes": 3384
+    },
+    {
+      "path": "docs/GITHUB_HANDOFF.md",
+      "sha": "b807185dd01bd355afc2088bc4dea28cee36c011",
+      "mode": "100644",
+      "bytes": 1253
+    },
+    {
+      "path": "docs/RELEASE_ASSESSMENT.md",
+      "sha": "2a872486cf89769127dde8c7855ad5580cd08593",
+      "mode": "100644",
+      "bytes": 6506
+    },
+    {
+      "path": "docs/REUSE_MAP.md",
+      "sha": "0acb133721f6798fe67e741558490edcd9e10bf7",
+      "mode": "100644",
+      "bytes": 3098
+    },
+    {
+      "path": "docs/RUNBOOK.md",
+      "sha": "797f9ae4ab106d4b3fa6cb83a7180347ef2b7707",
+      "mode": "100644",
+      "bytes": 5619
+    },
+    {
+      "path": "docs/SPECIFICATION.md",
+      "sha": "6d83c3d94d4a667e288f9ad564abf8a4cfbee9d7",
+      "mode": "100644",
+      "bytes": 77043
+    },
+    {
+      "path": "drizzle.config.ts",
+      "sha": "c2b2f34376984744343453838ce66658ad9d9b6a",
+      "mode": "100644",
+      "bytes": 148
+    },
+    {
+      "path": "drizzle/0000_complete_loki.sql",
+      "sha": "5a70d992fb8439768cd6984a7edcda5810a3106f",
+      "mode": "100644",
+      "bytes": 2556
+    },
+    {
+      "path": "drizzle/meta/0000_snapshot.json",
+      "sha": "4a6b342d29a066cc4f837fa912c3723944360955",
+      "mode": "100644",
+      "bytes": 11655
+    },
+    {
+      "path": "drizzle/meta/_journal.json",
+      "sha": "470defd601bdace8557e3cf8d009536d726c0a5e",
+      "mode": "100644",
+      "bytes": 203
+    },
+    {
+      "path": "eslint.config.mjs",
+      "sha": "47320ef329a084818a489c7c2c9baa9141f22937",
+      "mode": "100644",
+      "bytes": 956
+    },
+    {
+      "path": "evidence/asset-budget-v7.json",
+      "sha": "ee7430f6be5fcf57c8962009335431db590a6675",
+      "mode": "100644",
+      "bytes": 483
+    },
+    {
+      "path": "evidence/audit-all-v5.json",
+      "sha": "baf802cdeefc69f42a5405c214ead16e4617d306",
+      "mode": "100644",
+      "bytes": 1126
+    },
+    {
+      "path": "evidence/audit-all.json",
+      "sha": "30dbc4cd5a4ce604a3be2f17d307c1634289ae58",
+      "mode": "100644",
+      "bytes": 4078
+    },
+    {
+      "path": "evidence/audit-runtime-v5.json",
+      "sha": "74e826eca7f91035c8c24206a8a8bc914b5adb99",
+      "mode": "100644",
+      "bytes": 277
+    },
+    {
+      "path": "evidence/audit-runtime.json",
+      "sha": "581c5e2bdbaab165542747150786dd491ee65d9b",
+      "mode": "100644",
+      "bytes": 278
+    },
+    {
+      "path": "evidence/brand-assets.json",
+      "sha": "4e71ec6985ec6af7a43f9306141c2fadeebe7694",
+      "mode": "100644",
+      "bytes": 4554
+    },
+    {
+      "path": "evidence/build-v5.txt",
+      "sha": "051dec5d5ca438b052eedaaa8aa9f078c45d5dfb",
+      "mode": "100644",
+      "bytes": 1646
+    },
+    {
+      "path": "evidence/build-v6.txt",
+      "sha": "fb6a5fce67ade1096b87eb272ede6df079f77be1",
+      "mode": "100644",
+      "bytes": 1646
+    },
+    {
+      "path": "evidence/build-v7.txt",
+      "sha": "f0a04e34ec75f10d95d881151c5bd64238fb559f",
+      "mode": "100644",
+      "bytes": 1646
+    },
+    {
+      "path": "evidence/build.txt",
+      "sha": "16ba631e145bccd37d43f96dd3923fa99c66feba",
+      "mode": "100644",
+      "bytes": 1646
+    },
+    {
+      "path": "evidence/bundle-metrics-v5.json",
+      "sha": "1b5b0bd920feb7751a51b4c8dd8acda7181815fa",
+      "mode": "100644",
+      "bytes": 2484
+    },
+    {
+      "path": "evidence/bundle-metrics-v7.json",
+      "sha": "6efea64dbcc6cc79c941486a2b057e4ba4bce8a5",
+      "mode": "100644",
+      "bytes": 2484
+    },
+    {
+      "path": "evidence/bundle-metrics.json",
+      "sha": "74be1623cc684bf54f6f2907f18765d8146f25ce",
+      "mode": "100644",
+      "bytes": 2224
+    },
+    {
+      "path": "evidence/contrast.json",
+      "sha": "91c5fbc2edbe233da254491eb7a6a71ec0dca7b6",
+      "mode": "100644",
+      "bytes": 3654
+    },
+    {
+      "path": "evidence/d1-migration.txt",
+      "sha": "81790d3c003caf92c68bcb4cd21291c099e145ca",
+      "mode": "100644",
+      "bytes": 2049
+    },
+    {
+      "path": "evidence/install-v5.txt",
+      "sha": "988edc99e443e3fcabaee6221d7f62e607d042f7",
+      "mode": "100644",
+      "bytes": 42016
+    },
+    {
+      "path": "evidence/lint-v5.txt",
+      "sha": "a0b67b876e25ccfa864dda750402ce6365c6273b",
+      "mode": "100644",
+      "bytes": 500
+    },
+    {
+      "path": "evidence/lint-v6.txt",
+      "sha": "a0b67b876e25ccfa864dda750402ce6365c6273b",
+      "mode": "100644",
+      "bytes": 500
+    },
+    {
+      "path": "evidence/lint-v7.txt",
+      "sha": "a0b67b876e25ccfa864dda750402ce6365c6273b",
+      "mode": "100644",
+      "bytes": 500
+    },
+    {
+      "path": "evidence/lint.txt",
+      "sha": "a0b67b876e25ccfa864dda750402ce6365c6273b",
+      "mode": "100644",
+      "bytes": 500
+    },
+    {
+      "path": "evidence/logo-light-contrast.json",
+      "sha": "59aa26761d2414faec5ead4cc6e76841de1fee95",
+      "mode": "100644",
+      "bytes": 221
+    },
+    {
+      "path": "evidence/logo-preview-v2.png",
+      "sha": "152c48131f5265a09726c97969d772c4dbf4c64b",
+      "mode": "100644",
+      "bytes": 34051
+    },
+    {
+      "path": "evidence/migration-check-v5.txt",
+      "sha": "b773be33abb4adc38a28ecf3e55aef23894974ff",
+      "mode": "100644",
+      "bytes": 155
+    },
+    {
+      "path": "evidence/native-publication-screenshot-v4.png",
+      "sha": "6fe5240e655046b66b03fdb84dc9d4d9016f4f5b",
+      "mode": "100644",
+      "bytes": 80239
+    },
+    {
+      "path": "evidence/native-publication-screenshot.png",
+      "sha": "48cef16dde7999cc81e78a6141798de7098b0cdc",
+      "mode": "100644",
+      "bytes": 88511
+    },
+    {
+      "path": "evidence/qa-matrix.json",
+      "sha": "3faf73c041a84996f2b1ab495deff3e4cbed05cc",
+      "mode": "100644",
+      "bytes": 1520
+    },
+    {
+      "path": "evidence/read-profile-after.json",
+      "sha": "e1a6d59fe9ceb45bef3ca9052d9de1c82786628d",
+      "mode": "100644",
+      "bytes": 47360
+    },
+    {
+      "path": "evidence/read-profile-analysis.json",
+      "sha": "50335e108c238ca67d58628743d96db88e2fa89e",
+      "mode": "100644",
+      "bytes": 664
+    },
+    {
+      "path": "evidence/read-profile-before.json",
+      "sha": "5cdbe47cf4a412f2fe3067a20cef21008ba17bb6",
+      "mode": "100644",
+      "bytes": 41289
+    },
+    {
+      "path": "evidence/rss-en.xml",
+      "sha": "6f1e9481dc6adc27ba4444e3015541133c16c244",
+      "mode": "100644",
+      "bytes": 275
+    },
+    {
+      "path": "evidence/rss-es.xml",
+      "sha": "9b1da83eaf0c02353964f4ad132ca92b6b418005",
+      "mode": "100644",
+      "bytes": 275
+    },
+    {
+      "path": "evidence/rss-parse.json",
+      "sha": "312a782dcdf3c4407485a964cc398539b33f99bb",
+      "mode": "100644",
+      "bytes": 256
+    },
+    {
+      "path": "evidence/secret-scan-v5.json",
+      "sha": "3d0c57fc50b8782c4b5334f577711600ac3fe9a8",
+      "mode": "100644",
+      "bytes": 207
+    },
+    {
+      "path": "evidence/source-sample.json",
+      "sha": "22704d2a2e847681cea307e343185ffde5acee2a",
+      "mode": "100644",
+      "bytes": 4677188
+    },
+    {
+      "path": "evidence/tests-v5.tap",
+      "sha": "585da23c7d17675adf65808fa7a4d4340c9bfbb7",
+      "mode": "100644",
+      "bytes": 9436
+    },
+    {
+      "path": "evidence/tests-v6.tap",
+      "sha": "525db0f02774fc292bf93e62d662073c08a6109a",
+      "mode": "100644",
+      "bytes": 9859
+    },
+    {
+      "path": "evidence/tests-v7.tap",
+      "sha": "968e0f2d4a6870f6179755f5989c5033b0957b8c",
+      "mode": "100644",
+      "bytes": 9855
+    },
+    {
+      "path": "evidence/tests.tap",
+      "sha": "3806976bea619191c26c8a174ef6bd6949348dd7",
+      "mode": "100644",
+      "bytes": 6630
+    },
+    {
+      "path": "evidence/typecheck-v5.txt",
+      "sha": "b380a4fcc979e2b77b75a5be4ded8fe2b1789a2e",
+      "mode": "100644",
+      "bytes": 146
+    },
+    {
+      "path": "evidence/typecheck-v6.txt",
+      "sha": "b380a4fcc979e2b77b75a5be4ded8fe2b1789a2e",
+      "mode": "100644",
+      "bytes": 146
+    },
+    {
+      "path": "evidence/typecheck-v7.txt",
+      "sha": "b380a4fcc979e2b77b75a5be4ded8fe2b1789a2e",
+      "mode": "100644",
+      "bytes": 146
+    },
+    {
+      "path": "evidence/typecheck.txt",
+      "sha": "b380a4fcc979e2b77b75a5be4ded8fe2b1789a2e",
+      "mode": "100644",
+      "bytes": 146
+    },
+    {
+      "path": "evidence/v5/hosted-smoke.json",
+      "sha": "c891847e563f550b9e290a6a11d3dfaa5439b37b",
+      "mode": "100644",
+      "bytes": 9253
+    },
+    {
+      "path": "evidence/v5/http-diagnosis.json",
+      "sha": "6c49e4c6b15fa41ce4652657e3ad8955cdb94735",
+      "mode": "100644",
+      "bytes": 2586
+    },
+    {
+      "path": "evidence/v6/hosted-smoke.json",
+      "sha": "518d5c472aaeb7626416e4bad342857d183331c6",
+      "mode": "100644",
+      "bytes": 9305
+    },
+    {
+      "path": "evidence/v7/hosted-backup-restore.json",
+      "sha": "76013e2b76018807c1a33e1c1039969441c34494",
+      "mode": "100644",
+      "bytes": 569
+    },
+    {
+      "path": "evidence/v7/hosted-bitcoin.json",
+      "sha": "ce999d95639324633e7c779a04349f7363b5e199",
+      "mode": "100644",
+      "bytes": 551
+    },
+    {
+      "path": "evidence/v7/hosted-brand-assets.json",
+      "sha": "219831792dbdd8e46caefa9f274a5832a18ea3ed",
+      "mode": "100644",
+      "bytes": 2599
+    },
+    {
+      "path": "evidence/v7/hosted-d1-backup.json",
+      "sha": "5a708a026ebcde9ed5732a1509ae0de469e33aae",
+      "mode": "100644",
+      "bytes": 1210956
+    },
+    {
+      "path": "evidence/v7/hosted-data.json",
+      "sha": "82457fd41a6dda5f2b6550b505ba39310ed9a5ac",
+      "mode": "100644",
+      "bytes": 27327
+    },
+    {
+      "path": "evidence/v7/hosted-health.json",
+      "sha": "e470217dbc00976118bfc8fb65f8ba38fe33b740",
+      "mode": "100644",
+      "bytes": 28547
+    },
+    {
+      "path": "evidence/v7/hosted-job.json",
+      "sha": "0392ed852e1b37e36fd9c3cdbc534d6bcdd7e082",
+      "mode": "100644",
+      "bytes": 417
+    },
+    {
+      "path": "evidence/v7/hosted-latency.json",
+      "sha": "037691d7a6443d96c20cae4cf3e4a6e83d6f4a72",
+      "mode": "100644",
+      "bytes": 230
+    },
+    {
+      "path": "evidence/v7/hosted-smoke.json",
+      "sha": "c2102af65a3b48e82a81c8979e449425c5b90512",
+      "mode": "100644",
+      "bytes": 9233
+    },
+    {
+      "path": "evidence/v7/rss-en.xml",
+      "sha": "6f1e9481dc6adc27ba4444e3015541133c16c244",
+      "mode": "100644",
+      "bytes": 275
+    },
+    {
+      "path": "evidence/v7/rss-es.xml",
+      "sha": "9b1da83eaf0c02353964f4ad132ca92b6b418005",
+      "mode": "100644",
+      "bytes": 275
+    },
+    {
+      "path": "evidence/v7/ssr-en--en-.html",
+      "sha": "c1da78020446f343f258ec10903111b0d002552b",
+      "mode": "100644",
+      "bytes": 70683
+    },
+    {
+      "path": "evidence/v7/ssr-en--en-bitcoin.html",
+      "sha": "13b0007ba0613cca8cf7ead1de57bb668a4f7ad8",
+      "mode": "100644",
+      "bytes": 131231
+    },
+    {
+      "path": "evidence/v7/ssr-en--en-briefs.html",
+      "sha": "a14f26ef6743a0d7c4f9c259565dd2ec4d8a7156",
+      "mode": "100644",
+      "bytes": 28965
+    },
+    {
+      "path": "evidence/v7/ssr-en--en-cycle.html",
+      "sha": "891a026c3a3f73868972e7f2fd01405beca838ad",
+      "mode": "100644",
+      "bytes": 49415
+    },
+    {
+      "path": "evidence/v7/ssr-en--en-learn.html",
+      "sha": "9a936d78b08bf26b90328d769635ae684b86164d",
+      "mode": "100644",
+      "bytes": 70906
+    },
+    {
+      "path": "evidence/v7/ssr-en--en-my-radar.html",
+      "sha": "8f118446b624b798c66a7e92d917f6a659c4fcb3",
+      "mode": "100644",
+      "bytes": 45950
+    },
+    {
+      "path": "evidence/v7/ssr-en--en-signals-m2.html",
+      "sha": "f19185f164c29f260be33b37bf599a5e380f8178",
+      "mode": "100644",
+      "bytes": 38206
+    },
+    {
+      "path": "evidence/v7/ssr-es--es-.html",
+      "sha": "3846b5cbee73cd6a1eb1e26444118fe348744b32",
+      "mode": "100644",
+      "bytes": 71069
+    },
+    {
+      "path": "evidence/v7/ssr-es--es-analisis.html",
+      "sha": "7b8019b16a29996a1b8b748d4d4eef3d58a29e9d",
+      "mode": "100644",
+      "bytes": 29548
+    },
+    {
+      "path": "evidence/v7/ssr-es--es-aprender.html",
+      "sha": "17166e0fe0d43a4c626d93ea1b3ea89e34b7e8a1",
+      "mode": "100644",
+      "bytes": 71553
+    },
+    {
+      "path": "evidence/v7/ssr-es--es-bitcoin.html",
+      "sha": "d0fd6ace53a4e5147ee4965dcccfa72d77a7d92c",
+      "mode": "100644",
+      "bytes": 131557
+    },
+    {
+      "path": "evidence/v7/ssr-es--es-ciclo.html",
+      "sha": "45595b292a6c379bb53a5dd3ed309856eafa7671",
+      "mode": "100644",
+      "bytes": 50418
+    },
+    {
+      "path": "evidence/v7/ssr-es--es-mi-radar.html",
+      "sha": "d9b1b61a923782bebdecad9c6d9e361f9cfb54dc",
+      "mode": "100644",
+      "bytes": 46186
+    },
+    {
+      "path": "evidence/v7/ssr-es--es-senales-m2.html",
+      "sha": "8d96ebcc716423ebcc18b284dfcd67300f546011",
+      "mode": "100644",
+      "bytes": 38729
+    },
+    {
+      "path": "examples/d1/app/api/notes/route.ts",
+      "sha": "07f8318c3c290d68163e95aa3e170ad92a235f27",
+      "mode": "100644",
+      "bytes": 1700
+    },
+    {
+      "path": "examples/d1/db/schema.ts",
+      "sha": "7bb0c157110799b9b53c767517e0d192b7201f2e",
+      "mode": "100644",
+      "bytes": 370
+    },
+    {
+      "path": "lib/change-query.ts",
+      "sha": "aca275f92da108fb8a1baf68652f6d41a466426a",
+      "mode": "100644",
+      "bytes": 1681
+    },
+    {
+      "path": "lib/connector-context.ts",
+      "sha": "6cdeac72bf2df63e0a73159af25e0b4564ed1d43",
+      "mode": "100644",
+      "bytes": 612
+    },
+    {
+      "path": "lib/connector-contract.mts",
+      "sha": "f146418508b4c272a4495ec5498b6f0554b1f966",
+      "mode": "100644",
+      "bytes": 5362
+    },
+    {
+      "path": "lib/connector-preview.d.ts",
+      "sha": "bb3f498b67e3dfd93601626aa2675af07dfe711c",
+      "mode": "100644",
+      "bytes": 433
+    },
+    {
+      "path": "lib/connectors.ts",
+      "sha": "30b85c0dd699e7236ec1694e03466b03caa2a7dc",
+      "mode": "100644",
+      "bytes": 416
+    },
+    {
+      "path": "lib/economics/changes.ts",
+      "sha": "4fc29d42cd37e1a3667b00198658c07ed477796a",
+      "mode": "100644",
+      "bytes": 2141
+    },
+    {
+      "path": "lib/economics/clock.ts",
+      "sha": "731292f8573f482b16c0c50510b1eece9998eb83",
+      "mode": "100644",
+      "bytes": 1318
+    },
+    {
+      "path": "lib/economics/gold.ts",
+      "sha": "804ef3331986f405c5479e495b206792ebcf0717",
+      "mode": "100644",
+      "bytes": 2632
+    },
+    {
+      "path": "lib/economics/integrity.ts",
+      "sha": "11e56ed2b5bae727ffa821545e09174151308f68",
+      "mode": "100644",
+      "bytes": 6846
+    },
+    {
+      "path": "lib/economics/providers.ts",
+      "sha": "7b81d371b39d3301401ada3fa5c5f277a838758f",
+      "mode": "100644",
+      "bytes": 11880
+    },
+    {
+      "path": "lib/economics/registry.ts",
+      "sha": "577572bd19bf29319c0c15cf7543158255b89664",
+      "mode": "100644",
+      "bytes": 7548
+    },
+    {
+      "path": "lib/economics/types.ts",
+      "sha": "f1bf41a11261c436349cd143a756295c17a4d3bd",
+      "mode": "100644",
+      "bytes": 3527
+    },
+    {
+      "path": "lib/http.ts",
+      "sha": "bbeda21b2436b246d616c1b0754b7bf6b7916122",
+      "mode": "100644",
+      "bytes": 1285
+    },
+    {
+      "path": "lib/job-request.ts",
+      "sha": "60dd2a162347fa228359d0fb9662a86b8a0bcc2a",
+      "mode": "100644",
+      "bytes": 1397
+    },
+    {
+      "path": "lib/jobs.ts",
+      "sha": "907185dccde697515dfe9f8242aa84b9de604599",
+      "mode": "100644",
+      "bytes": 3051
+    },
+    {
+      "path": "lib/routes.ts",
+      "sha": "229948758fdddcd9800128f1dec09b66880a16a6",
+      "mode": "100644",
+      "bytes": 4920
+    },
+    {
+      "path": "lib/server.ts",
+      "sha": "1798a7b95f966a8cf4f960640248fac287376e83",
+      "mode": "100644",
+      "bytes": 180
+    },
+    {
+      "path": "next.config.ts",
+      "sha": "e9ffa3083ad279ecf95fd8eae59cb253e9a539c4",
+      "mode": "100644",
+      "bytes": 133
+    },
+    {
+      "path": "package.json",
+      "sha": "3eef287b9e8d6f1d62e76425582dc93a3edc4edc",
+      "mode": "100644",
+      "bytes": 1636
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "sha": "0ed43ecacd4388073fd3e280edaded2aec35c47b",
+      "mode": "100644",
+      "bytes": 211070
+    },
+    {
+      "path": "pnpm-workspace.yaml",
+      "sha": "ac1c599a25a65ea5c32a33f7951639df0c53cb9d",
+      "mode": "100644",
+      "bytes": 1063
+    },
+    {
+      "path": "postcss.config.mjs",
+      "sha": "61e36849cf7cfa9f1f71b4a3964a4953e3e243d3",
+      "mode": "100644",
+      "bytes": 94
+    },
+    {
+      "path": "public/_headers",
+      "sha": "e7d742e19f7a25748d45e159249ca099046a58af",
+      "mode": "100644",
+      "bytes": 372
+    },
+    {
+      "path": "public/apple-touch-icon-v2.png",
+      "sha": "ba1799d3c6c7b14db55b60cb4f839456fd4d9e86",
+      "mode": "100644",
+      "bytes": 9424
+    },
+    {
+      "path": "public/favicon-v2.svg",
+      "sha": "137bed97bf64e742616a6c221cd28471a43a2d67",
+      "mode": "100644",
+      "bytes": 568
+    },
+    {
+      "path": "public/favicon.svg",
+      "sha": "f46793356fc1841ffb4c828d2461723c8a5dd258",
+      "mode": "100644",
+      "bytes": 267
+    },
+    {
+      "path": "public/file.svg",
+      "sha": "16fe3d3a3ab9bd42e1616ec00066faba7e4aabe0",
+      "mode": "100644",
+      "bytes": 392
+    },
+    {
+      "path": "public/globe.svg",
+      "sha": "c7215fe0f2634ae9f51d15dacc09184f5343941a",
+      "mode": "100644",
+      "bytes": 1036
+    },
+    {
+      "path": "public/images/bitcoin-world-1440.avif",
+      "sha": "8d2d36899754a7d22fd3775b1a739e51ebe4d9ec",
+      "mode": "100644",
+      "bytes": 54019
+    },
+    {
+      "path": "public/images/bitcoin-world-1440.jpg",
+      "sha": "39dfe8d807b11dc2745cd5460d7bce36b86a196e",
+      "mode": "100644",
+      "bytes": 92223
+    },
+    {
+      "path": "public/images/bitcoin-world-480.avif",
+      "sha": "f8318cbe19df8ef2e1ff021425423347031be231",
+      "mode": "100644",
+      "bytes": 7955
+    },
+    {
+      "path": "public/images/bitcoin-world-480.jpg",
+      "sha": "6226ff45098a06eb0a99300098ce0e502be03615",
+      "mode": "100644",
+      "bytes": 12963
+    },
+    {
+      "path": "public/images/bitcoin-world-960.avif",
+      "sha": "696123ca2b93ea6eb53287ce0dc7f8efb70aa3ab",
+      "mode": "100644",
+      "bytes": 27210
+    },
+    {
+      "path": "public/images/bitcoin-world-960.jpg",
+      "sha": "862cbec350f88d759134584b9c8fad6ee69aa29b",
+      "mode": "100644",
+      "bytes": 44511
+    },
+    {
+      "path": "public/images/radar-1440.avif",
+      "sha": "e78a66f5a1d5ea81e3c1492f4fa3e52b96401367",
+      "mode": "100644",
+      "bytes": 34371
+    },
+    {
+      "path": "public/images/radar-1440.jpg",
+      "sha": "60b78747d6490ae52eb2e34cd81c57fbd41fceb7",
+      "mode": "100644",
+      "bytes": 66608
+    },
+    {
+      "path": "public/images/radar-480.avif",
+      "sha": "9d7158ce8d536982bf68c77a570a9df916bbfdd4",
+      "mode": "100644",
+      "bytes": 5446
+    },
+    {
+      "path": "public/images/radar-480.jpg",
+      "sha": "10256a107ae9326527710d4a530d7122f135718c",
+      "mode": "100644",
+      "bytes": 10173
+    },
+    {
+      "path": "public/images/radar-960.avif",
+      "sha": "d3a75b17eb59d7f010c4fc76c104276d34571968",
+      "mode": "100644",
+      "bytes": 17940
+    },
+    {
+      "path": "public/images/radar-960.jpg",
+      "sha": "5af2b740a4d4fe7a06718beae5b1a66b4bae8f8b",
+      "mode": "100644",
+      "bytes": 33842
+    },
+    {
+      "path": "public/images/summit-1440.avif",
+      "sha": "11f6434385aa19515961dee28afdcd7920c1ad8f",
+      "mode": "100644",
+      "bytes": 38082
+    },
+    {
+      "path": "public/images/summit-1440.jpg",
+      "sha": "80c82537ce1dfb3c98b910fc20a9f4890881dde2",
+      "mode": "100644",
+      "bytes": 70311
+    },
+    {
+      "path": "public/images/summit-480.avif",
+      "sha": "7065536b3802bf7cc31e81977b621cd3eae6e67b",
+      "mode": "100644",
+      "bytes": 5708
+    },
+    {
+      "path": "public/images/summit-480.jpg",
+      "sha": "a8d30ae95666f2470b2c9f430eba1008dce184c4",
+      "mode": "100644",
+      "bytes": 10282
+    },
+    {
+      "path": "public/images/summit-960.avif",
+      "sha": "eed5ee46c9f82b500d20f0a11c4d841a4d31c38f",
+      "mode": "100644",
+      "bytes": 18697
+    },
+    {
+      "path": "public/images/summit-960.jpg",
+      "sha": "cd0fc18046929d532dad0b51e45fc28fec547dee",
+      "mode": "100644",
+      "bytes": 34396
+    },
+    {
+      "path": "public/logo-dark-v2.svg",
+      "sha": "2463c5cf150a18e299c18cdc0b99b571f93f8bff",
+      "mode": "100644",
+      "bytes": 701
+    },
+    {
+      "path": "public/logo-light-v2.svg",
+      "sha": "d3f67fa0845c056ef3b6e0adff4c05e07e3905b7",
+      "mode": "100644",
+      "bytes": 701
+    },
+    {
+      "path": "public/logo-mono-v2.svg",
+      "sha": "ac45cd9549788412954531ca82cd5cedd5294450",
+      "mode": "100644",
+      "bytes": 701
+    },
+    {
+      "path": "public/logo-mono.svg",
+      "sha": "0df234eaaad96d067b101dc8c12547d1c6d2f33c",
+      "mode": "100644",
+      "bytes": 428
+    },
+    {
+      "path": "public/logo.svg",
+      "sha": "28b4f51d56ec0ae869282d4323d80df3a2e29aa1",
+      "mode": "100644",
+      "bytes": 428
+    },
+    {
+      "path": "public/monogram-v2.svg",
+      "sha": "137bed97bf64e742616a6c221cd28471a43a2d67",
+      "mode": "100644",
+      "bytes": 568
+    },
+    {
+      "path": "public/monogram.svg",
+      "sha": "714ab877e7f4dba4b1085119f363c27c4af3666d",
+      "mode": "100644",
+      "bytes": 304
+    },
+    {
+      "path": "public/og-brand.png",
+      "sha": "25756e31057d7f1b6a4090adc9e83c34f7f6a62d",
+      "mode": "100644",
+      "bytes": 38569
+    },
+    {
+      "path": "public/og-en-v2.png",
+      "sha": "f3e78c7bec5074e818b7d3dd3b492d07703e3df5",
+      "mode": "100644",
+      "bytes": 190655
+    },
+    {
+      "path": "public/og-es-v2.png",
+      "sha": "ecbd9237adc71f7772ad6e568811665dce3e41e8",
+      "mode": "100644",
+      "bytes": 192788
+    },
+    {
+      "path": "public/window.svg",
+      "sha": "d05e7a1bc066341298657dcc304dbadc4ddcab9d",
+      "mode": "100644",
+      "bytes": 386
+    },
+    {
+      "path": "release-manifest.json",
+      "sha": "850034a1758f4e2fee3fdca4725b6fb2cb8ee6fc",
+      "mode": "100644",
+      "bytes": 1097
+    },
+    {
+      "path": "scripts/assets.py",
+      "sha": "10bfdabd70945474837d541d0da251039ead82e4",
+      "mode": "100644",
+      "bytes": 1877
+    },
+    {
+      "path": "scripts/build-brand-assets.mjs",
+      "sha": "54d4db2f23966c936841d19d9814b5dc1b42f5cd",
+      "mode": "100644",
+      "bytes": 2434
+    },
+    {
+      "path": "scripts/build-vector-brand.mjs",
+      "sha": "ed195fa83e68fbbba6186dec51ece91ac05b2d66",
+      "mode": "100644",
+      "bytes": 3965
+    },
+    {
+      "path": "scripts/build-verified.sh",
+      "sha": "6c69cf3ad6855c25c312b67f02fd1afffb97b63d",
+      "mode": "100755",
+      "bytes": 661
+    },
+    {
+      "path": "scripts/check-brand-assets.mjs",
+      "sha": "c46c2ad179af79d951b812657c50270850c4c041",
+      "mode": "100644",
+      "bytes": 2243
+    },
+    {
+      "path": "scripts/collect-source-sample.mjs",
+      "sha": "5f864995c9a3481b2bd4ab3ece8b105e3f2b5218",
+      "mode": "100644",
+      "bytes": 811
+    },
+    {
+      "path": "scripts/connector-preview/connector-preview-session.mjs",
+      "sha": "aa2d2d92f663e547e4af956e3f0475a6198b1bf2",
+      "mode": "100644",
+      "bytes": 6855
+    },
+    {
+      "path": "scripts/connector-preview/host-binding.mjs",
+      "sha": "88e6efb56e6ceb044dd3c9127d26960b5bb9c5e9",
+      "mode": "100644",
+      "bytes": 7793
+    },
+    {
+      "path": "scripts/connector-preview/protocol.mjs",
+      "sha": "6476ba302de4ee408ba549fc0d790861185dd919",
+      "mode": "100644",
+      "bytes": 1781
+    },
+    {
+      "path": "scripts/diagnose-private.mjs",
+      "sha": "3c1084aaba911bf62da65d24f79b3ad2e487cb01",
+      "mode": "100644",
+      "bytes": 1364
+    },
+    {
+      "path": "scripts/execution-profile.mjs",
+      "sha": "f27aec211320d9a5fd0dbbb07f5c508222b2b8d4",
+      "mode": "100644",
+      "bytes": 624
+    },
+    {
+      "path": "scripts/hosted-smoke.mjs",
+      "sha": "df7322d7be333bd773a127b39d7ee8813aa8622a",
+      "mode": "100644",
+      "bytes": 11905
+    },
+    {
+      "path": "scripts/install-ci.mjs",
+      "sha": "22bd7d555c8f2a996d5bfe5be0ba9a5a43a1bf7f",
+      "mode": "100644",
+      "bytes": 1685
+    },
+    {
+      "path": "scripts/install-ci.sh",
+      "sha": "7b4a810e1663afb4572d167eb78e09b3db07be10",
+      "mode": "100755",
+      "bytes": 6783
+    },
+    {
+      "path": "scripts/install-pnpm.sh",
+      "sha": "573ecdb89461a5922386ec9ccf5a83504fa9caae",
+      "mode": "100755",
+      "bytes": 9015
+    },
+    {
+      "path": "scripts/native-screenshot.mjs",
+      "sha": "2a9299e3d1399a6e5652615ade176bc565dcb954",
+      "mode": "100644",
+      "bytes": 743
+    },
+    {
+      "path": "scripts/npm-install.mjs",
+      "sha": "64ade63f6092ed209b1a76718145d80de38b34f2",
+      "mode": "100644",
+      "bytes": 7025
+    },
+    {
+      "path": "scripts/pnpm-install.mjs",
+      "sha": "ae92c9fe150ee780e46f590947ceacd03b7226ad",
+      "mode": "100644",
+      "bytes": 10633
+    },
+    {
+      "path": "scripts/profile-private-reads.mjs",
+      "sha": "cec560dd938037951f78d602778748169d4d8bd5",
+      "mode": "100644",
+      "bytes": 1957
+    },
+    {
+      "path": "scripts/restore-export.mjs",
+      "sha": "0c23ce602422533df66ad0eeebe8db5650624520",
+      "mode": "100644",
+      "bytes": 1612
+    },
+    {
+      "path": "scripts/run-framework.mjs",
+      "sha": "166b0c2487819135ddfb30c9267e790ebb8c498f",
+      "mode": "100644",
+      "bytes": 993
+    },
+    {
+      "path": "scripts/scan-secrets.mjs",
+      "sha": "5a283deacbb008d75d703d869e889755ace2397c",
+      "mode": "100644",
+      "bytes": 1339
+    },
+    {
+      "path": "scripts/sites-env.mjs",
+      "sha": "1eeedb5e13e4b9af70d89446d981dfd4cd92a3fd",
+      "mode": "100644",
+      "bytes": 906
+    },
+    {
+      "path": "scripts/sites-env.sh",
+      "sha": "728416424d5d2f4c9a746d53621668225645356c",
+      "mode": "100755",
+      "bytes": 1530
+    },
+    {
+      "path": "styles/brangecycle.css",
+      "sha": "4d8aa533d53b773ded96a796449725fba10fe520",
+      "mode": "100644",
+      "bytes": 24791
+    },
+    {
+      "path": "tests/cache.test.mjs",
+      "sha": "f5919d34e4fe5b0f8cc592ceaa23ced4f540dd21",
+      "mode": "100644",
+      "bytes": 1279
+    },
+    {
+      "path": "tests/change-archive.test.mjs",
+      "sha": "5eb2284ef1a6258a6c48412e7057e0828ac15a67",
+      "mode": "100644",
+      "bytes": 1706
+    },
+    {
+      "path": "tests/conditional-read.test.mjs",
+      "sha": "2f4e3c2596a535476e225dd04fc8fcefea19e5d2",
+      "mode": "100644",
+      "bytes": 1039
+    },
+    {
+      "path": "tests/d1-adapter.mjs",
+      "sha": "f3270b09b9672d7bfea9527933267e8001ecddee",
+      "mode": "100644",
+      "bytes": 958
+    },
+    {
+      "path": "tests/economics.test.mjs",
+      "sha": "4e7e7111867fed46dc84680907a62764bdd3916f",
+      "mode": "100644",
+      "bytes": 7355
+    },
+    {
+      "path": "tests/edge-transport.test.mjs",
+      "sha": "df179c64772bd07d690417779361952c7e8eca7c",
+      "mode": "100644",
+      "bytes": 545
+    },
+    {
+      "path": "tests/fixtures/canonical-segments.json",
+      "sha": "0797de7dbb82b2c9e4d37e9f4c863bd7c80f22a7",
+      "mode": "100644",
+      "bytes": 22486
+    },
+    {
+      "path": "tests/job-request.test.mjs",
+      "sha": "697982969a6112c89a706d3f8ffcc516348c1d1e",
+      "mode": "100644",
+      "bytes": 1536
+    },
+    {
+      "path": "tests/loader.mjs",
+      "sha": "756d68ae5ef51d22e2b8a953d402c45229baad6d",
+      "mode": "100644",
+      "bytes": 1017
+    },
+    {
+      "path": "tests/overview-render.test.mjs",
+      "sha": "cc579ff883f6f189edf3759ecc724e513a33df00",
+      "mode": "100644",
+      "bytes": 2300
+    },
+    {
+      "path": "tests/read-view.test.mjs",
+      "sha": "64e9db4e7eac4beb12ac94e58980fe838170735d",
+      "mode": "100644",
+      "bytes": 2298
+    },
+    {
+      "path": "tests/runtime.test.mjs",
+      "sha": "ee24062f1c8fc8d2a286755156c5106fa76d4aa7",
+      "mode": "100644",
+      "bytes": 6463
+    },
+    {
+      "path": "tsconfig.json",
+      "sha": "be170f57ec372cc118f2d343092a53b85fc189a4",
+      "mode": "100644",
+      "bytes": 800
+    },
+    {
+      "path": "vendor/abcm/LICENSE",
+      "sha": "f1671c5e6c69fce93cc636a96980c7b25286a329",
+      "mode": "100644",
+      "bytes": 1069
+    },
+    {
+      "path": "vendor/abcm/bitcoin-consensus.mjs",
+      "sha": "218739193a7804a6450cacdbb6e89dd3991c83f3",
+      "mode": "100644",
+      "bytes": 1985
+    },
+    {
+      "path": "vendor/abcm/bitcoin-provider.mjs",
+      "sha": "172b6b29634661e1f9b7aac5403c325c15d705b0",
+      "mode": "100644",
+      "bytes": 671
+    },
+    {
+      "path": "vendor/abcm/bitcoin-quote.mjs",
+      "sha": "52ff5005f193f780cd17047f8d43a1554da13d31",
+      "mode": "100644",
+      "bytes": 488
+    },
+    {
+      "path": "vendor/abcm/chart-geometry.mjs",
+      "sha": "ff968315d1c24ca6c2d4798b860e9bf8307241bc",
+      "mode": "100644",
+      "bytes": 1129
+    },
+    {
+      "path": "vendor/abcm/model.ts",
+      "sha": "fd2d726b699747ade6f616e4e7efb9fe692baa0a",
+      "mode": "100644",
+      "bytes": 24545
+    },
+    {
+      "path": "vendor/abcm/observation-integrity.mjs",
+      "sha": "2afaa9061f9edbf6ebec0b21f68651814335aa70",
+      "mode": "100644",
+      "bytes": 2623
+    },
+    {
+      "path": "vendor/abcm/quiz-engine.mjs",
+      "sha": "05a7e72610d4b6fc09c937bd91835e19b46980b9",
+      "mode": "100644",
+      "bytes": 1015
+    },
+    {
+      "path": "vendor/abcm/series-quality.mjs",
+      "sha": "ddfb58c0de863341d59001def12bac3228a1b44f",
+      "mode": "100644",
+      "bytes": 3845
+    },
+    {
+      "path": "vendor/abcm/source-policy.ts",
+      "sha": "910f0e1c0066205ffd9b891c0ecbce94ab79d521",
+      "mode": "100644",
+      "bytes": 991
+    },
+    {
+      "path": "vendor/abcm/timestamp.mjs",
+      "sha": "1528eb41c98fc6b1faadee3593ae1f9424f0afee",
+      "mode": "100644",
+      "bytes": 488
+    },
+    {
+      "path": "vendor/shadcn-tailwind-4.13.0.LICENSE.md",
+      "sha": "fad4d887a681dd49233e5ed01ee2c7a1513089a0",
+      "mode": "100644",
+      "bytes": 1063
+    },
+    {
+      "path": "vendor/shadcn-tailwind-4.13.0.css",
+      "sha": "7807c58eb94de8b764b9b6b7b5d8cde6d012b17f",
+      "mode": "100644",
+      "bytes": 16041
+    },
+    {
+      "path": "vite.config.ts",
+      "sha": "62c760210840bf230b9738c8d20a51f48b7dd5f0",
+      "mode": "100644",
+      "bytes": 3115
+    }
+  ]
+}

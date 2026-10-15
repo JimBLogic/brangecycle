@@ -1,0 +1,77 @@
+{
+  "startedAt": "2026-10-14T09:13:09.262Z",
+  "completedAt": "2026-10-14T09:14:40.092Z",
+  "scope": "HTTP SSR, CSS and exact asset bytes; no browser execution or browser visual QA",
+  "origin": "https://brangecycle.jimblogic.chatgpt.site",
+  "sourceCommit": "b3061d4f9451c0544bb0782cc62f986b7272d18c",
+  "workerHash": "edf61572d6f87724c15ee501367400e395e94ee557863e76f899948944b1f81f",
+  "deployment": {
+    "id": "appgdep_6acf47384d8c8191b87b1f951f55f0f8",
+    "versionId": "appgprj_6ace4c9cb44881918b979e11d440c586~appgver_f79c73858abc8191a9e714d0e244fa9b",
+    "status": "succeeded",
+    "envSetRevision": 1
+  },
+  "checks": [
+    {
+      "name": "Owner-private boundary",
+      "status": "PASS",
+      "detail": {
+        "unauthenticatedStatus": 401
+      }
+    },
+    {
+      "name": "Independent healthy database",
+      "status": "PASS",
+      "detail": {
+        "edition": "bc-6c4fc95b33c1ac715ba44e43"
+      }
+    },
+    {
+      "name": "Joined accessible wordmark and theme bootstrap in es",
+      "status": "PASS",
+      "detail": {
+        "locale": "es",
+        "serverRendered": true
+      }
+    },
+    {
+      "name": "Joined accessible wordmark and theme bootstrap in en",
+      "status": "PASS",
+      "detail": {
+        "locale": "en",
+        "serverRendered": true
+      }
+    },
+    {
+      "name": "Hosted CSS follows system color and preserves compact logo spacing",
+      "status": "PASS",
+      "detail": {
+        "stylesheets": 1
+      }
+    },
+    {
+      "name": "Eight v3 identity resources match their hashes and native MIME",
+      "status": "PASS",
+      "detail": {
+        "resources": 8
+      }
+    },
+    {
+      "name": "Read-only data and conditional 304 remain intact",
+      "status": "PASS",
+      "detail": {
+        "edition": "bc-6c4fc95b33c1ac715ba44e43",
+        "observations": 20
+      }
+    },
+    {
+      "name": "Theme/brand readback leaves macro check unchanged",
+      "status": "PASS",
+      "detail": {
+        "unchanged": true
+      }
+    }
+  ],
+  "passed": 8,
+  "failed": 0
+}

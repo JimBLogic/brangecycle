@@ -1,0 +1,215 @@
+{
+  "startedAt": "2026-10-13T16:49:07.368Z",
+  "completedAt": "2026-10-13T16:51:11.809Z",
+  "origin": "https://brangecycle.jimblogic.chatgpt.site",
+  "environment": "Hosted private Worker/D1; HTTP only, no browser",
+  "calls": 260,
+  "results": [
+    {
+      "name": "Initial independent database is reachable",
+      "status": "PASS",
+      "detail": "bc-6c4fc95b33c1ac715ba44e43"
+    },
+    {
+      "name": "Two protected triggers produce one durable winner",
+      "status": "PASS",
+      "detail": [
+        {
+          "status": "RECOVERY_NOT_NEEDED",
+          "snapshotId": "bc-6c4fc95b33c1ac715ba44e43",
+          "runId": "daily:2026-10-13:recovery-evening:brangecycle-0.1.0-rc.3"
+        },
+        {
+          "status": "RECOVERY_NOT_NEEDED",
+          "snapshotId": "bc-6c4fc95b33c1ac715ba44e43",
+          "runId": "daily:2026-10-13:recovery-evening:brangecycle-0.1.0-rc.3"
+        }
+      ]
+    },
+    {
+      "name": "API contracts and durable validated observations",
+      "status": "PASS",
+      "detail": {
+        "id": "bc-6c4fc95b33c1ac715ba44e43",
+        "status": "PROVISIONAL",
+        "coverage": {
+          "available": 12,
+          "total": 14,
+          "usableWeight": 0.8499999999999999
+        },
+        "observations": 20
+      }
+    },
+    {
+      "name": "SSR /es/",
+      "status": "PASS",
+      "detail": {
+        "bytes": 67846,
+        "assetCount": 10,
+        "csp": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'self' https://chatgpt.com; base-uri 'self'; object-src 'none'; form-action 'self'"
+      }
+    },
+    {
+      "name": "SSR /es/ciclo",
+      "status": "PASS",
+      "detail": {
+        "bytes": 47165,
+        "assetCount": 8,
+        "csp": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'self' https://chatgpt.com; base-uri 'self'; object-src 'none'; form-action 'self'"
+      }
+    },
+    {
+      "name": "SSR /es/senales/m2",
+      "status": "PASS",
+      "detail": {
+        "bytes": 37133,
+        "assetCount": 10,
+        "csp": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'self' https://chatgpt.com; base-uri 'self'; object-src 'none'; form-action 'self'"
+      }
+    },
+    {
+      "name": "SSR /es/bitcoin",
+      "status": "PASS",
+      "detail": {
+        "bytes": 128595,
+        "assetCount": 10,
+        "csp": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'self' https://chatgpt.com; base-uri 'self'; object-src 'none'; form-action 'self'"
+      }
+    },
+    {
+      "name": "SSR /es/analisis",
+      "status": "PASS",
+      "detail": {
+        "bytes": 25275,
+        "assetCount": 8,
+        "csp": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'self' https://chatgpt.com; base-uri 'self'; object-src 'none'; form-action 'self'"
+      }
+    },
+    {
+      "name": "SSR /es/aprender",
+      "status": "PASS",
+      "detail": {
+        "bytes": 65347,
+        "assetCount": 8,
+        "csp": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'self' https://chatgpt.com; base-uri 'self'; object-src 'none'; form-action 'self'"
+      }
+    },
+    {
+      "name": "SSR /es/mi-radar",
+      "status": "PASS",
+      "detail": {
+        "bytes": 43265,
+        "assetCount": 10,
+        "csp": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'self' https://chatgpt.com; base-uri 'self'; object-src 'none'; form-action 'self'"
+      }
+    },
+    {
+      "name": "SSR /en/",
+      "status": "PASS",
+      "detail": {
+        "bytes": 67804,
+        "assetCount": 10,
+        "csp": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'self' https://chatgpt.com; base-uri 'self'; object-src 'none'; form-action 'self'"
+      }
+    },
+    {
+      "name": "SSR /en/cycle",
+      "status": "PASS",
+      "detail": {
+        "bytes": 45836,
+        "assetCount": 8,
+        "csp": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'self' https://chatgpt.com; base-uri 'self'; object-src 'none'; form-action 'self'"
+      }
+    },
+    {
+      "name": "SSR /en/signals/m2",
+      "status": "PASS",
+      "detail": {
+        "bytes": 36610,
+        "assetCount": 10,
+        "csp": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'self' https://chatgpt.com; base-uri 'self'; object-src 'none'; form-action 'self'"
+      }
+    },
+    {
+      "name": "SSR /en/bitcoin",
+      "status": "PASS",
+      "detail": {
+        "bytes": 128260,
+        "assetCount": 10,
+        "csp": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'self' https://chatgpt.com; base-uri 'self'; object-src 'none'; form-action 'self'"
+      }
+    },
+    {
+      "name": "SSR /en/briefs",
+      "status": "PASS",
+      "detail": {
+        "bytes": 24496,
+        "assetCount": 8,
+        "csp": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'self' https://chatgpt.com; base-uri 'self'; object-src 'none'; form-action 'self'"
+      }
+    },
+    {
+      "name": "SSR /en/learn",
+      "status": "PASS",
+      "detail": {
+        "bytes": 64873,
+        "assetCount": 8,
+        "csp": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'self' https://chatgpt.com; base-uri 'self'; object-src 'none'; form-action 'self'"
+      }
+    },
+    {
+      "name": "SSR /en/my-radar",
+      "status": "PASS",
+      "detail": {
+        "bytes": 43034,
+        "assetCount": 10,
+        "csp": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'self' https://chatgpt.com; base-uri 'self'; object-src 'none'; form-action 'self'"
+      }
+    },
+    {
+      "name": "Private boundary rejects unauthenticated visitor",
+      "status": "PASS",
+      "detail": {
+        "status": 401
+      }
+    },
+    {
+      "name": "Read endpoint rejects write and invalid query",
+      "status": "PASS"
+    },
+    {
+      "name": "RSS/robots/staging sitemap return appropriate MIME and no drafts",
+      "status": "PASS"
+    },
+    {
+      "name": "100 read-only sessions keep job/edition state unchanged",
+      "status": "PASS",
+      "detail": {
+        "kind": "HTTP synthetic private read load; not browser/CWV/field data",
+        "requests": 100,
+        "p50": 7699.522069999977,
+        "p95": 9269.964634000004,
+        "unchangedSnapshot": "bc-6c4fc95b33c1ac715ba44e43",
+        "upstreamForReads": 0
+      }
+    },
+    {
+      "name": "Fresh health no-store and immutable job idempotency",
+      "status": "PASS",
+      "detail": {
+        "status": "RECOVERY_NOT_NEEDED",
+        "snapshotId": "bc-6c4fc95b33c1ac715ba44e43",
+        "runId": "daily:2026-10-13:recovery-evening:brangecycle-0.1.0-rc.3"
+      }
+    },
+    {
+      "name": "Hosted independent D1 backup and immutable snapshot permalink",
+      "status": "PASS",
+      "detail": {
+        "tables": 9,
+        "editions": 1,
+        "snapshotId": "bc-6c4fc95b33c1ac715ba44e43"
+      }
+    }
+  ]
+}

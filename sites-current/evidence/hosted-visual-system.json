@@ -1,0 +1,127 @@
+{
+  "startedAt": "2026-10-15T06:11:52.820Z",
+  "completedAt": "2026-10-15T06:12:00.204Z",
+  "scope": "HTTP SSR, CSS and exact asset bytes; no browser execution or browser visual QA",
+  "origin": "https://brangecycle.jimblogic.chatgpt.site",
+  "sourceCommit": "2b8161e80a1711b912736791144d3a6a2b6679bd",
+  "deployment": "appgdep_6ad06db16f888191ade2c1d9341b112e",
+  "checks": [
+    {
+      "name": "Owner-private boundary",
+      "status": "PASS",
+      "detail": {
+        "unauthenticatedStatus": 401
+      }
+    },
+    {
+      "name": "Independent healthy database",
+      "status": "PASS",
+      "detail": {
+        "edition": "bc-6c4fc95b33c1ac715ba44e43"
+      }
+    },
+    {
+      "name": "Joined accessible wordmark and theme bootstrap in en",
+      "status": "PASS",
+      "detail": {
+        "locale": "en",
+        "serverRendered": true
+      }
+    },
+    {
+      "name": "Eight v4 identity resources match their hashes and native MIME",
+      "status": "PASS",
+      "detail": {
+        "resources": 8
+      }
+    },
+    {
+      "name": "Section /es/aprender",
+      "status": "PASS",
+      "detail": {
+        "route": "/es/aprender"
+      }
+    },
+    {
+      "name": "Section /es/aprender/austrian",
+      "status": "PASS",
+      "detail": {
+        "route": "/es/aprender/austrian"
+      }
+    },
+    {
+      "name": "Section /es/aprender/bitcoin",
+      "status": "PASS",
+      "detail": {
+        "route": "/es/aprender/bitcoin"
+      }
+    },
+    {
+      "name": "Section /es/senales",
+      "status": "PASS",
+      "detail": {
+        "route": "/es/senales"
+      }
+    },
+    {
+      "name": "Section /es/ciclo",
+      "status": "PASS",
+      "detail": {
+        "route": "/es/ciclo"
+      }
+    },
+    {
+      "name": "Section /es/bitcoin",
+      "status": "PASS",
+      "detail": {
+        "route": "/es/bitcoin"
+      }
+    },
+    {
+      "name": "Section /es/sobre",
+      "status": "PASS",
+      "detail": {
+        "route": "/es/sobre"
+      }
+    },
+    {
+      "name": "Active artwork bytes and MIME",
+      "status": "PASS",
+      "detail": {
+        "resources": 56
+      }
+    },
+    {
+      "name": "Read-only data and conditional 304 remain intact",
+      "status": "PASS",
+      "detail": {
+        "edition": "bc-6c4fc95b33c1ac715ba44e43",
+        "observations": 20
+      }
+    },
+    {
+      "name": "Theme/brand readback leaves macro check unchanged",
+      "status": "PASS",
+      "detail": {
+        "unchanged": true
+      }
+    },
+    {
+      "name": "Joined accessible wordmark and theme bootstrap in es",
+      "status": "PASS",
+      "detail": {
+        "locale": "es",
+        "serverRendered": true
+      }
+    },
+    {
+      "name": "Hosted CSS follows system color and preserves compact logo spacing",
+      "status": "PASS",
+      "detail": {
+        "stylesheets": 1
+      }
+    }
+  ],
+  "passed": 16,
+  "failed": 0
+}

@@ -1,0 +1,8 @@
+{
+  "kind": "HTTP synthetic private read load; not browser/CWV/field data",
+  "requests": 100,
+  "p50": 6624.875804999989,
+  "p95": 7608.370229000007,
+  "unchangedSnapshot": "bc-6c4fc95b33c1ac715ba44e43",
+  "upstreamForReads": 0
+}
