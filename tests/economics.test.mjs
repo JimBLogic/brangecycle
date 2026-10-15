@@ -50,3 +50,10 @@ test('old verification does not rescue an expired model score',()=>{
  assert.equal(e.status,'WITHHELD');
  assert.equal(e.model.scores.composite,null);
 });
+
+test('future verification timestamps do not extend scoring validity',()=>{
+ const committed=Date.parse(sample.edition.committedAt);
+ const now=committed+72*3600000;
+ const future=new Date(now+24*3600000).toISOString();
+ assert.equal(serveEdition(sample.edition,now,future).status,'WITHHELD');
+});
