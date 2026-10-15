@@ -25,8 +25,14 @@ export async function makeEdition(intake:Intake,previous:Edition|null):Promise<E
  const contentHash=await sha256(canonical(economic));
  return {id:`bc-${contentHash.slice(0,24)}`,schemaVersion:'brangecycle-1.0',modelVersion:MODEL_VERSION,sourcePolicyVersion:POLICY_VERSION,checkedAt:intake.checkedAt,committedAt:new Date().toISOString(),effectiveAsOf:Object.values(observations).filter(o=>o.value!==null).map(o=>o.observationDate).sort().at(-1)??'',contentHash,inputsCoverage:{available:model.modelInputsAvailable,total:model.modelInputsTotal,usableWeight:model.availableWeight},status:model.modelStatus.toUpperCase() as Edition['status'],observations,series,model,sourceChecks:intake.checks.map(c=>c.id),events:[],previousSnapshotId:previous?.id??null};
 }
-export function serveEdition(edition:Edition|null,now=Date.now()):Edition|null{
- if(!edition)return null;const expired=now-Date.parse(edition.committedAt)>36*36e5;
+export function serveEdition(edition:Edition|null,now=Date.now(),lastVerifiedCheckAt:string|null=null):Edition|null{
+ if(!edition)return null;
+ // A successful no-change verification extends the validity window WITHOUT creating or rewriting an edition.
+ // A failed or degraded check must never be passed as lastVerifiedCheckAt.
+ const committedMs=Date.parse(edition.committedAt);
+ const verifiedMs=lastVerifiedCheckAt?Date.parse(lastVerifiedCheckAt):NaN;
+ const freshestMs=Number.isFinite(verifiedMs)&&verifiedMs>committedMs?verifiedMs:committedMs;
+ const expired=!Number.isFinite(freshestMs)||now-freshestMs>36*36e5;
  const observations=Object.fromEntries(Object.entries(edition.observations).map(([k,o])=>[k,{...o,freshnessStatus:ageStatus(o,now)}]));
  if(expired)return {...edition,observations,status:'WITHHELD',model:{...edition.model,modelStatus:'withheld',scores:Object.fromEntries(Object.keys(edition.model.scores).map(k=>[k,null]))}};
  // Remove a signal if its input has aged out since commit, retaining the immutable stored result.
