@@ -15,3 +15,5 @@ One-shot free QA: original Bitcoin Protocol Lab, clean-room fee/issuance, read-o
 One-shot QA rerun for BigInt syntax compatibility fix, no provider calls or private Site deployment, 2026-10-15.
 
 One-shot QA: portable Sites handoff, bilingual Bitcoin component, mock CoinGecko quote, manifest + commercial rights gates; no D1 writes, deploy or paid services. 2026-10-15.
+
+Consolidated RELEASE branch QA (user-authorized GitHub only). Three stacked PRs manually merged; verify independence, portable Sites handoff, 108+ regressions, typecheck, lint, build. No paid services, Site deployment, D1 writes or main merge. 2026-10-15.
