@@ -38,3 +38,15 @@ test('no stored run is explained explicitly, not misreported as healthy',()=>{
  assert.match(html,/No hay comprobaciones completadas registradas/);
  assert.match(html,/Sin éxito verificable/);
 });
+
+test('unreadable D1 history must not claim there have never been executions',()=>{
+ const html=renderToStaticMarkup(React.createElement(DataStatus,{...base,locale:'es',run:null,runs:[],historyUnavailable:true}));
+ assert.match(html,/El historial de D1 no está disponible/);
+ assert.match(html,/No se ha podido determinar el estado de las verificaciones/);
+ assert.doesNotMatch(html,/No hay comprobaciones completadas registradas/);
+});
+test('zero-request completion is disclosed as insufficient verification evidence',()=>{
+ const missing={...job('COMPLETED',true),upstream_requests:0};
+ const html=render('es',missing);
+ assert.match(html,/no existe evidencia suficiente de consultas a proveedores/);
+});
