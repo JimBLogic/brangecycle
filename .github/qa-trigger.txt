@@ -11,3 +11,5 @@ Independent BrangeCycle baseline, offline API dependency audit and Academy links
 One-off CI: canonical BrangeCycle read projection for SSR, APIs and MCP, regression suite. 2026-10-15. Same $0 guard; no deploy.
 
 One-shot free QA: original Bitcoin Protocol Lab, clean-room fee/issuance, read-only API and rights audit (2026-10-15). No deployments, paid providers or data ingestion.
+
+One-shot QA rerun for BigInt syntax compatibility fix, no provider calls or private Site deployment, 2026-10-15.
