@@ -1,0 +1,36 @@
+{
+  "date": "2026-10-15",
+  "scope": "Independent BrangeCycle GitHub release candidate, not the newer private Sites v1.1",
+  "run": "https://github.com/JimBLogic/brangecycle/actions/runs/38704916784",
+  "runId": 38704916784,
+  "jobId": 116321829478,
+  "testedCommit": "c44269d81ce9f1ba2f92caee01d5e58adc1b9139",
+  "result": "success",
+  "testCount": {
+    "pass": 81,
+    "fail": 0
+  },
+  "phases": {
+    "frozenPnpmInstall": "PASS",
+    "independentABCMRuntimeGuard": "PASS",
+    "typecheck": "PASS",
+    "lint": "PASS (0 errors, 2 warnings in pinned vendor baseline)",
+    "unitSqlSSRTests": "PASS",
+    "build": "PASS"
+  },
+  "runtimeAudit": {
+    "files": 65,
+    "localVendorModules": 8,
+    "failures": [],
+    "forbiddenExternalABCMRuntimeDependencies": 0
+  },
+  "contract": "docs/INDEPENDENCE_CONTRACT.md",
+  "importantNotes": [
+    "ABCM MIT attribution and reference math are local checked-in source; no live ABCM API, database or repository used.",
+    "Hosted ChatGPT Sites deployment and live D1 were not modified or tested.",
+    "Site still has newer source not yet reconciled with GitHub.",
+    "No unattended BrangeCycle ingestion service was activated.",
+    "The owner's displayed GitHub Actions hard-stop was $0.00; the connector did not read a subsequent billing invoice.",
+    "No change to ABCM, BrangeCycle main, provider licensing or GitHub repository visibility."
+  ]
+}

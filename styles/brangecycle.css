@@ -36,3 +36,52 @@
 @media(prefers-color-scheme:light){:root:not([data-theme=dark]) .hero-art::after,:root:not([data-theme=dark]) .intro-art::after{background:linear-gradient(90deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 96%,transparent) 25%,color-mix(in srgb,var(--bg) 90%,transparent) 50%,color-mix(in srgb,var(--bg) 14%,transparent) 100%)}}
 @media(max-width:768px){.hero h1{font-size:clamp(2rem,6vw,3.2rem)}.hero-copy>.eyebrow{font-size:.57rem;margin-bottom:16px}.hero-art{width:78%;opacity:.38}.intro-art{width:65%;opacity:.25}.hero-art::after,.intro-art::after{background:linear-gradient(90deg,var(--bg),color-mix(in srgb,var(--bg) 75%,transparent) 65%,color-mix(in srgb,var(--bg) 30%,transparent))}.archive-filters label{flex:1 1 calc(50% - 12px)}}
 @media(max-width:480px){.hero h1{font-size:clamp(1.82rem,8.4vw,2.35rem)}.hero-copy>.eyebrow{font-size:.54rem;letter-spacing:.055em}.hero-art{opacity:.2}.intro-art{opacity:.15}.archive-filters label{flex:1 1 100%;min-width:0}.archive-pagination{gap:10px;flex-wrap:wrap}.archive-pagination button{font-size:.8rem}.course-art{aspect-ratio:2.5/1}}
+
+
+/* Data transparency: restrained read-only evidence, not another image-heavy dashboard. */
+.data-operations{max-width:100%;min-width:0}
+.data-operations .section{border-top:1px solid var(--border);padding-top:25px}
+.data-operations .section:first-child{border-top:0;padding-top:0}
+.data-operations .operations-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px;margin:22px 0}
+.data-operations .operations-facts>div{padding:14px 0;border-top:1px solid var(--border);min-width:0}
+.data-operations .operations-facts dt{font-size:.72rem;color:var(--muted);margin-bottom:6px}
+.data-operations .operations-facts dd{font-size:.9rem;font-weight:550;font-variant-numeric:tabular-nums;margin:0;overflow-wrap:anywhere}
+.data-operations .table-wrap{font-size:.8rem}
+.data-operations .table-wrap table{min-width:680px}
+.data-operations .table-wrap th,.data-operations .table-wrap td{padding:12px 14px}
+.data-operations .table-wrap details{max-width:46ch;margin-top:8px;font-size:.75rem;font-weight:400;color:var(--muted)}
+.data-operations details summary{cursor:pointer;color:var(--link);padding:8px 0;min-height:36px}
+.data-operations details p{font-size:.8rem;line-height:1.5;margin:6px 0 12px}
+.data-operations .reading li{margin-bottom:12px}
+.data-operations .notice{max-width:85ch}
+@media(max-width:900px){.data-operations .operations-facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}}
+@media(max-width:520px){.data-operations .operations-facts{grid-template-columns:minmax(0,1fr)}.data-operations .operations-facts>div{padding:11px 0}.data-operations .table-wrap th,.data-operations .table-wrap td{padding:10px 12px}}
+
+
+/* Bitcoin Protocol Lab — self-contained, low-density, no animations or charts. */
+.bc-lab{padding:29px 30px;border:1px solid var(--border);border-radius:12px;background:var(--surface);max-width:100%;min-width:0}
+.bc-lab-head{display:flex;gap:24px;justify-content:space-between;align-items:flex-start}
+.bc-lab-head h2{margin:8px 0}
+.bc-lab-head p{max-width:77ch;color:var(--muted);font-size:.9rem}
+.bc-lab-tag{white-space:nowrap;border:1px solid var(--border);border-radius:4px;padding:4px 9px;font-size:.66rem;letter-spacing:.06em;color:var(--positive)}
+.bc-lab-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:16px}
+.bc-lab-module{min-width:0;padding:22px 30px 10px 0}
+.bc-lab-module+.bc-lab-module{border-left:1px solid var(--border);padding:22px 0 10px 30px}
+.bc-lab-module>label,.bc-lab-fields label{display:block;font-size:.79rem;font-weight:560}
+.bc-lab-module>input,.bc-lab-fields input{display:block;width:100%;margin-top:8px;min-height:44px;background:var(--card);font-variant-numeric:tabular-nums}
+.bc-lab-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.bc-lab-presets{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0 5px}
+.bc-lab-presets .chip{padding:6px 10px;min-height:39px}
+.bc-lab-results{margin-top:22px;border-top:1px solid var(--border)}
+.bc-lab-results>div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--border);padding:13px 0;min-width:0}
+.bc-lab-results span{font-size:.76rem;color:var(--muted);max-width:58%}
+.bc-lab-results strong{font-size:1.12rem;font-weight:550;letter-spacing:-.01em;text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.bc-lab-invalid{font-size:.8rem;margin-top:12px;color:var(--warning)}
+.bc-lab-footnote,.bc-lab-disclaimer{font-size:.77rem;line-height:1.6;color:var(--muted);max-width:90ch;margin-top:18px}
+.bc-lab-method{border-bottom:1px solid var(--border);margin-top:22px}
+.bc-lab-method summary{cursor:pointer;font-size:.83rem;min-height:44px;padding:11px 0}
+.bc-lab-method p{font-size:.82rem;color:var(--muted)}
+.bc-lab-disclaimer{margin-bottom:0}
+.bc-lab-disclaimer span{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;white-space:nowrap;color:var(--text)}
+@media(max-width:800px){.bc-lab{padding:24px}.bc-lab-columns{grid-template-columns:1fr}.bc-lab-module,.bc-lab-module+.bc-lab-module{padding:19px 0;border-left:0}.bc-lab-module+.bc-lab-module{border-top:1px solid var(--border)}.bc-lab-head{flex-wrap:wrap}.bc-lab-tag{white-space:normal}}
+@media(max-width:430px){.bc-lab{padding:17px}.bc-lab-fields{grid-template-columns:1fr}.bc-lab-results>div{flex-direction:column;align-items:start;gap:1px}.bc-lab-results span{max-width:100%}.bc-lab-results strong{text-align:left}.bc-lab-head h2{font-size:1.42rem}}

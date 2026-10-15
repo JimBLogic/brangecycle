@@ -1,0 +1,59 @@
+{
+  "runAt": "2026-10-15T07:24:43Z",
+  "environment": {
+    "node": "v22.16.0",
+    "database": "Node built-in SQLite DatabaseSync in-memory"
+  },
+  "scope": "Exact SQL SELECT semantics reproduced from db/store.ts. This is NOT a full-project test, deployed D1 test, or verified React UI test.",
+  "tests": [
+    {
+      "name": "No job rows",
+      "result": "PASS",
+      "assertion": "latest run undefined"
+    },
+    {
+      "name": "COMPLETED but zero upstream requests",
+      "result": "PASS",
+      "assertion": "last_verified_at remains null"
+    },
+    {
+      "name": "COMPLETED with real upstream attempts and snapshot",
+      "result": "PASS",
+      "assertion": "last_verified_at matches completed timestamp"
+    },
+    {
+      "name": "Later DEGRADED attempt",
+      "result": "PASS",
+      "assertion": "previous fully verified timestamp retained"
+    },
+    {
+      "name": "Later FAILED attempt",
+      "result": "PASS",
+      "assertion": "latest outcome FAILED; verified timestamp unchanged"
+    },
+    {
+      "name": "COMPLETED but no saved snapshot",
+      "result": "PASS",
+      "assertion": "does not replace verified timestamp"
+    },
+    {
+      "name": "Later completed no-change check",
+      "result": "PASS",
+      "assertion": "last_verified_at advances without new economic edition"
+    }
+  ],
+  "passed": 7,
+  "failed": 0,
+  "remaining": [
+    "Full project Node test run",
+    "Strict TypeScript typecheck",
+    "Lint",
+    "Production build",
+    "Hosted HTTP and D1",
+    "Browser ES/EN QA",
+    "Reconciliation with latest private Site source"
+  ],
+  "publicRelease": "NO-GO",
+  "deployment": "NONE",
+  "cost": "No GitHub Actions runner or paid external service invoked"
+}

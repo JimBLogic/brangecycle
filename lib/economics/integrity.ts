@@ -1,5 +1,5 @@
 import {BY_KEY,MODEL_VERSION,POLICY_VERSION} from './registry';
-import {referenceModel} from '../../vendor/abcm/model';
+import {calculateBrangeCycleModel as referenceModel} from './engine';
 import type {Edition,Intake,Observation,Point,ModelResult,ProviderCheck} from './types';
 export async function sha256(value:string|Uint8Array){const b=typeof value==='string'?new TextEncoder().encode(value):value;return [...new Uint8Array(await crypto.subtle.digest('SHA-256',b as BufferSource))].map(x=>x.toString(16).padStart(2,'0')).join('');}
 export function canonical(value:unknown):string{if(Array.isArray(value))return '['+value.map(canonical).join(',')+']';if(value&&typeof value==='object')return '{'+Object.entries(value).sort(([a],[b])=>a.localeCompare(b)).map(([k,v])=>JSON.stringify(k)+':'+canonical(v)).join(',')+'}';return JSON.stringify(value);}
@@ -25,8 +25,18 @@ export async function makeEdition(intake:Intake,previous:Edition|null):Promise<E
  const contentHash=await sha256(canonical(economic));
  return {id:`bc-${contentHash.slice(0,24)}`,schemaVersion:'brangecycle-1.0',modelVersion:MODEL_VERSION,sourcePolicyVersion:POLICY_VERSION,checkedAt:intake.checkedAt,committedAt:new Date().toISOString(),effectiveAsOf:Object.values(observations).filter(o=>o.value!==null).map(o=>o.observationDate).sort().at(-1)??'',contentHash,inputsCoverage:{available:model.modelInputsAvailable,total:model.modelInputsTotal,usableWeight:model.availableWeight},status:model.modelStatus.toUpperCase() as Edition['status'],observations,series,model,sourceChecks:intake.checks.map(c=>c.id),events:[],previousSnapshotId:previous?.id??null};
 }
-export function serveEdition(edition:Edition|null,now=Date.now()):Edition|null{
- if(!edition)return null;const expired=now-Date.parse(edition.committedAt)>36*36e5;
+/** Verification-window expiry is independent from the original observation cadence. */
+export function verificationWindowExpired(committedAt:string,now:number,lastVerifiedCheckAt:string|null=null):boolean{
+ const committedMs=Date.parse(committedAt);
+ const verifiedMs=lastVerifiedCheckAt?Date.parse(lastVerifiedCheckAt):NaN;
+ const freshestMs=Number.isFinite(verifiedMs)&&verifiedMs<=now+60000&&verifiedMs>committedMs?verifiedMs:committedMs;
+ return !Number.isFinite(freshestMs)||now-freshestMs>36*36e5;
+}
+export function serveEdition(edition:Edition|null,now=Date.now(),lastVerifiedCheckAt:string|null=null):Edition|null{
+ if(!edition)return null;
+ // A successful no-change verification extends the validity window WITHOUT creating or rewriting an edition.
+ // A failed or degraded check must never be passed as lastVerifiedCheckAt.
+ const expired=verificationWindowExpired(edition.committedAt,now,lastVerifiedCheckAt);
  const observations=Object.fromEntries(Object.entries(edition.observations).map(([k,o])=>[k,{...o,freshnessStatus:ageStatus(o,now)}]));
  if(expired)return {...edition,observations,status:'WITHHELD',model:{...edition.model,modelStatus:'withheld',scores:Object.fromEntries(Object.keys(edition.model.scores).map(k=>[k,null]))}};
  // Remove a signal if its input has aged out since commit, retaining the immutable stored result.

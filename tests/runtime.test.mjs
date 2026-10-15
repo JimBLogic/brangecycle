@@ -13,9 +13,44 @@ test('batch failure rolls back all SQL mutations',async()=>{const d=new LocalD1(
 test('backup and restore preserves edition hashes',async()=>{const d=new LocalD1(),s=new Store(d),a=await s.lease('macro');await s.begin('backup');await s.commit('backup',a,sample.edition,[],0,'COMPLETED');const rows=d.db.prepare('SELECT * FROM editions').all(),restored=new LocalD1();for(const r of rows)restored.db.prepare('INSERT INTO editions VALUES (?,?,?,?,?)').run(r.id,r.content_hash,r.committed_at,r.status,r.payload_json);assert.equal((await new Store(restored).latest()).contentHash,sample.edition.contentHash);d.close();restored.close();});
 test('unreviewed draft stays out of published article queries',async()=>{const d=new LocalD1(),s=new Store(d);await s.saveDraft(sample.edition);assert.equal(d.db.prepare('SELECT count(*) n FROM brief_revisions').get().n,2);assert.deepEqual(await s.briefs('en'),[]);d.close();});
 test('ETag and 304 preserve JSON content semantics',async()=>{const a=await readResponse(new Request('https://example.test'),{value:null},60);const b=await readResponse(new Request('https://example.test',{headers:{'if-none-match':a.headers.get('etag')}}),{value:null},60);assert.equal(b.status,304);assert.equal(a.headers.get('x-content-type-options'),'nosniff');});
-test('provider allowlist rejects user info, ports, HTTP and foreign redirects',()=>{for(const url of ['http://fred.stlouisfed.org/','https://fred.stlouisfed.org:8443/','https://localhost/','https://evil.test/','https://u:p@fred.stlouisfed.org/'])assert.throws(()=>allowedUrl(url));});
+test('provider allowlist rejects user info, ports, HTTP and foreign redirects',()=>{for(const url of ['http://fred.stlouisfed.org/','https://fred.stlouisfed.org:8443/','https://localhost/','https://evil.test/','https://austrian-business-cycle-monitor.jimblogic.chatgpt.site/api/data','https://u:p@fred.stlouisfed.org/'])assert.throws(()=>allowedUrl(url));});
 test('429 Retry-After deferred without quota storm',async()=>{let calls=0;const t=new Transport(async()=>{calls++;return new Response('throttled',{status:429,headers:{'retry-after':'60'}});});assert.equal(await t.json('https://api.kraken.com/0/public/Ticker','kraken',[]),null);assert.equal(calls,1);assert.match(t.checks[0].errorCode,/RETRY_DEFERRED/);assert.equal(retryAfter('10'),10000);});
 test('5xx retries bounded; 4xx and DNS errors recorded',async()=>{for(const kind of ['5xx','4xx','dns']){let n=0;const t=new Transport(async()=>{n++;if(kind==='dns')throw new Error('DNS_ERROR');return new Response('',{status:kind==='5xx'?503:404});});assert.equal(await t.json('https://api.kraken.com/','test',[]),null);assert.equal(n,kind==='5xx'?2:1);assert.equal(t.checks[0].success,false);}});
 test('HTML, malformed JSON, oversized body and corrupt CSV rejected',async()=>{for(const body of ['<html>error</html>','invalid json']){const t=new Transport(async()=>new Response(body));assert.equal(await t.json('https://api.kraken.com/','test',[]),null);}const t=new Transport(async()=>new Response('x',{headers:{'content-length':'999999999'}}));assert.equal(await t.json('https://api.kraken.com/','test',[]),null);assert.throws(()=>parseFredTransport(new TextEncoder().encode('bad,csv\n1,2')));});
 test('request budget applies even to repeated invocations',async()=>{let n=0;const t=new Transport(async()=>{n++;return Response.json({});},1);await t.json('https://api.kraken.com/','t',[]);assert.equal(await t.json('https://api.kraken.com/','t',[]),null);assert.equal(n,1);});
 test('provider outage preserves old values without changing their observation dates',async()=>{const e=await makeEdition({...sample.intake,series:{},providers:{}},sample.edition);for(const key of Object.keys(sample.edition.observations)){assert.equal(e.observations[key].value,sample.edition.observations[key].value);assert.equal(e.observations[key].observationDate,sample.edition.observations[key].observationDate);assert.ok(['OLD','STALE'].includes(e.observations[key].freshnessStatus));}});
+
+test('latest attempt is distinct from last successful complete verification',async()=>{
+ const d=new LocalD1(),s=new Store(d),lease=await s.lease('macro');
+ await s.begin('verified-baseline');
+ await s.commit('verified-baseline',lease,sample.edition,[],12,'COMPLETED');
+ d.db.prepare('UPDATE job_runs SET completed_at=? WHERE id=?').run('2026-10-13T16:26:11.000Z','verified-baseline');
+ await s.begin('degraded-attempt');
+ await s.commit('degraded-attempt',lease,null,[],2,'DEGRADED');
+ d.db.prepare('UPDATE job_runs SET completed_at=? WHERE id=?').run('2026-10-14T12:00:00.000Z','degraded-attempt');
+ await s.begin('failed-attempt');
+ await s.commit('failed-attempt',lease,null,[],1,'FAILED');
+ d.db.prepare('UPDATE job_runs SET completed_at=? WHERE id=?').run('2026-10-15T12:00:00.000Z','failed-attempt');
+ const afterFailure=await s.lastRun();
+ assert.equal(afterFailure.status,'FAILED');
+ assert.equal(afterFailure.last_verified_at,'2026-10-13T16:26:11.000Z');
+ await s.begin('verified-no-change');
+ await s.commit('verified-no-change',lease,null,[],12,'COMPLETED');
+ d.db.prepare('UPDATE job_runs SET completed_at=? WHERE id=?').run('2026-10-16T12:00:00.000Z','verified-no-change');
+ const afterRecheck=await s.lastRun();
+ assert.equal(afterRecheck.status,'COMPLETED');
+ assert.equal(afterRecheck.last_verified_at,'2026-10-16T12:00:00.000Z');
+ assert.equal((await s.latest()).id,sample.edition.id);
+ d.close();
+});
+
+test('zero-request completed job is not proof of successful source verification',async()=>{
+ const d=new LocalD1(),s=new Store(d),lease=await s.lease('macro');
+ await s.begin('zero-request-fixture');
+ await s.commit('zero-request-fixture',lease,sample.edition,[],0,'COMPLETED');
+ const last=await s.lastRun();
+ assert.equal(last?.status,'COMPLETED');
+ assert.equal(last?.upstream_requests,0);
+ assert.equal(last?.last_verified_at,null);
+ d.close();
+});

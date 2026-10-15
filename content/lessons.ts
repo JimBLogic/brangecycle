@@ -231,8 +231,8 @@ export const courses: Record<"austrian" | "bitcoin", { title: [string,string]; s
           "In the monitor: regimes expose components and sources. You may disagree with the weights; that is why they are visible."
         ],
         "source": {
-          "name": "ABCM · Open methodology",
-          "url": "/"
+          "name": "BrangeCycle · Methodology",
+          "url": "/method"
         }
       }
     ]
@@ -459,8 +459,8 @@ export const courses: Record<"austrian" | "bitcoin", { title: [string,string]; s
           "Bitcoin can be a sovereignty tool, not an excuse to concentrate risks you do not understand."
         ],
         "source": {
-          "name": "ABCM · Sovereignty framework",
-          "url": "/"
+          "name": "BrangeCycle · Bitcoin research",
+          "url": "/bitcoin"
         }
       }
     ]

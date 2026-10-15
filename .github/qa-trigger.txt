@@ -1,0 +1,17 @@
+BrangeCycle isolated offline QA trigger
+Owner authorization: yes, conditional on verified $0 hard-stop.
+Billing guard: GitHub Actions account budget $0.00 / $0.00, 100% Usage blocked (user screenshot 2026-10-15).
+No Site deployment, no ingestion, no secrets.
+Requested one-shot CI trial: 2026-10-15.
+
+Second offline QA attempt, after targeted fixes to TypeScript, React purity and test isolation: 2026-10-15.
+
+Independent BrangeCycle baseline, offline API dependency audit and Academy links — 2026-10-15. CI only, no D1 writes or Site deployment.
+
+One-off CI: canonical BrangeCycle read projection for SSR, APIs and MCP, regression suite. 2026-10-15. Same $0 guard; no deploy.
+
+One-shot free QA: original Bitcoin Protocol Lab, clean-room fee/issuance, read-only API and rights audit (2026-10-15). No deployments, paid providers or data ingestion.
+
+One-shot QA rerun for BigInt syntax compatibility fix, no provider calls or private Site deployment, 2026-10-15.
+
+One-shot QA: portable Sites handoff, bilingual Bitcoin component, mock CoinGecko quote, manifest + commercial rights gates; no D1 writes, deploy or paid services. 2026-10-15.

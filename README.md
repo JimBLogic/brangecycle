@@ -4,11 +4,11 @@ Bitcoin & macro cycles through an Austrian lens.
 
 Understand the cycle. Question the narrative.
 
-Independent Sites product. ABCM is a read-only reference pinned to `30476a06626f7b55cde7163d774ce6d25d42a988`. No ABCM database, identity, secrets or deployment is reused. The authoritative specification is in `docs/SPECIFICATION.md`.
+Independent Sites product. ABCM is a **historical, read-only MIT-licensed reference** pinned to `30476a06626f7b55cde7163d774ce6d25d42a988`. All archived code required at runtime is checked in under `vendor/abcm`; **no ABCM server, API, dataset, live GitHub checkout, database, identity, secret, scheduled job or deployment is required**. BrangeCycle has its own data providers, economic model interface, D1 history and release control. Read the independence contract at [`docs/INDEPENDENCE_CONTRACT.md`](docs/INDEPENDENCE_CONTRACT.md); see also `docs/SPECIFICATION.md`. Real unattended BrangeCycle scheduling remains a separately blocked feature.
 
 ## Architecture
 
-Vinext/React SSR + a separately provisioned Sites D1 binding `DB`. `lib/economics` handles registry, validation, adapters and deterministic changes. `vendor/abcm` preserves the audited ten-signal arithmetic and MIT notices. `db/store.ts` implements immutable snapshots, checks, vintages, leases, drafts and read operations. Browsers read stored results; GET and SSR never ingest upstream data.
+Vinext/React SSR + a separately provisioned Sites D1 binding `DB`. `lib/economics` handles registry, validation, adapters and deterministic changes. `lib/economics/engine.ts` supplies BrangeCycle's own economic model interface; `vendor/abcm` is an offline, frozen, MIT-licensed calculation reference and not a runtime remote dependency. `db/store.ts` implements immutable snapshots, checks, vintages, leases, drafts and read operations. Browsers read stored results; GET and SSR never ingest upstream data.
 
 Six main routes under both `/es/` and `/en/`: Overview, Cycle, Signals, Bitcoin, Briefs and Learn. Radar preferences are local, optional and bounded. Learning contains two tracks, twelve modules and forty-eight bilingual questions. No analytics, wallet, purchase or subscription integration is added.
 
@@ -17,6 +17,7 @@ Six main routes under both `/es/` and `/en/`: Overview, Cycle, Signals, Bitcoin,
 Use Node 24 and the committed pnpm lockfile. Install through the Sites dependency helper or the workspace pnpm installer. Then run:
 
 ```
+npm run check:independence
 npm run typecheck
 npm run lint
 npm test
