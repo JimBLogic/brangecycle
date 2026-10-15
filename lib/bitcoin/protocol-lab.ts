@@ -133,7 +133,7 @@ export function normalizeMempoolRead(input:{
  return {
   source:'mempool.space',checkedAt:input.checkedAt,height:h,tipHash:input.tipHash.toLowerCase(),
   fees,backlog,
-  // A rough upper-bound proxy: mempool is not a perfectly packable set of blocks.
+  // Rough minimum block-capacity equivalent from vsize alone; NOT a confirmation-time estimate.
   approxBlocksBacklog:backlog?Math.ceil(backlog.vsize/1_000_000):null
  };
 }
