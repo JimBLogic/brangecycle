@@ -39,14 +39,14 @@ export function DataStatus({locale:l,edition,run,runs,editions,checks,events,now
   [say(l,'Última ejecución terminada','Last finished run'),dateText(l,run?.completed_at,true)+' · '+label(l,run?.status??null)],
   [say(l,'Última verificación completa','Last fully successful check'),dateText(l,verifiedAt,true)+' · '+(recency==='RECENT'?say(l,'Reciente','Recent'):recency==='WARNING'?say(l,'Próxima a vencer','Due soon'):recency==='OVERDUE'?say(l,'Atrasada','Overdue'):say(l,'Sin éxito verificable','No verified success'))],
   [say(l,'Última edición guardada','Last saved edition'),dateText(l,edition?.committedAt,true)],
-  [say(l,'Último evento de cambio','Last change event'),lastEvent?dateText(l,lastEvent.date):say(l,'Ninguno registrado','None recorded')],
+  [say(l,'Fecha asociada al último evento','Date associated with last event'),lastEvent?dateText(l,lastEvent.date):say(l,'Ninguno registrado','None recorded')],
   [say(l,'Próximo chequeo automático','Next automatic check'),say(l,'No está programado; las 12:00 son sólo el horario propuesto','Not scheduled; 12:00 is only the proposed time')]
  ];
  return <div className="data-operations">
   <section className="section" aria-labelledby="data-status-summary">
    <span className="eyebrow">{say(l,'COMPROBACIONES REALES · NO SIMULADAS','REAL CHECKS · NO SIMULATION')}</span>
    <h2 id="data-status-summary">{say(l,'¿Está funcionando la recopilación?','Is data collection running?')}</h2>
-   <p className="notice" role="status">{historyUnavailable&&say(l,'El historial de D1 no está disponible; los datos ausentes no significan que nunca se hayan guardado. ','The D1 history is unavailable; missing records do not mean none were ever saved. ')}{summary(l,run)} {recency==='OVERDUE'&&say(l,'La última verificación completa supera las 24 horas.','The last complete verification is over 24 hours old.')}</p>
+   <p className="notice" role="status">{historyUnavailable&&say(l,'El historial de D1 no está disponible; los datos ausentes no significan que nunca se hayan guardado. ','The D1 history is unavailable; missing records do not mean none were ever saved. ')}{historyUnavailable&&!run?say(l,'No se ha podido determinar el estado de las verificaciones.','The verification status could not be determined.'):summary(l,run)} {recency==='OVERDUE'&&say(l,'La última verificación completa supera las 24 horas.','The last complete verification is over 24 hours old.')}</p>
    <dl className="operations-facts">{facts.map(([term,value])=><div key={term}><dt>{term}</dt><dd>{value}</dd></div>)}</dl>
    {runs.some(r=>r.status==='RUNNING'&&!r.completed_at)&&<p className="notice">{say(l,'Existe una ejecución registrada como RUNNING; no se puede asegurar que siga activa.','A run is recorded as RUNNING, but it may no longer be active.')}</p>}
    <p className="muted">{say(l,'Una comprobación satisfactoria no significa que el organismo haya publicado un dato nuevo. No creamos ediciones ficticias para llenar el historial.','A successful check does not mean the original publisher released a new observation. We do not create fake editions to fill the archive.')}</p>
