@@ -17,6 +17,10 @@ test('pnpm CLI patched release matches declared package manager and Github Actio
  assert.match(installer,/pnpm_version.*required_pnpm_version/);
  assert.match(installer,/PNPM_REQUIRED_VERSION=/);
  assert.match(installer,/seed\.pnpm_version === process\.env\.PNPM_REQUIRED_VERSION/);
+ assert.ok(installer.indexOf('if [[ "${SITES_ENV_READY:-}" != "1" ]]') < installer.indexOf('required_pnpm_version='),
+  'Sites must bootstrap private Node environment before package manager check');
+ assert.ok(installer.indexOf('for tool in flock timeout node') < installer.indexOf('required_pnpm_version='),
+  'Node executable must be checked before use');
  assert.doesNotMatch(installer,/pnpm_version.*11\.25\.0/);
  assert.match(report,/package_manager: JSON\.parse\(readFileSync\("package\.json"/);
 });
