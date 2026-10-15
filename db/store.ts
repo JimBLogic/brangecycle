@@ -2,7 +2,7 @@ import type {Edition,ProviderCheck,Quote,ChangeEvent} from '../lib/economics/typ
 import {canonical,sha256} from '../lib/economics/integrity';
 type Row={payload_json:string};
 const latestCache=new WeakMap<D1Database,{until:number;promise:Promise<Edition|null>}>();
-type CompletedRun={id:string;status:string;completed_at:string;snapshot_id:string;upstream_requests:number;payload_json:string};
+type CompletedRun={id:string;status:string;completed_at:string;snapshot_id:string;upstream_requests:number;payload_json:string;last_verified_at:string|null};
 const readCache=new WeakMap<D1Database,{until:number;promise:Promise<{edition:Edition|null;checks:ProviderCheck[];run:CompletedRun|null}>}>();
 export class Store {
  constructor(public db:D1Database){}
@@ -27,7 +27,7 @@ export class Store {
  async lease(key:string,ttl=180000){const owner=crypto.randomUUID(),now=Date.now();return this.db.prepare('INSERT INTO job_leases (key, owner, fence, expires) VALUES (?, ?, 1, ?) ON CONFLICT(key) DO UPDATE SET owner = excluded.owner, fence = job_leases.fence + 1, expires = excluded.expires WHERE job_leases.expires < ? RETURNING owner, fence, expires').bind(key,owner,now+ttl,now).first<{owner:string;fence:number;expires:number}>();}
  async release(key:string,owner:string,fence:number){await this.db.prepare('UPDATE job_leases SET expires = 0 WHERE key = ? AND owner = ? AND fence = ?').bind(key,owner,fence).run();}
  async completed(key:string){return this.db.prepare('SELECT * FROM job_runs WHERE id = ? AND completed_at IS NOT NULL').bind(key).first<{id:string;status:string;snapshot_id:string;payload_json:string}>();}
- async lastRun(){return this.db.prepare('SELECT * FROM job_runs WHERE completed_at IS NOT NULL ORDER BY completed_at DESC LIMIT 1').first<CompletedRun>();}
+ async lastRun(){return this.db.prepare("SELECT jr.*, (SELECT MAX(completed_at) FROM job_runs WHERE status = 'COMPLETED' AND completed_at IS NOT NULL) AS last_verified_at FROM job_runs jr WHERE jr.completed_at IS NOT NULL ORDER BY jr.completed_at DESC LIMIT 1").first<CompletedRun>();}
  async providerChecks(){const {results}=await this.db.prepare('SELECT payload_json FROM provider_checks ORDER BY checked_at DESC LIMIT 80').all<Row>();return results.flatMap(r=>{try{return [JSON.parse(r.payload_json) as ProviderCheck];}catch{return [];}});}
  async quote(){const r=await this.db.prepare('SELECT payload_json FROM bitcoin_quotes ORDER BY checked_at DESC LIMIT 1').first<Row>();return r?JSON.parse(r.payload_json) as Quote:null;}
  async persistQuote(q:Quote){if(q.price===null)return;await this.db.prepare('INSERT INTO bitcoin_quotes (id,checked_at,payload_json) VALUES (?,?,?)').bind(crypto.randomUUID(),q.checkedAt,JSON.stringify(q)).run();}
