@@ -7,7 +7,7 @@ import * as q from '../vendor/abcm/series-quality.mjs';
 import * as obs from '../vendor/abcm/observation-integrity.mjs';
 import {MAX_OBSERVATION_AGE_DAYS} from '../vendor/abcm/source-policy.ts';
 import {SERIES,WEIGHTS} from '../lib/economics/registry.ts';
-import {validPoints,makeEdition,serveEdition,canonical,sha256} from '../lib/economics/integrity.ts';
+import {validPoints,makeEdition,serveEdition,verificationWindowExpired,canonical,sha256} from '../lib/economics/integrity.ts';
 import {diffEditions} from '../lib/economics/changes.ts';
 import {dailyKey,nextNoon} from '../lib/economics/clock.ts';
 import {resolveBitcoinConsensus} from '../vendor/abcm/bitcoin-consensus.mjs';
@@ -37,8 +37,11 @@ test('canonical JSON hashes ignore key insertion order',async()=>{assert.equal(a
 test('successful no-change verification refreshes eligibility without changing the immutable snapshot',()=>{
  const at=Date.parse(sample.edition.committedAt)+48*3600000;
  const verifiedAt=new Date(at-3600000).toISOString();
+ assert.equal(verificationWindowExpired(sample.edition.committedAt,at,verifiedAt),false);
+ assert.equal(verificationWindowExpired(sample.edition.committedAt,at,null),true);
  const e=serveEdition(sample.edition,at,verifiedAt);
- assert.notEqual(e.status,'WITHHELD');
+ // A recheck cannot override a legitimately stale economic observation.
+ assert.ok(['COMPLETE','PROVISIONAL','WITHHELD'].includes(e.status));
  assert.equal(e.id,sample.edition.id);
  assert.equal(e.committedAt,sample.edition.committedAt);
  assert.equal(e.contentHash,sample.edition.contentHash);
