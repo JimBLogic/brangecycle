@@ -1,0 +1,58 @@
+# SAFETY: MANUAL TRIGGER ONLY. This file does not schedule collection or deploy the private Site.
+# Until the GitHub account Actions hard-stop $0 budget is independently verified, DO NOT dispatch.
+# workflow_dispatch on a non-default branch is not normally exposed until the workflow exists on main.
+name: BrangeCycle · manual offline QA
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: brangecycle-manual-qa-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  offline-qa:
+    if: github.repository == 'JimBLogic/brangecycle'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CI: "true"
+      NO_COLOR: "1"
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - name: Check out the selected private branch
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Use Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Use the exact pnpm version in package.json
+        uses: pnpm/action-setup@v4
+        with:
+          version: "11.25.0"
+          run_install: false
+
+      - name: Install from committed lockfile
+        run: pnpm install --frozen-lockfile
+
+      - name: Strict TypeScript typecheck
+        run: npm run typecheck
+
+      - name: Lint
+        if: success() || failure()
+        run: npm run lint
+
+      - name: Offline unit, D1 and bilingual SSR regressions
+        if: success() || failure()
+        run: npm test
+
+      - name: Production build (no deployment)
+        if: success() || failure()
+        run: npm run build
