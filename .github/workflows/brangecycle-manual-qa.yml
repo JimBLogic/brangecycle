@@ -40,19 +40,20 @@ jobs:
           run_install: false
 
       - name: Install from committed lockfile
+        id: install
         run: pnpm install --frozen-lockfile
 
       - name: Strict TypeScript typecheck
         run: npm run typecheck
 
       - name: Lint
-        if: success() || failure()
+        if: always() && steps.install.outcome == 'success'
         run: npm run lint
 
       - name: Offline unit, D1 and bilingual SSR regressions
-        if: success() || failure()
+        if: always() && steps.install.outcome == 'success'
         run: npm test
 
       - name: Production build (no deployment)
-        if: success() || failure()
+        if: always() && steps.install.outcome == 'success'
         run: npm run build
