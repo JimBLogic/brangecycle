@@ -1,0 +1,58 @@
+{
+  "observedAt": "2026-10-15",
+  "repository": "JimBLogic/brangecycle",
+  "branch": "fix/data-health-verification-20261015",
+  "sourceVersion": "historical GitHub release candidate (not latest private Sites v1.1)",
+  "billingGuard": "User screenshot of account-level Actions budget $0.00 / $0.00 showing 100% 'Usage blocked'. Budget unchanged. CI run proceeded using included entitlement; current bill not independently accessed.",
+  "workflow": ".github/workflows/brangecycle-manual-qa.yml",
+  "firstAttempt": {
+    "runId": 38701765182,
+    "url": "https://github.com/JimBLogic/brangecycle/actions/runs/38701765182",
+    "conclusion": "failure",
+    "typescript": "failure: nullable completed_at",
+    "lint": "failure: Date.now called in server React render",
+    "tests": {
+      "passed": 69,
+      "failed": 1,
+      "total": 70
+    },
+    "build": "success"
+  },
+  "secondAttempt": {
+    "runId": 38702263402,
+    "url": "https://github.com/JimBLogic/brangecycle/actions/runs/38702263402",
+    "headCommit": "a4bcd1abbb57e58600a0ee9271267b83cf998efd",
+    "conclusion": "success",
+    "steps": {
+      "checkout": "success",
+      "node24": "success",
+      "pnpm111250": "success",
+      "lockedInstall": "success",
+      "typecheck": "success",
+      "lint": "success",
+      "tests": {
+        "passed": 70,
+        "failed": 0,
+        "total": 70
+      },
+      "productionBuild": "success"
+    }
+  },
+  "workScope": [
+    "D1 operations SQL verification",
+    "ES/EN server-rendered data-status component",
+    "health/verification eligibility regression tests",
+    "protected architecture; no ingestion in GET"
+  ],
+  "remaining": [
+    "Reconcile GitHub source with latest private Sites implementation before any deployment",
+    "No Site deployment or live D1 readback was performed",
+    "Scheduler automation remains disabled/not proven active",
+    "Browser QA not performed",
+    "Actual billing overage not inspected by connector; $0 hard stop was verified visually",
+    "External economics validation and data rights remain pending"
+  ],
+  "merge": "NO",
+  "publicPublish": "NO",
+  "workflowScheduled": "NO"
+}
