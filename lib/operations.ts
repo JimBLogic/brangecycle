@@ -47,6 +47,6 @@ export function scoreVerificationAge(edition:Edition|null,lastVerifiedAt:string|
  if(!edition)return null;
  const committed=Date.parse(edition.committedAt);
  const verified=lastVerifiedAt?Date.parse(lastVerifiedAt):NaN;
- const anchor=Number.isFinite(verified)&&verified>committed?verified:committed;
+ const anchor=Number.isFinite(verified)&&verified<=now+60000&&verified>committed?verified:committed;
  return Number.isFinite(anchor)?now-anchor:null;
 }
