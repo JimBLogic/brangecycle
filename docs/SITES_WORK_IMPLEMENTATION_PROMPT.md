@@ -8,10 +8,9 @@ Work **only** on the existing owner-private Site: https://brangecycle.jimblogic.
 
 Canonical private repo: https://github.com/JimBLogic/brangecycle
 
-Stacked DRAFT PRs, in order:
-- https://github.com/JimBLogic/brangecycle/pull/2 — data verification freshness, operational status, one shared reading, ABCM-independent model interface.
-- https://github.com/JimBLogic/brangecycle/pull/3 — original Bitcoin Protocol Lab arithmetic, read-only API, legal/source research.
-- PR #4 — portable bilingual React lab UI, locked-down optional CoinGecko offline parser, QA and *this integration handoff*.
+**One consolidated GitHub reference branch (already manually merged):** `release/brangecycle-0.1.0-rc.6`. Its initial integration merge is `a73fcd9948ba3446a23a6c8d38c835c20b46405f`; inspect the latest branch HEAD for follow-up handoff/CI documentation updates. Historical [PR #2](https://github.com/JimBLogic/brangecycle/pull/2), [PR #3](https://github.com/JimBLogic/brangecycle/pull/3) and [PR #4](https://github.com/JimBLogic/brangecycle/pull/4) are **all merged**, so do not merge them a second time.
+
+The previous GitHub release backup is `backup/release-rc6-pre-consolidation-20261015`. Do not confuse it with a backup of the current private Site.
 
 Source documentation:
 - `docs/SITES_HANDOFF_PLAYBOOK.md`: detailed porting, testing, rollback and constraints.
@@ -20,7 +19,7 @@ Source documentation:
 - `docs/COINGECKO_FREE_COMMERCIAL_REVIEW.md`: optional CoinGecko rights to clarify before activation.
 - `docs/BITCOIN_FIRST_EDITORIAL_CHARTER.md`: editorial identity.
 
-**First action MUST be reconciling versions, not implementing UI.** Verify actual latest Site source and deployment, enumerate which PR #2 or #3 changes are already present and note feature/file conflicts. Save/verify a rollback baseline. The GitHub source is older than the Site v1.1 and cannot safely replace it wholesale.
+**First action MUST be reconciling versions, not implementing UI.** Verify actual latest Site source and deployment, inventory which release-branch features are already present, and note feature/file conflicts. Save/verify a rollback baseline. The GitHub source is older than the Site v1.1 and cannot safely replace it wholesale.
 
 ## Product character
 
@@ -30,7 +29,7 @@ Bitcoin FIRST, evidence ALWAYS: professional research, Austrian economics (Menge
 
 1. **P0 DATA TRUTH:** port/fix the distinction among a job attempted, fully verified sources, unchanged data, saved economic edition and event. Do not withdraw a model solely because the immutable edition is >36h old after a newer valid no-change check; independently withhold genuinely stale observations. Fail/partial/zero-request checks never establish success. Show this truth in `/es/estado-datos` and `/en/data-status`. Keep D1 read-only routes free from ingestion and preserve immutable snapshots.
 
-2. **P1 PORTABLE BITCOIN LAB:** cherry-pick `lib/bitcoin/protocol-lab.ts`, `app/api/bitcoin/protocol-lab/route.ts`, `components/bitcoin-protocol-lab.tsx` and **ONLY** `.bc-lab` CSS from the feature branch into the existing latest Site implementation. Put `<BitcoinProtocolLab locale={locale}/>` in its current Bitcoin page without replacing that page's newer layout. Show historically labeled block height, theoretical subsidy, blocks until next halving, fee cost from user-entered vbytes/rate. Inputs local only; no upstream API, D1, wallet data or fake live quotes. Elegant, small footprint, accessible, responsive and bilingual.
+2. **P1 PORTABLE BITCOIN LAB:** selectively port `lib/bitcoin/protocol-lab.ts`, `app/api/bitcoin/protocol-lab/route.ts`, `components/bitcoin-protocol-lab.tsx` and **ONLY** `.bc-lab` CSS from the consolidated release branch into the existing latest Site implementation. Put `<BitcoinProtocolLab locale={locale}/>` in its current Bitcoin page without replacing that page's newer layout. Show historically labeled block height, theoretical subsidy, blocks until next halving, fee cost from user-entered vbytes/rate. Inputs local only; no upstream API, D1, wallet data or fake live quotes. Elegant, small footprint, accessible, responsive and bilingual.
 
 3. **P2 OPTIONAL PROVIDER CONTRACT:** port `lib/bitcoin/reference-quotes.ts` as pure CoinGecko JSON parser only if compatible. **NO CoinGecko API call, account key, public raw proxy, D1 long-term retention, scheduler or sponsor launch** until separate source terms/permission and rate limits are explicitly resolved. Keep network tip/fee providers likewise *mock only* until authorized. Do not incorporate Clark Moody scripts or its undocumented endpoints.
 
