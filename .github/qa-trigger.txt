@@ -9,3 +9,5 @@ Second offline QA attempt, after targeted fixes to TypeScript, React purity and 
 Independent BrangeCycle baseline, offline API dependency audit and Academy links — 2026-10-15. CI only, no D1 writes or Site deployment.
 
 One-off CI: canonical BrangeCycle read projection for SSR, APIs and MCP, regression suite. 2026-10-15. Same $0 guard; no deploy.
+
+One-shot free QA: original Bitcoin Protocol Lab, clean-room fee/issuance, read-only API and rights audit (2026-10-15). No deployments, paid providers or data ingestion.
