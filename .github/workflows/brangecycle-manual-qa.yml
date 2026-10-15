@@ -10,6 +10,7 @@ on:
   push:
     branches:
       - fix/data-health-verification-20261015
+      - feature/bitcoin-first-protocol-lab-20261015
     paths:
       - .github/qa-trigger.txt
 
