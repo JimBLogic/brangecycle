@@ -13,6 +13,7 @@ on:
       - feature/bitcoin-first-protocol-lab-20261015
       - feature/sites-handoff-ready-20261015
       - release/brangecycle-0.1.0-rc.6
+      - audit/security-deps-20261015
     paths:
       - .github/qa-trigger.txt
 
@@ -58,6 +59,10 @@ jobs:
 
       - name: Verify portable Sites handoff contract
         run: npm run check:handoff
+
+      - name: Audit installed dependency vulnerabilities (registry advisories)
+        if: always() && steps.install.outcome == 'success'
+        run: pnpm audit --audit-level low
 
       - name: Strict TypeScript typecheck
         run: npm run typecheck
