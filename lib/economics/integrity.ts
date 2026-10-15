@@ -31,7 +31,7 @@ export function serveEdition(edition:Edition|null,now=Date.now(),lastVerifiedChe
  // A failed or degraded check must never be passed as lastVerifiedCheckAt.
  const committedMs=Date.parse(edition.committedAt);
  const verifiedMs=lastVerifiedCheckAt?Date.parse(lastVerifiedCheckAt):NaN;
- const freshestMs=Number.isFinite(verifiedMs)&&verifiedMs>committedMs?verifiedMs:committedMs;
+ const freshestMs=Number.isFinite(verifiedMs)&&verifiedMs<=now+60000&&verifiedMs>committedMs?verifiedMs:committedMs;
  const expired=!Number.isFinite(freshestMs)||now-freshestMs>36*36e5;
  const observations=Object.fromEntries(Object.entries(edition.observations).map(([k,o])=>[k,{...o,freshnessStatus:ageStatus(o,now)}]));
  if(expired)return {...edition,observations,status:'WITHHELD',model:{...edition.model,modelStatus:'withheld',scores:Object.fromEntries(Object.keys(edition.model.scores).map(k=>[k,null]))}};
