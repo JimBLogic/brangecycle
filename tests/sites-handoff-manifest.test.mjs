@@ -19,7 +19,13 @@ test('handoff manifest points to valid portable files and preserves private Site
 
 test('stacked PR order is unambiguous and never implies unreviewed main merge',()=>{
  assert.deepEqual(manifest.pullRequestOrder.map(i=>i.number),[2,3,4]);
- assert.ok(manifest.pullRequestOrder.every(i=>i.merge==='NO automatic merge'));
+ assert.ok(manifest.pullRequestOrder.every(i=>i.status==='MERGED_TO_RELEASE_MANUALLY'));
+ assert.ok(manifest.pullRequestOrder.every(i=>i.merge.includes('NO AUTOMATIC MAIN MERGE')));
+ assert.equal(manifest.consolidation.status,'MANUALLY_MERGED_TO_RELEASE');
+ assert.deepEqual(manifest.consolidation.mergedInOrder,[4,3,2]);
+ assert.equal(manifest.consolidation.githubMainMergeAllowed,false);
+ assert.equal(manifest.consolidation.sitesDeploymentAllowed,false);
+ assert.equal(manifest.consolidation.previousReleaseBackup,'backup/release-rc6-pre-consolidation-20261015');
  assert.equal(manifest.nonNegotiable.doNotMergeMain,true);
 });
 
