@@ -21,7 +21,7 @@ All feature PRs [#2](https://github.com/JimBLogic/brangecycle/pull/2), [#3](http
 This GitHub release now includes data-status source-verification fixes, independently authored Bitcoin Protocol Lab arithmetic and UI, CoinGecko's *mock-only* contract, provider-license research and automated portable handoff tests. It does NOT prove autonomous ingestion into hosted D1 or grant commercial API redistribution rights. Do not change `main` or ABCM.
 
 
-Security patch review (separate GitHub audit branch, **not deployed**): [`docs/SECURITY_DEPENDENCIES_20261015.md`](docs/SECURITY_DEPENDENCIES_20261015.md). It tracks Node 24 Actions SHA pins, pnpm 11.28.5 candidate, a still-unpatched dev-only `braces` advisory and the requirement to verify the newer pnpm binary in Sites before any integration.
+Security patch review (integrated into private GitHub `release`, **not deployed to Sites**): [`docs/SECURITY_DEPENDENCIES_20261015.md`](docs/SECURITY_DEPENDENCIES_20261015.md). It tracks Node 24 Actions SHA pins, pnpm 11.28.5 candidate, a still-unpatched dev-only `braces` advisory and the requirement to verify the newer pnpm binary in Sites before any integration.
 
 ## Reproduce checks
 
