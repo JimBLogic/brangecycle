@@ -60,7 +60,7 @@ The private GitHub repository is a source-code mirror, **not the live D1 databas
 - `tests/data-status-render.test.mjs`: bilingual SSR, missing jobs, valid no-change, failed last attempt, D1 unavailable and zero-call false success.
 - Extensions to `tests/runtime.test.mjs` and `tests/economics.test.mjs`: D1 query, score freshness, future timestamp and baseline immutability.
 
-**No passing claim for project typecheck, lint, build, React SSR test execution, browser QA or hosted checks.**
+**CI UPDATE (2026-10-15):** The authorized no-deployment GitHub Actions run [#38702263402](https://github.com/JimBLogic/brangecycle/actions/runs/38702263402) has **PASSED** with locked install, TypeScript, lint, all 70/70 offline tests (including React SSR), and a production build. First run #38701765182 found three errors; all three were corrected and verified in the second run. Evidence: `evidence/ci-github-offline-qa-20261015.json`. **Browser QA, private hosted D1 readback, latest Sites v1.1 reconciliation, actual billing overage and unattended scheduling remain unverified.**
 
 ## Review requirements before deployment
 
