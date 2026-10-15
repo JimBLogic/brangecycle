@@ -19,3 +19,27 @@ test('5xx retries bounded; 4xx and DNS errors recorded',async()=>{for(const kind
 test('HTML, malformed JSON, oversized body and corrupt CSV rejected',async()=>{for(const body of ['<html>error</html>','invalid json']){const t=new Transport(async()=>new Response(body));assert.equal(await t.json('https://api.kraken.com/','test',[]),null);}const t=new Transport(async()=>new Response('x',{headers:{'content-length':'999999999'}}));assert.equal(await t.json('https://api.kraken.com/','test',[]),null);assert.throws(()=>parseFredTransport(new TextEncoder().encode('bad,csv\n1,2')));});
 test('request budget applies even to repeated invocations',async()=>{let n=0;const t=new Transport(async()=>{n++;return Response.json({});},1);await t.json('https://api.kraken.com/','t',[]);assert.equal(await t.json('https://api.kraken.com/','t',[]),null);assert.equal(n,1);});
 test('provider outage preserves old values without changing their observation dates',async()=>{const e=await makeEdition({...sample.intake,series:{},providers:{}},sample.edition);for(const key of Object.keys(sample.edition.observations)){assert.equal(e.observations[key].value,sample.edition.observations[key].value);assert.equal(e.observations[key].observationDate,sample.edition.observations[key].observationDate);assert.ok(['OLD','STALE'].includes(e.observations[key].freshnessStatus));}});
+
+test('latest attempt is distinct from last successful complete verification',async()=>{
+ const d=new LocalD1(),s=new Store(d),lease=await s.lease('macro');
+ await s.begin('verified-baseline');
+ await s.commit('verified-baseline',lease,sample.edition,[],12,'COMPLETED');
+ d.db.prepare('UPDATE job_runs SET completed_at=? WHERE id=?').run('2026-10-13T16:26:11.000Z','verified-baseline');
+ await s.begin('degraded-attempt');
+ await s.commit('degraded-attempt',lease,null,[],2,'DEGRADED');
+ d.db.prepare('UPDATE job_runs SET completed_at=? WHERE id=?').run('2026-10-14T12:00:00.000Z','degraded-attempt');
+ await s.begin('failed-attempt');
+ await s.commit('failed-attempt',lease,null,[],1,'FAILED');
+ d.db.prepare('UPDATE job_runs SET completed_at=? WHERE id=?').run('2026-10-15T12:00:00.000Z','failed-attempt');
+ const afterFailure=await s.lastRun();
+ assert.equal(afterFailure.status,'FAILED');
+ assert.equal(afterFailure.last_verified_at,'2026-10-13T16:26:11.000Z');
+ await s.begin('verified-no-change');
+ await s.commit('verified-no-change',lease,null,[],12,'COMPLETED');
+ d.db.prepare('UPDATE job_runs SET completed_at=? WHERE id=?').run('2026-10-16T12:00:00.000Z','verified-no-change');
+ const afterRecheck=await s.lastRun();
+ assert.equal(afterRecheck.status,'COMPLETED');
+ assert.equal(afterRecheck.last_verified_at,'2026-10-16T12:00:00.000Z');
+ assert.equal((await s.latest()).id,sample.edition.id);
+ d.close();
+});
