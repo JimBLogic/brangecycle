@@ -43,3 +43,14 @@ test('latest attempt is distinct from last successful complete verification',asy
  assert.equal((await s.latest()).id,sample.edition.id);
  d.close();
 });
+
+test('zero-request completed job is not proof of successful source verification',async()=>{
+ const d=new LocalD1(),s=new Store(d),lease=await s.lease('macro');
+ await s.begin('zero-request-fixture');
+ await s.commit('zero-request-fixture',lease,sample.edition,[],0,'COMPLETED');
+ const last=await s.lastRun();
+ assert.equal(last?.status,'COMPLETED');
+ assert.equal(last?.upstream_requests,0);
+ assert.equal(last?.last_verified_at,null);
+ d.close();
+});
