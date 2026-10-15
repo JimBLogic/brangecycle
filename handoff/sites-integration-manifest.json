@@ -1,34 +1,36 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "product": "BrangeCycle",
   "generatedFor": "private ChatGPT Sites source reconciliation",
   "baseline": {
     "privateSites": "authoritative latest live Site v1.1 / newer revisions; do not reset or overwrite",
     "githubBase": "release/brangecycle-0.1.0-rc.6",
     "githubBranches": [
-      "fix/data-health-verification-20261015",
-      "feature/bitcoin-first-protocol-lab-20261015",
-      "feature/sites-handoff-ready-20261015"
+      "release/brangecycle-0.1.0-rc.6"
     ],
-    "safePath": "cherry-pick/reimplement narrow feature files into newest Site source, not deploy stale GitHub"
+    "safePath": "cherry-pick/reimplement narrow feature files into newest Site source, not deploy stale GitHub",
+    "currentGitHubCandidate": "release/brangecycle-0.1.0-rc.6 (fully consolidated)"
   },
   "pullRequestOrder": [
     {
       "number": 2,
       "type": "backend-and-data-status",
-      "merge": "NO automatic merge"
+      "merge": "MANUALLY MERGED TO RELEASE; NO AUTOMATIC MAIN MERGE",
+      "status": "MERGED_TO_RELEASE_MANUALLY"
     },
     {
       "number": 3,
       "type": "bitcoin-protocol",
       "stackedOn": 2,
-      "merge": "NO automatic merge"
+      "merge": "MANUALLY MERGED TO RELEASE; NO AUTOMATIC MAIN MERGE",
+      "status": "MERGED_TO_RELEASE_MANUALLY"
     },
     {
       "number": 4,
       "type": "sites-handoff-ui-and-source-contract",
       "stackedOn": 3,
-      "merge": "NO automatic merge"
+      "merge": "MANUALLY MERGED TO RELEASE; NO AUTOMATIC MAIN MERGE",
+      "status": "MERGED_TO_RELEASE_MANUALLY"
     }
   ],
   "features": [
@@ -182,5 +184,25 @@
       "es",
       "en"
     ]
+  },
+  "consolidation": {
+    "status": "MANUALLY_MERGED_TO_RELEASE",
+    "releaseBranch": "release/brangecycle-0.1.0-rc.6",
+    "integrationMergeCommit": "a73fcd9948ba3446a23a6c8d38c835c20b46405f",
+    "previousReleaseBackup": "backup/release-rc6-pre-consolidation-20261015",
+    "originalReleaseCommit": "cb6063d3a968e01baf034695ee68786d8460280a",
+    "historicPrs": [
+      2,
+      3,
+      4
+    ],
+    "mergedInOrder": [
+      4,
+      3,
+      2
+    ],
+    "githubMainMergeAllowed": false,
+    "sitesDeploymentAllowed": false,
+    "note": "Release is a GitHub-only candidate; the deployed private Site has newer source that must be diffed."
   }
 }
