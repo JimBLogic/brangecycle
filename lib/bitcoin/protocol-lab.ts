@@ -7,8 +7,8 @@
  * IMPORTANT: theoretical issuance includes the unspendable genesis subsidy.
  * It is not a measure of circulating or economically spendable bitcoin.
  */
-export const SATOSHIS_PER_BITCOIN=100_000_000n;
-export const INITIAL_SUBSIDY_SATS=50n*SATOSHIS_PER_BITCOIN;
+export const SATOSHIS_PER_BITCOIN=BigInt(100_000_000);
+export const INITIAL_SUBSIDY_SATS=BigInt(50)*SATOSHIS_PER_BITCOIN;
 export const BLOCKS_PER_HALVING=210_000;
 const NONZERO_SUBSIDY_EPOCHS=33;
 const MAX_ALLOWED_HEIGHT=100_000_000;
@@ -21,22 +21,22 @@ function rateInMilliSats(rate:number|string):bigint{
  const raw=typeof rate==='number'?String(rate):rate.trim();
  if(!/^(?:0|[1-9]\d*)(?:\.\d{1,3})?$/.test(raw))throw new RangeError('INVALID_FEE_RATE');
  const [whole,fraction='']=raw.split('.');
- const scaled=BigInt(whole)*1000n+BigInt(fraction.padEnd(3,'0')||'0');
- if(scaled===0n||scaled>100_000_000n)throw new RangeError('INVALID_FEE_RATE');
+ const scaled=BigInt(whole)*BigInt(1000)+BigInt(fraction.padEnd(3,'0')||'0');
+ if(scaled===BigInt(0)||scaled>BigInt(100_000_000))throw new RangeError('INVALID_FEE_RATE');
  return scaled;
 }
 
 /** BTC block-subsidy schedule, deterministic and independent of exchange prices. */
 export function subsidySats(height:number):bigint{
  const epoch=Math.floor(safeHeight(height)/BLOCKS_PER_HALVING);
- if(epoch>=NONZERO_SUBSIDY_EPOCHS)return 0n;
+ if(epoch>=NONZERO_SUBSIDY_EPOCHS)return BigInt(0);
  return INITIAL_SUBSIDY_SATS>>BigInt(epoch);
 }
 
 /** Sum of theoretical block subsidies from block 0 (genesis) through height, inclusive. */
 export function scheduledIssuanceSatsThroughHeight(height:number):bigint{
  const h=safeHeight(height);
- let issued=0n;
+ let issued=BigInt(0);
  for(let epoch=0;epoch<NONZERO_SUBSIDY_EPOCHS;epoch++){
   const start=epoch*BLOCKS_PER_HALVING;
   if(h<start)break;
@@ -47,7 +47,7 @@ export function scheduledIssuanceSatsThroughHeight(height:number):bigint{
 }
 export const MAX_SCHEDULED_ISSUANCE_SATS=Array.from({length:NONZERO_SUBSIDY_EPOCHS},(_,epoch)=>
   BigInt(BLOCKS_PER_HALVING)*(INITIAL_SUBSIDY_SATS>>BigInt(epoch))
-).reduce((sum,v)=>sum+v,0n);
+).reduce((sum,v)=>sum+v,BigInt(0));
 
 /**
  * Current epoch and next *height threshold*, without claiming an exact date.
@@ -65,7 +65,7 @@ export function issuanceAtHeight(height:number){
   blocksUntilNextHalving:next===null?null:next-h,
   issuedSatsIncludingGenesis:issued.toString(),
   maxScheduledIssuanceSatsIncludingGenesis:MAX_SCHEDULED_ISSUANCE_SATS.toString(),
-  issuedPercentOfSchedule:Number(issued*1_000_000n/MAX_SCHEDULED_ISSUANCE_SATS)/10_000,
+  issuedPercentOfSchedule:Number(issued*BigInt(1_000_000)/MAX_SCHEDULED_ISSUANCE_SATS)/10_000,
   genesisCaveat:'Includes the unspendable genesis block subsidy; not circulating supply'
  };
 }
@@ -81,7 +81,7 @@ export function feeCost(transactionVbytes:number,rateSatPerVbyte:number|string):
  const milliRate=rateInMilliSats(rateSatPerVbyte);
  const numerator=BigInt(transactionVbytes)*milliRate;
  // Required integer satoshis; rounding UP does not guarantee confirmation.
- const sats=(numerator+999n)/1000n;
+ const sats=(numerator+BigInt(999))/BigInt(1000);
  const btcWhole=sats/SATOSHIS_PER_BITCOIN,btcFraction=(sats%SATOSHIS_PER_BITCOIN).toString().padStart(8,'0');
  return {
   transactionVbytes,
