@@ -1,0 +1,85 @@
+{
+  "auditDate": "2026-10-15",
+  "repository": "JimBLogic/brangecycle",
+  "scope": "PRIVATE GITHUB RELEASE ONLY. Not Sites, D1, ABCM or main.",
+  "releaseBaseBeforeAudit": "73dadbd66fced31a9816ca92e443131d10d737cc",
+  "backupBranch": "backup/release-pre-security-hardening-20261015",
+  "mergedSecurityPR": {
+    "number": 5,
+    "url": "https://github.com/JimBLogic/brangecycle/pull/5",
+    "merged": true,
+    "commit": "1be5848f1973b51301c2281b58b9e48bd73a4b82"
+  },
+  "finalValidatedRuns": [
+    {
+      "runId": 38722683423,
+      "commit": "1be5848f1973b51301c2281b58b9e48bd73a4b82",
+      "url": "https://github.com/JimBLogic/brangecycle/actions/runs/38722683423",
+      "result": "PASS"
+    },
+    {
+      "runId": 38722709322,
+      "commit": "3f2e74104e5c6cb916c593520818b3ee4a1ed5e3",
+      "url": "https://github.com/JimBLogic/brangecycle/actions/runs/38722709322",
+      "result": "PASS"
+    }
+  ],
+  "checks": {
+    "node": "24",
+    "pnpm": "11.28.5",
+    "frozenInstall": "PASS",
+    "productionDependencyAudit": "0 known advisories, no exclusions",
+    "fullDependencyAudit": "PASS with ONE explicit GHSA-vfj7-8cjw-p6xm waiver: still unpatched build/lint transitives",
+    "packageRegistrySignatures": {
+      "checked": 582,
+      "verified": 582
+    },
+    "unitAndSSRTests": {
+      "passed": 113,
+      "failed": 0
+    },
+    "typescript": "PASS",
+    "eslint": {
+      "errors": 0,
+      "warnings": 2
+    },
+    "prodBuild": "PASS",
+    "abcmIndependence": "PASS",
+    "sitesHandoffContract": "PASS",
+    "installBootstrapSyntax": "PASS"
+  },
+  "vulnerabilityStillOpen": {
+    "package": "braces@3.0.3",
+    "severity": "HIGH",
+    "ghsa": "GHSA-vfj7-8cjw-p6xm",
+    "cve": "CVE-2026-93687",
+    "officialPatchedVersion": null,
+    "scope": "development/build chains in this repo; do not mark fixed"
+  },
+  "applied": [
+    "SHA-pinned GitHub Actions checkout v7.0.1, setup-node v7.1.0, pnpm/action-setup v6.1.0",
+    "pnpm 11.28.5 pin",
+    "remove .npmrc audit=false",
+    "explicit production + restricted full dependency auditing",
+    "package signature audit",
+    "Sites installer declaration version check; reject incompatible preseeded stores",
+    "five new toolchain regression tests",
+    "Sites handoff compatibility warning"
+  ],
+  "unchanged": {
+    "githubMain": "f12f0ca3ec41a89cde4b52a63dac45f7b454a54b",
+    "sitesPrivate": true,
+    "hostedD1": true,
+    "ABCM": true,
+    "personalAutomations": true,
+    "paidService": false
+  },
+  "restrictions": [
+    "Work/Sites must verify managed binary supports pnpm 11.28.5 before porting packageManager and install scripts",
+    "Do not merge PR #1 to main, remains DRAFT",
+    "No unattended ingestion activated",
+    "No public deployment",
+    "Subsequent docs-only commits after tested SHA were not runtime-tested anew"
+  ],
+  "detail": "docs/SECURITY_DEPENDENCIES_20261015.md"
+}
