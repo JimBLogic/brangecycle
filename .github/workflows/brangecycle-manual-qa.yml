@@ -35,17 +35,18 @@ jobs:
       NEXT_TELEMETRY_DISABLED: "1"
     steps:
       - name: Check out the selected private branch
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 (Node 24)
         with:
           persist-credentials: false
 
       - name: Use Node.js 24
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0 (Node 24)
         with:
           node-version: "24"
+          package-manager-cache: false
 
       - name: Use the exact pnpm version in package.json
-        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4 (verified 2026-10-15)
+        uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0 (Node 24)
         with:
           version: "11.28.5"
           run_install: false
@@ -73,7 +74,18 @@ jobs:
           echo "::warning title=Unpatched dev-only advisory::braces <=3.0.3 GHSA-vfj7-8cjw-p6xm remains unresolved upstream. Review docs/SECURITY_DEPENDENCIES_20261015.md; production tree has no known alerts."
           pnpm audit --audit-level low --ignore GHSA-vfj7-8cjw-p6xm
 
+      - name: Validate Sites bootstrap script syntax
+        if: always() && steps.install.outcome == 'success'
+        run: |
+          bash -n scripts/install-pnpm.sh
+          node --check scripts/pnpm-install.mjs
+
+      - name: Verify npm package signatures against registry signing keys
+        if: always() && steps.install.outcome == 'success'
+        run: pnpm audit signatures
+
       - name: Strict TypeScript typecheck
+        if: always() && steps.install.outcome == 'success'
         run: npm run typecheck
 
       - name: Lint
