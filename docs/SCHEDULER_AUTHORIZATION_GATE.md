@@ -56,7 +56,7 @@
 
 Created `.github/workflows/brangecycle-manual-qa.yml` on the **isolated fix branch only**.
 
-- Workflow trigger: **`workflow_dispatch` only** (no push, pull_request, schedule or deploy triggers).
+- Workflow triggers: **`workflow_dispatch`** (requires default branch registration) and a **path-scoped `push`** limited to the current isolated fix branch and exact file `.github/qa-trigger.txt`. The trigger file has **NOT** been created. No PR, scheduled or deploy triggers exist.
 - Scope: Node 24, pnpm 11.25.0, frozen lockfile, `typecheck`, `lint`, `npm test`, `npm run build`.
 - GitHub-hosted `ubuntu-latest` standard runner only, one job, 15-minute hard timeout, minimal read-only `contents` permission, no cloud credentials or write operations, no deployment, no artifact uploads.
 - **This YAML is not an executed test.** It is deliberately NOT registered on the default `main` branch. GitHub `workflow_dispatch` normally requires a matching workflow on the default branch to expose manual execution. Do not copy to `main` or run without a separate source-control safety review.
