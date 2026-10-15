@@ -5,3 +5,5 @@ No Site deployment, no ingestion, no secrets.
 Requested one-shot CI trial: 2026-10-15.
 
 Second offline QA attempt, after targeted fixes to TypeScript, React purity and test isolation: 2026-10-15.
+
+Independent BrangeCycle baseline, offline API dependency audit and Academy links — 2026-10-15. CI only, no D1 writes or Site deployment.
