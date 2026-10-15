@@ -43,3 +43,11 @@
 - [ ] Review data rights, scheduler, security and visual QA blockers independently.
 
 **No GitHub merge, Site deployment, schedule activation, secret change or public publication is authorized by this PR.**
+
+## Independence and read-consistency CI (2026-10-15)
+
+- [GitHub Actions run #38704916784](https://github.com/JimBLogic/brangecycle/actions/runs/38704916784) **PASS**: 81/81 tests, strict TypeScript, lint (0 errors, 2 inherited vendor warnings), production build and offline independence guard.
+- The guard scanned 65 runtime files and counted 8 checked-in local MIT/vendor module imports; zero external ABCM runtime dependencies found. Evidence: `evidence/ci-brangecycle-independence-20261015.json`.
+- `lib/economics/engine.ts` is BrangeCycle's own model interface over the frozen local reference. `lib/economics/current-reading.ts` is the common verified-read projection for SSR, health, data, signal and MCP APIs.
+- The Academy's former "ABCM" self-links now point to actual BrangeCycle methodology or Bitcoin sections, localized ES/EN.
+- **NO hosted Sites deployment or D1 validation was performed.** GitHub is still behind the latest Site v1.1; do not merge/release this branch over that version. Autonomous ingestion is still unproven and access remains private.
