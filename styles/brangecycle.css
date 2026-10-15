@@ -36,3 +36,23 @@
 @media(prefers-color-scheme:light){:root:not([data-theme=dark]) .hero-art::after,:root:not([data-theme=dark]) .intro-art::after{background:linear-gradient(90deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 96%,transparent) 25%,color-mix(in srgb,var(--bg) 90%,transparent) 50%,color-mix(in srgb,var(--bg) 14%,transparent) 100%)}}
 @media(max-width:768px){.hero h1{font-size:clamp(2rem,6vw,3.2rem)}.hero-copy>.eyebrow{font-size:.57rem;margin-bottom:16px}.hero-art{width:78%;opacity:.38}.intro-art{width:65%;opacity:.25}.hero-art::after,.intro-art::after{background:linear-gradient(90deg,var(--bg),color-mix(in srgb,var(--bg) 75%,transparent) 65%,color-mix(in srgb,var(--bg) 30%,transparent))}.archive-filters label{flex:1 1 calc(50% - 12px)}}
 @media(max-width:480px){.hero h1{font-size:clamp(1.82rem,8.4vw,2.35rem)}.hero-copy>.eyebrow{font-size:.54rem;letter-spacing:.055em}.hero-art{opacity:.2}.intro-art{opacity:.15}.archive-filters label{flex:1 1 100%;min-width:0}.archive-pagination{gap:10px;flex-wrap:wrap}.archive-pagination button{font-size:.8rem}.course-art{aspect-ratio:2.5/1}}
+
+
+/* Data transparency: restrained read-only evidence, not another image-heavy dashboard. */
+.data-operations{max-width:100%;min-width:0}
+.data-operations .section{border-top:1px solid var(--border);padding-top:25px}
+.data-operations .section:first-child{border-top:0;padding-top:0}
+.data-operations .operations-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px;margin:22px 0}
+.data-operations .operations-facts>div{padding:14px 0;border-top:1px solid var(--border);min-width:0}
+.data-operations .operations-facts dt{font-size:.72rem;color:var(--muted);margin-bottom:6px}
+.data-operations .operations-facts dd{font-size:.9rem;font-weight:550;font-variant-numeric:tabular-nums;margin:0;overflow-wrap:anywhere}
+.data-operations .table-wrap{font-size:.8rem}
+.data-operations .table-wrap table{min-width:680px}
+.data-operations .table-wrap th,.data-operations .table-wrap td{padding:12px 14px}
+.data-operations .table-wrap details{max-width:46ch;margin-top:8px;font-size:.75rem;font-weight:400;color:var(--muted)}
+.data-operations details summary{cursor:pointer;color:var(--link);padding:8px 0;min-height:36px}
+.data-operations details p{font-size:.8rem;line-height:1.5;margin:6px 0 12px}
+.data-operations .reading li{margin-bottom:12px}
+.data-operations .notice{max-width:85ch}
+@media(max-width:900px){.data-operations .operations-facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}}
+@media(max-width:520px){.data-operations .operations-facts{grid-template-columns:minmax(0,1fr)}.data-operations .operations-facts>div{padding:11px 0}.data-operations .table-wrap th,.data-operations .table-wrap td{padding:10px 12px}}
