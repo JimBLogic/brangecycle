@@ -4,10 +4,14 @@
 
 **Canonical target:** The **actual, most recently saved private ChatGPT Site** `https://brangecycle.jimblogic.chatgpt.site/` with its later v1.1 functionality/design. The GitHub branches are **older-base candidates**, NOT replacements for the newer private Site.
 
-**GitHub stacked review path (DO NOT MERGE to main):**
-1. [PR #2](https://github.com/JimBLogic/brangecycle/pull/2) — integrity, data status, independent engine, read consistency.
-2. [PR #3](https://github.com/JimBLogic/brangecycle/pull/3) — original Bitcoin protocol math, read-only API, legal/clean-room research.
-3. PR #4 — portable ES/EN Bitcoin lab UI, CoinGecko offline adapter, CI, machine handoff and instructions. PR #4 is stacked on #3.
+**Consolidated GitHub review source (DO NOT MERGE to main):** `release/brangecycle-0.1.0-rc.6` at integration commit `a73fcd9948ba3446a23a6c8d38c835c20b46405f`, plus subsequent documentation/QA commits. All three feature PRs have already been merged manually into this single **GitHub-only** release candidate.
+
+Historical audited PRs (merged, no longer separate deployment steps):
+1. [PR #2](https://github.com/JimBLogic/brangecycle/pull/2) — integrity, data status, independent engine, read consistency; merged into release.
+2. [PR #3](https://github.com/JimBLogic/brangecycle/pull/3) — original Bitcoin protocol math, read-only API, legal/clean-room research; merged into PR #2's source branch.
+3. [PR #4](https://github.com/JimBLogic/brangecycle/pull/4) — portable ES/EN lab UI, offline CoinGecko adapter and integration tooling; merged into PR #3's branch.
+
+**Pre-integration GitHub backup:** `backup/release-rc6-pre-consolidation-20261015` at `cb6063d3a968e01baf034695ee68786d8460280a`. This does NOT back up the newer private Site; back up that Site separately before any future Sites operations.
 
 **Budget/security constraints:** no paid plans, no API keys in code/client, no modification of ABCM, no user automation deletion, no public write endpoints, no changes to `main`, no public site. Zero-cost GitHub Actions checks only under the owner's existing billing hard stop; never enlarge quotas.
 
