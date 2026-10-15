@@ -1,5 +1,5 @@
 import {BY_KEY,MODEL_VERSION,POLICY_VERSION} from './registry';
-import {referenceModel} from '../../vendor/abcm/model';
+import {calculateBrangeCycleModel as referenceModel} from './engine';
 import type {Edition,Intake,Observation,Point,ModelResult,ProviderCheck} from './types';
 export async function sha256(value:string|Uint8Array){const b=typeof value==='string'?new TextEncoder().encode(value):value;return [...new Uint8Array(await crypto.subtle.digest('SHA-256',b as BufferSource))].map(x=>x.toString(16).padStart(2,'0')).join('');}
 export function canonical(value:unknown):string{if(Array.isArray(value))return '['+value.map(canonical).join(',')+']';if(value&&typeof value==='object')return '{'+Object.entries(value).sort(([a],[b])=>a.localeCompare(b)).map(([k,v])=>JSON.stringify(k)+':'+canonical(v)).join(',')+'}';return JSON.stringify(value);}
