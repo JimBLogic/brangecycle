@@ -3,7 +3,6 @@ set -euo pipefail
 
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # Match the current repository lockfile and package manager, not an obsolete image pin.
-required_pnpm_version="$(node -p "const pm=JSON.parse(require('fs').readFileSync(process.argv[1],'utf8')).packageManager; if (!/^pnpm@\d+\.\d+\.\d+$/.test(pm)) process.exit(64); pm.slice(5)" "${script_dir}/../package.json")"
 if [[ "${SITES_ENV_READY:-}" != "1" ]]; then
   exec "${script_dir}/sites-env.sh" -- "$0" "$@"
 fi
@@ -21,6 +20,8 @@ done
 for tool in flock timeout node; do
   command -v "${tool}" >/dev/null || { echo "pnpm setup requires Linux flock, GNU timeout, and Node.js." >&2; exit 69; }
 done
+# Read the declared version only after Sites' private environment bootstraps Node.
+required_pnpm_version="$(node -p "const pm=JSON.parse(require('fs').readFileSync(process.argv[1],'utf8')).packageManager; if (!/^pnpm@\d+\.\d+\.\d+$/.test(pm)) process.exit(64); pm.slice(5)" "${script_dir}/../package.json")"
 cache_seed=decision_unavailable
 store_scope=unknown
 store_state=unavailable
