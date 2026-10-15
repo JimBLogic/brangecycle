@@ -127,3 +127,12 @@ Product requirements:
 | Is ABCM modified? | **NO**, historical read-only reference |
 
 **Success condition:** Sites adopts only the compatible audited features atop its newest private source, the user sees a fast explainable Bitcoin Lab and truthful data health, no existing feature is lost, and no new costs or public permissions are introduced.
+
+## SECURITY PATCH APPENDIX — October 2026 (separate unmerged GitHub candidate)
+
+The isolated branch `audit/security-deps-20261015` contains a proposed upgrade to `pnpm@11.28.5`, current Node-24-based SHA-pinned GitHub Actions, strict package audit and tested Sites bootstrap-version guards. **The actual private Sites runtime may still provide only the older pnpm 11.25.0 image binary.** Do not transplant `packageManager` or the new installer wholesale into that Site until Work verifies that its image or supported owner-owned Corepack path can supply the new version.
+
+Security audit details: `docs/SECURITY_DEPENDENCIES_20261015.md`. There is one **unpatched HIGH** GHSA-vfj7-8cjw-p6xm in build/lint `braces`. It remains explicitly disclosed and is never asserted to be repaired. CI runs an uncompromised production audit plus a full audit permitting ONLY this dev/build-time exception; other advisories fail.
+
+The GitHub release-branch handoff instructions and private Site source must be reconciled first; the patch branch is **not** a deployment or a second release stream.
+
