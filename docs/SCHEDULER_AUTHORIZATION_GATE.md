@@ -51,3 +51,19 @@
 6. Monitor over multiple days; do not claim 30-day availability from one smoke test.
 
 **Decision: NOT READY to turn on unattended tasks.** No new spending, credential access, task deletion or hosting changes have been authorized.
+
+## Manual offline QA workflow prepared — execution pending billing guard
+
+Created `.github/workflows/brangecycle-manual-qa.yml` on the **isolated fix branch only**.
+
+- Workflow trigger: **`workflow_dispatch` only** (no push, pull_request, schedule or deploy triggers).
+- Scope: Node 24, pnpm 11.25.0, frozen lockfile, `typecheck`, `lint`, `npm test`, `npm run build`.
+- GitHub-hosted `ubuntu-latest` standard runner only, one job, 15-minute hard timeout, minimal read-only `contents` permission, no cloud credentials or write operations, no deployment, no artifact uploads.
+- **This YAML is not an executed test.** It is deliberately NOT registered on the default `main` branch. GitHub `workflow_dispatch` normally requires a matching workflow on the default branch to expose manual execution. Do not copy to `main` or run without a separate source-control safety review.
+- **Billing hard stop cannot be checked using the installed GitHub App integration**: GitHub account budgets/settings are outside its permissions. The user explicitly authorized a run **only after verifying a €0/$0 additional-spend limit**.
+- Required user-visible proof: GitHub personal account > Settings > Billing and licensing > Budgets and alerts > Actions budget (or applicable Actions spending limit), amount `$0`, with **Stop usage when budget limit is reached** enabled where applicable. Confirm the account owning `JimBLogic/brangecycle`, not another organization.
+- Do not assume that a zero budget is enforced just because notifications exist. If the account disallows hosted runs under `$0`, use an existing local runner instead of raising the spending limit.
+- GitHub's documentation notes that budgets set during a billing period cover subsequent metered usage, not previous usage. Do not claim they retroactively eliminate charges.
+- **Status:** prepared, execution **BLOCKED awaiting verified spending-guard status**. No Actions minutes intentionally consumed.
+
+GitHub Docs: https://docs.github.com/en/billing/how-tos/set-up-budgets
