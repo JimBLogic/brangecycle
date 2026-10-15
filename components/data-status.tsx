@@ -4,7 +4,7 @@ import type {LatestJob,JobHistoryRow,EditionHistoryRow} from '../lib/operations'
 import type {Edition,Locale,ProviderCheck,ChangeEvent} from '../lib/economics/types';
 import {say,dateText,link,stateText} from '../lib/routes';
 
-type Props={locale:Locale;edition:Edition|null;run:LatestJob|null;runs:JobHistoryRow[];editions:EditionHistoryRow[];checks:ProviderCheck[];events:ChangeEvent[];now:number};
+type Props={locale:Locale;edition:Edition|null;run:LatestJob|null;runs:JobHistoryRow[];editions:EditionHistoryRow[];checks:ProviderCheck[];events:ChangeEvent[];now:number;historyUnavailable?:boolean};
 const label=(l:Locale,state:string|null)=>{
  const names:Record<string,[string,string]>={COMPLETED:['Completada','Completed'],DEGRADED:['Parcial','Degraded'],FAILED:['Fallida','Failed'],RUNNING:['En proceso','Running']};
  return state&&names[state]?names[state][l==='es'?0:1]:say(l,'Sin resultado verificable','No verified outcome');
@@ -28,10 +28,10 @@ function summary(l:Locale,run:LatestJob|null){
  return say(l,'Consulta el resultado de la última ejecución antes de interpretar los datos.','Check the latest job outcome before interpreting these observations.');
 }
 
-export function DataStatus({locale:l,edition,run,runs,editions,checks,events,now}:Props){
+export function DataStatus({locale:l,edition,run,runs,editions,checks,events,now,historyUnavailable=false}:Props){
  const verifiedAt=run?.last_verified_at??null;
  const recency=verificationRecency(verifiedAt,now);
- const reason=comparisonReason({editionCount:editions.length,eventCount:events.length,lastVerifiedAt:verifiedAt,now});
+ const reason=historyUnavailable?null:comparisonReason({editionCount:editions.length,eventCount:events.length,lastVerifiedAt:verifiedAt,now});
  const lastEvent=events[0]??null;
  const detail=lastJobSummary(run);
  const facts=[
@@ -46,14 +46,14 @@ export function DataStatus({locale:l,edition,run,runs,editions,checks,events,now
   <section className="section" aria-labelledby="data-status-summary">
    <span className="eyebrow">{say(l,'COMPROBACIONES REALES · NO SIMULADAS','REAL CHECKS · NO SIMULATION')}</span>
    <h2 id="data-status-summary">{say(l,'¿Está funcionando la recopilación?','Is data collection running?')}</h2>
-   <p className="notice" role="status">{summary(l,run)} {recency==='OVERDUE'&&say(l,'La última verificación completa supera las 24 horas.','The last complete verification is over 24 hours old.')}</p>
+   <p className="notice" role="status">{historyUnavailable&&say(l,'El historial de D1 no está disponible; los datos ausentes no significan que nunca se hayan guardado. ','The D1 history is unavailable; missing records do not mean none were ever saved. ')}{summary(l,run)} {recency==='OVERDUE'&&say(l,'La última verificación completa supera las 24 horas.','The last complete verification is over 24 hours old.')}</p>
    <dl className="operations-facts">{facts.map(([term,value])=><div key={term}><dt>{term}</dt><dd>{value}</dd></div>)}</dl>
    {runs.some(r=>r.status==='RUNNING'&&!r.completed_at)&&<p className="notice">{say(l,'Existe una ejecución registrada como RUNNING; no se puede asegurar que siga activa.','A run is recorded as RUNNING, but it may no longer be active.')}</p>}
    <p className="muted">{say(l,'Una comprobación satisfactoria no significa que el organismo haya publicado un dato nuevo. No creamos ediciones ficticias para llenar el historial.','A successful check does not mean the original publisher released a new observation. We do not create fake editions to fill the archive.')}</p>
   </section>
   <section className="section" aria-labelledby="data-status-comparisons">
    <h2 id="data-status-comparisons">{say(l,'¿Por qué no hay comparaciones nuevas?','Why are there no new comparisons?')}</h2>
-   <p>{explanation(l,reason)}</p>
+   <p>{historyUnavailable?say(l,'No se puede determinar el motivo hasta recuperar la lectura del historial D1.','The cause cannot be determined until D1 history reads recover.'):explanation(l,reason!)}</p>
    <p className="muted">{say(l,'Comprobar una fuente, guardar una edición y registrar una novedad son operaciones diferentes.','Checking a source, saving an edition and recording an economic change are separate operations.')}</p>
    <div className="actions"><a className="button secondary" href={link(l,'briefs')+'#changes'}>{say(l,'Historial de cambios','Change history')} ↗</a><a className="button secondary" href={link(l,'signals')}>{say(l,'Series históricas','Historical series')} ↗</a></div>
   </section>
@@ -70,9 +70,9 @@ export function DataStatus({locale:l,edition,run,runs,editions,checks,events,now
   </section>
   <section className="section" aria-labelledby="data-status-history">
    <h2 id="data-status-history">{say(l,'Comprobaciones registradas','Recorded source checks')}</h2>
-   {runs.length?<div className="table-wrap"><table><thead><tr><th>{say(l,'Inicio','Started')}</th><th>{say(l,'Estado','Outcome')}</th><th>{say(l,'Peticiones','Requests')}</th><th>{say(l,'Edición','Edition')}</th></tr></thead><tbody>{runs.map(r=><tr key={r.id}><td>{dateText(l,r.started_at,true)}</td><td>{label(l,r.status)}{r.status==='COMPLETED'&&lastJobSummary(r).unchanged?' · '+say(l,'Sin cambios','No changes'):''}</td><td>{r.upstream_requests}</td><td>{r.snapshot_id?<a href={'/api/snapshots/'+encodeURIComponent(r.snapshot_id)}>{r.snapshot_id.slice(0,13)}…</a>:'—'}</td></tr>)}</tbody></table></div>:<p className="notice">{say(l,'No se han guardado ejecuciones.','No runs are stored.')}</p>}
+   {runs.length?<div className="table-wrap"><table><thead><tr><th>{say(l,'Inicio','Started')}</th><th>{say(l,'Estado','Outcome')}</th><th>{say(l,'Peticiones','Requests')}</th><th>{say(l,'Edición','Edition')}</th></tr></thead><tbody>{runs.map(r=><tr key={r.id}><td>{dateText(l,r.started_at,true)}</td><td>{label(l,r.status)}{r.status==='COMPLETED'&&lastJobSummary(r).unchanged?' · '+say(l,'Sin cambios','No changes'):''}</td><td>{r.upstream_requests}</td><td>{r.snapshot_id?<a href={'/api/snapshots/'+encodeURIComponent(r.snapshot_id)}>{r.snapshot_id.slice(0,13)}…</a>:'—'}</td></tr>)}</tbody></table></div>:<p className="notice">{historyUnavailable?say(l,'No se ha podido consultar el historial de ejecuciones.','Run history could not be read.'):say(l,'No se han guardado ejecuciones.','No runs are stored.')}</p>}
    <h2>{say(l,'Ediciones guardadas','Saved editions')}</h2>
-   {editions.length?<div className="table-wrap"><table><thead><tr><th>{say(l,'Guardada','Committed')}</th><th>{say(l,'ID','ID')}</th><th>{say(l,'Estado','Stored status')}</th></tr></thead><tbody>{editions.map(e=><tr key={e.id}><td>{dateText(l,e.committed_at,true)}</td><td><a href={'/api/snapshots/'+encodeURIComponent(e.id)}>{e.id.slice(0,16)}…</a></td><td>{stateText(l,e.status)}</td></tr>)}</tbody></table></div>:<p className="notice">{say(l,'Todavía no hay ediciones.','There are no saved editions yet.')}</p>}
+   {editions.length?<div className="table-wrap"><table><thead><tr><th>{say(l,'Guardada','Committed')}</th><th>{say(l,'ID','ID')}</th><th>{say(l,'Estado','Stored status')}</th></tr></thead><tbody>{editions.map(e=><tr key={e.id}><td>{dateText(l,e.committed_at,true)}</td><td><a href={'/api/snapshots/'+encodeURIComponent(e.id)}>{e.id.slice(0,16)}…</a></td><td>{stateText(l,e.status)}</td></tr>)}</tbody></table></div>:<p className="notice">{historyUnavailable?say(l,'No se ha podido consultar el historial de ediciones.','Edition history could not be read.'):say(l,'Todavía no hay ediciones.','There are no saved editions yet.')}</p>}
    <p className="muted">{say(l,'Estas tablas muestran sólo las entradas recientes, no el historial completo.','These tables show recent entries only, not the full archive.')}</p>
   </section>
   <section className="section" aria-labelledby="data-status-series">
