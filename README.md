@@ -1,4 +1,4 @@
-# BrangeCycle · private release candidate
+# BrangeCycle · consolidated private GitHub release candidate
 
 Bitcoin & macro cycles through an Austrian lens.
 
@@ -12,12 +12,21 @@ Vinext/React SSR + a separately provisioned Sites D1 binding `DB`. `lib/economic
 
 Six main routes under both `/es/` and `/en/`: Overview, Cycle, Signals, Bitcoin, Briefs and Learn. Radar preferences are local, optional and bounded. Learning contains two tracks, twelve modules and forty-eight bilingual questions. No analytics, wallet, purchase or subscription integration is added.
 
+## Sites handoff — authoritative GitHub candidate
+
+All feature PRs [#2](https://github.com/JimBLogic/brangecycle/pull/2), [#3](https://github.com/JimBLogic/brangecycle/pull/3), and [#4](https://github.com/JimBLogic/brangecycle/pull/4) are now manually **merged into the single GitHub release branch** `release/brangecycle-0.1.0-rc.6`. The older release state is retained at `backup/release-rc6-pre-consolidation-20261015`.
+
+**Sites remains a separate, NEWER private implementation. Do not deploy this GitHub tree wholesale.** Start at [the Sites porting playbook](docs/SITES_HANDOFF_PLAYBOOK.md), [the ready-to-use Sites/Work prompt](docs/SITES_WORK_IMPLEMENTATION_PROMPT.md) and [the machine-readable manifest](handoff/sites-integration-manifest.json). Verify the actual Sites source and back it up before migrating only compatible features.
+
+This GitHub release now includes data-status source-verification fixes, independently authored Bitcoin Protocol Lab arithmetic and UI, CoinGecko's *mock-only* contract, provider-license research and automated portable handoff tests. It does NOT prove autonomous ingestion into hosted D1 or grant commercial API redistribution rights. Do not change `main` or ABCM.
+
 ## Reproduce checks
 
 Use Node 24 and the committed pnpm lockfile. Install through the Sites dependency helper or the workspace pnpm installer. Then run:
 
 ```
 npm run check:independence
+npm run check:handoff
 npm run typecheck
 npm run lint
 npm test
