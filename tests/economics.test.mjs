@@ -33,3 +33,20 @@ test('BTC divergent venues retain primary and duplicates are not confirmation',(
 test('Madrid noon handles CET, CEST and DST dates',()=>{for(const [at,expected] of [['2026-03-28T09:00:00Z','2026-03-28T11:00:00.000Z'],['2026-03-29T09:00:00Z','2026-03-29T10:00:00.000Z'],['2026-10-24T09:00:00Z','2026-10-24T10:00:00.000Z'],['2026-10-25T09:00:00Z','2026-10-25T11:00:00.000Z']])assert.equal(nextNoon(new Date(at)),expected);assert.equal(dailyKey(new Date('2026-10-13T10:30:00Z')),'daily:2026-10-13:main');});
 test('48 bilingual questions with exact answer IDs and stable shuffle',()=>{const bank=JSON.parse(fs.readFileSync('content/question-bank.json'));assert.equal(bank.length,48);for(const q of bank){assert.equal(q.options.length,4);assert.ok(q.options.some(o=>o.id===q.answerId));assert.equal(q.prompt.length,2);}assert.deepEqual(shuffle([1,2,3],()=>.99),[1,2,3]);assert.equal(scoreSession(bank,Object.fromEntries(bank.map(q=>[q.id,q.answerId]))).correct,48);});
 test('canonical JSON hashes ignore key insertion order',async()=>{assert.equal(await sha256(canonical({a:1,b:2})),await sha256(canonical({b:2,a:1})));});
+
+test('successful no-change verification refreshes eligibility without changing the immutable snapshot',()=>{
+ const at=Date.parse(sample.edition.committedAt)+72*3600000;
+ const verifiedAt=new Date(at-3600000).toISOString();
+ const e=serveEdition(sample.edition,at,verifiedAt);
+ assert.notEqual(e.status,'WITHHELD');
+ assert.equal(e.id,sample.edition.id);
+ assert.equal(e.committedAt,sample.edition.committedAt);
+ assert.equal(e.contentHash,sample.edition.contentHash);
+});
+test('old verification does not rescue an expired model score',()=>{
+ const at=Date.parse(sample.edition.committedAt)+72*3600000;
+ const old=new Date(Date.parse(sample.edition.committedAt)+3600000).toISOString();
+ const e=serveEdition(sample.edition,at,old);
+ assert.equal(e.status,'WITHHELD');
+ assert.equal(e.model.scores.composite,null);
+});
