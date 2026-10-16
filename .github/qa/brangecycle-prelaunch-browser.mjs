@@ -2,6 +2,7 @@
 // A fresh local Miniflare/D1 preview may have NO published economic edition: chart data
 // integrity and hosted-source parity must be assessed separately, not inferred from screenshots.
 import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
 import {mkdir,writeFile} from 'node:fs/promises';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
@@ -14,7 +15,7 @@ const base='http://127.0.0.1:8787';
 const directory=path.join(process.cwd(),'visual-qa-results');
 await mkdir(directory,{recursive:true});
 const findings=[],cases=[],networkEvidence=[],lab=[];
-const commit=process.env.GITHUB_SHA;
+const commit=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
 const cleanUrl=value=>{const u=new URL(value);return u.origin+u.pathname;};
 const candidates={
  es:['/es/','/es/ciclo','/es/senales','/es/estado-datos','/es/sobre','/es/mi-radar','/es/aprender'],
@@ -152,7 +153,9 @@ for(const locale of ['es','en'])for(const route of [locale==='es'?'/es/':'/en/',
   assert.match(html,/name="robots"[^>]*content="[^"]*noindex/);
   assert.ok(html.includes('hreflang="es"')||html.includes('hrefLang="es"'));
   assert.ok(html.includes('hreflang="en"')||html.includes('hrefLang="en"'));
-  assert.ok(html.includes('x-default'));assert.ok(!html.includes('https://attacker.example.org'));
+  assert.ok(html.includes('x-default'));
+  const canonical=html.match(/<link[^>]*rel="canonical"[^>]*href="([^"]+)"/)?.[1]??html.match(/<link[^>]*href="([^"]+)"[^>]*rel="canonical"/)?.[1];
+  assert.equal(canonical,'https://brangecycle.jimblogic.chatgpt.site'+new URL(response.url).pathname,'Canonical must match actual redirect target');assert.ok(!html.includes('https://attacker.example.org'));
   assert.ok(!html.includes('application/ld+json'),'Private JSON-LD must remain suppressed');
   httpEvidence.push({route,status:response.status,noindex:true,spoofedOriginRejected:true});
  }catch(error){failure('HTTP '+route,error);}
@@ -160,6 +163,14 @@ for(const locale of ['es','en'])for(const route of [locale==='es'?'/es/':'/en/',
 for(const route of ['/robots.txt','/sitemap.xml','/en/unknown-prelaunch-route','/en/cycle?theme=light']){
  const response=await fetch(base+route),text=await response.text();
  try{if(route==='/robots.txt'){assert.match(text,/Disallow: \//i);assert.ok(!text.includes('Sitemap:'));}else if(route==='/sitemap.xml'){assert.ok(!text.includes('<url>'));assert.equal(response.headers.get('cache-control'),'no-store');}else if(route.includes('unknown'))assert.equal(response.status,404);else assert.match(response.headers.get('x-robots-tag')??'',/noindex/);httpEvidence.push({route,status:response.status});}catch(error){failure('HTTP '+route,error);}
+}
+for(const locale of ['es','en']){
+ const response=await fetch(base+'/'+locale+'/',{redirect:'manual'});
+ try{assert.equal(response.status,308);assert.equal(new URL(response.headers.get('location'),base).pathname,'/'+locale);httpEvidence.push({route:'/'+locale+'/',status:308,location:'/'+locale});}catch(error){failure('locale redirect '+locale,error);}
+}
+for(const route of ['/prelaunch/og-es-dark.png','/prelaunch/og-en-light.png','/prelaunch/favicon.svg','/prelaunch/favicon.ico','/prelaunch/summit-dark-480.webp']){
+ const response=await fetch(base+route);
+ try{assert.equal(response.status,200);const type=response.headers.get('content-type')??'';assert.match(type,route.endsWith('.svg')?/image\/svg\+xml/:route.endsWith('.webp')?/image\/webp/:route.endsWith('.ico')?/image\/(x-icon|vnd.microsoft.icon)/:/image\/png/);httpEvidence.push({route,status:200,contentType:type,scope:'local only; not hosted MIME evidence'});await response.arrayBuffer();}catch(error){failure('asset MIME '+route,error);}
 }
 // Real no-JavaScript rendering and scoped accessibility audit on four representative pages.
 const browser=await chromium.launch({headless:true});
@@ -184,5 +195,9 @@ try{
 const report={source:commit,target:'isolated compiled worker; NOT hosted Sites',testedAt:new Date().toISOString(),browsers:['chromium','firefox','webkit'],widths:sizes,locales:['es','en'],themes:['dark','light'],matrixCases:cases.length,passed:cases.filter(c=>c.status==='pass').length,failed:findings.length,screenshots,cases,findings,networkEvidence,httpEvidence,a11y,lab,
  limitations:['No production D1 was accessed; local D1 is empty','No byte equivalence to private Sites v22 claimed','No hosted cookie/auth/security certification','LCP/CLS/resource metrics are local laboratory samples, not field Core Web Vitals; INP not measured','No before screenshots of hosted Sites captured']};
 await writeFile(path.join(directory,'report.json'),JSON.stringify(report,null,2)+'\n');
+const chromiumLab=lab.filter(r=>r.browser==='chromium').map(r=>({width:r.width,locale:r.locale,theme:r.theme,lcpMs:r.metrics?.lcp??null,cls:r.metrics?.cls??null,imageBytes:r.resources.reduce((n,x)=>n+x.decodedBodySize,0)}));
+console.log('PRELAUNCH_LAB_SAMPLES '+JSON.stringify({commit,target:'unthrottled local runner, NOT field CWV',samples:chromiumLab,inp:'NOT_MEASURED'}));
+console.log('PRELAUNCH_A11Y '+JSON.stringify(a11y.map(r=>({route:r.route,theme:r.theme,passes:r.passes,violations:r.violations,incomplete:r.incomplete}))));
+console.log('PRELAUNCH_HTTP '+JSON.stringify(httpEvidence));
 console.log('PRELAUNCH_BROWSER_SUMMARY '+JSON.stringify({commit,matrixCases:report.matrixCases,passed:report.passed,failed:report.failed,screenshots,a11yCases:a11y.length,httpCases:httpEvidence.length}));
 if(findings.length)process.exitCode=1;

@@ -144,8 +144,6 @@ jobs:
         id: browser
         if: steps.build.outcome == 'success'
         continue-on-error: true
-        env:
-          GITHUB_SHA: ${{ needs.assets.outputs.commit }}
         run: node ../.github/qa/brangecycle-prelaunch-browser.mjs
       - name: Record exit outcomes and enforce gate
         if: always()

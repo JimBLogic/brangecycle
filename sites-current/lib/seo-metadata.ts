@@ -1,8 +1,8 @@
 import type {Metadata} from 'next';
 import type {Locale} from './economics/types';
 import {BY_SLUG} from './economics/registry';
-import {LABELS,link} from './routes';
-import {indexableRoute,type SeoPolicy} from './seo-policy';
+import {LABELS} from './routes';
+import {canonicalPath,indexableRoute,type SeoPolicy} from './seo-policy';
 const descriptions:Record<string,[string,string]>={
  home:['Señales económicas y Bitcoin con fechas originales, fuentes y límites explícitos.','Economic signals and Bitcoin with original dates, sources and explicit limitations.'],
  cycle:['Componentes, pesos y metodología del índice experimental BrangeCycle.','Components, weights and methodology of the experimental BrangeCycle score.'],
@@ -22,6 +22,6 @@ const descriptions:Record<string,[string,string]>={
 export function pageMetadata(policy:SeoPolicy,locale:Locale,key:string,tail='',hasQuery=false):Metadata{
  const slot=locale==='es'?0:1,title=key==='signals'&&tail?BY_SLUG[tail]?.name[locale]:key==='learn'&&tail?(tail==='bitcoin'?'Bitcoin':locale==='es'?'Economía austríaca':'Austrian economics'):LABELS[key]?.[locale]??'BrangeCycle';
  const description=key==='signals'&&tail?(locale==='es'?'Fechas originales, unidades y fuentes de ':'Original dates, units and sources for ')+title+'.':descriptions[key]?.[slot]??descriptions.home[slot];
- const canonical=policy.origin+link(locale,key,tail),image=policy.origin+'/prelaunch/og-'+locale+'-dark.png',index=policy.index&&indexableRoute(locale,key,tail)&&!hasQuery;
- return {title,description,alternates:{canonical,languages:{es:policy.origin+link('es',key,tail),en:policy.origin+link('en',key,tail),'x-default':policy.origin+link('es',key,tail)}},openGraph:{type:'website',siteName:'BrangeCycle',title:title+' · BrangeCycle',description,url:canonical,locale:locale==='es'?'es_ES':'en_GB',alternateLocale:locale==='es'?'en_GB':'es_ES',images:[{url:image,width:1200,height:630,alt:locale==='es'?'BrangeCycle · Comprende el ciclo. Cuestiona el relato.':'BrangeCycle · Understand the cycle. Question the narrative.'}]},twitter:{card:'summary_large_image',title:title+' · BrangeCycle',description,images:[image]},robots:{index,follow:index}};
+ const canonical=policy.origin+canonicalPath(locale,key,tail),image=policy.origin+'/prelaunch/og-'+locale+'-dark.png',index=policy.index&&indexableRoute(locale,key,tail)&&!hasQuery;
+ return {title,description,alternates:{canonical,languages:{es:policy.origin+canonicalPath('es',key,tail),en:policy.origin+canonicalPath('en',key,tail),'x-default':policy.origin+canonicalPath('es',key,tail)}},openGraph:{type:'website',siteName:'BrangeCycle',title:title+' · BrangeCycle',description,url:canonical,locale:locale==='es'?'es_ES':'en_GB',alternateLocale:locale==='es'?'en_GB':'es_ES',images:[{url:image,width:1200,height:630,alt:locale==='es'?'BrangeCycle · Comprende el ciclo. Cuestiona el relato.':'BrangeCycle · Understand the cycle. Question the narrative.'}]},twitter:{card:'summary_large_image',title:title+' · BrangeCycle',description,images:[image]},robots:{index,follow:index}};
 }

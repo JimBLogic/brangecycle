@@ -23,5 +23,5 @@ test('favicon family contains valid ICO frames and actual PNG dimensions',()=>{
  for(const [name,size] of [['apple-touch-icon.png',180],['icon-192.png',192],['icon-512.png',512]]){const r=manifest.records.find(r=>r.path==='public/prelaunch/'+name);assert.equal(r.width,size);assert.equal(r.height,size);}
 });
 test('privacy content explains baseline API requests and keeps unverified legal details explicit',()=>{
- for(const locale of ['es','en']){const html=renderToStaticMarkup(React.createElement(PrivacyContent,{locale}));assert.ok(html.includes(locale==='es'?'ID de esa edición se envía':'edition ID to the changes API'));assert.ok(html.includes(locale==='es'?'pendientes':'outstanding'));assert.ok(html.includes('role="status"'));assert.ok(html.includes(locale==='es'?'Restablecer apariencia':'Reset appearance'));}
+ for(const locale of ['es','en']){const html=renderToStaticMarkup(React.createElement(PrivacyContent,{locale}));assert.ok(html.includes(locale==='es'?'ID de esa edición se envía':'edition ID to the changes API'));assert.ok(html.includes(locale==='es'?'faltan los datos legales':'legal/contact details'));assert.ok(html.includes('role="status"'));assert.ok(html.includes(locale==='es'?'Restablecer apariencia':'Reset appearance'));}
 });
