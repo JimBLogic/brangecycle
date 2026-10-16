@@ -1,0 +1,17 @@
+{
+  "status": "UNVALIDATED_DRAFT",
+  "deployedSiteVersion": 22,
+  "deployedSiteCommit": "78a7224fc921dd2e04fa5a97c210b3236f500338",
+  "githubParent": "4b6acca4a4aa2183672ad05405be9664bd63c2f1",
+  "workingBranch": "refine/premium-ui-integrity-20261016",
+  "scope": "Incremental sites-current source refinement; root candidate preserved",
+  "sourceParity": "Not certified: source checkpoint reconstructed through authorized GitHub file APIs after the local executor disconnected. Full byte comparison and validation required before Sites sync.",
+  "priorManifest": "SOURCE_SYNC_MANIFEST.json is historical v21 evidence, not proof of this candidate's deployment",
+  "required": [
+    "Run test/typecheck/lint/build in a recovered executor",
+    "Verify source parity against latest Sites; do not overwrite newer work",
+    "Complete browser matrix when supported",
+    "Deploy exact validated source privately and verify read-only HTTP/D1 state"
+  ],
+  "autonomousIngestion": "UNCONFIRMED_NO_CHANGE"
+}
