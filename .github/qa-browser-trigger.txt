@@ -3,3 +3,5 @@ Approved by user: first browser QA, then v22 reconciliation.
 Budget: Actions $0 hard-stop confirmed by owner.
 Immutable Sites candidate: d819adecb8a40f8637a9e9ecb5faaf95d423c9ed.
 No production Site request, D1 mutation, provider ingestion, public access, merging or deployments.
+
+Production-worker retry 2026-10-16: build and run local Wrangler worker, eliminating Vite development HMR. Continue 48-case cross-browser matrix, fresh D1 only, no deployment.
