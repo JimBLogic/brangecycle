@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "authorization": "Issue 7 GitHub-only prelaunch validation",
+  "ownerConfirmedHardStop": true,
+  "hardStopBudgetUSD": 0,
+  "budgetEvidence": "PR #8 records prior express owner confirmation; current user explicitly requests validation using the existing $0 billing stop",
+  "attempt": 1,
+  "scope": "Private GitHub branch, generated assets, local compiled worker only; no Sites/production D1/deploy"
+}
