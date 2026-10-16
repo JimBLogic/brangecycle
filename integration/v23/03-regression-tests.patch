@@ -1,0 +1,219 @@
+diff --git a/tests/chart-boundaries.test.mjs b/tests/chart-boundaries.test.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..3b6b9df70bb94be12e6554c8fdc05a11565098ed
+--- /dev/null
++++ b/tests/chart-boundaries.test.mjs
+@@ -0,0 +1,61 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {chartRange,buildChartView,chartViewCsv,NORMALIZED_UNIT} from '../lib/chart-view.ts';
++import {miniChartScale,formatAxisTick} from '../lib/chart-scale.ts';
++import {historicalComparison} from '../lib/historical-comparison.ts';
++
++// Synthetic observations exercise calendar/provenance boundaries, not economic claims.
++const snapshot='bc-000000000000000000000001';
++const definition={key:'synthetic-a',id:'SYNTHETIC_A',frequency:'quarterly',unit:'units',download:true,sourceUrl:'https://example.test/source'};
++function csvRows(csv){
++ let quoted=false,cell='',row=[],rows=[];
++ for(let i=0;i<csv.length;i++){const c=csv[i];if(c==='"'){if(quoted&&csv[i+1]==='"'){cell+='"';i++;}else quoted=!quoted;}else if(!quoted&&c===','){row.push(cell);cell='';}else if(!quoted&&c==='\n'){row.push(cell.replace(/\r$/,''));rows.push(row);row=[];cell='';}else cell+=c;}
++ const headers=rows.shift();return rows.map(row=>Object.fromEntries(headers.map((h,i)=>[h,row[i]])));
++}
++test('leap-day chart ranges include the clamped anniversary for 1, 5 and 10 years',()=>{
++ for(const years of [1,5,10]){
++  const year=2024-years,points=[{date:`${year}-02-27`,value:1},{date:`${year}-02-28`,value:2},{date:`${year}-03-01`,value:3},{date:'2024-02-29',value:4}];
++  assert.deepEqual(chartRange(points,`${years}y`).map(p=>p.date),[`${year}-02-28`,`${year}-03-01`,'2024-02-29']);
++ }
++});
++test('range cleaning preserves input and keeps the exact non-leap anniversary',()=>{
++ const points=[{date:'2025-02-28',value:4},{date:'2024-02-28',value:2},{date:'2024-02-27',value:1},{date:'2024-02-29',value:3}],before=JSON.stringify(points);
++ assert.deepEqual(chartRange(points,'1y').map(p=>p.date),['2024-02-28','2024-02-29','2025-02-28']);assert.equal(JSON.stringify(points),before);
++});
++test('annual quarterly comparisons align a calendar quarter across source date conventions',()=>{
++ const points=[{date:'2025-03-31',value:10},{date:'2025-12-31',value:12},{date:'2026-01-01',value:15}],result=historicalComparison(points,'quarterly');
++ assert.equal(result.annual?.before.date,'2025-03-31');assert.equal(result.annual?.after.date,'2026-01-01');assert.equal(result.annual?.absolute,5);assert.equal(result.annual?.percent,50);
++ assert.equal(result.lastTwo.before.date,'2025-12-31');assert.equal(result.lastTwo.absolute,3);
++});
++test('annual comparisons do not borrow an adjacent quarter or a different monthly period',()=>{
++ const quarterly=historicalComparison([{date:'2025-06-30',value:10},{date:'2025-12-31',value:12},{date:'2026-01-01',value:15}],'quarterly');
++ assert.equal(quarterly.annual,null);
++ const monthly=historicalComparison([{date:'2025-01-01',value:8},{date:'2025-01-31',value:10},{date:'2025-02-01',value:20},{date:'2026-01-01',value:15}],'monthly');
++ assert.equal(monthly.annual.before.date,'2025-01-31');assert.equal(monthly.annual.absolute,5);
++});
++test('constant mini charts have distinct labelled endpoints and an interior flat line',()=>{
++ for(const value of [0,50,-50]){
++  const scale=miniChartScale([value,value,value]),y=78-(value-scale.min)*62/(scale.max-scale.min);
++  assert.ok(Number.isFinite(y)&&y>16&&y<78);assert.ok(scale.min<value&&scale.max>value);
++  for(const locale of ['es','en'])assert.notEqual(formatAxisTick(scale.min,scale.step,locale),formatAxisTick(scale.max,scale.step,locale));
++ }
++});
++test('mini scale keeps varying observed endpoints and excludes nonfinite values',()=>{
++ assert.deepEqual(miniChartScale([NaN,2,4,Infinity]),{min:2,max:4,step:1});
++ const empty=miniChartScale([]);assert.ok(empty.max>empty.min&&Number.isFinite(empty.step));
++});
++test('leap-day raw plot and CSV retain the same selected observations and exact values',()=>{
++ const points=[{date:'2023-02-27',value:1},{date:'2023-02-28',value:12.123456789},{date:'2024-02-29',value:14.987654321}],before=JSON.stringify(points);
++ const view=buildChartView({definition:{...definition,frequency:'daily'},points},'1y'),rows=csvRows(chartViewCsv(view,snapshot));
++ assert.equal(rows.length,2);assert.equal(rows[0].observation_date,'2023-02-28');assert.equal(rows[0].value,'12.123456789');
++ for(const [index,point] of view.series[0].points.entries()){assert.equal(rows[index].observation_date,point.originalDate);assert.equal(rows[index].plot_period,point.date);assert.equal(Number(rows[index].value),point.value);assert.equal(Number(rows[index].original_value),point.originalValue);assert.equal(rows[index].edition_id,snapshot);assert.equal(rows[index].transformation,'identity');}
++ assert.equal(JSON.stringify(points),before);
++});
++test('normalized quarterly plot and CSV preserve both original dates, values and provider provenance',()=>{
++ const left={definition,points:[{date:'2026-01-01',value:10},{date:'2026-04-01',value:12}]},right={definition:{...definition,key:'synthetic-b',id:'SYNTHETIC_B'},points:[{date:'2026-03-31',value:20},{date:'2026-06-30',value:22}],observation:{providerId:'synthetic-provider',providerSeriesId:'synthetic-series',sourceUrl:'https://example.test/a,b',checkedAt:'2026-07-01T12:00:00Z',validationStatus:'VALID',freshnessStatus:'CURRENT'}};
++ const before=JSON.stringify([left,right]),view=buildChartView(left,'max',right),rows=csvRows(chartViewCsv(view,snapshot));assert.equal(view.normalized,true);assert.equal(view.unit,NORMALIZED_UNIT);assert.equal(rows.length,4);
++ for(const [i,series] of view.series.entries())for(const [j,point] of series.points.entries()){
++  const row=rows[i*2+j];assert.equal(row.observation_date,point.originalDate);assert.equal(row.plot_period,point.date);assert.equal(Number(row.value),point.value);assert.equal(Number(row.original_value),point.originalValue);assert.equal(row.edition_id,snapshot);assert.equal(row.base_observation_date,series.points[0].originalDate);assert.equal(Number(row.base_value),series.points[0].originalValue);assert.equal(row.unit,NORMALIZED_UNIT);assert.equal(row.transformation,'original_value / base_value * 100');
++ }
++ assert.equal(rows[2].observation_date,'2026-03-31');assert.equal(rows[2].plot_period,'2026-01-01');assert.equal(rows[2].provider_id,'synthetic-provider');assert.equal(rows[2].provider_series_id,'synthetic-series');assert.equal(rows[2].source_url,'https://example.test/a,b');assert.equal(rows[2].source_checked_at,'2026-07-01T12:00:00Z');assert.equal(JSON.stringify([left,right]),before);
++});
+diff --git a/tests/chart-view.test.mjs b/tests/chart-view.test.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..e05ef910916641bf9cdbd6e37360ee64c0628604
+--- /dev/null
++++ b/tests/chart-view.test.mjs
+@@ -0,0 +1,55 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import React from 'react';
++import {renderToStaticMarkup} from 'react-dom/server';
++import {buildChartView,chartViewCsv,chartSegmentsForFrequency,formatChartPeriod,differenceUnit,csvCell} from '../lib/chart-view.ts';
++import {dateTicks} from '../lib/chart-scale.ts';
++import {BY_KEY} from '../lib/economics/registry.ts';
++import {HistoricalComparison} from '../components/historical-comparison.tsx';
++import {MiniChart} from '../components/signal-card.tsx';
++import {runEditionLabel} from '../components/data-status.tsx';
++const snapshot='bc-000000000000000000000001';
++function csvRows(csv){let quoted=false,cell='',row=[],rows=[];for(let i=0;i<csv.length;i++){const c=csv[i];if(c==='"'){if(quoted&&csv[i+1]==='"'){cell+='"';i++;}else quoted=!quoted;}else if(!quoted&&c===','){row.push(cell);cell='';}else if(!quoted&&c==='\n'){row.push(cell.replace(/\r$/,''));rows.push(row);row=[];cell='';}else cell+=c;}const headers=rows.shift();return rows.map(row=>Object.fromEntries(headers.map((h,i)=>[h,row[i]])));}
++test('normalized plot, table model and CSV preserve both original quarterly dates and values',()=>{
++ const definition={...BY_KEY.gold,key:'quarter-a',frequency:'quarterly',download:true},other={...definition,key:'quarter-b'};
++ const a={definition,points:[{date:'2026-01-01',value:10},{date:'2026-04-01',value:12}]},b={definition:other,points:[{date:'2026-03-31',value:20},{date:'2026-06-30',value:22}]};
++ const view=buildChartView(a,'max',b),rows=csvRows(chartViewCsv(view,snapshot));assert.equal(view.normalized,true);assert.equal(rows.length,4);
++ for(const [i,series] of view.series.entries())for(const [j,point] of series.points.entries()){const row=rows[i*2+j];assert.equal(Number(row.value),point.value);assert.equal(Number(row.original_value),point.originalValue);assert.equal(row.observation_date,point.originalDate);assert.equal(row.plot_period,point.date);assert.equal(row.edition_id,snapshot);assert.equal(row.unit,view.unit);}
++ assert.equal(rows[2].observation_date,'2026-03-31');assert.equal(rows[2].plot_period,'2026-01-01');assert.equal(Number(rows[3].value),view.series[1].points[1].value);assert.equal(view.series[1].points[1].originalValue,22);
++});
++test('view CSV exports the selected range with exact precision and provider provenance',()=>{
++ const view=buildChartView({definition:BY_KEY.gold,points:[{date:'2023-01-01',value:1},{date:'2025-02-01',value:123.456789},{date:'2026-01-01',value:200.123456789}],observation:{providerId:'actual-mirror',providerSeriesId:'vendor-series',sourceUrl:'https://example.test/a,b',checkedAt:'2026-01-02T12:00:00Z',validationStatus:'VALID',freshnessStatus:'CURRENT'}},'1y');
++ const rows=csvRows(chartViewCsv(view,snapshot));assert.equal(rows.length,2);assert.equal(rows[1].value,'200.123456789');assert.equal(rows[0].provider_id,'actual-mirror');assert.equal(rows[0].source_url,'https://example.test/a,b');assert.equal(rows[1].transformation,'identity');
++});
++test('comparison CSV respects redistribution restrictions on either series',()=>{
++ const points=[{date:'2026-01-01',value:10},{date:'2026-02-01',value:11}],a={definition:BY_KEY.gold,points},b={definition:{...BY_KEY.gold,key:'restricted',download:false},points};
++ assert.throws(()=>chartViewCsv(buildChartView(a,'max',b),snapshot),/rights/);assert.throws(()=>chartViewCsv(buildChartView(a),'latest'),/edition/);assert.ok(csvCell('=HYPERLINK("url")').includes("'=HYPERLINK"));
++});
++test('missing monthly and quarterly periods break lines below old day-count thresholds',()=>{
++ assert.equal(chartSegmentsForFrequency([{date:'2026-01-01',value:1},{date:'2026-03-01',value:2}],'monthly').length,2);
++ assert.equal(chartSegmentsForFrequency([{date:'2026-01-01',value:1},{date:'2026-07-01',value:2}],'quarterly').length,2);
++ assert.equal(chartSegmentsForFrequency([{date:'2026-01-01',value:1},{date:'2026-02-01',value:2}],'monthly').length,1);
++});
++test('irregular date ticks use actual dates without clustered or invented labels',()=>{
++ const points=[{date:'2020-01-01',value:1},{date:'2025-12-28',value:2},{date:'2025-12-29',value:3},{date:'2025-12-30',value:4},{date:'2026-01-01',value:5}];
++ const ticks=dateTicks(points,5);assert.equal(ticks[0].date,points[0].date);assert.equal(ticks.at(-1).date,points.at(-1).date);assert.equal(ticks.length,2);assert.equal(formatChartPeriod('en','2026-03-31','quarterly'),'Q1 2026');assert.equal(formatChartPeriod('es','2026-04-01','quarterly'),'T2 2026');
++});
++test('rate differences are percentage points in historical readings',()=>{
++ assert.equal(differenceUnit('%'),'percentage points');const html=renderToStaticMarkup(React.createElement(HistoricalComparison,{locale:'en',definition:BY_KEY.fedFunds,points:[{date:'2026-01-01',value:2},{date:'2026-02-01',value:3}]}));assert.ok(html.includes('Δ 1 percentage points'));
++});
++test('mini charts expose units, real periods and numeric axis endpoints',()=>{
++ for(const locale of ['es','en']){const html=renderToStaticMarkup(React.createElement(MiniChart,{locale,frequency:'monthly',unit:'%',name:'Rate',points:[{date:'2026-01-01',value:2},{date:'2026-02-01',value:3},{date:'2026-03-01',value:4}]}));assert.ok(html.includes('role="img"'));assert.ok(html.includes('<title'));assert.ok(html.includes('2026'));assert.ok(html.includes('>4</text>'));assert.ok(html.includes('>2</text>'));assert.ok(html.includes('%'));}
++});
++test('failed attempts without snapshots never claim a stored edition',()=>{
++ assert.equal(runEditionLabel('en',{unchanged:false,snapshotId:null}),'No associated edition');assert.equal(runEditionLabel('es',{unchanged:true,snapshotId:snapshot}),'Sin nueva edición');assert.equal(runEditionLabel('en',{unchanged:false,snapshotId:snapshot}),'With an associated edition');
++});
++
++test('constant mini charts render distinct axis values and keep the line inside the plot',()=>{
++ for(const value of [0,50,-50])for(const locale of ['es','en']){
++  const html=renderToStaticMarkup(React.createElement(MiniChart,{locale,frequency:'monthly',unit:'%',name:'Synthetic constant',points:[{date:'2026-01-01',value},{date:'2026-02-01',value},{date:'2026-03-01',value}]}));
++  const labels=[...html.matchAll(/<text[^>]*class="mini-axis"[^>]*>([^<]*)<\/text>/g)].map(match=>match[1]);
++  const ys=[...html.matchAll(/<circle[^>]*cy="([^"]+)"/g)].map(match=>Number(match[1]));
++  assert.ok(labels.length>=2);assert.notEqual(labels[0],labels[1]);assert.equal(ys.length,3);
++  assert.ok(ys.every(y=>Number.isFinite(y)&&y>16&&y<78));assert.ok(!html.includes('NaN'));
++ }
++});
+diff --git a/tests/operations.test.mjs b/tests/operations.test.mjs
+index 6b7a0e76672511283a4e91880a32e47b3d3ced25..0c9ccafb71b343f530482fee6e3982e29b0119e5 100644
+--- a/tests/operations.test.mjs
++++ b/tests/operations.test.mjs
+@@ -1,5 +1,5 @@
+ import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import React from 'react';import {renderToStaticMarkup} from 'react-dom/server';
+-import {Store} from '../db/store.ts';import {LocalD1} from './d1-adapter.mjs';import {serveCurrent,makeEdition,classifyEditionChange,editionHashInput,canonical,sha256} from '../lib/economics/integrity.ts';import {getOperations,verificationState,archiveState} from '../lib/operations.ts';import {SERIES} from '../lib/economics/registry.ts';import {DataStatus} from '../components/data-status.tsx';import {historicalComparison} from '../lib/historical-comparison.ts';
++import {Store} from '../db/store.ts';import {LocalD1} from './d1-adapter.mjs';import {serveCurrent,makeEdition,classifyEditionChange,editionHashInput,canonical,sha256} from '../lib/economics/integrity.ts';import {getOperations,verificationState,archiveState,AUTOMATION} from '../lib/operations.ts';import {SERIES} from '../lib/economics/registry.ts';import {DataStatus} from '../components/data-status.tsx';import {historicalComparison} from '../lib/historical-comparison.ts';
+ const sample=JSON.parse(fs.readFileSync('evidence/source-sample.json'));
+ const checks=(at,failed=[])=>SERIES.map(s=>({id:crypto.randomUUID(),providerId:'observation:'+s.key,seriesKeys:[s.key],checkedAt:at,success:!failed.includes(s.key),bodyHash:failed.includes(s.key)?null:'fixture-evidence-hash',errorCode:failed.includes(s.key)?'HTTP_429':null,attempts:0,latencyMs:0,status:null}));
+ async function seed(){const db=new LocalD1(),store=new Store(db),lease=await store.lease('macro');await store.begin('base');await store.commit('base',lease,sample.edition,checks(new Date().toISOString()),12,'COMPLETED');return {db,store,lease};}
+@@ -17,9 +17,11 @@ test('status reads are bounded, independent of provider fetching and perform no
+ test('failed attempt does not erase distinct successful run or stored edition',async()=>{const {db,store,lease}=await seed();await new Promise(r=>setTimeout(r,2));await store.begin('failed');await store.commit('failed',lease,null,checks(new Date().toISOString(),SERIES.map(s=>s.key)),32,'FAILED');const ops=await getOperations(store);assert.equal(ops.lastAttempt.status,'FAILED');assert.equal(ops.lastVerifiedSuccess.status,'COMPLETED');assert.equal(ops.verification,'FAILED');assert.equal(ops.counts.editions,1);db.close();});
+ test('first-edition, no-change, no-check and filtered empty archives have different reasons',()=>{assert.equal(archiveState({editions:1,events:0},'RECENT'),'NO_BASELINE_PAIR');assert.equal(archiveState({editions:2,events:0},'RECENT'),'NO_VERIFIED_CHANGE');assert.equal(archiveState({editions:1,events:0},'OVERDUE'),'CHECK_NOT_RUNNING');assert.equal(archiveState({editions:2,events:5},'RECENT',true),'FILTER_NO_MATCH');});
+ test('history comparisons work with one series and omit invalid percentage denominators',()=>{const result=historicalComparison([{date:'2025-09-01',value:100},{date:'2026-08-01',value:110},{date:'2026-09-01',value:120}],'monthly');assert.equal(result.lastTwo.absolute,10);assert.ok(Math.abs(result.annual.percent-20)<1e-9);assert.equal(historicalComparison([{date:'2026-01-01',value:0},{date:'2026-02-01',value:1}],'monthly').lastTwo.percent,null);});
+-test('data status is bilingual, has no decorative art, exposes real filtering and unproven automation',async()=>{const {db,store}=await seed(),data=await getOperations(store);for(const locale of ['es','en']){const html=renderToStaticMarkup(React.createElement(DataStatus,{locale,data,query:'zzzz'}));assert.ok(html.includes('0/20'));assert.ok(html.includes('method="get"'));assert.ok(!html.includes('data-art='));assert.ok(html.includes(locale==='es'?'Ingesta autónoma pendiente de activación':'Autonomous ingestion awaiting activation'));}db.close();});
++test('data status is bilingual, keeps compact decorative motifs, exposes real filtering and unproven automation',async()=>{const {db,store}=await seed(),data=await getOperations(store,0,Date.parse(AUTOMATION.checkedAt)+3600000);for(const locale of ['es','en']){const html=renderToStaticMarkup(React.createElement(DataStatus,{locale,data,query:'zzzz'}));assert.ok(html.includes('0/20'));assert.ok(html.includes('method="get"'));assert.ok(!html.includes('data-art='));assert.ok(html.includes(locale==='es'?'Ingesta autónoma pendiente de activación':'Autonomous ingestion awaiting activation'));}db.close();});
+ 
+ test('zero-call, missing job and future timestamps cannot certify a verification',()=>{const at=new Date().toISOString(),future=new Date(Date.now()+3600000).toISOString();for(const run of [null,{status:'COMPLETED',completed_at:at,upstream_requests:0},{status:'COMPLETED',completed_at:future,upstream_requests:12}])assert.equal(serveCurrent(sample.edition,checks(at),run).status,'WITHHELD');assert.equal(serveCurrent(sample.edition,checks(future),{status:'COMPLETED',completed_at:future,upstream_requests:12}).status,'WITHHELD');});
+ test('a fabricated zero-request completion is excluded from verified D1 history',async()=>{const {db,store,lease}=await seed();await store.begin('zero-call');await store.commit('zero-call',lease,null,checks(new Date().toISOString()),0,'COMPLETED');const ops=await getOperations(store);assert.equal(ops.lastCompleted.requests,0);assert.equal(ops.lastVerifiedSuccess.requests,12);assert.equal(ops.verification,'DEGRADED');db.close();});
+ 
+ test('recent successful checks never restore scores backed by observations aged out independently',()=>{const e=structuredClone(sample.edition);for(const o of Object.values(e.observations)){o.observationDate='2020-01-01';o.freshnessStatus='CURRENT';}for(const [key,points] of Object.entries(e.series)){e.series[key]=points.map((p,i)=>({...p,date:new Date(Date.UTC(2010,0,i+1)).toISOString().slice(0,10)}));}const at=new Date().toISOString();const view=serveCurrent(e,checks(at),{status:'COMPLETED',completed_at:at,upstream_requests:12});assert.equal(view.status,'WITHHELD');});
++
++test('scheduler attestation expires deterministically',async()=>{const {db,store}=await seed(),at=Date.parse(AUTOMATION.checkedAt);assert.equal((await getOperations(store,0,at+3600000)).automation.state,'BLOCKED');assert.equal((await getOperations(store,0,at+25*3600000)).automation.state,'UNKNOWN');db.close();});
+diff --git a/tests/snapshot-chart-api.test.mjs b/tests/snapshot-chart-api.test.mjs
+index 2bbd60217eadaa2a58ffd402d6d70350ba0b94b5..ee0f25899cabc302d4c99c1e4f7bd0ba25586a43 100644
+--- a/tests/snapshot-chart-api.test.mjs
++++ b/tests/snapshot-chart-api.test.mjs
+@@ -12,4 +12,12 @@ test('pinned chart JSON and CSV retain old snapshot while latest advances',async
+  const current=await (await req('?limit=5000')).json(),old=await (await req(`?limit=5000&snapshot=${edition.id}`)).json();assert.equal(current.snapshotId,newer.id);assert.equal(old.snapshotId,edition.id);assert.equal(current.points.at(-1).value,old.points.at(-1).value+100);const csv=await (await req(`?format=csv&limit=5000&snapshot=${edition.id}`)).text();assert.ok(csv.includes(`${old.points.at(-1).date},${old.points.at(-1).value},`));
+ });
+ test('snapshot input rejects malformed IDs and preserves redistribution restrictions',async()=>{assert.equal((await req('?snapshot=invalid')).status,400);assert.equal((await req(`?snapshot=${edition.id}&format=csv`,'vix')).status,403);assert.equal((await req('?snapshot=bc-000000000000000000000000')).status,404);});
++
++test('CSV identifies the exact edition, source, provider and identity transformation',async()=>{
++ const response=await req('?format=csv&limit=5000&snapshot='+edition.id),csv=await response.text();
++ assert.equal(response.headers.get('X-BrangeCycle-Edition'),edition.id);assert.ok(csv.includes('edition_id'));assert.ok(csv.includes('provider_id'));assert.ok(csv.includes(edition.observations.gold.providerId));assert.ok(csv.includes(edition.id));assert.ok(csv.includes(',identity,'));
++});
++test('invalid calendar dates, reversed ranges and duplicate selectors are rejected',async()=>{
++ for(const query of ['?from=2026-02-30','?from=2026-05-01&to=2026-01-01','?limit=1&limit=2','?snapshot='+edition.id+'&snapshot='+newer.id])assert.equal((await req(query)).status,400,query);
++});
+ test('historical edition reads reject payload tampering instead of serving unverified evidence',async()=>{const payload=structuredClone(edition);payload.series.gold[0].value+=1;db.db.prepare('UPDATE editions SET payload_json=? WHERE id=?').run(JSON.stringify(payload),edition.id);assert.equal(await new Store(db).edition(edition.id),null);assert.equal((await req(`?snapshot=${edition.id}`)).status,404);});
+diff --git a/tests/theme.test.mjs b/tests/theme.test.mjs
+index 7b2f8dacd230be520f93052334cf65c8ff30a9f7..2e733de820fdc5aedb42168b3194151d721a6ea6 100644
+--- a/tests/theme.test.mjs
++++ b/tests/theme.test.mjs
+@@ -10,26 +10,24 @@ function harness({saved=null,light=true,blocked=false}={}){
+  vm.runInNewContext(THEME_BOOTSTRAP,{window,document,localStorage});
+  return {window,document,localStorage,media,readSaved:()=>saved};
+ }
+-test('first paint follows a light or dark browser when there is no saved choice',()=>{
+- for(const light of [true,false]){const h=harness({light});assert.equal(h.document.documentElement.dataset.theme,light?'light':'dark');assert.equal(h.document.documentElement.dataset.themePreference,'system');}
++test('first paint is dark regardless of browser preference without a saved choice',()=>{
++ for(const light of [true,false]){const h=harness({light});assert.equal(h.document.documentElement.dataset.theme,'dark');assert.equal(h.document.documentElement.dataset.themePreference,'default');}
+ });
+ test('a saved theme takes priority over the opposite browser preference',()=>{
+  for(const saved of ['light','dark']){const h=harness({saved,light:saved!=='light'});assert.equal(h.document.documentElement.dataset.theme,saved);assert.equal(h.document.documentElement.dataset.themePreference,'explicit');}
+ });
+-test('invalid saved values fall back to browser preference',()=>{
+- for(const saved of ['auto','broken','',null]){const h=harness({saved});assert.equal(h.document.documentElement.dataset.theme,'light');assert.equal(h.document.documentElement.dataset.themePreference,'system');}
++test('invalid saved values fall back to dark',()=>{
++ for(const saved of ['auto','broken','',null]){const h=harness({saved});assert.equal(h.document.documentElement.dataset.theme,'dark');assert.equal(h.document.documentElement.dataset.themePreference,'default');}
+ });
+-test('blocked storage does not prevent the initial light theme',()=>{
+- const h=harness({blocked:true});assert.equal(h.document.documentElement.dataset.theme,'light');
++test('blocked storage does not prevent the initial dark theme',()=>{
++ const h=harness({blocked:true});assert.equal(h.document.documentElement.dataset.theme,'dark');
+ });
+ 
+ function withGlobals(h,run){const names=['window','document','localStorage'];const before=new Map(names.map(k=>[k,Object.getOwnPropertyDescriptor(globalThis,k)]));try{for(const k of names)Object.defineProperty(globalThis,k,{configurable:true,value:h[k]});run();}finally{for(const k of names){const descriptor=before.get(k);if(descriptor)Object.defineProperty(globalThis,k,descriptor);else delete globalThis[k];}}}
+-test('system changes update the control, while a manual choice remains stable',()=>{
+- const h=harness();withGlobals(h,()=>{let changes=0;const stop=subscribeTheme(()=>changes++);assert.equal(getThemeSnapshot(),'light');h.media.matches=false;h.media.dispatchEvent(new Event('change'));assert.equal(getThemeSnapshot(),'dark');assert.equal(changes,1);setTheme('light');assert.equal(h.readSaved(),'light');assert.equal(changes,2);h.media.dispatchEvent(new Event('change'));assert.equal(getThemeSnapshot(),'light');assert.equal(changes,2);stop();setTheme('dark');assert.equal(changes,2);});
+-});
++test('system changes leave dark default and explicit choices unchanged',()=>{const h=harness();withGlobals(h,()=>{let changes=0;const stop=subscribeTheme(()=>changes++);assert.equal(getThemeSnapshot(),'dark');h.media.matches=false;h.media.dispatchEvent(new Event('change'));assert.equal(getThemeSnapshot(),'dark');assert.equal(changes,0);setTheme('light');assert.equal(h.readSaved(),'light');assert.equal(changes,1);h.media.dispatchEvent(new Event('change'));assert.equal(getThemeSnapshot(),'light');assert.equal(changes,1);stop();setTheme('dark');assert.equal(changes,1);});});
+ test('manual toggling remains usable when storage is blocked',()=>{
+  const h=harness({blocked:true});withGlobals(h,()=>{let changes=0;const stop=subscribeTheme(()=>changes++);setTheme('dark');assert.equal(getThemeSnapshot(),'dark');assert.equal(h.document.documentElement.dataset.themePreference,'explicit');assert.equal(changes,1);h.media.dispatchEvent(new Event('change'));assert.equal(getThemeSnapshot(),'dark');stop();});
+ });
+ test('another tab can change or clear the explicit preference',()=>{
+- const h=harness();withGlobals(h,()=>{let changes=0;const stop=subscribeTheme(()=>changes++);function storage(key,newValue){const e=new Event('storage');Object.assign(e,{key,newValue});h.window.dispatchEvent(e);}storage('unrelated','dark');assert.equal(changes,0);storage(THEME_KEY,'dark');assert.equal(getThemeSnapshot(),'dark');assert.equal(changes,1);storage(null,null);assert.equal(getThemeSnapshot(),'light');assert.equal(h.document.documentElement.dataset.themePreference,'system');assert.equal(changes,2);stop();});
++ const h=harness();withGlobals(h,()=>{let changes=0;const stop=subscribeTheme(()=>changes++);function storage(key,newValue){const e=new Event('storage');Object.assign(e,{key,newValue});h.window.dispatchEvent(e);}storage('unrelated','dark');assert.equal(changes,0);storage(THEME_KEY,'dark');assert.equal(getThemeSnapshot(),'dark');assert.equal(changes,1);storage(null,null);assert.equal(getThemeSnapshot(),'dark');assert.equal(h.document.documentElement.dataset.themePreference,'default');assert.equal(changes,2);stop();});
+ });
+diff --git a/tests/visual-system.test.mjs b/tests/visual-system.test.mjs
+index f27fc4519092e0a4a43867bd0f8f4b6475da19ed..9f0b056509a7480983bb8ae581877f549c61f5ed 100644
+--- a/tests/visual-system.test.mjs
++++ b/tests/visual-system.test.mjs
+@@ -2,5 +2,5 @@ import test from 'node:test';import assert from 'node:assert/strict';import fs f
+ const props={locale:'es',edition:null,quote:null,events:[],lastCheck:null,tail:'',page:'learn',now:Date.now()};
+ test('utility illustrations remain lazy and low priority even when a caller asks for priority',()=>{for(const name of ['academy-icon','signals-icon','citadel-classic']){const html=renderToStaticMarkup(React.createElement(BrandArt,{name,priority:true}));assert.equal((html.match(/loading="lazy"/g)||[]).length,2);assert.ok(!html.includes('fetchPriority="high"'));assert.deepEqual(artPolicy(name).widths,[160,320,640]);}});
+ test('learning landing keeps one visual anchor while about retains the classic citadel',()=>{const learn=renderToStaticMarkup(React.createElement(LearnPage,props));assert.equal((learn.match(/data-art=/g)||[]).length,1);const about=renderToStaticMarkup(React.createElement(TrustPage,{...props,page:'about'}));assert.ok(about.includes('data-art="citadel-classic"'));assert.ok(about.includes('data-placement="mini"'));});
+-test('theme stylesheet keeps an opaque base and avoids a page-wide text-color animation',()=>{const css=fs.readFileSync('styles/brangecycle.css','utf8');assert.ok(css.includes('--theme-duration:160ms'));assert.ok(css.includes('.brand-art .art-layer-dark{opacity:1;transition:none}'));assert.ok(!css.includes('transition:background-color var(--theme-duration) var(--theme-easing),color'));assert.ok(css.includes('prefers-reduced-motion:reduce'));});
++test('theme stylesheet keeps an opaque base and avoids a page-wide text-color animation',()=>{const css=fs.readFileSync('styles/brangecycle.css','utf8');assert.ok(css.includes('--theme-duration:160ms'));assert.ok(!css.includes('prefers-color-scheme'));assert.ok(css.includes('.brand-art .art-layer-dark{opacity:1;transition:none}'));assert.ok(!css.includes('transition:background-color var(--theme-duration) var(--theme-easing),color'));assert.ok(css.includes('prefers-reduced-motion:reduce'));});
+ test('v4 social and vector wordmarks use orange range and theme-appropriate Cycle',()=>{for(const theme of ['dark','light']){const svg=fs.readFileSync(`public/logo-${theme}-v4.svg`,'utf8');assert.ok(svg.includes(`fill="${theme==='dark'?'#F7931A':'#AD4900'}">range`));assert.ok(svg.includes(`<tspan fill="${theme==='dark'?'#F8F7F3':'#18232D'}">Cycle`));}});

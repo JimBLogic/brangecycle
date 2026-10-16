@@ -1,0 +1,97 @@
+{
+  "status": "REFERENCE_ONLY_NOT_A_DATABASE_BACKUP",
+  "observedAt": "2026-10-16T09:16:15.785Z",
+  "projectId": "appgprj_6ace4c9cb44881918b979e11d440c586",
+  "site": {
+    "version": 22,
+    "versionId": "appgprj_6ace4c9cb44881918b979e11d440c586~appgver_830a4e144f608191b80780556e8c42db",
+    "sourceCommit": "78a7224fc921dd2e04fa5a97c210b3236f500338",
+    "deploymentId": "appgdep_6ad1c2369cd48191b35e58d48c14d7ba",
+    "deploymentStatus": "succeeded",
+    "url": "https://brangecycle.jimblogic.chatgpt.site",
+    "hasMcp": true,
+    "archive": {
+      "sha256": "52974d9dd8775b9fbbe655755d0be19efcd8ff99659008585ccd2eabde03c94b",
+      "bytes": 10434560,
+      "files": 373,
+      "format": "tar"
+    }
+  },
+  "audience": {
+    "accessMode": "custom",
+    "allowedUserCount": 1,
+    "allowedGroupCount": 0,
+    "externalVisitorCount": 0
+  },
+  "runtime": {
+    "revision": 1,
+    "updatedAt": "2026-10-13T15:41:04.948035+00:00",
+    "variableNames": [
+      "PRIVATE_JOBS_ENABLED"
+    ],
+    "privateJobsEnabled": true,
+    "secretValuesRecorded": false
+  },
+  "operations": {
+    "attachedSiteSchedules": 1,
+    "enabledAttachedSiteSchedules": 0,
+    "autonomousIngestion": "NOT_CONFIRMED"
+  },
+  "d1": {
+    "binding": "DB",
+    "tables": [
+      "bitcoin_quotes",
+      "brief_revisions",
+      "change_events",
+      "editions",
+      "job_leases",
+      "job_runs",
+      "latest_pointer",
+      "observation_vintages",
+      "provider_checks"
+    ],
+    "latestMacroEdition": "bc-851cad5feec29d62328b28ab",
+    "observedJobRuns": 3,
+    "jobRunPageComplete": true,
+    "lastObservedCompletedRun": {
+      "id": "daily:2026-10-15:recovery-evening:brangecycle-0.1.0-rc.6",
+      "completedAt": "2026-10-15T21:23:54.688Z",
+      "status": "COMPLETED",
+      "snapshotId": "bc-851cad5feec29d62328b28ab"
+    },
+    "providerChecksRead": {
+      "rows": 25,
+      "complete": false
+    },
+    "rawPayloadsRecorded": false,
+    "rowsModified": false,
+    "readback": {
+      "at": "2026-10-16T09:17:46.766Z",
+      "tables": [
+        {
+          "table": "latest_pointer",
+          "unchanged": true,
+          "complete": true,
+          "rowCount": 1
+        },
+        {
+          "table": "job_runs",
+          "unchanged": true,
+          "complete": true,
+          "rowCount": 3
+        }
+      ],
+      "scope": "Only latest_pointer and job_runs; not a database backup or whole-D1 integrity certification."
+    }
+  },
+  "recovery": {
+    "savedV22ApplicationArchivePresent": true,
+    "applicationVersionReplayCapability": "Native deploy_private_site_version accepts an exact saved version ID; not invoked for a recovery test.",
+    "applicationRecoveryDrill": "NOT_EXECUTED",
+    "currentHostedD1Backup": "NOT_VERIFIED",
+    "hostedD1RestoreDrill": "NOT_VERIFIED",
+    "nativeCloneOrBranchEnvironment": "NOT_EXPOSED",
+    "nativeD1CloneOrRestore": "NOT_EXPOSED",
+    "warning": "A saved app archive is not a D1 backup. Hosted migrations can precede Worker upload, so app version replay alone does not prove database recovery."
+  }
+}

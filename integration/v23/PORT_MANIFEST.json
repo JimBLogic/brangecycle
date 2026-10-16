@@ -1,0 +1,374 @@
+{
+  "status": "SELECTIVE_PORTING_KIT_NOT_AN_INTEGRATED_V23",
+  "createdAt": "2026-10-16T09:16:15.785Z",
+  "projectId": "appgprj_6ace4c9cb44881918b979e11d440c586",
+  "referenceSource": {
+    "repository": "JimBLogic/brangecycle",
+    "validatedCommit": "d819adecb8a40f8637a9e9ecb5faaf95d423c9ed",
+    "historicalGitPatchBase": "4b6acca4a4aa2183672ad05405be9664bd63c2f1",
+    "baseIsHostedV22": false,
+    "pathPrefixInRepository": "sites-current/",
+    "patchPathsRelativeTo": "standalone Sites checkout root"
+  },
+  "functionalBase": {
+    "siteVersion": 22,
+    "sourceCommit": "78a7224fc921dd2e04fa5a97c210b3236f500338",
+    "useHostedV22AsPortBase": true,
+    "wholeV22InventoryRequired": false,
+    "byteParityClaim": false
+  },
+  "patches": [
+    {
+      "file": "01-charts-and-csv.patch",
+      "features": [
+        "calendar cutoffs",
+        "quarterly annual comparison",
+        "constant mini scales",
+        "axes/units/frequency",
+        "shared plot/table/CSV provenance"
+      ],
+      "files": [
+        "lib/chart-scale.ts",
+        "lib/chart-view.ts",
+        "lib/historical-comparison.ts",
+        "lib/routes.ts",
+        "components/chart.tsx",
+        "components/signal-card.tsx",
+        "components/historical-comparison.tsx",
+        "app/api/signals/[slug]/route.ts"
+      ]
+    },
+    {
+      "file": "02-presentation-and-attempt-history.patch",
+      "features": [
+        "premium spacing/contrast",
+        "discrete SVG motifs",
+        "Radar motif",
+        "failed attempt labelling"
+      ],
+      "files": [
+        "components/section-motif.tsx",
+        "components/pages.tsx",
+        "components/data-status.tsx",
+        "styles/brangecycle.css",
+        "app/[locale]/[[...path]]/page.tsx"
+      ]
+    },
+    {
+      "file": "03-regression-tests.patch",
+      "features": [
+        "calendar/CSV/SSR regression cases",
+        "operation clock",
+        "theme and visual contracts"
+      ],
+      "files": [
+        "tests/chart-boundaries.test.mjs",
+        "tests/chart-view.test.mjs",
+        "tests/operations.test.mjs",
+        "tests/snapshot-chart-api.test.mjs",
+        "tests/theme.test.mjs",
+        "tests/visual-system.test.mjs"
+      ]
+    }
+  ],
+  "fileProvenance": [
+    {
+      "patch": "01-charts-and-csv.patch",
+      "path": "lib/chart-scale.ts",
+      "beforeGitBlobSha1": "bc88452593c597ea3b27dadacdd6d5d077a11f5e",
+      "afterGitBlobSha1": "e645a5dbfc455b5bc44cc7703cd14205bf96fa64",
+      "status": "modified",
+      "hunks": 2,
+      "added": 8,
+      "removed": 2,
+      "exactTextReconstruction": true
+    },
+    {
+      "patch": "01-charts-and-csv.patch",
+      "path": "lib/chart-view.ts",
+      "beforeGitBlobSha1": null,
+      "afterGitBlobSha1": "43988acc79861be17332a8393dc09b69c09a76dd",
+      "status": "added",
+      "hunks": 1,
+      "added": 46,
+      "removed": 0,
+      "exactTextReconstruction": true
+    },
+    {
+      "patch": "01-charts-and-csv.patch",
+      "path": "lib/historical-comparison.ts",
+      "beforeGitBlobSha1": "34c153ec8224dc131faad51d5f219490026f6f1c",
+      "afterGitBlobSha1": "8a54a85895b4163f71d45fbe27e5edb78f4b06c5",
+      "status": "modified",
+      "hunks": 1,
+      "added": 4,
+      "removed": 2,
+      "exactTextReconstruction": true
+    },
+    {
+      "patch": "01-charts-and-csv.patch",
+      "path": "lib/routes.ts",
+      "beforeGitBlobSha1": "2a0eb28318c2ea33d6f6686ce4371a95a068fb34",
+      "afterGitBlobSha1": "bc876008b61775583707cd52d35fdcd0ae8a0e09",
+      "status": "modified",
+      "hunks": 1,
+      "added": 1,
+      "removed": 1,
+      "exactTextReconstruction": true
+    },
+    {
+      "patch": "01-charts-and-csv.patch",
+      "path": "components/chart.tsx",
+      "beforeGitBlobSha1": "8bcf980da68c3d2d6a2225e22e5020067da6a4a9",
+      "afterGitBlobSha1": "58e6caeefef13c61f3d10d4979bcb1d8a82e6a60",
+      "status": "modified",
+      "hunks": 1,
+      "added": 57,
+      "removed": 35,
+      "exactTextReconstruction": true
+    },
+    {
+      "patch": "01-charts-and-csv.patch",
+      "path": "components/signal-card.tsx",
+      "beforeGitBlobSha1": "9b0625ef911a15c458b7e2f570a99cf3fd14c32c",
+      "afterGitBlobSha1": "2ca4603ae1aba204c857f50382ba93364d6c5b3b",
+      "status": "modified",
+      "hunks": 1,
+      "added": 17,
+      "removed": 5,
+      "exactTextReconstruction": true
+    },
+    {
+      "patch": "01-charts-and-csv.patch",
+      "path": "components/historical-comparison.tsx",
+      "beforeGitBlobSha1": "5a2c61da8b0d389bab27836b375aa468eb48decc",
+      "afterGitBlobSha1": "8bf0d7f1ef18e4e4706bc3b58969a66648100319",
+      "status": "modified",
+      "hunks": 1,
+      "added": 2,
+      "removed": 1,
+      "exactTextReconstruction": true
+    },
+    {
+      "patch": "01-charts-and-csv.patch",
+      "path": "app/api/signals/[slug]/route.ts",
+      "beforeGitBlobSha1": "b3c43a692db567747e2849816270a250218984cf",
+      "afterGitBlobSha1": "12769433f90baae36424b0f33f592d0ac1025435",
+      "status": "modified",
+      "hunks": 1,
+      "added": 7,
+      "removed": 4,
+      "exactTextReconstruction": true
+    },
+    {
+      "patch": "02-presentation-and-attempt-history.patch",
+      "path": "components/section-motif.tsx",
+      "beforeGitBlobSha1": null,
+      "afterGitBlobSha1": "b86e72477fa3662877a1eb52382d5b8b760fcb71",
+      "status": "added",
+      "hunks": 1,
+      "added": 18,
+      "removed": 0,
+      "exactTextReconstruction": true
+    },
+    {
+      "patch": "02-presentation-and-attempt-history.patch",
+      "path": "components/pages.tsx",
+      "beforeGitBlobSha1": "8ef5fa69b0d52b2da81034d21a79a156445c6800",
+      "afterGitBlobSha1": "aeefdae85bba5b08c12c3df69e7485ac112aced7",
+      "status": "modified",
+      "hunks": 3,
+      "added": 3,
+      "removed": 2,
+      "exactTextReconstruction": true
+    },
+    {
+      "patch": "02-presentation-and-attempt-history.patch",
+      "path": "components/data-status.tsx",
+      "beforeGitBlobSha1": "5dad858633b2d9ab266ab2bc40d6541b45d33ea7",
+      "afterGitBlobSha1": "15ff68b7c7f97b5954fbf15a5b531eaf96f78969",
+      "status": "modified",
+      "hunks": 2,
+      "added": 6,
+      "removed": 4,
+      "exactTextReconstruction": true
+    },
+    {
+      "patch": "02-presentation-and-attempt-history.patch",
+      "path": "styles/brangecycle.css",
+      "beforeGitBlobSha1": "919e5e653318280cfdb1b07d5fc491b882dbc1f4",
+      "afterGitBlobSha1": "d24f1a4300edd718c877cdb549478f254551a0c1",
+      "status": "modified",
+      "hunks": 4,
+      "added": 40,
+      "removed": 15,
+      "exactTextReconstruction": true
+    },
+    {
+      "patch": "02-presentation-and-attempt-history.patch",
+      "path": "app/[locale]/[[...path]]/page.tsx",
+      "beforeGitBlobSha1": "b072354a896d7fb227b830f61117cfd4b7053ddb",
+      "afterGitBlobSha1": "097514ae976a5352212d63814d9f48d7c0ed70b2",
+      "status": "modified",
+      "hunks": 1,
+      "added": 1,
+      "removed": 1,
+      "exactTextReconstruction": true
+    },
+    {
+      "patch": "03-regression-tests.patch",
+      "path": "tests/chart-boundaries.test.mjs",
+      "beforeGitBlobSha1": null,
+      "afterGitBlobSha1": "3b6b9df70bb94be12e6554c8fdc05a11565098ed",
+      "status": "added",
+      "hunks": 1,
+      "added": 61,
+      "removed": 0,
+      "exactTextReconstruction": true
+    },
+    {
+      "patch": "03-regression-tests.patch",
+      "path": "tests/chart-view.test.mjs",
+      "beforeGitBlobSha1": null,
+      "afterGitBlobSha1": "e05ef910916641bf9cdbd6e37360ee64c0628604",
+      "status": "added",
+      "hunks": 1,
+      "added": 55,
+      "removed": 0,
+      "exactTextReconstruction": true
+    },
+    {
+      "patch": "03-regression-tests.patch",
+      "path": "tests/operations.test.mjs",
+      "beforeGitBlobSha1": "6b7a0e76672511283a4e91880a32e47b3d3ced25",
+      "afterGitBlobSha1": "0c9ccafb71b343f530482fee6e3982e29b0119e5",
+      "status": "modified",
+      "hunks": 2,
+      "added": 4,
+      "removed": 2,
+      "exactTextReconstruction": true
+    },
+    {
+      "patch": "03-regression-tests.patch",
+      "path": "tests/snapshot-chart-api.test.mjs",
+      "beforeGitBlobSha1": "2bbd60217eadaa2a58ffd402d6d70350ba0b94b5",
+      "afterGitBlobSha1": "ee0f25899cabc302d4c99c1e4f7bd0ba25586a43",
+      "status": "modified",
+      "hunks": 1,
+      "added": 8,
+      "removed": 0,
+      "exactTextReconstruction": true
+    },
+    {
+      "patch": "03-regression-tests.patch",
+      "path": "tests/theme.test.mjs",
+      "beforeGitBlobSha1": "7b2f8dacd230be520f93052334cf65c8ff30a9f7",
+      "afterGitBlobSha1": "2e733de820fdc5aedb42168b3194151d721a6ea6",
+      "status": "modified",
+      "hunks": 1,
+      "added": 8,
+      "removed": 10,
+      "exactTextReconstruction": true
+    },
+    {
+      "patch": "03-regression-tests.patch",
+      "path": "tests/visual-system.test.mjs",
+      "beforeGitBlobSha1": "f27fc4519092e0a4a43867bd0f8f4b6475da19ed",
+      "afterGitBlobSha1": "9f0b056509a7480983bb8ae581877f549c61f5ed",
+      "status": "modified",
+      "hunks": 1,
+      "added": 1,
+      "removed": 1,
+      "exactTextReconstruction": true
+    }
+  ],
+  "protectedFromPort": [
+    "app/layout.tsx",
+    "lib/theme.ts",
+    ".openai/hosting.json",
+    "db/**",
+    "drizzle/**",
+    "lib/economics/**",
+    "vendor/**",
+    "lib/jobs.ts",
+    "lib/scheduled-ingestion.ts",
+    "app/api/jobs/**",
+    "app/mcp/**",
+    "public/**",
+    "package.json",
+    "pnpm-lock.yaml",
+    ".github/workflows/**"
+  ],
+  "protectionNotes": [
+    "Keep v22 theme behavior; no v21-to-dark-default rewrite of theme/layout is included.",
+    "Localized page change is the Radar motif reference only; preserve routing/auth/noindex and current reads.",
+    "The signals GET route patch changes bounded validation/export only; no writer or database schema change."
+  ],
+  "sourceEvidence": {
+    "nodeRun": 38874560919,
+    "nodeTests": 118,
+    "nodeResult": "PASS_ON_FULL_UNCHANGED_PR6_SOURCE",
+    "browserRun": 38876331963,
+    "browserMatrix": 48,
+    "browserResult": "PASS_ON_FULL_PR6_COMPILED_LOCAL_WORKER",
+    "reusedNotRerun": true
+  },
+  "patchChecks": {
+    "kind": "Exact source-text reconstruction on historical Git base",
+    "files": 19,
+    "passed": true,
+    "gitApplyExecuted": false,
+    "nodeTestsExecutedForThisPort": false,
+    "browserTestsExecutedForThisPort": false,
+    "notIntegrationEvidence": true
+  },
+  "integrationGates": [
+    {
+      "gate": "Proven application and current D1 recovery",
+      "status": "BLOCKED"
+    },
+    {
+      "gate": "Isolated executable Sites source checkout/preview",
+      "status": "BLOCKED"
+    },
+    {
+      "gate": "Selectively port each hunk onto functional v22, preserving newer code",
+      "status": "PENDING"
+    },
+    {
+      "gate": "Node 24 / pnpm 11.25.0 frozen install, typecheck/lint/tests/build after port",
+      "status": "PENDING"
+    },
+    {
+      "gate": "ES/EN routes, dark default and persisted light",
+      "status": "PENDING"
+    },
+    {
+      "gate": "Real same-edition D1 plot/table/raw+normalized CSV provenance and rights",
+      "status": "PENDING"
+    },
+    {
+      "gate": "No D1 writes from reads; unchanged recheck does not invent events or withhold valid index",
+      "status": "PENDING"
+    },
+    {
+      "gate": "Private authentication, jobs/MCP writers and noindex",
+      "status": "PENDING"
+    },
+    {
+      "gate": "Browser console/network/responsive charts/screenshots/performance where supported",
+      "status": "PENDING"
+    },
+    {
+      "gate": "Save an exact pushed and validated Site source as private v23",
+      "status": "NOT_ATTEMPTED"
+    }
+  ],
+  "siteVersionCreated": false,
+  "siteDeploymentPerformed": false,
+  "d1MutationPerformed": false,
+  "privateAccessChanged": false,
+  "publicIndexingEnabled": false,
+  "mainMerged": false,
+  "pr6And8RemainDraft": true
+}
