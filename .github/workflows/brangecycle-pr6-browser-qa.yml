@@ -1,0 +1,89 @@
+# Explicit marker-only browser QA, not routine PR or schedule.
+# Local preview only, no production D1, providers, deployments, secrets or publication.
+name: BrangeCycle · PR6 visual QA (Chromium Firefox WebKit)
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - ci/pr6-validation-20261016
+    paths:
+      - .github/qa-browser-trigger.txt
+
+permissions:
+  contents: read
+
+concurrency:
+  group: brangecycle-pr6-browser-qa-\${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  browser-qa:
+    if: github.repository == 'JimBLogic/brangecycle' && github.ref == 'refs/heads/ci/pr6-validation-20261016'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      CI: "true"
+      PRIVATE_JOBS_ENABLED: "false"
+      NEXT_TELEMETRY_DISABLED: "1"
+      NO_COLOR: "1"
+    steps:
+      - name: Checkout candidate without persisted token
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify immutable PR6 Site source
+        run: git diff --quiet d819adecb8a40f8637a9e9ecb5faaf95d423c9ed HEAD -- sites-current
+      - name: Node 24
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - name: pnpm matching Site manifest
+        uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+        with:
+          package_json_file: sites-current/package.json
+          cache_dependency_path: sites-current/pnpm-lock.yaml
+          version: "11.25.0"
+          run_install: false
+      - name: Install Site frozen dependencies
+        working-directory: sites-current
+        run: pnpm install --frozen-lockfile
+      - name: Install pinned Playwright + three browsers into isolated temp directory
+        run: |
+          npm install --prefix "$RUNNER_TEMP/brangecycle-playwright" --no-save --ignore-scripts --no-audit --no-fund playwright@1.56.1
+          node "$RUNNER_TEMP/brangecycle-playwright/node_modules/playwright/cli.js" install --with-deps chromium firefox webkit
+      - name: Start LOCAL candidate preview using fresh local-only D1
+        working-directory: sites-current
+        run: |
+          nohup pnpm run dev > "$RUNNER_TEMP/brangecycle-vite.log" 2>&1 &
+          echo $! > "$RUNNER_TEMP/brangecycle-vite.pid"
+          ready=0
+          for i in $(seq 1 60); do
+            if curl --silent --show-error --max-time 3 --output /dev/null --fail http://127.0.0.1:5173/es/; then
+              ready=1; break
+            fi
+            sleep 2
+          done
+          if [[ "$ready" != 1 ]]; then
+            tail -n 90 "$RUNNER_TEMP/brangecycle-vite.log"
+            exit 1
+          fi
+          echo LOCAL_VITE_READY
+      - name: Execute Playwright matrix and screenshot evidence
+        working-directory: sites-current
+        run: node ../.github/qa/brangecycle-browser-check.mjs
+      - name: Upload private screenshots and JSON report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pr6-private-local-browser-qa
+          path: sites-current/visual-qa-results/
+          if-no-files-found: warn
+          retention-days: 3
+      - name: Print local preview log on failure
+        if: failure()
+        run: |
+          if [[ -f "$RUNNER_TEMP/brangecycle-vite.log" ]]; then
+            tail -n 130 "$RUNNER_TEMP/brangecycle-vite.log"
+          fi
