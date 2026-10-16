@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
-import {THEME_BOOTSTRAP,THEME_KEY,getThemeSnapshot,setTheme,subscribeTheme} from '../lib/theme.ts';
+import {THEME_BOOTSTRAP,THEME_KEY,getThemeSnapshot,setTheme,subscribeTheme,resetThemePreference} from '../lib/theme.ts';
 
 function harness({saved=null,light=true,blocked=false}={}){
  const media=new EventTarget();media.matches=light;const window=new EventTarget();window.matchMedia=()=>media;
  const document={documentElement:{dataset:{}}};
- const localStorage={getItem:()=>{if(blocked)throw new Error('Storage blocked');return saved;},setItem:(key,value)=>{if(blocked)throw new Error('Storage blocked');assert.equal(key,THEME_KEY);saved=value;}};
+ const localStorage={getItem:()=>{if(blocked)throw new Error('Storage blocked');return saved;},removeItem:key=>{if(blocked)throw new Error('Storage blocked');assert.equal(key,THEME_KEY);saved=null;},setItem:(key,value)=>{if(blocked)throw new Error('Storage blocked');assert.equal(key,THEME_KEY);saved=value;}};
  vm.runInNewContext(THEME_BOOTSTRAP,{window,document,localStorage});
  return {window,document,localStorage,media,readSaved:()=>saved};
 }
@@ -31,3 +31,6 @@ test('manual toggling remains usable when storage is blocked',()=>{
 test('another tab can change or clear the explicit preference',()=>{
  const h=harness();withGlobals(h,()=>{let changes=0;const stop=subscribeTheme(()=>changes++);function storage(key,newValue){const e=new Event('storage');Object.assign(e,{key,newValue});h.window.dispatchEvent(e);}storage('unrelated','dark');assert.equal(changes,0);storage(THEME_KEY,'dark');assert.equal(getThemeSnapshot(),'dark');assert.equal(changes,1);storage(null,null);assert.equal(getThemeSnapshot(),'dark');assert.equal(h.document.documentElement.dataset.themePreference,'default');assert.equal(changes,2);stop();});
 });
+
+test('privacy reset clears only appearance, restores dark default and notifies subscribers',()=>{const h=harness({saved:'light'});withGlobals(h,()=>{let changes=0;const stop=subscribeTheme(()=>changes++);assert.equal(resetThemePreference(),true);assert.equal(h.readSaved(),null);assert.equal(getThemeSnapshot(),'dark');assert.equal(h.document.documentElement.dataset.themePreference,'default');assert.equal(changes,1);stop();});});
+test('appearance reset remains usable when storage is blocked',()=>{const h=harness({saved:'light',blocked:true});withGlobals(h,()=>{assert.equal(resetThemePreference(),false);assert.equal(getThemeSnapshot(),'dark');});});

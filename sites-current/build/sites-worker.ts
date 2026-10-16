@@ -2,6 +2,7 @@ import handler from "vinext/server/fetch-handler";
 import { runWithConnectorBinding } from "../lib/connector-context";
 import type { ConnectorBinding } from "../lib/connector-contract.mjs";
 
+import {resolveSeoPolicy,indexablePath} from "../lib/seo-policy";
 import { scheduledIngestion } from "../lib/scheduled-ingestion";
 
 export default {
@@ -30,6 +31,8 @@ export default {
       };
     }
     const headers = new Headers(request.headers);
+    const requestUrl = new URL(request.url);
+    headers.set("x-brangecycle-origin", requestUrl.origin);
     headers.set("x-brangecycle-locale", new URL(request.url).pathname.split("/")[1] === "es" ? "es" : "en");
     const incoming = new Request(request, {headers});
     return runWithConnectorBinding(binding, async () => {
@@ -39,7 +42,8 @@ export default {
       const previousTiming = secured.headers.get("Server-Timing");
       secured.headers.set("Server-Timing", `${previousTiming ? previousTiming + ", " : ""}app;dur=${(performance.now()-handlerStarted).toFixed(2)}`);
       secured.headers.set("X-Content-Type-Options", "nosniff");
-      secured.headers.set("X-Robots-Tag", "noindex, nofollow");
+      const seo = resolveSeoPolicy(requestUrl.origin, import.meta.env.PROD);
+      secured.headers.set("X-Robots-Tag", seo.index && !requestUrl.search && indexablePath(requestUrl.pathname) ? "index, follow" : "noindex, nofollow");
       secured.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
       secured.headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=()");
       secured.headers.set("Content-Security-Policy", "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'self' https://chatgpt.com; base-uri 'self'; object-src 'none'; form-action 'self'");

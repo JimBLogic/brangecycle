@@ -1,25 +1,24 @@
 'use client';
-import {useState,useRef,useEffect} from 'react';
+import {useEffect,useRef,useState,type CSSProperties} from 'react';
 import {artPolicy,type ArtName,type ArtPlacement} from '../lib/art-policy';
 export type {ArtName} from '../lib/art-policy';
-/** Both theme layers keep stable URLs and dimensions; CSS follows the pre-paint theme. */
+// Computed CSS selects one theme before paint, including a persisted light choice.
+// Inactive custom-property URLs are not applied to background-image.
 export function BrandArt({name,className='',priority=false,placement}:{name:ArtName;className?:string;priority?:boolean;placement?:ArtPlacement}){
- const container=useRef<HTMLDivElement>(null);
- const [ready,setReady]=useState({dark:false,light:false});
- useEffect(()=>{let alive=true;for(const img of container.current?.querySelectorAll('img')??[]){if(!img.complete||!img.naturalWidth)continue;const theme=img.closest('picture')?.classList.contains('art-layer-light')?'light':'dark';void img.decode().catch(()=>undefined).then(()=>{if(alive&&img.naturalWidth)setReady(current=>({...current,[theme]:true}));});}return()=>{alive=false;};},[name]);
- const {ratio,widths,sizes,kind,compact}=artPolicy(name,placement);
- const eager=priority&&!compact;
- return <div ref={container} className={`brand-art ${className}${ready.dark?' art-dark-ready':''}${ready.light?' art-light-ready':''}`} data-art={name} data-placement={kind}>
-  {(['dark','light'] as const).map(theme=>{
-   const asset=`${name}-${theme}-v2`;
-   return <picture key={theme} className={`art-layer art-layer-${theme}`}>
-    <source type="image/avif" srcSet={widths.map(w=>`/images/${asset}-${w}.avif ${w}w`).join(', ')} sizes={sizes}/>
-    <img src={`/images/${asset}-${widths[1]}.jpg`} srcSet={widths.map(w=>`/images/${asset}-${w}.jpg ${w}w`).join(', ')} sizes={sizes} width={ratio.width} height={ratio.height} alt="" loading={eager?'eager':'lazy'} fetchPriority={eager?'auto':'low'} decoding="async" onLoad={async event=>{
-     const img=event.currentTarget;
-     try{await img.decode();}catch{if(!img.complete||img.naturalWidth===0)return;}
-     setReady(current=>current[theme]?current:{...current,[theme]:true});
-    }}/>
-   </picture>;
-  })}
+ const container=useRef<HTMLDivElement>(null),{ratio,widths,sizes,kind,compact}=artPolicy(name,placement),eager=priority&&!compact;
+ const [ready,setReady]=useState(eager);
+ useEffect(()=>{if(eager)return;const node=container.current;if(!node)return;
+  if(typeof IntersectionObserver==='undefined'){const timer=setTimeout(()=>setReady(true),0);return()=>clearTimeout(timer);}
+  const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){setReady(true);observer.disconnect();}},{rootMargin:'160px'});observer.observe(node);return()=>observer.disconnect();
+ },[eager]);
+ const sources:Record<string,string>={};
+ for(const theme of ['dark','light'])for(const [slot,index] of [['small',0],['large',1]] as const){
+  const a=widths[index],b=widths[Math.min(index+1,widths.length-1)],base='/images/'+name+'-'+theme+'-v2-';
+  sources['--art-'+theme+'-'+slot]='image-set(url("'+base+a+'.avif") 1x type("image/avif"), url("'+base+b+'.avif") 2x type("image/avif"), url("'+base+a+'.jpg") 1x type("image/jpeg"), url("'+base+b+'.jpg") 2x type("image/jpeg"))';
+ }
+ const style={...sources,aspectRatio:ratio.width+'/'+ratio.height} as CSSProperties;
+ return <div ref={container} className={'brand-art theme-art-direct '+className+(ready?' art-activated':'')} data-art={name} data-placement={kind} aria-hidden="true" style={style}>
+  <span className="brand-paint"/>
+  <noscript><picture><source type="image/avif" srcSet={widths.map(w=>'/images/'+name+'-dark-v2-'+w+'.avif '+w+'w').join(', ')} sizes={sizes}/><img src={'/images/'+name+'-dark-v2-'+widths[1]+'.jpg'} srcSet={widths.map(w=>'/images/'+name+'-dark-v2-'+w+'.jpg '+w+'w').join(', ')} sizes={sizes} width={ratio.width} height={ratio.height} alt="" loading={eager?'eager':'lazy'} decoding="async"/></picture></noscript>
  </div>;
 }
