@@ -1,2 +1,3 @@
-import {SECURITY_HEADERS} from '../../lib/http';
-export function GET(){return new Response('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>',{headers:{...SECURITY_HEADERS,'Content-Type':'application/xml; charset=utf-8','Cache-Control':'no-store'}});}
+import {resolveSeoPolicy,sitemapXml} from '../../lib/seo-policy';
+export const dynamic='force-dynamic';
+export function GET(request:Request){const policy=resolveSeoPolicy(new URL(request.url).origin,process.env.NODE_ENV==='production');return new Response(sitemapXml(policy),{headers:{'Content-Type':'application/xml; charset=utf-8','Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow'}});}

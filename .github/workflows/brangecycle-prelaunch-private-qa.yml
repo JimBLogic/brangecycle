@@ -1,0 +1,173 @@
+# Opt-in only. Existing owner-confirmed Actions $0 hard stop remains mandatory.
+# The original brangecycle-manual-qa.yml and every pre-existing workflow are unchanged.
+# No schedule, Sites, D1 credentials, production API calls or deployment.
+name: BrangeCycle · private prelaunch assets and QA
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/prelaunch-design-seo-20261016]
+    paths: [.github/qa-prelaunch-trigger.json]
+permissions:
+  contents: read
+concurrency:
+  group: brangecycle-prelaunch-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  assets:
+    if: github.repository == 'JimBLogic/brangecycle' && github.ref == 'refs/heads/feature/prelaunch-design-seo-20261016'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    outputs:
+      commit: ${{ steps.publish.outputs.commit }}
+    env:
+      CI: "true"
+      NEXT_TELEMETRY_DISABLED: "1"
+      PRIVATE_JOBS_ENABLED: "false"
+    defaults:
+      run:
+        working-directory: sites-current
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify existing guard and explicit budget authorization marker
+        run: |
+          test "$(git rev-parse HEAD:.github/workflows/brangecycle-manual-qa.yml)" = cc00c690b331a6a80ace4d2f6a6355fc4726c9a7
+          node --input-type=module -e "import fs from 'node:fs';const m=JSON.parse(fs.readFileSync('../.github/qa-prelaunch-trigger.json'));if(m.hardStopBudgetUSD!==0||m.ownerConfirmedHardStop!==true||m.authorization!=='Issue 7 GitHub-only prelaunch validation')throw Error('Missing budget authorization');console.log('Existing owner-confirmed hard-stop budget: USD 0; no change to billing settings');"
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+        with:
+          version: "11.25.0"
+          package_json_file: sites-current/package.json
+          run_install: false
+      - name: Frozen installation and real asset encoding
+        run: |
+          node --version
+          pnpm --version
+          pnpm install --frozen-lockfile
+          node scripts/build-prelaunch-assets.mjs
+      - name: Publish ONLY generated assets to this private candidate branch
+        id: publish
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/publish-prelaunch-assets.mjs
+  validate:
+    needs: assets
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    env:
+      CI: "true"
+      NO_COLOR: "1"
+      NEXT_TELEMETRY_DISABLED: "1"
+      PRIVATE_JOBS_ENABLED: "false"
+    defaults:
+      run:
+        working-directory: sites-current
+        shell: bash
+    steps:
+      - name: Checkout exact asset-inclusive commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.assets.outputs.commit }}
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+        with:
+          version: "11.25.0"
+          package_json_file: sites-current/package.json
+          run_install: false
+      - name: Frozen dependency installation
+        id: install
+        run: |
+          mkdir -p prelaunch-results
+          git rev-parse HEAD > prelaunch-results/source-sha.txt
+          node --version
+          pnpm --version
+          pnpm install --frozen-lockfile
+      - name: Typecheck
+        id: typecheck
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          pnpm run typecheck 2>&1 | tee prelaunch-results/typecheck.log
+      - name: Lint
+        id: lint
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          pnpm run lint 2>&1 | tee prelaunch-results/lint.log
+      - name: Complete Node tests including export hashes and private SEO
+        id: tests
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          pnpm run test 2>&1 | tee prelaunch-results/tests.tap
+      - name: Source storage and tracking inventory
+        id: inventory
+        continue-on-error: true
+        run: node scripts/audit-prelaunch-source.mjs
+      - name: Production build without deployment
+        id: build
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          pnpm run build 2>&1 | tee prelaunch-results/build.log
+      - name: Pinned isolated Playwright and accessibility tools
+        if: steps.build.outcome == 'success'
+        run: |
+          npm install --prefix "$RUNNER_TEMP/brangecycle-playwright" --no-save --ignore-scripts --no-audit --no-fund playwright@1.56.1 @axe-core/playwright@4.10.2
+          node "$RUNNER_TEMP/brangecycle-playwright/node_modules/playwright/cli.js" install --with-deps chromium firefox webkit
+      - name: Start compiled worker with LOCAL empty D1
+        if: steps.build.outcome == 'success'
+        run: |
+          nohup pnpm run start > "$RUNNER_TEMP/brangecycle-local.log" 2>&1 &
+          ready=0
+          for i in $(seq 1 60); do
+            if curl --silent --max-time 3 --output /dev/null --fail http://127.0.0.1:8787/es/; then ready=1; break; fi
+            sleep 2
+          done
+          if [[ "$ready" != 1 ]]; then tail -n 90 "$RUNNER_TEMP/brangecycle-local.log"; exit 1; fi
+      - name: Real browser matrix, private HTTP SEO, storage, accessibility and lab samples
+        id: browser
+        if: steps.build.outcome == 'success'
+        continue-on-error: true
+        run: node ../.github/qa/brangecycle-prelaunch-browser.mjs
+      - name: Record exit outcomes and enforce gate
+        if: always()
+        env:
+          TYPECHECK: ${{ steps.typecheck.outcome }}
+          LINT: ${{ steps.lint.outcome }}
+          TESTS: ${{ steps.tests.outcome }}
+          INVENTORY: ${{ steps.inventory.outcome }}
+          BUILD: ${{ steps.build.outcome }}
+          BROWSER: ${{ steps.browser.outcome }}
+          VALIDATED_SHA: ${{ needs.assets.outputs.commit }}
+        run: |
+          node --input-type=module -e "import fs from 'node:fs';const keys=['TYPECHECK','LINT','TESTS','INVENTORY','BUILD','BROWSER'];const result={sha:process.env.VALIDATED_SHA,outcomes:Object.fromEntries(keys.map(k=>[k,{outcome:process.env[k],exitCode:process.env[k]==='success'?0:null}]))};fs.mkdirSync('prelaunch-results',{recursive:true});fs.writeFileSync('prelaunch-results/outcomes.json',JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result));if(keys.some(k=>process.env[k]!=='success'))process.exitCode=1;"
+      - name: Upload PRIVATE evidence (short retention)
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: private-prelaunch-${{ needs.assets.outputs.commit }}
+          path: |
+            sites-current/prelaunch-results/
+            sites-current/visual-qa-results/
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Print local worker failures
+        if: failure()
+        run: |
+          if [[ -f "$RUNNER_TEMP/brangecycle-local.log" ]]; then tail -n 100 "$RUNNER_TEMP/brangecycle-local.log"; fi

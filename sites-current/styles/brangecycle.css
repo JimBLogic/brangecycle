@@ -160,3 +160,16 @@ button:disabled{opacity:1;color:var(--muted);border-color:var(--border)}
 .nav-inner{padding-inline:clamp(16px,2.5vw,32px)}
 @media(max-width:768px){.filter-bar{flex-wrap:wrap;gap:12px}.filter-bar label{flex:1 1 180px}.filter-bar select{min-width:0;width:100%}.chart-card{padding:20px}.chart-toolbar{gap:8px}.chart-toolbar .chip-list{gap:6px}.chart-axis-heading{align-items:flex-start}.chart-axis-heading .chip{flex-shrink:0}.table-wrap th,.table-wrap td{padding:12px}}
 @media(max-width:600px){.chart-card{padding:16px}.chart-heading{gap:12px}.chart-heading>.badge{font-size:.64rem}.chart-axis-heading{flex-direction:column}.chart-series-legend{gap:12px}.chart-series-legend>span{width:100%}.chart-latest>span{max-width:100%}.chart-provenance .reading-evidence{font-size:.82rem}.status-intro .section-motif{width:64px;margin:0 0 12px 16px}.signal-card{padding:20px}.signal-card h3{min-height:0}.utilities{gap:8px}.nav-inner{gap:10px}.locale{padding-left:8px}.brand{font-size:1.35rem}}
+
+/* One computed theme image; preserve existing artwork and keep charts undecorated. */
+.theme-art-direct{--art-selected:var(--art-dark-small);contain:layout paint}
+html[data-theme="light"] .theme-art-direct{--art-selected:var(--art-light-small)}
+.theme-art-direct .brand-paint{position:absolute;inset:0;display:block;background-size:cover;background-position:center;background-repeat:no-repeat}
+html[data-js="enabled"] .theme-art-direct.art-activated .brand-paint{background-image:var(--art-selected)}
+.theme-art-direct noscript picture,.theme-art-direct noscript img{display:block;width:100%;height:100%;object-fit:cover}
+@media(min-width:900px){.theme-art-direct[data-placement="hero"],.theme-art-direct[data-placement="section"]{--art-selected:var(--art-dark-large)}html[data-theme="light"] .theme-art-direct[data-placement="hero"],html[data-theme="light"] .theme-art-direct[data-placement="section"]{--art-selected:var(--art-light-large)}}
+.privacy-inventory{display:grid;grid-template-columns:minmax(7rem,.35fr) minmax(0,1fr);gap:.8rem 1.2rem}
+.privacy-inventory dt{font-weight:700}.privacy-inventory dd{margin:0}
+.storage-controls{margin:2rem 0;padding:1.25rem;border:1px solid var(--control-border);border-radius:12px}
+.storage-controls [role="status"]{min-height:1.5em}
+@media(max-width:600px){.privacy-inventory{grid-template-columns:1fr}.privacy-inventory dd{margin-bottom:.8rem}}
