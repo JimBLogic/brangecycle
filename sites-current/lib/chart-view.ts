@@ -8,7 +8,10 @@ type Input={definition:SeriesDefinition;points:Point[];observation?:Observation}
 export function chartRange(points:Point[],range:string){
  const ordered=cleanChartPoints(points),last=ordered.at(-1);if(!last||range==='max')return ordered;
  const years=Number(range.replace('y',''));if(![1,5,10].includes(years))return ordered;
- const cutoff=new Date(last.date);cutoff.setUTCFullYear(cutoff.getUTCFullYear()-years);return ordered.filter(p=>Date.parse(p.date)>=cutoff.getTime());
+ const cutoff=new Date(last.date),month=cutoff.getUTCMonth();cutoff.setUTCFullYear(cutoff.getUTCFullYear()-years);
+ // A leap-day anniversary ends on February 28 in a non-leap year.
+ if(cutoff.getUTCMonth()!==month)cutoff.setUTCDate(0);
+ return ordered.filter(p=>Date.parse(p.date)>=cutoff.getTime());
 }
 export function chartPeriod(date:string,frequency:Frequency){
  return frequency==='monthly'?date.slice(0,7)+'-01':frequency==='quarterly'?date.slice(0,4)+'-'+String(Math.floor((Number(date.slice(5,7))-1)/3)*3+1).padStart(2,'0')+'-01':date;

@@ -11,6 +11,11 @@ export function niceScale(values:number[],zero=false){
  const ticks=Array.from({length:Math.round((max-min)/step)+1},(_,i)=>Number((min+i*step).toPrecision(12)));
  return {min,max,ticks,step};
 }
+// Keep observed endpoints for varying mini charts; expand a constant series to a real scale.
+export function miniChartScale(values:number[]){
+ const finite=values.filter(Number.isFinite);if(!finite.length)return niceScale([]);
+ const min=Math.min(...finite),max=Math.max(...finite);return min===max?niceScale(finite):{min,max,step:(max-min)/2};
+}
 export function dateTicks(points:Point[],count=5){if(points.length<2)return points;const first=Date.parse(points[0].date),span=Date.parse(points.at(-1)!.date)-first,indices=new Set([0,points.length-1]);for(let i=1;i<count-1;i++){const target=first+span*i/(count-1);let nearest=0;for(let j=1;j<points.length;j++)if(Math.abs(Date.parse(points[j].date)-target)<Math.abs(Date.parse(points[nearest].date)-target))nearest=j;const ratio=(Date.parse(points[nearest].date)-first)/span;if(ratio>.14&&ratio<.86&&[...indices].every(j=>Math.abs(Date.parse(points[j].date)-Date.parse(points[nearest].date))/span>.14))indices.add(nearest);}return [...indices].sort((a,b)=>a-b).map(i=>points[i]);}
 export function commonNormalized(a:Point[],b:Point[],frequency:string){
  const key=(d:string)=>frequency==='monthly'?d.slice(0,7):frequency==='quarterly'?`${d.slice(0,4)}-${Math.floor((Number(d.slice(5,7))-1)/3)}`:d;

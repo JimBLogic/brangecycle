@@ -43,3 +43,13 @@ test('mini charts expose units, real periods and numeric axis endpoints',()=>{
 test('failed attempts without snapshots never claim a stored edition',()=>{
  assert.equal(runEditionLabel('en',{unchanged:false,snapshotId:null}),'No associated edition');assert.equal(runEditionLabel('es',{unchanged:true,snapshotId:snapshot}),'Sin nueva edición');assert.equal(runEditionLabel('en',{unchanged:false,snapshotId:snapshot}),'With an associated edition');
 });
+
+test('constant mini charts render distinct axis values and keep the line inside the plot',()=>{
+ for(const value of [0,50,-50])for(const locale of ['es','en']){
+  const html=renderToStaticMarkup(React.createElement(MiniChart,{locale,frequency:'monthly',unit:'%',name:'Synthetic constant',points:[{date:'2026-01-01',value},{date:'2026-02-01',value},{date:'2026-03-01',value}]}));
+  const labels=[...html.matchAll(/<text[^>]*class="mini-axis"[^>]*>([^<]*)<\/text>/g)].map(match=>match[1]);
+  const ys=[...html.matchAll(/<circle[^>]*cy="([^"]+)"/g)].map(match=>Number(match[1]));
+  assert.ok(labels.length>=2);assert.notEqual(labels[0],labels[1]);assert.equal(ys.length,3);
+  assert.ok(ys.every(y=>Number.isFinite(y)&&y>16&&y<78));assert.ok(!html.includes('NaN'));
+ }
+});

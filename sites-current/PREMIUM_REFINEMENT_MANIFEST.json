@@ -8,10 +8,24 @@
   "sourceParity": "Not certified: source checkpoint reconstructed through authorized GitHub file APIs after the local executor disconnected. Full byte comparison and validation required before Sites sync.",
   "priorManifest": "SOURCE_SYNC_MANIFEST.json is historical v21 evidence, not proof of this candidate's deployment",
   "required": [
-    "Run test/typecheck/lint/build in a recovered executor",
-    "Verify source parity against latest Sites; do not overwrite newer work",
-    "Complete browser matrix when supported",
-    "Deploy exact validated source privately and verify read-only HTTP/D1 state"
+    "Run full test/typecheck/lint/build in a recovered executor against the exact draft head",
+    "Reconcile deployed v22 source with the Site mirror and document the intentional diff",
+    "Complete supported browser matrix and capture genuine before/after evidence",
+    "Keep PR6 DRAFT and Issue7 implementation gated until baseline validation completes",
+    "Do not merge, deploy or activate public crawling as a consequence of committing GitHub changes"
   ],
-  "autonomousIngestion": "UNCONFIRMED_NO_CHANGE"
+  "autonomousIngestion": "UNCONFIRMED_NO_CHANGE",
+  "recovery": {
+    "parentCommit": "08c8f15d306c8a0f7749d09390e792b2088d2d88",
+    "evaluatedCodeTree": "1ba6baee88bb4f44072712f71076d93946189548",
+    "report": "docs/PR6_RECOVERY_AND_LAUNCH_READINESS.md",
+    "evidence": "evidence/pr6-recovery-20261016.json",
+    "isolatedLogicPassed": 8,
+    "themeStandInProbesPassed": 9,
+    "fullCandidateValidation": "BLOCKED_EXECUTOR_OFFLINE",
+    "phase2": "BLOCKED_ON_BASELINE_VALIDATION",
+    "merge": false,
+    "deploy": false,
+    "publicIndexing": false
+  }
 }

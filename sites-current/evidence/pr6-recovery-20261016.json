@@ -1,0 +1,361 @@
+{
+  "recordedAt": "2026-10-16T08:08:48.101Z",
+  "status": "UNVALIDATED_DRAFT",
+  "repository": "JimBLogic/brangecycle",
+  "repositoryPrivate": true,
+  "pullRequest": 6,
+  "issue": 7,
+  "scope": "Recovery of PR6 only; Issue7 implementation remains gated on complete baseline validation.",
+  "readEvidence": {
+    "prBody": "READ_FULL",
+    "changedFiles": 27,
+    "allChangedFilePatchesPresent": true,
+    "issueBody": "READ_FULL",
+    "prIssueComments": 0,
+    "prReviews": 0,
+    "prInlineComments": 0,
+    "issueComments": 0,
+    "issueUpdatedAt": "2026-10-16T07:34:32Z"
+  },
+  "site": {
+    "version": 22,
+    "sourceCommit": "78a7224fc921dd2e04fa5a97c210b3236f500338",
+    "accessMode": "custom",
+    "allowedUsers": 1,
+    "allowedGroups": 0,
+    "externalVisitorCount": 0,
+    "deploymentPerformed": false,
+    "sourceCheckoutParity": "NOT_CERTIFIED"
+  },
+  "preservation": {
+    "beforeCommit": "08c8f15d306c8a0f7749d09390e792b2088d2d88",
+    "afterSourceTree": "1ba6baee88bb4f44072712f71076d93946189548",
+    "changed": [
+      {
+        "path": "sites-current/components/signal-card.tsx",
+        "before": "9567ebf8ef5ba0a04320caf6d4bf87cf1c5d7104",
+        "after": "2ca4603ae1aba204c857f50382ba93364d6c5b3b"
+      },
+      {
+        "path": "sites-current/lib/chart-scale.ts",
+        "before": "92e53ab26b18aede736670983c83b52cf784fa58",
+        "after": "e645a5dbfc455b5bc44cc7703cd14205bf96fa64"
+      },
+      {
+        "path": "sites-current/lib/chart-view.ts",
+        "before": "3147dee559445aea432430c76daa3626aed7b99d",
+        "after": "43988acc79861be17332a8393dc09b69c09a76dd"
+      },
+      {
+        "path": "sites-current/lib/historical-comparison.ts",
+        "before": "c4ec6932bd5bc0f31a733f83c4b3f9d3b156b9d7",
+        "after": "8a54a85895b4163f71d45fbe27e5edb78f4b06c5"
+      },
+      {
+        "path": "sites-current/tests/chart-view.test.mjs",
+        "before": "cc93da440d75e5e0b99256c24c7328b3aedcfed4",
+        "after": "e05ef910916641bf9cdbd6e37360ee64c0628604"
+      },
+      {
+        "path": "sites-current/evidence/pr6-isolated-probe-adapter.mjs",
+        "before": null,
+        "after": "d1d91b32abb20681aed2b1f0bab30373dace914f"
+      },
+      {
+        "path": "sites-current/tests/chart-boundaries.test.mjs",
+        "before": null,
+        "after": "3b6b9df70bb94be12e6554c8fdc05a11565098ed"
+      }
+    ],
+    "preservation": [
+      {
+        "scope": "root",
+        "existingFiles": 324,
+        "changedPaths": [],
+        "unchanged": true
+      },
+      {
+        "scope": "canonicalEconomics",
+        "existingFiles": 7,
+        "changedPaths": [],
+        "unchanged": true
+      },
+      {
+        "scope": "vendorModel",
+        "existingFiles": 13,
+        "changedPaths": [],
+        "unchanged": true
+      },
+      {
+        "scope": "database",
+        "existingFiles": 3,
+        "changedPaths": [],
+        "unchanged": true
+      },
+      {
+        "scope": "assets",
+        "existingFiles": 255,
+        "changedPaths": [],
+        "unchanged": true
+      },
+      {
+        "scope": "workflows",
+        "existingFiles": 1,
+        "changedPaths": [],
+        "unchanged": true
+      },
+      {
+        "scope": "automationAndIngestion",
+        "existingFiles": 2,
+        "changedPaths": [],
+        "unchanged": true
+      },
+      {
+        "scope": "indexingBoundary",
+        "existingFiles": 4,
+        "changedPaths": [],
+        "unchanged": true
+      }
+    ],
+    "sourceInputs": [
+      {
+        "path": "sites-current/lib/chart-view.ts",
+        "blobSha": "43988acc79861be17332a8393dc09b69c09a76dd"
+      },
+      {
+        "path": "sites-current/lib/chart-scale.ts",
+        "blobSha": "e645a5dbfc455b5bc44cc7703cd14205bf96fa64"
+      },
+      {
+        "path": "sites-current/lib/historical-comparison.ts",
+        "blobSha": "8a54a85895b4163f71d45fbe27e5edb78f4b06c5"
+      },
+      {
+        "path": "sites-current/tests/chart-boundaries.test.mjs",
+        "blobSha": "3b6b9df70bb94be12e6554c8fdc05a11565098ed"
+      },
+      {
+        "path": "sites-current/lib/theme.ts",
+        "blobSha": "b928aea30b18ffdf8cd1f7988b9b51d25d7af050"
+      }
+    ],
+    "protectedFileHashes": [
+      {
+        "path": "sites-current/app/layout.tsx",
+        "blobSha": "9e99f1410400c15d89fe40c1b8a230709b0b7492"
+      },
+      {
+        "path": "sites-current/app/robots.ts",
+        "blobSha": "87fcde0e9a414f1448a227ccb0d37e9312aad6ec"
+      },
+      {
+        "path": "sites-current/app/sitemap.xml/route.ts",
+        "blobSha": "cfc412b9626cf123d374b2ee1a1788b615844cbd"
+      },
+      {
+        "path": "sites-current/app/[locale]/[[...path]]/page.tsx",
+        "blobSha": "097514ae976a5352212d63814d9f48d7c0ed70b2"
+      },
+      {
+        "path": ".github/workflows/brangecycle-manual-qa.yml",
+        "blobSha": "cc00c690b331a6a80ace4d2f6a6355fc4726c9a7"
+      }
+    ]
+  },
+  "isolatedLogic": {
+    "runtime": "orchestration V8",
+    "nodeRunner": false,
+    "typecheck": false,
+    "reactRender": false,
+    "browser": false,
+    "syntheticDataOnly": true,
+    "method": "evidence/pr6-isolated-probe-adapter.mjs loads three trusted helper modules after explicit type syntax erasure, injects their exports into the unmodified test bodies in tests/chart-boundaries.test.mjs, and supplies strict in-memory assertion/test stand-ins. No framework/API/D1 code is executed.",
+    "testSource": "sites-current/tests/chart-boundaries.test.mjs",
+    "preFixCommit": "08c8f15d306c8a0f7749d09390e792b2088d2d88",
+    "preFix": [
+      {
+        "name": "leap-day chart ranges include the clamped anniversary for 1, 5 and 10 years",
+        "status": "FAIL",
+        "message": "Expected [\"2023-02-28\",\"2023-03-01\",\"2024-02-29\"]; received [\"2023-03-01\",\"2024-02-29\"]"
+      },
+      {
+        "name": "annual quarterly comparisons align a calendar quarter across source date conventions",
+        "status": "FAIL",
+        "message": "Expected \"2025-03-31\"; received undefined"
+      },
+      {
+        "name": "leap-day raw plot and CSV retain the same selected observations and exact values",
+        "status": "FAIL",
+        "message": "Expected 2; received 1"
+      }
+    ],
+    "candidate": [
+      {
+        "name": "leap-day chart ranges include the clamped anniversary for 1, 5 and 10 years",
+        "status": "PASS"
+      },
+      {
+        "name": "range cleaning preserves input and keeps the exact non-leap anniversary",
+        "status": "PASS"
+      },
+      {
+        "name": "annual quarterly comparisons align a calendar quarter across source date conventions",
+        "status": "PASS"
+      },
+      {
+        "name": "annual comparisons do not borrow an adjacent quarter or a different monthly period",
+        "status": "PASS"
+      },
+      {
+        "name": "constant mini charts have distinct labelled endpoints and an interior flat line",
+        "status": "PASS"
+      },
+      {
+        "name": "mini scale keeps varying observed endpoints and excludes nonfinite values",
+        "status": "PASS"
+      },
+      {
+        "name": "leap-day raw plot and CSV retain the same selected observations and exact values",
+        "status": "PASS"
+      },
+      {
+        "name": "normalized quarterly plot and CSV preserve both original dates, values and provider provenance",
+        "status": "PASS"
+      }
+    ],
+    "passed": 8,
+    "failed": 0
+  },
+  "theme": {
+    "method": "Exact theme bootstrap JavaScript and setTheme body executed against in-memory document, storage and event stand-ins; no real browser or before-paint guarantee was exercised.",
+    "results": [
+      {
+        "name": "no saved preference, system light",
+        "status": "PASS",
+        "theme": "dark",
+        "themePreference": "default"
+      },
+      {
+        "name": "no saved preference, system dark",
+        "status": "PASS",
+        "theme": "dark",
+        "themePreference": "default"
+      },
+      {
+        "name": "explicit light persists",
+        "status": "PASS",
+        "theme": "light",
+        "themePreference": "explicit"
+      },
+      {
+        "name": "explicit dark persists",
+        "status": "PASS",
+        "theme": "dark",
+        "themePreference": "explicit"
+      },
+      {
+        "name": "invalid saved preference defaults dark",
+        "status": "PASS",
+        "theme": "dark",
+        "themePreference": "default"
+      },
+      {
+        "name": "storage read denied defaults dark",
+        "status": "PASS",
+        "theme": "dark",
+        "themePreference": "default"
+      },
+      {
+        "name": "light button stores explicit preference",
+        "status": "PASS",
+        "theme": "light",
+        "storageWrite": "PERSISTED"
+      },
+      {
+        "name": "light button works in memory when storage denied",
+        "status": "PASS",
+        "theme": "light",
+        "storageWrite": "DENIED_HANDLED"
+      },
+      {
+        "name": "dark button stores explicit preference",
+        "status": "PASS",
+        "theme": "dark",
+        "storageWrite": "PERSISTED"
+      }
+    ],
+    "passed": 9,
+    "browser": false,
+    "themeSourceUnchanged": true
+  },
+  "implementation": {
+    "fixes": [
+      "Clamp leap-day chart range anniversaries to February 28 in non-leap target years.",
+      "Match annual quarterly comparisons by the same calendar quarter, retaining both original source dates.",
+      "Expand constant mini chart scales so endpoint labels differ and the flat line sits inside the plot."
+    ],
+    "newNodeTestCases": 9,
+    "newNodeTestCasesExecutedUnderNode": 0,
+    "newReactRenderCasesExecuted": 0
+  },
+  "requiredChecks": [
+    {
+      "check": "candidate typecheck",
+      "status": "BLOCKED",
+      "reason": "executor offline; no terminal/TypeScript runner"
+    },
+    {
+      "check": "candidate lint",
+      "status": "BLOCKED",
+      "reason": "executor offline; no terminal/ESLint runner"
+    },
+    {
+      "check": "complete Node tests and economic integrity suites",
+      "status": "BLOCKED",
+      "reason": "executor offline; pure helper probes are not the suite"
+    },
+    {
+      "check": "production build",
+      "status": "BLOCKED",
+      "reason": "executor offline"
+    },
+    {
+      "check": "exact deployed v22 source checkout parity",
+      "status": "BLOCKED",
+      "reason": "source provenance is known; source checkout/byte comparison unavailable"
+    },
+    {
+      "check": "16-cell browser matrix and before/after screenshots",
+      "status": "BLOCKED",
+      "reason": "no supported browser controller or executable environment"
+    },
+    {
+      "check": "after performance, rendered accessibility and network/security evidence",
+      "status": "BLOCKED",
+      "reason": "candidate not built, served or deployed"
+    },
+    {
+      "check": "remote Actions fallback",
+      "status": "BLOCKED",
+      "reason": "existing guard prohibits dispatch until independent $0 hard billing stop verification"
+    }
+  ],
+  "prohibitedActionsPerformed": {
+    "merge": false,
+    "siteDeployment": false,
+    "publicAccessChange": false,
+    "publicIndexingChange": false,
+    "workflowDispatch": false,
+    "billingGuardChange": false,
+    "personalAutomationChange": false,
+    "d1Operation": false,
+    "ingestion": false
+  },
+  "issue7": {
+    "status": "BLOCKED_ON_PR6_BASELINE",
+    "newBranchCreated": false,
+    "newPullRequestCreated": false,
+    "assetsCreated": false,
+    "publicCrawlingEnabled": false
+  }
+}
