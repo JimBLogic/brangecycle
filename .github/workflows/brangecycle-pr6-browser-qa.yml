@@ -13,7 +13,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: brangecycle-pr6-browser-qa-\${{ github.ref }}
+  group: brangecycle-pr6-browser-qa-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
