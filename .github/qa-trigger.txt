@@ -27,3 +27,5 @@ Final security candidate QA: Node environment bootstrap order regression, pin 11
 One-shot post-merge security QA on consolidated GitHub release, Oct 15 2026: pnpm 11.28.5 / Node24 SHA-pinned Actions / signatures / prod zero-waiver audit / explicit dev-only GHSA / 113 tests. No Sites or main deployment.
 
 PR #6 one-shot Sites validation, 2026-10-16. User confirmed effective GitHub Actions $0 hard-stop budget. Exact source: d819adecb8a40f8637a9e9ecb5faaf95d423c9ed. Run isolated Node 24 / pnpm 11.25.0 checks (typecheck, lint, tests, build). No deploy, live D1, ingestion, publication or Actions guard changes.
+
+Retry 2 (2026-10-16): checkout now includes original d819ade Git ancestor; billing-approved $0 hard-stop remains confirmed by user. Repeat source parity, frozen install, typecheck, lint, tests and build only. No deployment or D1.
