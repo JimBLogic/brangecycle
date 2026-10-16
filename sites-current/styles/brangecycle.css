@@ -107,7 +107,7 @@
 .chart-original{display:block;max-width:30ch;font-size:.72rem;margin-top:5px}.chart-export-note{font-size:.78rem;color:var(--muted);margin-top:12px}
 .comparison label{align-items:flex-start;flex-direction:column;gap:8px}.comparison select{width:min(100%,520px)}
 .numeric{text-align:right;font-variant-numeric:tabular-nums}.table-wrap th.numeric{text-align:right}
-.spark-figure{margin:18px 0 12px}.spark-figure .spark{width:100%;height:auto;margin:0;color:var(--orange);overflow:visible}.spark-figure figcaption{font-size:.72rem;line-height:1.5;margin-top:4px}.mini-axis{fill:var(--muted);font:10px ui-sans-serif,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.spark-figure{margin:18px 0 12px}.spark-figure .spark{width:100%;height:auto;margin:0;color:var(--orange);overflow:visible}.spark-figure figcaption{font-size:.72rem;line-height:1.5;margin-top:4px}.mini-axis{fill:var(--muted);font:12px ui-sans-serif,system-ui,sans-serif;font-variant-numeric:tabular-nums}
 .market-reading{border-top:1px solid var(--border);padding-top:32px}.reading-summary{display:flex;align-items:flex-start;gap:24px;margin:24px 0}.reading-summary>strong{font-size:2.6rem;white-space:nowrap;color:var(--orange);line-height:1.2}.reading-summary p{margin-bottom:8px}
 .market-reading details{border-top:1px solid var(--border);padding:16px 0}.market-reading summary{cursor:pointer;font-weight:600;min-height:44px}.reading-stat{font-size:.8rem;color:var(--muted);font-weight:400;margin-left:12px;white-space:nowrap}.interpretation-list details[open]>summary{margin-bottom:18px}
 .reading-evidence{display:grid;grid-template-columns:160px minmax(0,1fr);gap:12px 20px;font-size:.9rem}.reading-evidence dt{font-weight:600}.reading-evidence dd{margin:0;color:var(--muted)}

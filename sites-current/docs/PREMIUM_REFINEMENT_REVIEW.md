@@ -39,3 +39,7 @@ No ingestion, migration, refresh, schedule, D1 overwrite, root application chang
 ## Required continuation
 
 Use the dedicated GitHub branch, preserve PR1, and reread the latest private Site before any source sync. Inspect the actual diff, run tests/typecheck/lint/build, and close any failures. Compare immutable stored snapshots and raw/normalized CSV to the same edition using read-only endpoints. Measure before/after under identical conditions. Complete the browser procedure in BROWSER_QA_PREMIUM.md where a supported controller exists. Only then deploy the validated candidate privately through Sites and record its returned version and final readback.
+
+## Remote CI guard
+
+The existing root .github/workflows/brangecycle-manual-qa.yml explicitly prohibits dispatch or its marker until the account Actions $0 hard billing stop is independently verified. That state was not verified in this turn. No marker or workflow modification was made, and no remote CI was launched. Preserve this guard during recovery.

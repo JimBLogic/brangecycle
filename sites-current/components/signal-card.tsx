@@ -9,7 +9,7 @@ export function MiniChart({points=[],frequency='daily',locale='en',unit='',name=
  const x=(date:string)=>58+(Date.parse(date)-Date.parse(first))/(Date.parse(last)-Date.parse(first))*248,y=(value:number)=>78-(value-lo)*62/span;
  return <figure className="spark-figure"><svg className="spark" viewBox="0 0 320 114" role="img" aria-labelledby={id}>
  <title id={id}>{name}. {unitText(locale,unit)}. {dateText(locale,first)} – {dateText(locale,last)}. {say(locale,'Escala ajustada. Datos completos en Ver evidencia.','Fitted scale. Full data in Explore evidence.')}</title>
- {[hi,lo].map((value,i)=><g key={i}><line x1="58" x2="306" y1={i===0?16:78} y2={i===0?16:78} className="chart-gridline"/><text x="50" y={i===0?20:82} textAnchor="end" className="mini-axis">{formatAxisTick(value,span/2,locale)}</text></g>)}
+ {[hi,lo].map((value,i)=><g key={i}><line x1="58" x2="306" y1={i===0?16:78} y2={i===0?16:78} className="chart-gridline"/><text x="50" y={i===0?20:82} textAnchor="end" className="mini-axis">{formatAxisTick(value,(hi-lo||Math.abs(hi)*.1||1)/2,locale)}</text></g>)}
  {chartSegmentsForFrequency(p,frequency).map((segment,i)=><path key={i} d={segment.map((point,j)=>(j?'L':'M')+x(point.date)+','+y(point.value)).join(' ')} fill="none" stroke="currentColor" strokeWidth="1.8"/>)}
  {p.map(point=><circle key={point.date} cx={x(point.date)} cy={y(point.value)} r="1.8" fill="currentColor"/>)}
  {dateTicks(p,3).map((point,i,ticks)=><text key={point.date} x={x(point.date)} y="105" textAnchor={i===0?'start':i===ticks.length-1?'end':'middle'} className="mini-axis">{formatChartPeriod(locale,point.date,frequency)}</text>)}
