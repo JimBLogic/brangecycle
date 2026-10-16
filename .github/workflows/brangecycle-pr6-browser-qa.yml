@@ -53,14 +53,17 @@ jobs:
         run: |
           npm install --prefix "$RUNNER_TEMP/brangecycle-playwright" --no-save --ignore-scripts --no-audit --no-fund playwright@1.56.1
           node "$RUNNER_TEMP/brangecycle-playwright/node_modules/playwright/cli.js" install --with-deps chromium firefox webkit
-      - name: Start LOCAL candidate preview using fresh local-only D1
+      - name: Build candidate locally (no deploy)
+        working-directory: sites-current
+        run: pnpm run build
+      - name: Start LOCAL compiled candidate with empty D1
         working-directory: sites-current
         run: |
-          nohup pnpm run dev > "$RUNNER_TEMP/brangecycle-vite.log" 2>&1 &
+          nohup pnpm run start > "$RUNNER_TEMP/brangecycle-vite.log" 2>&1 &
           echo $! > "$RUNNER_TEMP/brangecycle-vite.pid"
           ready=0
           for i in $(seq 1 60); do
-            if curl --silent --show-error --max-time 3 --output /dev/null --fail http://127.0.0.1:5173/es/; then
+            if curl --silent --show-error --max-time 3 --output /dev/null --fail http://127.0.0.1:8787/es/; then
               ready=1; break
             fi
             sleep 2
