@@ -1,0 +1,108 @@
+# SAFETY: This is an opt-in validation workflow for PR #6, staged on a
+# dedicated private branch and NEVER triggered automatically by source changes.
+# DO NOT run or create .github/qa-trigger.txt until the account Actions
+# hard-stop $0 budget has been INDEPENDENTLY VERIFIED in GitHub billing.
+# No schedule, public deployment, D1 credentials, ingestion, or write tokens.
+name: BrangeCycle · PR6 private Sites QA (billing-gated)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - ci/pr6-validation-20261016
+    paths:
+      - .github/qa-trigger.txt
+
+permissions:
+  contents: read
+
+concurrency:
+  group: brangecycle-pr6-validation-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate-sites-current:
+    if: github.repository == 'JimBLogic/brangecycle' && github.ref == 'refs/heads/ci/pr6-validation-20261016'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CI: "true"
+      NO_COLOR: "1"
+      NEXT_TELEMETRY_DISABLED: "1"
+      PRIVATE_JOBS_ENABLED: "false"
+    defaults:
+      run:
+        shell: bash
+        working-directory: sites-current
+    steps:
+      - name: Checkout exact validation branch (no persisted credentials)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0 # retain full history for exact d819ade source parity
+
+      - name: Verify PR6 source has not changed
+        run: |
+          git diff --quiet d819adecb8a40f8637a9e9ecb5faaf95d423c9ed HEAD -- sites-current
+          echo "Validated source baseline d819ade unchanged"
+          git rev-parse HEAD
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+          package-manager-cache: false
+
+      - name: Set up pinned pnpm 11.25.0 (Sites lockfile)
+        uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+        with:
+          version: "11.25.0"
+          package_json_file: sites-current/package.json
+          cache_dependency_path: sites-current/pnpm-lock.yaml
+          run_install: false
+
+      - name: Frozen dependency installation
+        id: install
+        run: |
+          node --version
+          pnpm --version
+          pnpm install --frozen-lockfile
+
+      - name: TypeScript typecheck
+        id: typecheck
+        if: steps.install.outcome == 'success'
+        continue-on-error: true
+        run: pnpm run typecheck
+
+      - name: Lint
+        id: lint
+        if: steps.install.outcome == 'success'
+        continue-on-error: true
+        run: pnpm run lint
+
+      - name: Node unit, D1 fixture, API/SSR and integrity tests
+        id: test
+        if: steps.install.outcome == 'success'
+        continue-on-error: true
+        run: pnpm run test
+
+      - name: Production build without deployment
+        id: build
+        if: steps.install.outcome == 'success'
+        continue-on-error: true
+        run: pnpm run build
+
+      - name: Report exact execution status and enforce QA gate
+        if: always()
+        env:
+          INSTALL_OUTCOME: ${{ steps.install.outcome }}
+          TYPES_OUTCOME: ${{ steps.typecheck.outcome }}
+          LINT_OUTCOME: ${{ steps.lint.outcome }}
+          TEST_OUTCOME: ${{ steps.test.outcome }}
+          BUILD_OUTCOME: ${{ steps.build.outcome }}
+        run: |
+          printf 'install=%s\ntypecheck=%s\nlint=%s\ntests=%s\nbuild=%s\n' \
+            "$INSTALL_OUTCOME" "$TYPES_OUTCOME" "$LINT_OUTCOME" "$TEST_OUTCOME" "$BUILD_OUTCOME"
+          [[ "$INSTALL_OUTCOME" == success && "$TYPES_OUTCOME" == success && \
+             "$LINT_OUTCOME" == success && "$TEST_OUTCOME" == success && \
+             "$BUILD_OUTCOME" == success ]]
