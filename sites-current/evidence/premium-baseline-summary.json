@@ -1,0 +1,81 @@
+{
+  "date": "2026-10-16",
+  "site": {
+    "version": 22,
+    "commit": "78a7224fc921dd2e04fa5a97c210b3236f500338",
+    "private": true
+  },
+  "github": {
+    "head": "4b6acca4a4aa2183672ad05405be9664bd63c2f1",
+    "branch": "refine/premium-ui-integrity-20261016",
+    "rootPreserved": true,
+    "baselineMirrorVersion": 21
+  },
+  "baselineTests": {
+    "pass": 97,
+    "fail": 1,
+    "total": 98,
+    "failure": "operations.test.mjs asserted BLOCKED after the 24-hour scheduler configuration attestation had legitimately expired to UNKNOWN; deterministic clock regression added"
+  },
+  "baselineLint": {
+    "errors": 0,
+    "warnings": 2,
+    "locations": [
+      "vendor/abcm/model.ts unused SeriesResult",
+      "vendor/abcm/model.ts unused normalizePoints"
+    ]
+  },
+  "performanceBefore": {
+    "kind": "12 synthetic HTTP reads from managed development region, private authentication/dispatcher included; no browser",
+    "groups": [
+      {
+        "path": "/api/data",
+        "concurrency": 1,
+        "samples": 1,
+        "p50Ms": 9678.25202,
+        "p95Ms": 9678.25202
+      },
+      {
+        "path": "/api/status",
+        "concurrency": 1,
+        "samples": 1,
+        "p50Ms": 239.22425799999473,
+        "p95Ms": 239.22425799999473
+      },
+      {
+        "path": "/api/data",
+        "concurrency": 5,
+        "samples": 5,
+        "p50Ms": 4684.818188999998,
+        "p95Ms": 5257.289369999999
+      },
+      {
+        "path": "/api/status",
+        "concurrency": 5,
+        "samples": 5,
+        "p50Ms": 4796.834770000001,
+        "p95Ms": 5126.486648999999
+      }
+    ],
+    "errors": 0,
+    "limitation": "Very small samples; p95 is the sample maximum for these groups. Historical latency concern reproduced, cause not established."
+  },
+  "candidateValidation": {
+    "state": "BLOCKED_EXECUTOR_DISCONNECTED",
+    "tests": "Started, final result unavailable",
+    "typecheck": "First attempt found DOM append overload; changed to appendChild; rerun has no confirmed result",
+    "lint": "Rerun unavailable",
+    "build": "NOT_RUN",
+    "browser": "PENDING_CONTROL_BROWSER_UNAVAILABLE",
+    "performanceAfter": "NOT_MEASURED",
+    "deployment": "NOT_DEPLOYED"
+  },
+  "unchanged": [
+    "D1 schema and records",
+    "ingestion jobs and scheduler",
+    "canonical model and weights",
+    "root GitHub application and security candidate",
+    "existing DRAFT PR1",
+    "mountain, planet and citadel imagery"
+  ]
+}

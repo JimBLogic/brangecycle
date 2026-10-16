@@ -1,0 +1,259 @@
+{
+  "scope": "Calculated CSS-token contrast only; not rendered accessibility certification",
+  "pairs": [
+    {
+      "theme": "dark",
+      "token": "text",
+      "bg": "bg",
+      "ratio": 17.888667188968686,
+      "threshold": 4.5
+    },
+    {
+      "theme": "dark",
+      "token": "text",
+      "bg": "surface",
+      "ratio": 16.700212995557635,
+      "threshold": 4.5
+    },
+    {
+      "theme": "dark",
+      "token": "text",
+      "bg": "card",
+      "ratio": 15.172742643024614,
+      "threshold": 4.5
+    },
+    {
+      "theme": "dark",
+      "token": "muted",
+      "bg": "bg",
+      "ratio": 9.667099790464828,
+      "threshold": 4.5
+    },
+    {
+      "theme": "dark",
+      "token": "muted",
+      "bg": "surface",
+      "ratio": 9.02485488967167,
+      "threshold": 4.5
+    },
+    {
+      "theme": "dark",
+      "token": "muted",
+      "bg": "card",
+      "ratio": 8.199404442808921,
+      "threshold": 4.5
+    },
+    {
+      "theme": "dark",
+      "token": "orange",
+      "bg": "bg",
+      "ratio": 8.349253255786355,
+      "threshold": 4.5
+    },
+    {
+      "theme": "dark",
+      "token": "orange",
+      "bg": "surface",
+      "ratio": 7.7945610062816435,
+      "threshold": 4.5
+    },
+    {
+      "theme": "dark",
+      "token": "orange",
+      "bg": "card",
+      "ratio": 7.081638311746417,
+      "threshold": 4.5
+    },
+    {
+      "theme": "dark",
+      "token": "link",
+      "bg": "bg",
+      "ratio": 11.047176902940443,
+      "threshold": 4.5
+    },
+    {
+      "theme": "dark",
+      "token": "link",
+      "bg": "surface",
+      "ratio": 10.31324499079947,
+      "threshold": 4.5
+    },
+    {
+      "theme": "dark",
+      "token": "link",
+      "bg": "card",
+      "ratio": 9.369953071945123,
+      "threshold": 4.5
+    },
+    {
+      "theme": "dark",
+      "token": "control-border",
+      "bg": "bg",
+      "ratio": 4.309440534477013,
+      "threshold": 3
+    },
+    {
+      "theme": "dark",
+      "token": "control-border",
+      "bg": "surface",
+      "ratio": 4.023137892678576,
+      "threshold": 3
+    },
+    {
+      "theme": "dark",
+      "token": "control-border",
+      "bg": "card",
+      "ratio": 3.6551651095258477,
+      "threshold": 3
+    },
+    {
+      "theme": "dark",
+      "token": "chart-grid",
+      "bg": "bg",
+      "ratio": 4.129121823854294,
+      "threshold": 3
+    },
+    {
+      "theme": "dark",
+      "token": "chart-grid",
+      "bg": "surface",
+      "ratio": 3.8547988631313808,
+      "threshold": 3
+    },
+    {
+      "theme": "dark",
+      "token": "chart-grid",
+      "bg": "card",
+      "ratio": 3.502223061854029,
+      "threshold": 3
+    },
+    {
+      "theme": "light",
+      "token": "text",
+      "bg": "bg",
+      "ratio": 15.199132522773082,
+      "threshold": 4.5
+    },
+    {
+      "theme": "light",
+      "token": "text",
+      "bg": "surface",
+      "ratio": 14.151569165763172,
+      "threshold": 4.5
+    },
+    {
+      "theme": "light",
+      "token": "text",
+      "bg": "card",
+      "ratio": 16.29325535858735,
+      "threshold": 4.5
+    },
+    {
+      "theme": "light",
+      "token": "muted",
+      "bg": "bg",
+      "ratio": 6.3349682593786705,
+      "threshold": 4.5
+    },
+    {
+      "theme": "light",
+      "token": "muted",
+      "bg": "surface",
+      "ratio": 5.898345931992374,
+      "threshold": 4.5
+    },
+    {
+      "theme": "light",
+      "token": "muted",
+      "bg": "card",
+      "ratio": 6.790996485092184,
+      "threshold": 4.5
+    },
+    {
+      "theme": "light",
+      "token": "orange",
+      "bg": "bg",
+      "ratio": 5.252150334525359,
+      "threshold": 4.5
+    },
+    {
+      "theme": "light",
+      "token": "orange",
+      "bg": "surface",
+      "ratio": 4.890158607187471,
+      "threshold": 4.5
+    },
+    {
+      "theme": "light",
+      "token": "orange",
+      "bg": "card",
+      "ratio": 5.630230965740574,
+      "threshold": 4.5
+    },
+    {
+      "theme": "light",
+      "token": "link",
+      "bg": "bg",
+      "ratio": 6.166393281953403,
+      "threshold": 4.5
+    },
+    {
+      "theme": "light",
+      "token": "link",
+      "bg": "surface",
+      "ratio": 5.741389576155864,
+      "threshold": 4.5
+    },
+    {
+      "theme": "light",
+      "token": "link",
+      "bg": "card",
+      "ratio": 6.610286490614364,
+      "threshold": 4.5
+    },
+    {
+      "theme": "light",
+      "token": "control-border",
+      "bg": "bg",
+      "ratio": 3.7021143440618776,
+      "threshold": 3
+    },
+    {
+      "theme": "light",
+      "token": "control-border",
+      "bg": "surface",
+      "ratio": 3.4469550891182656,
+      "threshold": 3
+    },
+    {
+      "theme": "light",
+      "token": "control-border",
+      "bg": "card",
+      "ratio": 3.968614280065767,
+      "threshold": 3
+    },
+    {
+      "theme": "light",
+      "token": "chart-grid",
+      "bg": "bg",
+      "ratio": 3.5056464794421225,
+      "threshold": 3
+    },
+    {
+      "theme": "light",
+      "token": "chart-grid",
+      "bg": "surface",
+      "ratio": 3.2640282957074938,
+      "threshold": 3
+    },
+    {
+      "theme": "light",
+      "token": "chart-grid",
+      "bg": "card",
+      "ratio": 3.758003504535665,
+      "threshold": 3
+    }
+  ],
+  "passed": 36,
+  "failed": 0
+}
