@@ -39,7 +39,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          fetch-depth: 3 # include exact d819ade ancestor for source parity
+          fetch-depth: 0 # retain full history for exact d819ade source parity
 
       - name: Verify PR6 source has not changed
         run: |
