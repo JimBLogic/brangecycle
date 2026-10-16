@@ -60,3 +60,11 @@ test('structured data is truthful, private by default and safely serialized',()=
 test('Google-Extended grounding and training require a separate deliberate product decision',()=>{const p=resolveSeoPolicy(approved.publicOrigin,true,{...approved,modelTrainingApproved:true});assert.equal(robotsPolicy(p).rules.find(r=>r.userAgent==='Google-Extended').disallow,'/');const separate=resolveSeoPolicy(approved.publicOrigin,true,{...approved,googleExtendedApproved:true});assert.ok(robotsPolicy(separate).rules.find(r=>r.userAgent==='Google-Extended').allow);assert.equal(robotsPolicy(separate).rules.find(r=>r.userAgent==='GPTBot').disallow,'/');});
 
 test('home canonical and language alternates match the actual slash-free redirect target',()=>{const p=publicPolicy();for(const locale of ['es','en']){const m=pageMetadata(p,locale,'home');assert.equal(m.alternates.canonical,p.origin+'/'+locale);assert.equal(m.alternates.languages[locale],m.alternates.canonical);assert.equal(indexablePath('/'+locale),true);assert.equal(indexablePath('/'+locale+'/'),true);}assert.ok(sitemapXml(p).includes('<loc>'+p.origin+'/es</loc>'));});
+
+test('future crawl rules match actual locale roots and still exclude utility/write paths',()=>{
+ const rule=robotsPolicy(publicPolicy()).rules.find(r=>r.userAgent==='*');
+ const length=(patterns,path)=>Math.max(-1,...(typeof patterns==='string'?[patterns]:patterns??[]).filter(p=>path.startsWith(p)).map(p=>p.length));
+ const allowed=path=>length(rule.allow,path)>=length(rule.disallow,path);
+ for(const path of ['/es','/en','/es/ciclo','/en/cycle'])assert.equal(allowed(path),true,path);
+ for(const path of ['/api/data','/mcp','/es/privacidad','/en/privacy','/en/my-radar','/es/estado-datos'])assert.equal(allowed(path),false,path);
+});

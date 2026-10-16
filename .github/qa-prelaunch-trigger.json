@@ -4,7 +4,7 @@
   "ownerConfirmedHardStop": true,
   "hardStopBudgetUSD": 0,
   "budgetEvidence": "PR #8 records prior express owner confirmation; current user explicitly requests validation using the existing $0 billing stop",
-  "attempt": 2,
+  "attempt": 3,
   "scope": "Private GitHub branch, generated assets, local compiled worker only; no Sites/production D1/deploy",
-  "correction": "Actual root redirect canonicals; private notice test wording; report exact checkout SHA"
+  "correction": "Future crawl allow rules must include actual slash-free locale roots; runtime remains PRIVATE"
 }

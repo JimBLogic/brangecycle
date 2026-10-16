@@ -32,7 +32,7 @@ export function indexablePath(pathname:string){
 }
 export function robotsPolicy(policy:SeoPolicy){
  const blocked=['/','/api/','/mcp','/signin-with-chatgpt','/callback','/es/mi-radar','/en/my-radar','/es/estado-datos','/en/data-status','/es/privacidad','/en/privacy','/es/legal','/en/legal','/es/changelog','/en/changelog'];
- const allowed=['/es/','/en/','/images/','/prelaunch/','/_next/static/','/assets/','/sitemap.xml'];
+ const allowed=['/es','/en','/images/','/prelaunch/','/_next/static/','/assets/','/sitemap.xml'];
  if(!policy.index)return {rules:[{userAgent:'*',disallow:'/'}]};
  return {rules:[{userAgent:'*',allow:allowed,disallow:blocked},{userAgent:'OAI-SearchBot',...(policy.aiSearch?{allow:allowed,disallow:blocked}:{disallow:'/'})},{userAgent:'GPTBot',...(policy.modelTraining?{allow:allowed,disallow:blocked}:{disallow:'/'})},{userAgent:'Google-Extended',...(policy.googleExtended?{allow:allowed,disallow:blocked}:{disallow:'/'})}],sitemap:policy.origin+'/sitemap.xml'};
 }
