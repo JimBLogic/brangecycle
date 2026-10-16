@@ -10,7 +10,7 @@ const temp=process.env.RUNNER_TEMP;
 assert.ok(temp,'This script is intended for an isolated GitHub Actions runner');
 const playwrightPath=path.join(temp,'brangecycle-playwright','node_modules','playwright','index.mjs');
 const {chromium,firefox,webkit}=await import(pathToFileURL(playwrightPath).href);
-const base='http://127.0.0.1:5173';
+const base='http://127.0.0.1:8787';
 const directory=path.join(process.cwd(),'visual-qa-results');
 await mkdir(directory,{recursive:true});
 const findings=[],cases=[];
@@ -100,6 +100,7 @@ for(const [browserName,browserType] of Object.entries({chromium,firefox,webkit})
    const page=await context.newPage();
    try{
     await page.goto(base+'/es/',{waitUntil:'domcontentloaded'});
+    await page.waitForTimeout(600); // allow hydration before interaction
     await page.getByRole('button',{name:'Tema claro'}).click();
     assert.equal(await page.locator('html').getAttribute('data-theme'),'light');
     await page.reload({waitUntil:'domcontentloaded'});
