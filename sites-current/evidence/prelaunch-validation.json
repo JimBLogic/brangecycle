@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "status": "CI_VERIFIED_PRIVATE_PRELAUNCH_ONLY",
+  "generatedAt": "2026-10-16",
+  "source": {
+    "testedCommit": "46d6b0472a5fd1ede2f2430652b31d0ab027c3c4",
+    "baselinePR6": "d819adecb8a40f8637a9e9ecb5faaf95d423c9ed",
+    "integrationPR9Untouched": true,
+    "subsequentChanges": "documentation only, not revalidated as a new application build"
+  },
+  "workflow": {
+    "url": "https://github.com/JimBLogic/brangecycle/actions/runs/38885032353",
+    "runId": 38885032353,
+    "conclusion": "success",
+    "jobs": {
+      "assets": "success",
+      "validate": "success"
+    },
+    "artifactId": 12038733449,
+    "artifactName": "private-prelaunch-46d6b0472a5fd1ede2f2430652b31d0ab027c3c4",
+    "artifactRetentionDays": 7
+  },
+  "checks": {
+    "environment": {
+      "node": "24",
+      "pnpm": "11.25.0",
+      "install": "PASS",
+      "typecheck": "PASS",
+      "lint": {
+        "result": "PASS",
+        "errors": 0,
+        "warnings": 2
+      },
+      "build": "PASS"
+    },
+    "tests": {
+      "total": 137,
+      "passed": 137,
+      "failed": 0,
+      "skipped": 0
+    },
+    "browser": {
+      "cases": 48,
+      "passed": 48,
+      "failed": 0,
+      "browsers": [
+        "chromium",
+        "firefox",
+        "webkit"
+      ],
+      "viewportsCssPx": [
+        375,
+        768,
+        1280,
+        1440
+      ],
+      "locales": [
+        "es",
+        "en"
+      ],
+      "themes": [
+        "dark",
+        "light"
+      ],
+      "screenshots": 16,
+      "hosted": false,
+      "themePersistence": "PASS",
+      "privacyControls": "PASS"
+    },
+    "http": {
+      "checks": 17,
+      "canonicalTrailingSlashRedirects": true,
+      "privateNoindex": true,
+      "privateRobotsDisallowAll": true,
+      "privateSitemapEmpty": true,
+      "hosted": false
+    },
+    "accessibility": {
+      "axeCases": 4,
+      "violations": 0,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "manualRequired": true
+    }
+  },
+  "assets": {
+    "manifestRecords": 72,
+    "newWebPResponsive": 18,
+    "newSocialPNG": 4,
+    "webpActivated": false,
+    "hostedMimeVerified": false,
+    "newRasterArtwork": false
+  },
+  "inventory": {
+    "filesScanned": 71,
+    "sourceHits": {
+      "localStorage": 7,
+      "sessionStorage": 0,
+      "cookie": 1,
+      "network": 6,
+      "externalFont": 0,
+      "tracking": 0,
+      "embed": 0
+    },
+    "hostedCookieAudit": false
+  },
+  "performance": {
+    "type": "local-unthrottled-laboratory-only",
+    "lcpMsMin": 180,
+    "lcpMsMax": 352,
+    "clsObserved": 0,
+    "inp": "NOT_MEASURED",
+    "fieldCWV": "NOT_MEASURED"
+  },
+  "gates": {
+    "hostedV22Parity": "BLOCKED",
+    "hostedD1Restore": "BLOCKED",
+    "hostedRealEditionChartCsv": "NOT_VERIFIED",
+    "privateWriterAuthForPublic": "NOT_REVIEWED",
+    "hostedWebPMime": "NOT_VERIFIED",
+    "manualContrast": "REQUIRED",
+    "legalRights": "REQUIRED",
+    "autonomousIngestion": "NOT_CONFIRMED",
+    "sitesDeployment": "NOT_PERFORMED",
+    "merge": "NOT_PERFORMED",
+    "publicIndexing": "DISABLED"
+  },
+  "evidence": "All numeric results are grounded in GitHub Actions #38885032353; source/draft state read from PR #10. This file was authored after the passing CI run and is documentation, not a new executable test."
+}
