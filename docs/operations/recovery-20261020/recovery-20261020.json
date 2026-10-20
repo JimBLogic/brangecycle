@@ -1,0 +1,37 @@
+{
+  "checkedAt": "2026-10-20T06:09:15.392Z",
+  "sourceCommit": "78a7224fc921dd2e04fa5a97c210b3236f500338",
+  "siteVersion": 22,
+  "audience": "owner-private",
+  "edition": {
+    "id": "bc-c9a8f64883be6bc4a0d04c51",
+    "hash": "c9a8f64883be6bc4a0d04c51e2bb0418d41c60176fffd43847dcf80e613590f6",
+    "committedAt": "2026-10-20T06:04:55.667Z",
+    "status": "PROVISIONAL",
+    "coverage": {
+      "available": 12,
+      "total": 14,
+      "usableWeight": 0.8499999999999999
+    }
+  },
+  "verification": {
+    "series": 20,
+    "expected": 20,
+    "sourceCheck": "RECENT",
+    "lastRun": "daily:2026-10-20:recovery-morning:brangecycle-0.1.0-rc.6",
+    "completedAt": "2026-10-20T06:04:55.667Z",
+    "requests": 13
+  },
+  "repeat": {
+    "status": "RECOVERY_NOT_NEEDED",
+    "editionUnchanged": true,
+    "jobUnchanged": true
+  },
+  "privateBoundary": {
+    "unauthenticatedStatus": 401
+  },
+  "limitations": {
+    "autonomousTrigger": "NOT_ACTIVATED",
+    "branchProtection": "NOT_ACTIVATED"
+  }
+}
