@@ -1,0 +1,226 @@
+[
+  {
+    "route": "/es/",
+    "h1": 1,
+    "main": true,
+    "noindex": "noindex, nofollow",
+    "overflow": false,
+    "title": "Ahora · BrangeCycle"
+  },
+  {
+    "route": "/es/ciclo",
+    "h1": 1,
+    "main": true,
+    "noindex": "noindex, nofollow",
+    "overflow": false,
+    "title": "Ciclo · BrangeCycle"
+  },
+  {
+    "route": "/es/senales",
+    "h1": 1,
+    "main": true,
+    "noindex": "noindex, nofollow",
+    "overflow": false,
+    "title": "Señales · BrangeCycle"
+  },
+  {
+    "route": "/es/bitcoin",
+    "h1": 1,
+    "main": true,
+    "noindex": "noindex, nofollow",
+    "overflow": false,
+    "title": "Bitcoin · BrangeCycle"
+  },
+  {
+    "route": "/es/analisis",
+    "h1": 1,
+    "main": true,
+    "noindex": "noindex, nofollow",
+    "overflow": false,
+    "title": "Análisis · BrangeCycle"
+  },
+  {
+    "route": "/es/aprender",
+    "h1": 1,
+    "main": true,
+    "noindex": "noindex, nofollow",
+    "overflow": false,
+    "title": "Aprender · BrangeCycle"
+  },
+  {
+    "route": "/es/mi-radar",
+    "h1": 1,
+    "main": true,
+    "noindex": "noindex, nofollow",
+    "overflow": false,
+    "title": "Mi Radar · BrangeCycle"
+  },
+  {
+    "route": "/es/metodo",
+    "h1": 1,
+    "main": true,
+    "noindex": "noindex, nofollow",
+    "overflow": false,
+    "title": "Método · BrangeCycle"
+  },
+  {
+    "route": "/es/fuentes",
+    "h1": 1,
+    "main": true,
+    "noindex": "noindex, nofollow",
+    "overflow": false,
+    "title": "Fuentes · BrangeCycle"
+  },
+  {
+    "route": "/es/estado-datos",
+    "h1": 1,
+    "main": true,
+    "noindex": "noindex, nofollow",
+    "overflow": false,
+    "title": "Salud de los datos · BrangeCycle"
+  },
+  {
+    "route": "/es/privacidad",
+    "h1": 1,
+    "main": true,
+    "noindex": "noindex, nofollow",
+    "overflow": false,
+    "title": "Privacidad · BrangeCycle"
+  },
+  {
+    "route": "/es/legal",
+    "h1": 1,
+    "main": true,
+    "noindex": "noindex, nofollow",
+    "overflow": false,
+    "title": "Legal · BrangeCycle"
+  },
+  {
+    "route": "/es/sobre",
+    "h1": 1,
+    "main": true,
+    "noindex": "noindex, nofollow",
+    "overflow": false,
+    "title": "Sobre el proyecto · BrangeCycle"
+  },
+  {
+    "route": "/es/changelog",
+    "h1": 1,
+    "main": true,
+    "noindex": "noindex, nofollow",
+    "overflow": false,
+    "title": "Changelog · BrangeCycle"
+  },
+  {
+    "route": "/en/",
+    "h1": 1,
+    "main": true,
+    "noindex": "noindex, nofollow",
+    "overflow": false,
+    "title": "Overview · BrangeCycle"
+  },
+  {
+    "route": "/en/cycle",
+    "h1": 1,
+    "main": true,
+    "noindex": "noindex, nofollow",
+    "overflow": false,
+    "title": "Cycle · BrangeCycle"
+  },
+  {
+    "route": "/en/signals",
+    "h1": 1,
+    "main": true,
+    "noindex": "noindex, nofollow",
+    "overflow": false,
+    "title": "Signals · BrangeCycle"
+  },
+  {
+    "route": "/en/bitcoin",
+    "h1": 1,
+    "main": true,
+    "noindex": "noindex, nofollow",
+    "overflow": false,
+    "title": "Bitcoin · BrangeCycle"
+  },
+  {
+    "route": "/en/briefs",
+    "h1": 1,
+    "main": true,
+    "noindex": "noindex, nofollow",
+    "overflow": false,
+    "title": "Briefs · BrangeCycle"
+  },
+  {
+    "route": "/en/learn",
+    "h1": 1,
+    "main": true,
+    "noindex": "noindex, nofollow",
+    "overflow": false,
+    "title": "Learn · BrangeCycle"
+  },
+  {
+    "route": "/en/my-radar",
+    "h1": 1,
+    "main": true,
+    "noindex": "noindex, nofollow",
+    "overflow": false,
+    "title": "My Radar · BrangeCycle"
+  },
+  {
+    "route": "/en/method",
+    "h1": 1,
+    "main": true,
+    "noindex": "noindex, nofollow",
+    "overflow": false,
+    "title": "Method · BrangeCycle"
+  },
+  {
+    "route": "/en/sources",
+    "h1": 1,
+    "main": true,
+    "noindex": "noindex, nofollow",
+    "overflow": false,
+    "title": "Sources · BrangeCycle"
+  },
+  {
+    "route": "/en/data-status",
+    "h1": 1,
+    "main": true,
+    "noindex": "noindex, nofollow",
+    "overflow": false,
+    "title": "Data Status · BrangeCycle"
+  },
+  {
+    "route": "/en/privacy",
+    "h1": 1,
+    "main": true,
+    "noindex": "noindex, nofollow",
+    "overflow": false,
+    "title": "Privacy · BrangeCycle"
+  },
+  {
+    "route": "/en/legal",
+    "h1": 1,
+    "main": true,
+    "noindex": "noindex, nofollow",
+    "overflow": false,
+    "title": "Legal · BrangeCycle"
+  },
+  {
+    "route": "/en/about",
+    "h1": 1,
+    "main": true,
+    "noindex": "noindex, nofollow",
+    "overflow": false,
+    "title": "About · BrangeCycle"
+  },
+  {
+    "route": "/en/changelog",
+    "h1": 1,
+    "main": true,
+    "noindex": "noindex, nofollow",
+    "overflow": false,
+    "title": "Changelog · BrangeCycle"
+  }
+]

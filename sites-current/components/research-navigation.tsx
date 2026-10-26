@@ -1,0 +1,27 @@
+'use client';
+import {useEffect,useRef} from 'react';
+import {LABELS,link,say} from '../lib/routes';
+import type {Locale} from '../lib/economics/types';
+export const RESEARCH_GROUPS=[
+ {id:'home',es:'Ahora',en:'Overview',pages:['home']},
+ {id:'analysis',es:'Análisis',en:'Analysis',pages:['cycle','bitcoin']},
+ {id:'data',es:'Datos',en:'Data',pages:['signals']},
+ {id:'tracking',es:'Radar y cambios',en:'Radar & changes',pages:['radar','briefs']},
+ {id:'learn',es:'Aprender',en:'Learn',pages:['learn']},
+ {id:'trust',es:'Transparencia',en:'Transparency',pages:['status','method','sources','privacy','about','legal','changelog']},
+] as const;
+export function ResearchNavigation({locale,active,mobile=false}:{locale:Locale;active:string;mobile?:boolean}){
+ const root=useRef<HTMLDivElement>(null);
+ useEffect(()=>{
+  const close=()=>root.current?.querySelectorAll('details[open]').forEach(d=>d.removeAttribute('open'));
+  const outside=(event:PointerEvent)=>{if(!root.current?.contains(event.target as Node))close();};
+  const escape=(event:KeyboardEvent)=>{if(event.key!=='Escape')return;const disclosure=document.activeElement?.closest('details');close();if(disclosure&&root.current?.contains(disclosure))(disclosure.querySelector('summary') as HTMLElement|null)?.focus();};
+  document.addEventListener('pointerdown',outside);document.addEventListener('keydown',escape);
+  return()=>{document.removeEventListener('pointerdown',outside);document.removeEventListener('keydown',escape);};
+ },[]);
+ const item=(key:string)=><a key={key} href={link(locale,key)} aria-current={active===key?'page':undefined}>{key==='signals'?say(locale,'Explorador de datos','Data explorer'):key==='briefs'?say(locale,'Cambios y artículos','Changes & articles'):LABELS[key][locale]}</a>;
+ return <div ref={root} className={mobile?'research-mobile':'research-desktop'}>{mobile?
+  <details className="workspace-menu"><summary>{say(locale,'Explorar BrangeCycle','Explore BrangeCycle')}<span aria-hidden="true">＋</span></summary><nav className="workspace-groups" aria-label={say(locale,'Navegación móvil','Mobile navigation')}>{RESEARCH_GROUPS.map(group=><div key={group.id}><span className="eyebrow">{group[locale]}</span>{group.pages.map(item)}</div>)}</nav></details>:
+  <nav className="research-nav" aria-label={say(locale,'Principal','Main navigation')}>{RESEARCH_GROUPS.map(group=>group.pages.length===1?<a key={group.id} href={link(locale,group.pages[0])} aria-current={active===group.pages[0]?'page':undefined}>{group[locale]}</a>:<details className="nav-disclosure" name="research-navigation" key={group.id} data-active={(group.pages as readonly string[]).includes(active)||undefined}><summary>{group[locale]} <span aria-hidden="true">⌄</span></summary><div className="nav-popover">{group.pages.map(item)}</div></details>)}</nav>
+ }</div>;
+}

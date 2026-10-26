@@ -1,0 +1,242 @@
+{
+  "hostedBaseline": "78a7224fc921dd2e04fa5a97c210b3236f500338",
+  "githubBaseline": "4b6acca4a4aa2183672ad05405be9664bd63c2f1",
+  "baselineDifferences": [
+    {
+      "path": "app/layout.tsx",
+      "hostedV22": "9e99f1410400c15d89fe40c1b8a230709b0b7492",
+      "githubBaseline": "29ca70f3f866f7c3ce7df8b822e56eb79d90e37c"
+    },
+    {
+      "path": "assets/masters/academy-icon-dark-v2.png",
+      "hostedV22": "14aac17c0d9e80e0e5ef05ff4d408a05ae9d136d",
+      "githubBaseline": null
+    },
+    {
+      "path": "assets/masters/academy-icon-light-v2.png",
+      "hostedV22": "2eb53a21144547b87f1e7aa30158884910728f3f",
+      "githubBaseline": null
+    },
+    {
+      "path": "assets/masters/alerts-icon-dark-v2.png",
+      "hostedV22": "a384b1cee453c0d13ac643b484a751d28ad8095a",
+      "githubBaseline": null
+    },
+    {
+      "path": "assets/masters/alerts-icon-light-v2.png",
+      "hostedV22": "82b137bc8e81ca6d474dbb55703c87f4edbe7ca1",
+      "githubBaseline": null
+    },
+    {
+      "path": "assets/masters/archive-icon-dark-v2.png",
+      "hostedV22": "ed522a40650faca13f03fe46ee3a3908f8e9d874",
+      "githubBaseline": null
+    },
+    {
+      "path": "assets/masters/archive-icon-light-v2.png",
+      "hostedV22": "792cc367197f1542654af54ce3645f73cc602db2",
+      "githubBaseline": null
+    },
+    {
+      "path": "assets/masters/bitcoin-world-dark-v2.png",
+      "hostedV22": "8073d2b8f44c6cc29e981009ca3ea9bced1ecc19",
+      "githubBaseline": null
+    },
+    {
+      "path": "assets/masters/bitcoin-world-light-v2.png",
+      "hostedV22": "d0faf59fe5f6ca60d862af9023f8ca639439d4be",
+      "githubBaseline": null
+    },
+    {
+      "path": "assets/masters/changes-icon-dark-v2.png",
+      "hostedV22": "9f1c7f70b66a98eb3e5300a4af104d90dea9dad0",
+      "githubBaseline": null
+    },
+    {
+      "path": "assets/masters/changes-icon-light-v2.png",
+      "hostedV22": "34cd4fef18011a78263cd7c1fc53774a747500ce",
+      "githubBaseline": null
+    },
+    {
+      "path": "assets/masters/citadel-classic-dark-v2.png",
+      "hostedV22": "8775d6707320891713df221c256149c5732e0724",
+      "githubBaseline": null
+    },
+    {
+      "path": "assets/masters/citadel-classic-light-v2.png",
+      "hostedV22": "eb585ea2aa7d304b47769d316377982792aa064c",
+      "githubBaseline": null
+    },
+    {
+      "path": "assets/masters/citadel-dark-v2.png",
+      "hostedV22": "999c171777fbdae0e442ce97b9dad99cc05f7114",
+      "githubBaseline": null
+    },
+    {
+      "path": "assets/masters/citadel-light-v2.png",
+      "hostedV22": "8e18938935ec7cee40e8a88b0fed53ff945f4bd6",
+      "githubBaseline": null
+    },
+    {
+      "path": "assets/masters/citadel-tower-dark-v2.png",
+      "hostedV22": "ff8ad28b35b5aaa7d542f6b46c70fe88f0f0db8a",
+      "githubBaseline": null
+    },
+    {
+      "path": "assets/masters/citadel-tower-light-v2.png",
+      "hostedV22": "29153b64c61df5c7d50c9347ca2fdc1e4349e984",
+      "githubBaseline": null
+    },
+    {
+      "path": "assets/masters/exchange-dark-v2.png",
+      "hostedV22": "fecb26fd83051ae8f19d025b4575a42b834ad1fe",
+      "githubBaseline": null
+    },
+    {
+      "path": "assets/masters/exchange-light-v2.png",
+      "hostedV22": "2bb83fd6f2905a4f75afdae459b8bb6664a63954",
+      "githubBaseline": null
+    },
+    {
+      "path": "assets/masters/export-icon-dark-v2.png",
+      "hostedV22": "19d96bf31116576a58d7a636386999a150f24d18",
+      "githubBaseline": null
+    },
+    {
+      "path": "assets/masters/export-icon-light-v2.png",
+      "hostedV22": "7342c22b6758a417cb6796065530b600e469fd0b",
+      "githubBaseline": null
+    },
+    {
+      "path": "assets/masters/method-icon-dark-v2.png",
+      "hostedV22": "3240b0e9fef34a942bf05a12fd5bd0ed55fb2ec9",
+      "githubBaseline": null
+    },
+    {
+      "path": "assets/masters/method-icon-light-v2.png",
+      "hostedV22": "f1de8e6d8d53ca589274293f6e9f2fd320a144b7",
+      "githubBaseline": null
+    },
+    {
+      "path": "assets/masters/radar-dark-v2.png",
+      "hostedV22": "227a5c84bfdb93de7900d53a125a2ddc31656326",
+      "githubBaseline": null
+    },
+    {
+      "path": "assets/masters/radar-icon-dark-v2.png",
+      "hostedV22": "2dbed480ed85cdf808b5303ad9e49376abc95f21",
+      "githubBaseline": null
+    },
+    {
+      "path": "assets/masters/radar-icon-light-v2.png",
+      "hostedV22": "6a0f52a13578061e3e8ba13455690adb3cc76262",
+      "githubBaseline": null
+    },
+    {
+      "path": "assets/masters/radar-light-v2.png",
+      "hostedV22": "5ed53aa45cf9a13e6bd9d3b296b08cce8fe6b80c",
+      "githubBaseline": null
+    },
+    {
+      "path": "assets/masters/signals-icon-dark-v2.png",
+      "hostedV22": "13eaa01fe3a24c5ff32f61441dd578c2d2316044",
+      "githubBaseline": null
+    },
+    {
+      "path": "assets/masters/signals-icon-light-v2.png",
+      "hostedV22": "14dbbea57410efb1e95629ddb7b82c9107d59930",
+      "githubBaseline": null
+    },
+    {
+      "path": "assets/masters/summit-dark-v2.png",
+      "hostedV22": "71d076608850b539954197f41112679377d86065",
+      "githubBaseline": null
+    },
+    {
+      "path": "assets/masters/summit-light-v2.png",
+      "hostedV22": "2551f02316077f14fccc3810e781428676d07a30",
+      "githubBaseline": null
+    },
+    {
+      "path": "assets/masters/verified-icon-dark-v2.png",
+      "hostedV22": "897d05b24616f0c21f31f3fb3690aa64e27a3ed3",
+      "githubBaseline": null
+    },
+    {
+      "path": "assets/masters/verified-icon-light-v2.png",
+      "hostedV22": "6b229fcbdc0b8a65145aa620a5e1ed7f6b724de0",
+      "githubBaseline": null
+    },
+    {
+      "path": "docs/DARK_DEFAULT_REVIEW.md",
+      "hostedV22": "06927b337c68b02a71f9c5ec691e87aa11a3e244",
+      "githubBaseline": null
+    },
+    {
+      "path": "docs/THEME_TRANSITION_NOTES.md",
+      "hostedV22": "c5c140ad5c90191bd409ae77cfffa87c4d418c21",
+      "githubBaseline": "3f82525f184287044cb9dd5c71fce39d873f7c11"
+    },
+    {
+      "path": "evidence/dark-default-tests.tap",
+      "hostedV22": "a747f7eac62460e747f2f6c85b5413a3e3068c43",
+      "githubBaseline": null
+    },
+    {
+      "path": "evidence/hosted-d1-backup.json",
+      "hostedV22": "0e8d9808079e39e844e301583a1bca028dc18118",
+      "githubBaseline": null
+    },
+    {
+      "path": "evidence/phase4-final-release.json",
+      "hostedV22": "721ea8ca8c6e063df95364098881811fad0b9ebe",
+      "githubBaseline": "a43662feb45ea597e39e9a8dde40e6ca7e2a6f1b"
+    },
+    {
+      "path": "evidence/v5/hosted-d1-backup.json",
+      "hostedV22": "695190146db36561384c04ce3f7418ff02da0ab5",
+      "githubBaseline": null
+    },
+    {
+      "path": "evidence/v6/hosted-d1-backup.json",
+      "hostedV22": "02acf1f5b370d64637d34bfc9d78969ac588cfaa",
+      "githubBaseline": null
+    },
+    {
+      "path": "exports/BrangeCycle-brand-assets-v2.zip",
+      "hostedV22": "21a987d55cd72494388f1fb372a86a2fdee7122a",
+      "githubBaseline": null
+    },
+    {
+      "path": "exports/BrangeCycle-brand-assets-v3.zip",
+      "hostedV22": "b42a914990d182574e4e210301bf527a5046ed98",
+      "githubBaseline": null
+    },
+    {
+      "path": "lib/theme.ts",
+      "hostedV22": "73a7b3effd68aee3d1ce0f3e7f4a171401e38eda",
+      "githubBaseline": "0e4d2d201865076de3341da037a800e72f4351f5"
+    },
+    {
+      "path": "scripts/check-hosted-visual-system.mjs",
+      "hostedV22": "d86da4f5ac3154824427548281957b2349dc4790",
+      "githubBaseline": "0e9ff269256ee01b442c6843f1d4ddc4c3a5f1f3"
+    },
+    {
+      "path": "styles/brangecycle.css",
+      "hostedV22": "98d727e97e43dae8e4034b7b815dc54fbc75877c",
+      "githubBaseline": "919e5e653318280cfdb1b07d5fc491b882dbc1f4"
+    },
+    {
+      "path": "tests/theme.test.mjs",
+      "hostedV22": "c62b3f928c86901d46221fd041e9750d24b196bf",
+      "githubBaseline": "7b2f8dacd230be520f93052334cf65c8ff30a9f7"
+    },
+    {
+      "path": "tests/visual-system.test.mjs",
+      "hostedV22": "9f0b056509a7480983bb8ae581877f549c61f5ed",
+      "githubBaseline": "f27fc4519092e0a4a43867bd0f8f4b6475da19ed"
+    }
+  ],
+  "excluded": "Large original masters, prior D1 backups and asset ZIPs remain in immutable Sites history, not added to GitHub. Runtime images already match GitHub."
+}
