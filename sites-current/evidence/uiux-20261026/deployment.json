@@ -1,0 +1,17 @@
+{
+  "siteVersion": 23,
+  "siteSourceCommit": "cd51ee47f29f9a6bb734c80a980f5a307dde5eac",
+  "githubApplicationCommit": "23158dd0f752a000a085b1c1ecc5ea2980b30126",
+  "deploymentId": "appgdep_6adfa3fe8d1c81919ea1285b6acab506",
+  "status": "succeeded",
+  "url": "https://brangecycle.jimblogic.chatgpt.site",
+  "access": "custom, owner only; one allowed user; GitHub private",
+  "mcp": true,
+  "observedD1Pointer": "bc-c9a8f64883be6bc4a0d04c51",
+  "liveBrowser": {
+    "overview": "PASS with existing real edition, stored check 2026-10-20 08:04 Madrid; index correctly WITHHELD",
+    "themeToggle": "Light observed, then returned to dark",
+    "screenshot": "brange-v23-live.jpg"
+  },
+  "limits": "D1 readback is not backup/restore evidence. Executor direct HTTP readback returned HTTPError on four routes; anonymous health 403. No authenticated API success/load claim. Local 28-route browser evidence remains local. Public launch NO-GO."
+}
