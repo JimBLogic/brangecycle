@@ -1,0 +1,54 @@
+{
+  "checkedAt": "2026-10-27T07:03:34.502Z",
+  "job": {
+    "http": 200,
+    "data": {
+      "status": "COMPLETED",
+      "runId": "daily:2026-10-27:recovery-morning:brangecycle-0.1.0-rc.6",
+      "snapshotId": "bc-b96a294161bad8bddfb591c5",
+      "changed": true,
+      "changeTypes": [
+        "ECONOMIC_OBSERVATION_CHANGE",
+        "HISTORICAL_REVISION"
+      ],
+      "requests": 13,
+      "providerErrors": [
+        {
+          "provider": "treasury",
+          "error": "HTTP_525"
+        }
+      ],
+      "modelStatus": "PROVISIONAL"
+    }
+  },
+  "after": {
+    "components": {
+      "frontend": "BUILT",
+      "api": "READY",
+      "database": "READY",
+      "observations": "AVAILABLE",
+      "model": "PROVISIONAL",
+      "sourceCheck": "RECENT"
+    },
+    "edition": {
+      "id": "bc-b96a294161bad8bddfb591c5",
+      "hash": "b96a294161bad8bddfb591c5af17786f70f9b47e3a0bba7a3ea139292ff23213",
+      "committedAt": "2026-10-27T07:03:33.079Z",
+      "coverage": {
+        "available": 12,
+        "total": 14,
+        "usableWeight": 0.8499999999999999
+      },
+      "modelVersion": "abcm-sites-7-ten-signal",
+      "previousId": "bc-c9a8f64883be6bc4a0d04c51"
+    },
+    "schedulerVerified": false
+  },
+  "nativeD1Pointer": "bc-b96a294161bad8bddfb591c5",
+  "reference": {
+    "repo": "JimBLogic/AustrianBusinessCycleMonitor",
+    "sha": "a71b25c2143cea2a54020a682598f22f82fc5c35",
+    "run": 40359910906,
+    "job": 121702234432
+  }
+}
