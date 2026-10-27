@@ -1,0 +1,24 @@
+{
+  "baseline": "78a7224fc921dd2e04fa5a97c210b3236f500338",
+  "changedTrackedFiles": [
+    "components/pages.tsx",
+    "components/shell.tsx",
+    "styles/brangecycle.css",
+    "tests/operations.test.mjs"
+  ],
+  "protectedPathsUnchanged": [
+    "app/api",
+    "db",
+    "lib/economics",
+    "lib/providers",
+    "lib/theme.ts",
+    "public",
+    "vendor",
+    ".openai/hosting.json",
+    "build"
+  ],
+  "ABCM": "No write operation",
+  "CyberDailyLog": "Read-only reference; hosted v30 browser and current GitHub component inspected",
+  "D1": "No production writes or migrations performed; local UI tested with empty local database",
+  "automation": "No change"
+}

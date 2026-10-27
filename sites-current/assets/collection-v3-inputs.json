@@ -1,0 +1,52 @@
+[
+  {
+    "name": "horizon",
+    "path": "assets/collection-v3/horizon.png",
+    "brief": "Overview: an expansive sculptural mountain ridge, an orange fine orbital arc crossing behind its summit, a few layered stone terraces in foreground, clarity and long economic horizons."
+  },
+  {
+    "name": "cycle",
+    "path": "assets/collection-v3/cycle.png",
+    "brief": "Economic cycle: a monumental circular terraced landscape, an orange ribbon following expansion and contraction around it, not a data chart, architecture of time."
+  },
+  {
+    "name": "explorer",
+    "path": "assets/collection-v3/explorer.png",
+    "brief": "Data explorer: an orderly landscape of layered translucent smoked-glass and stone archive slabs, an orange illuminated channel revealing a slice through them, no numerical marks."
+  },
+  {
+    "name": "bitcoin",
+    "path": "assets/collection-v3/bitcoin.png",
+    "brief": "Bitcoin: a monumental circular aperture in a dark stone citadel wall, orange inner ring, open horizon through the portal, sovereignty and verifiability, no coin or glyph."
+  },
+  {
+    "name": "radar",
+    "path": "assets/collection-v3/radar.png",
+    "brief": "My Radar: a sculptural astronomical observatory on a terraced stone island, thin orange orbital sweep suspended above, exploration and personal observation."
+  },
+  {
+    "name": "changes",
+    "path": "assets/collection-v3/changes.png",
+    "brief": "Change intelligence: two adjacent stratified stone landscapes offset across a narrow orange-lit fault, visibly different but related, revisions over time, calm and legible."
+  },
+  {
+    "name": "method",
+    "path": "assets/collection-v3/method.png",
+    "brief": "Methodology: an elegant exposed architectural model of interlocking stone arches and graphite beams, orange joint reveals how the structure fits together, inspectable construction."
+  },
+  {
+    "name": "sources",
+    "path": "assets/collection-v3/sources.png",
+    "brief": "Sources and provenance: three stone aqueducts flowing into one clear smoked glass basin, restrained orange channels connecting them, distinct traceable paths, no fake diagram labels."
+  },
+  {
+    "name": "health",
+    "path": "assets/collection-v3/health.png",
+    "brief": "Data status: a precision stone-and-glass observatory with one clearly empty bay and two intact layered bays, orange inspection light, honest incompleteness and verification."
+  },
+  {
+    "name": "academy",
+    "path": "assets/collection-v3/academy.png",
+    "brief": "Academy and philosophy: open monumental stone amphitheatre facing a suspended orbital sphere, orange path winding toward it, a quiet place to learn and question."
+  }
+]

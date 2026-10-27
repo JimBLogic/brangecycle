@@ -1,4 +1,4 @@
-export type ArtName='citadel-tower'|'citadel-classic'|'exchange'|'changes-icon'|'radar-icon'|'method-icon'|'archive-icon'|'export-icon'|'alerts-icon'|'citadel'|'summit'|'radar'|'bitcoin-world'|'academy-icon'|'signals-icon'|'verified-icon';
+export type ArtName='scene-horizon'|'scene-cycle'|'scene-explorer'|'scene-bitcoin'|'scene-radar'|'scene-changes'|'scene-method'|'scene-sources'|'scene-health'|'scene-academy'|'citadel-tower'|'citadel-classic'|'exchange'|'changes-icon'|'radar-icon'|'method-icon'|'archive-icon'|'export-icon'|'alerts-icon'|'citadel'|'summit'|'radar'|'bitcoin-world'|'academy-icon'|'signals-icon'|'verified-icon';
 export type ArtPlacement='hero'|'section'|'emblem'|'card'|'mini';
 export function artPolicy(name:ArtName,placement?:ArtPlacement){
  const kind=placement??(name==='citadel-classic'?'mini':name.endsWith('-icon')?'emblem':'section');
