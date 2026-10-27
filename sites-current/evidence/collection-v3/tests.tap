@@ -1,0 +1,628 @@
+TAP version 13
+# Subtest: all artwork ships both stable responsive theme layers with matching dimensions
+ok 1 - all artwork ships both stable responsive theme layers with matching dimensions
+  ---
+  duration_ms: 20.063632
+  type: 'test'
+  ...
+# Subtest: compact section emblems include both themes at all responsive sizes
+ok 2 - compact section emblems include both themes at all responsive sizes
+  ---
+  duration_ms: 10.255395
+  type: 'test'
+  ...
+# Subtest: 100 cold reads deduplicate durable snapshot retrieval across Store instances
+ok 3 - 100 cold reads deduplicate durable snapshot retrieval across Store instances
+  ---
+  duration_ms: 106.6055
+  type: 'test'
+  ...
+# Subtest: last-known-good input is not promoted by a successful older provider response
+ok 4 - last-known-good input is not promoted by a successful older provider response
+  ---
+  duration_ms: 21.418098
+  type: 'test'
+  ...
+# Subtest: change history rejects injection, duplicate keys, bad calendar dates and unsupported filters
+ok 5 - change history rejects injection, duplicate keys, bad calendar dates and unsupported filters
+  ---
+  duration_ms: 2.162751
+  type: 'test'
+  ...
+# Subtest: change history filters intersect, dates include timestamped same-day events and paging is stable
+ok 6 - change history filters intersect, dates include timestamped same-day events and paging is stable
+  ---
+  duration_ms: 3.409822
+  type: 'test'
+  ...
+# Subtest: scales contain finite observations, negatives and constant data without collapse
+ok 7 - scales contain finite observations, negatives and constant data without collapse
+  ---
+  duration_ms: 1.698732
+  type: 'test'
+  ...
+# Subtest: dates are sorted, deduplicated and invalid observations excluded
+ok 8 - dates are sorted, deduplicated and invalid observations excluded
+  ---
+  duration_ms: 10.301855
+  type: 'test'
+  ...
+# Subtest: period comparisons align quarterly observations and reject nonpositive bases
+ok 9 - period comparisons align quarterly observations and reject nonpositive bases
+  ---
+  duration_ms: 0.996513
+  type: 'test'
+  ...
+# Subtest: weighted contributions reconcile at each priority level and missing weights renormalize
+ok 10 - weighted contributions reconcile at each priority level and missing weights renormalize
+  ---
+  duration_ms: 2024.21379
+  type: 'test'
+  ...
+# Subtest: same rounded aggregate can have materially different component interpretations
+ok 11 - same rounded aggregate can have materially different component interpretations
+  ---
+  duration_ms: 34.138065
+  type: 'test'
+  ...
+# Subtest: withheld, inconsistent and low-coverage editions never produce a current diagnosis
+ok 12 - withheld, inconsistent and low-coverage editions never produce a current diagnosis
+  ---
+  duration_ms: 28.655532
+  type: 'test'
+  ...
+# Subtest: v1.1 catalogue contains 124 unique bilingual conditional compositions that reconcile
+ok 13 - v1.1 catalogue contains 124 unique bilingual conditional compositions that reconcile
+  ---
+  duration_ms: 21.497819
+  type: 'test'
+  ...
+# Subtest: chart render exposes axis names, observation dates and latest point by default
+ok 14 - chart render exposes axis names, observation dates and latest point by default
+  ---
+  duration_ms: 15.971044
+  type: 'test'
+  ...
+# Subtest: reading render omits canned scenarios and withholds unsupported observation claims
+ok 15 - reading render omits canned scenarios and withholds unsupported observation claims
+  ---
+  duration_ms: 23.336151
+  type: 'test'
+  ...
+# Subtest: large narrow-range axis ticks remain distinct after formatting
+ok 16 - large narrow-range axis ticks remain distinct after formatting
+  ---
+  duration_ms: 0.929472
+  type: 'test'
+  ...
+# Subtest: available fixture components reproduce their transformed scores and corrupted inputs withhold reading
+ok 17 - available fixture components reproduce their transformed scores and corrupted inputs withhold reading
+  ---
+  duration_ms: 18.862124
+  type: 'test'
+  ...
+# Subtest: ten distinct original scenes have complete responsive alpha assets and stable layout
+ok 18 - ten distinct original scenes have complete responsive alpha assets and stable layout
+  ---
+  duration_ms: 21.518721
+  type: 'test'
+  ...
+# Subtest: GET conditional reads accept compressed weak tags, validator lists and wildcard
+ok 19 - GET conditional reads accept compressed weak tags, validator lists and wildcard
+  ---
+  duration_ms: 13.649543
+  type: 'test'
+  ...
+# Subtest: a changed JSON representation never gets a stale weak 304
+ok 20 - a changed JSON representation never gets a stale weak 304
+  ---
+  duration_ms: 4.222899
+  type: 'test'
+  ...
+# Subtest: canonical formula block remains byte-identical to pinned source
+ok 21 - canonical formula block remains byte-identical to pinned source
+  ---
+  duration_ms: 7.32054
+  type: 'test'
+  ...
+# Subtest: golden/master comparison on independent real source sample and missing-input variants
+ok 22 - golden/master comparison on independent real source sample and missing-input variants
+  ---
+  duration_ms: 2325.397121
+  type: 'test'
+  ...
+# Subtest: no observations produce withheld score with null components
+ok 23 - no observations produce withheld score with null components
+  ---
+  duration_ms: 0.448026
+  type: 'test'
+  ...
+# Subtest: negative, nonfinite, invalid-calendar and future observations rejected
+ok 24 - negative, nonfinite, invalid-calendar and future observations rejected
+  ---
+  duration_ms: 0.504791
+  type: 'test'
+  ...
+# Subtest: same-date spread and quarter-end monetary units align
+ok 25 - same-date spread and quarter-end monetary units align
+  ---
+  duration_ms: 0.239631
+  type: 'test'
+  ...
+# Subtest: gold retains monthly identity and source date
+ok 26 - gold retains monthly identity and source date
+  ---
+  duration_ms: 0.229556
+  type: 'test'
+  ...
+# Subtest: unchanged checks do not create different content hashes
+ok 27 - unchanged checks do not create different content hashes
+  ---
+  duration_ms: 294.8161
+  type: 'test'
+  ...
+# Subtest: historical revision is distinct from new observation
+ok 28 - historical revision is distinct from new observation
+  ---
+  duration_ms: 51.325468
+  type: 'test'
+  ...
+# Subtest: model policy change never classified as market move
+ok 29 - model policy change never classified as market move
+  ---
+  duration_ms: 18.665026
+  type: 'test'
+  ...
+# Subtest: new observation, material move and provider recovery remain separate
+ok 30 - new observation, material move and provider recovery remain separate
+  ---
+  duration_ms: 34.758776
+  type: 'test'
+  ...
+# Subtest: expired snapshot withholds scores without rewriting committed time
+ok 31 - expired snapshot withholds scores without rewriting committed time
+  ---
+  duration_ms: 0.417169
+  type: 'test'
+  ...
+# Subtest: BTC divergent venues retain primary and duplicates are not confirmation
+ok 32 - BTC divergent venues retain primary and duplicates are not confirmation
+  ---
+  duration_ms: 0.55032
+  type: 'test'
+  ...
+# Subtest: Madrid noon handles CET, CEST and DST dates
+ok 33 - Madrid noon handles CET, CEST and DST dates
+  ---
+  duration_ms: 10.286681
+  type: 'test'
+  ...
+# Subtest: 48 bilingual questions with exact answer IDs and stable shuffle
+ok 34 - 48 bilingual questions with exact answer IDs and stable shuffle
+  ---
+  duration_ms: 0.887107
+  type: 'test'
+  ...
+# Subtest: canonical JSON hashes ignore key insertion order
+ok 35 - canonical JSON hashes ignore key insertion order
+  ---
+  duration_ms: 1.635546
+  type: 'test'
+  ...
+# Subtest: Cloudflare-compatible manual redirects reject unapproved destinations
+ok 36 - Cloudflare-compatible manual redirects reject unapproved destinations
+  ---
+  duration_ms: 7.350965
+  type: 'test'
+  ...
+# Subtest: private job body permits only explicit supported modes and object input
+ok 37 - private job body permits only explicit supported modes and object input
+  ---
+  duration_ms: 9.543752
+  type: 'test'
+  ...
+# Subtest: job reader bounds streamed byte count without trusting Content-Length
+ok 38 - job reader bounds streamed byte count without trusting Content-Length
+  ---
+  duration_ms: 1.488264
+  type: 'test'
+  ...
+# Subtest: job reader rejects invalid UTF-8 and declared oversized payloads before work
+ok 39 - job reader rejects invalid UTF-8 and declared oversized payloads before work
+  ---
+  duration_ms: 0.86875
+  type: 'test'
+  ...
+# Subtest: three evidence-backed checks over 72 hours preserve immutable edition and score eligibility
+ok 40 - three evidence-backed checks over 72 hours preserve immutable edition and score eligibility
+  ---
+  duration_ms: 34.023177
+  type: 'test'
+  ...
+# Subtest: 48 hours without a check is overdue and withholds even a recently saved edition
+ok 41 - 48 hours without a check is overdue and withholds even a recently saved edition
+  ---
+  duration_ms: 0.500745
+  type: 'test'
+  ...
+# Subtest: recent failure or degraded run never appears healthy
+ok 42 - recent failure or degraded run never appears healthy
+  ---
+  duration_ms: 0.507094
+  type: 'test'
+  ...
+# Subtest: empty or hashless checks cannot certify source verification
+ok 43 - empty or hashless checks cannot certify source verification
+  ---
+  duration_ms: 0.582939
+  type: 'test'
+  ...
+# Subtest: unchanged monthly observations are valid after 20 days with recent verification
+ok 44 - unchanged monthly observations are valid after 20 days with recent verification
+  ---
+  duration_ms: 195.421203
+  type: 'test'
+  ...
+# Subtest: quote-only refresh and serialization order do not create economic changes
+ok 45 - quote-only refresh and serialization order do not create economic changes
+  ---
+  duration_ms: 718.0247
+  type: 'test'
+  ...
+# Subtest: provider switch with same observations is metadata, not news
+ok 46 - provider switch with same observations is metadata, not news
+  ---
+  duration_ms: 291.107187
+  type: 'test'
+  ...
+# Subtest: new observations, historical revisions and model policy have distinct classifications
+ok 47 - new observations, historical revisions and model policy have distinct classifications
+  ---
+  duration_ms: 93.616739
+  type: 'test'
+  ...
+# Subtest: v1.1 hash validates series, observation values and model while old snapshots stay readable
+ok 48 - v1.1 hash validates series, observation values and model while old snapshots stay readable
+  ---
+  duration_ms: 393.088933
+  type: 'test'
+  ...
+# Subtest: successful unchanged check persists evidence without another edition or event
+ok 49 - successful unchanged check persists evidence without another edition or event
+  ---
+  duration_ms: 79.138651
+  type: 'test'
+  ...
+# Subtest: status reads are bounded, independent of provider fetching and perform no writes
+ok 50 - status reads are bounded, independent of provider fetching and perform no writes
+  ---
+  duration_ms: 67.820182
+  type: 'test'
+  ...
+# Subtest: failed attempt does not erase distinct successful run or stored edition
+ok 51 - failed attempt does not erase distinct successful run or stored edition
+  ---
+  duration_ms: 57.496184
+  type: 'test'
+  ...
+# Subtest: first-edition, no-change, no-check and filtered empty archives have different reasons
+ok 52 - first-edition, no-change, no-check and filtered empty archives have different reasons
+  ---
+  duration_ms: 0.334514
+  type: 'test'
+  ...
+# Subtest: history comparisons work with one series and omit invalid percentage denominators
+ok 53 - history comparisons work with one series and omit invalid percentage denominators
+  ---
+  duration_ms: 0.415927
+  type: 'test'
+  ...
+# Subtest: data status is bilingual, has no decorative art, exposes real filtering and unproven automation
+ok 54 - data status is bilingual, has no decorative art, exposes real filtering and unproven automation
+  ---
+  duration_ms: 69.386004
+  type: 'test'
+  ...
+# Subtest: zero-call, missing job and future timestamps cannot certify a verification
+ok 55 - zero-call, missing job and future timestamps cannot certify a verification
+  ---
+  duration_ms: 0.887739
+  type: 'test'
+  ...
+# Subtest: a fabricated zero-request completion is excluded from verified D1 history
+ok 56 - a fabricated zero-request completion is excluded from verified D1 history
+  ---
+  duration_ms: 49.230329
+  type: 'test'
+  ...
+# Subtest: recent successful checks never restore scores backed by observations aged out independently
+ok 57 - recent successful checks never restore scores backed by observations aged out independently
+  ---
+  duration_ms: 75.824924
+  type: 'test'
+  ...
+# Subtest: an old automation inspection is UNKNOWN, without inventing an active trigger
+ok 58 - an old automation inspection is UNKNOWN, without inventing an active trigger
+  ---
+  duration_ms: 120.086399
+  type: 'test'
+  ...
+# Subtest: ES/EN overview keeps dated model status and readable text outside decorative art
+ok 59 - ES/EN overview keeps dated model status and readable text outside decorative art
+  ---
+  duration_ms: 69.147348
+  type: 'test'
+  ...
+# Subtest: overview with no edition explains unavailable data instead of a numeric score
+ok 60 - overview with no edition explains unavailable data instead of a numeric score
+  ---
+  duration_ms: 14.653107
+  type: 'test'
+  ...
+# Subtest: older edition events cannot become current overview headlines
+ok 61 - older edition events cannot become current overview headlines
+  ---
+  duration_ms: 17.430034
+  type: 'test'
+  ...
+# Subtest: methodology and provider events stay out of economic headline cards
+ok 62 - methodology and provider events stay out of economic headline cards
+  ---
+  duration_ms: 16.875789
+  type: 'test'
+  ...
+# Subtest: 100 API read views share three SQL reads and perform no writes
+ok 63 - 100 API read views share three SQL reads and perform no writes
+  ---
+  duration_ms: 137.959752
+  type: 'test'
+  ...
+# Subtest: a durable commit invalidates all cached provider/run metadata
+ok 64 - a durable commit invalidates all cached provider/run metadata
+  ---
+  duration_ms: 227.909475
+  type: 'test'
+  ...
+# Subtest: read views do not leak data between separate database bindings
+ok 65 - read views do not leak data between separate database bindings
+  ---
+  duration_ms: 75.562362
+  type: 'test'
+  ...
+# Subtest: failed read-view promise is evicted so a later read can recover
+ok 66 - failed read-view promise is evicted so a later read can recover
+  ---
+  duration_ms: 4.046732
+  type: 'test'
+  ...
+# Subtest: task navigation reaches every existing route once, in ES and EN
+ok 67 - task navigation reaches every existing route once, in ES and EN
+  ---
+  duration_ms: 21.991403
+  type: 'test'
+  ...
+# Subtest: desktop groups use native disclosures and preserve direct explorer access
+ok 68 - desktop groups use native disclosures and preserve direct explorer access
+  ---
+  duration_ms: 1.402905
+  type: 'test'
+  ...
+# Subtest: overview has one model summary, stable section anchors and links to the full Radar
+ok 69 - overview has one model summary, stable section anchors and links to the full Radar
+  ---
+  duration_ms: 51.794136
+  type: 'test'
+  ...
+# Subtest: D1 migration fresh and upgrade metadata; immutable initial schema
+ok 70 - D1 migration fresh and upgrade metadata; immutable initial schema
+  ---
+  duration_ms: 1.969049
+  type: 'test'
+  ...
+# Subtest: persistent lease is exclusive and fencing increases on expiration
+ok 71 - persistent lease is exclusive and fencing increases on expiration
+  ---
+  duration_ms: 1.938844
+  type: 'test'
+  ...
+# Subtest: atomic commit, last-known-good, 100 concurrent reads and zero upstream/write calls
+ok 72 - atomic commit, last-known-good, 100 concurrent reads and zero upstream/write calls
+  ---
+  duration_ms: 131.658495
+  type: 'test'
+  ...
+# Subtest: fenced loser cannot commit competing edition
+ok 73 - fenced loser cannot commit competing edition
+  ---
+  duration_ms: 10.851714
+  type: 'test'
+  ...
+# Subtest: corrupt newest edition does not hide valid history
+ok 74 - corrupt newest edition does not hide valid history
+  ---
+  duration_ms: 62.510795
+  type: 'test'
+  ...
+# Subtest: batch failure rolls back all SQL mutations
+ok 75 - batch failure rolls back all SQL mutations
+  ---
+  duration_ms: 1.59142
+  type: 'test'
+  ...
+# Subtest: backup and restore preserves edition hashes
+ok 76 - backup and restore preserves edition hashes
+  ---
+  duration_ms: 93.239905
+  type: 'test'
+  ...
+# Subtest: unreviewed draft stays out of published article queries
+ok 77 - unreviewed draft stays out of published article queries
+  ---
+  duration_ms: 2.441161
+  type: 'test'
+  ...
+# Subtest: ETag and 304 preserve JSON content semantics
+ok 78 - ETag and 304 preserve JSON content semantics
+  ---
+  duration_ms: 7.508202
+  type: 'test'
+  ...
+# Subtest: provider allowlist rejects user info, ports, HTTP and foreign redirects
+ok 79 - provider allowlist rejects user info, ports, HTTP and foreign redirects
+  ---
+  duration_ms: 0.586094
+  type: 'test'
+  ...
+# Subtest: 429 Retry-After deferred without quota storm
+ok 80 - 429 Retry-After deferred without quota storm
+  ---
+  duration_ms: 1.349234
+  type: 'test'
+  ...
+# Subtest: 5xx retries bounded; 4xx and DNS errors recorded
+ok 81 - 5xx retries bounded; 4xx and DNS errors recorded
+  ---
+  duration_ms: 230.690214
+  type: 'test'
+  ...
+# Subtest: HTML, malformed JSON, oversized body and corrupt CSV rejected
+ok 82 - HTML, malformed JSON, oversized body and corrupt CSV rejected
+  ---
+  duration_ms: 3.804106
+  type: 'test'
+  ...
+# Subtest: request budget applies even to repeated invocations
+ok 83 - request budget applies even to repeated invocations
+  ---
+  duration_ms: 2.795265
+  type: 'test'
+  ...
+# Subtest: provider outage preserves old values without changing their observation dates
+ok 84 - provider outage preserves old values without changing their observation dates
+  ---
+  duration_ms: 153.123875
+  type: 'test'
+  ...
+# Subtest: internal schedule uses Madrid local windows across winter/summer DST
+ok 85 - internal schedule uses Madrid local windows across winter/summer DST
+  ---
+  duration_ms: 19.78178
+  type: 'test'
+  ...
+# Subtest: outside a window never accesses D1 or providers
+ok 86 - outside a window never accesses D1 or providers
+  ---
+  duration_ms: 0.269246
+  type: 'test'
+  ...
+# Subtest: all visible Spanish and English search suggestions return relevant series
+ok 87 - all visible Spanish and English search suggestions return relevant series
+  ---
+  duration_ms: 3.489672
+  type: 'test'
+  ...
+# Subtest: search supports aliases, punctuation, mixed languages and separate words
+ok 88 - search supports aliases, punctuation, mixed languages and separate words
+  ---
+  duration_ms: 7.331756
+  type: 'test'
+  ...
+# Subtest: family filters constrain results and clearing restores complete catalogue
+ok 89 - family filters constrain results and clearing restores complete catalogue
+  ---
+  duration_ms: 1.389356
+  type: 'test'
+  ...
+# Subtest: pinned chart JSON and CSV retain old snapshot while latest advances
+ok 90 - pinned chart JSON and CSV retain old snapshot while latest advances
+  ---
+  duration_ms: 217.295725
+  type: 'test'
+  ...
+# Subtest: snapshot input rejects malformed IDs and preserves redistribution restrictions
+ok 91 - snapshot input rejects malformed IDs and preserves redistribution restrictions
+  ---
+  duration_ms: 62.491522
+  type: 'test'
+  ...
+# Subtest: historical edition reads reject payload tampering instead of serving unverified evidence
+ok 92 - historical edition reads reject payload tampering instead of serving unverified evidence
+  ---
+  duration_ms: 179.58982
+  type: 'test'
+  ...
+# Subtest: first paint is dark regardless of the browser preference when there is no saved choice
+ok 93 - first paint is dark regardless of the browser preference when there is no saved choice
+  ---
+  duration_ms: 2.700522
+  type: 'test'
+  ...
+# Subtest: a saved theme takes priority over the opposite browser preference
+ok 94 - a saved theme takes priority over the opposite browser preference
+  ---
+  duration_ms: 1.145647
+  type: 'test'
+  ...
+# Subtest: invalid saved values fall back to dark
+ok 95 - invalid saved values fall back to dark
+  ---
+  duration_ms: 2.061138
+  type: 'test'
+  ...
+# Subtest: blocked storage does not prevent the initial dark theme
+ok 96 - blocked storage does not prevent the initial dark theme
+  ---
+  duration_ms: 0.615679
+  type: 'test'
+  ...
+# Subtest: system changes leave both the dark default and manual choices stable
+ok 97 - system changes leave both the dark default and manual choices stable
+  ---
+  duration_ms: 1.262224
+  type: 'test'
+  ...
+# Subtest: manual toggling remains usable when storage is blocked
+ok 98 - manual toggling remains usable when storage is blocked
+  ---
+  duration_ms: 0.706245
+  type: 'test'
+  ...
+# Subtest: another tab can change or clear the explicit preference
+ok 99 - another tab can change or clear the explicit preference
+  ---
+  duration_ms: 0.759816
+  type: 'test'
+  ...
+# Subtest: utility illustrations remain lazy and low priority even when a caller asks for priority
+ok 100 - utility illustrations remain lazy and low priority even when a caller asks for priority
+  ---
+  duration_ms: 13.975866
+  type: 'test'
+  ...
+# Subtest: learning landing keeps one visual anchor while about uses the matching academy scene
+ok 101 - learning landing keeps one visual anchor while about uses the matching academy scene
+  ---
+  duration_ms: 9.762081
+  type: 'test'
+  ...
+# Subtest: theme stylesheet keeps an opaque base and avoids a page-wide text-color animation
+ok 102 - theme stylesheet keeps an opaque base and avoids a page-wide text-color animation
+  ---
+  duration_ms: 0.371601
+  type: 'test'
+  ...
+# Subtest: v4 social and vector wordmarks use orange range and theme-appropriate Cycle
+ok 103 - v4 social and vector wordmarks use orange range and theme-appropriate Cycle
+  ---
+  duration_ms: 0.266733
+  type: 'test'
+  ...
+1..103
+# tests 103
+# suites 0
+# pass 103
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3728.91191

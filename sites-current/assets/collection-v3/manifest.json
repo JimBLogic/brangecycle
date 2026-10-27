@@ -1,0 +1,467 @@
+{
+  "generation": "built-in image_gen",
+  "count": 10,
+  "themes": "Same transparent composition for dark and light; no theme-specific download or layout change",
+  "assets": [
+    {
+      "name": "horizon",
+      "master": "assets/collection-v3/horizon.png",
+      "prompt": "Overview: an expansive sculptural mountain ridge, an orange fine orbital arc crossing behind its summit, a few layered stone terraces in foreground, clarity and long economic horizons.",
+      "transparency": true,
+      "decorative": true,
+      "financialData": false,
+      "variants": [
+        {
+          "path": "public/images/scene-horizon-v3-360.avif",
+          "width": 360,
+          "bytes": 14126,
+          "sha256": "64847eaf17abeb63bf02d8d6e00a73d019ddecfb6f8d9e04bde2a145df8b167f"
+        },
+        {
+          "path": "public/images/scene-horizon-v3-360.png",
+          "width": 360,
+          "bytes": 30915,
+          "sha256": "d200700315b302597f6c8561844cdb5865ddb50db5949e9e63dfa9ccf0c624d2"
+        },
+        {
+          "path": "public/images/scene-horizon-v3-720.avif",
+          "width": 720,
+          "bytes": 44297,
+          "sha256": "e7b84d9ddfd345f7a749016bdef4628d57cf20cc377ea4010638801980c47e9f"
+        },
+        {
+          "path": "public/images/scene-horizon-v3-720.png",
+          "width": 720,
+          "bytes": 106612,
+          "sha256": "4dadceb54361a9bc1a183a633ed66db459b930a4fa7d3d49ea8b94e1b1089fd5"
+        },
+        {
+          "path": "public/images/scene-horizon-v3-1200.avif",
+          "width": 1200,
+          "bytes": 103764,
+          "sha256": "eba7c45d97c9a8cb2f5ad097a03cd8d0bb2d0432cfdf24e269cd91e7e58ba17f"
+        },
+        {
+          "path": "public/images/scene-horizon-v3-1200.png",
+          "width": 1200,
+          "bytes": 271512,
+          "sha256": "f40f4134ed2a1acb5941814b68bc770563fdaf3c813fd9bec6c7c88cd3a994cf"
+        }
+      ]
+    },
+    {
+      "name": "cycle",
+      "master": "assets/collection-v3/cycle.png",
+      "prompt": "Economic cycle: a monumental circular terraced landscape, an orange ribbon following expansion and contraction around it, not a data chart, architecture of time.",
+      "transparency": true,
+      "decorative": true,
+      "financialData": false,
+      "variants": [
+        {
+          "path": "public/images/scene-cycle-v3-360.avif",
+          "width": 360,
+          "bytes": 16547,
+          "sha256": "2edb69b8c05c241e77c747e0f3e014ab063f1fc2a3b94e82529da849da6afa2b"
+        },
+        {
+          "path": "public/images/scene-cycle-v3-360.png",
+          "width": 360,
+          "bytes": 35117,
+          "sha256": "3843f493768b78de02bbe1f7cb808fe840add79d1fdb9c88e6dd56c96c69b3cc"
+        },
+        {
+          "path": "public/images/scene-cycle-v3-720.avif",
+          "width": 720,
+          "bytes": 49263,
+          "sha256": "a7d732c1be14bef790b968fc12c525ddbe73c25b50a08ce521423f0ab0545895"
+        },
+        {
+          "path": "public/images/scene-cycle-v3-720.png",
+          "width": 720,
+          "bytes": 123299,
+          "sha256": "0484d2ac7c5ed00510ce12588846ad60d05b517504990e721eaeb476d1a134a4"
+        },
+        {
+          "path": "public/images/scene-cycle-v3-1200.avif",
+          "width": 1200,
+          "bytes": 111178,
+          "sha256": "3611ad404800440f8709dabb15aefeffb5b6325f15652813d64873fb1db1c7e8"
+        },
+        {
+          "path": "public/images/scene-cycle-v3-1200.png",
+          "width": 1200,
+          "bytes": 312716,
+          "sha256": "91f252ed88629ca015ad57b28bdce3a8290b7e8ca25b46bc6096ea14b1603883"
+        }
+      ]
+    },
+    {
+      "name": "explorer",
+      "master": "assets/collection-v3/explorer.png",
+      "prompt": "Data explorer: an orderly landscape of layered translucent smoked-glass and stone archive slabs, an orange illuminated channel revealing a slice through them, no numerical marks.",
+      "transparency": true,
+      "decorative": true,
+      "financialData": false,
+      "variants": [
+        {
+          "path": "public/images/scene-explorer-v3-360.avif",
+          "width": 360,
+          "bytes": 11325,
+          "sha256": "cf99bcb6584ad7cd68c41462c548d3e917dc7ba8d6948f73ee5ddcce9dc46c9b"
+        },
+        {
+          "path": "public/images/scene-explorer-v3-360.png",
+          "width": 360,
+          "bytes": 26921,
+          "sha256": "51ca0c138faf80c9b8677a75cf3f9a271c6b4fd0814f959748bacf51a0655a41"
+        },
+        {
+          "path": "public/images/scene-explorer-v3-720.avif",
+          "width": 720,
+          "bytes": 33845,
+          "sha256": "ceeab791fb856bda5ffc20c8e9ba81ba813dc28b8571ea1ef16e6aff441c103c"
+        },
+        {
+          "path": "public/images/scene-explorer-v3-720.png",
+          "width": 720,
+          "bytes": 93712,
+          "sha256": "fb6df1b77a07907dbaccfdc5311d7fb056e6734e006584c5eeb8fd692580de8e"
+        },
+        {
+          "path": "public/images/scene-explorer-v3-1200.avif",
+          "width": 1200,
+          "bytes": 83841,
+          "sha256": "be03b6322d88a5e8f28ddbfc0c9e67b72660fb237d60373cb35131db40ee9e62"
+        },
+        {
+          "path": "public/images/scene-explorer-v3-1200.png",
+          "width": 1200,
+          "bytes": 242967,
+          "sha256": "7306219bd86bef1a8c769abfb3b9a274b2e1955ce4317d0aefc368fa12fa6575"
+        }
+      ]
+    },
+    {
+      "name": "bitcoin",
+      "master": "assets/collection-v3/bitcoin.png",
+      "prompt": "Bitcoin: a monumental circular aperture in a dark stone citadel wall, orange inner ring, open horizon through the portal, sovereignty and verifiability, no coin or glyph.",
+      "transparency": true,
+      "decorative": true,
+      "financialData": false,
+      "variants": [
+        {
+          "path": "public/images/scene-bitcoin-v3-360.avif",
+          "width": 360,
+          "bytes": 14406,
+          "sha256": "6bb4585040a52603d60d35a2c5a093c6f1a211c345b7390b6e18b0fc867953f5"
+        },
+        {
+          "path": "public/images/scene-bitcoin-v3-360.png",
+          "width": 360,
+          "bytes": 31954,
+          "sha256": "fd31406e94973b5a1c896cc804614bdf90f0dd2106df01d68dee2776f039ad58"
+        },
+        {
+          "path": "public/images/scene-bitcoin-v3-720.avif",
+          "width": 720,
+          "bytes": 43620,
+          "sha256": "6c2c448d1253e1a9ec1600ce5d5309070c977bbbd8dc6104f3a42879c5ebd4b6"
+        },
+        {
+          "path": "public/images/scene-bitcoin-v3-720.png",
+          "width": 720,
+          "bytes": 113186,
+          "sha256": "8236a765e6c42f7049d1ce40ca7c0943c2c0bc54c33d6a94222e4e10875dbfec"
+        },
+        {
+          "path": "public/images/scene-bitcoin-v3-1200.avif",
+          "width": 1200,
+          "bytes": 102891,
+          "sha256": "3ac505b15070e8f5b790c33169abff38e1e09957a2ba8ac5dfbfe0a05e309125"
+        },
+        {
+          "path": "public/images/scene-bitcoin-v3-1200.png",
+          "width": 1200,
+          "bytes": 289045,
+          "sha256": "eed315f9d7b4034627123263700f0d4c3b8085c9043ef0d4c5394c8d0761b24f"
+        }
+      ]
+    },
+    {
+      "name": "radar",
+      "master": "assets/collection-v3/radar.png",
+      "prompt": "My Radar: a sculptural astronomical observatory on a terraced stone island, thin orange orbital sweep suspended above, exploration and personal observation.",
+      "transparency": true,
+      "decorative": true,
+      "financialData": false,
+      "variants": [
+        {
+          "path": "public/images/scene-radar-v3-360.avif",
+          "width": 360,
+          "bytes": 15073,
+          "sha256": "6f1535a73d5b9463b3b739569ac3e99810131fddd28332e04b1c144166053915"
+        },
+        {
+          "path": "public/images/scene-radar-v3-360.png",
+          "width": 360,
+          "bytes": 28611,
+          "sha256": "b003c020d713daf822ecee2dfe7f6e8a1d768877a751140b97b65d1c8631ad44"
+        },
+        {
+          "path": "public/images/scene-radar-v3-720.avif",
+          "width": 720,
+          "bytes": 43128,
+          "sha256": "40deb1d8a94b174f476134d232d3294f8313eee8fd2ed2fdf6508f5f8188bfeb"
+        },
+        {
+          "path": "public/images/scene-radar-v3-720.png",
+          "width": 720,
+          "bytes": 96933,
+          "sha256": "077a5df2cbe1797676ecd4aacf59973acd390d4c6feae59276a5aa72645ac062"
+        },
+        {
+          "path": "public/images/scene-radar-v3-1200.avif",
+          "width": 1200,
+          "bytes": 94501,
+          "sha256": "4003e80f3e701bbf35645170398d7992d12c93feff81222d7051b6ac2ecedc98"
+        },
+        {
+          "path": "public/images/scene-radar-v3-1200.png",
+          "width": 1200,
+          "bytes": 243273,
+          "sha256": "bb0efab874f067f6627983c9c509c14f28cc3d71c248eab8ed40288ba142bd29"
+        }
+      ]
+    },
+    {
+      "name": "changes",
+      "master": "assets/collection-v3/changes.png",
+      "prompt": "Change intelligence: two adjacent stratified stone landscapes offset across a narrow orange-lit fault, visibly different but related, revisions over time, calm and legible.",
+      "transparency": true,
+      "decorative": true,
+      "financialData": false,
+      "variants": [
+        {
+          "path": "public/images/scene-changes-v3-360.avif",
+          "width": 360,
+          "bytes": 14409,
+          "sha256": "767810135ef39f99324478edaa0ee41df661c3df9b460393bf2a8ed3e2505a81"
+        },
+        {
+          "path": "public/images/scene-changes-v3-360.png",
+          "width": 360,
+          "bytes": 33409,
+          "sha256": "720ce938eabbff1b973634a22970d8efc4163ca05a172abd13acf769fa32e3ed"
+        },
+        {
+          "path": "public/images/scene-changes-v3-720.avif",
+          "width": 720,
+          "bytes": 47033,
+          "sha256": "3949c83fb0d2a42e5392630aa11742559d569dc2bd812867774038309f9ac3b0"
+        },
+        {
+          "path": "public/images/scene-changes-v3-720.png",
+          "width": 720,
+          "bytes": 122502,
+          "sha256": "767078587d9d48ec700b6d568bbf20d1e492b93f4e5709d469d73d4afab1d041"
+        },
+        {
+          "path": "public/images/scene-changes-v3-1200.avif",
+          "width": 1200,
+          "bytes": 113710,
+          "sha256": "e2f222a282519c7eefa2b146bd48717324401be00f059baa6b1102c0e90addfe"
+        },
+        {
+          "path": "public/images/scene-changes-v3-1200.png",
+          "width": 1200,
+          "bytes": 318964,
+          "sha256": "152ef3f5e090702bd7bd2270fd0cc879aada473fab10c52d66f0f12ea0ed87d4"
+        }
+      ]
+    },
+    {
+      "name": "method",
+      "master": "assets/collection-v3/method.png",
+      "prompt": "Methodology: an elegant exposed architectural model of interlocking stone arches and graphite beams, orange joint reveals how the structure fits together, inspectable construction.",
+      "transparency": true,
+      "decorative": true,
+      "financialData": false,
+      "variants": [
+        {
+          "path": "public/images/scene-method-v3-360.avif",
+          "width": 360,
+          "bytes": 11305,
+          "sha256": "76036b55b481c15184e77e44cb087e81b8739721cd47533e475e6290e60f7396"
+        },
+        {
+          "path": "public/images/scene-method-v3-360.png",
+          "width": 360,
+          "bytes": 26076,
+          "sha256": "1081dabde2d62b12a82f460b8fdd28bf77f5c210adf42edf5e0b9c91765254f5"
+        },
+        {
+          "path": "public/images/scene-method-v3-720.avif",
+          "width": 720,
+          "bytes": 30149,
+          "sha256": "53908900144e02f65b382455bdfae692d2f00dd436530fc775cb6a5ad1e6b6b3"
+        },
+        {
+          "path": "public/images/scene-method-v3-720.png",
+          "width": 720,
+          "bytes": 89255,
+          "sha256": "d0a522929da9496d645fe36b417066416b4f891aad8f79f456bb739a0a5a31ac"
+        },
+        {
+          "path": "public/images/scene-method-v3-1200.avif",
+          "width": 1200,
+          "bytes": 75572,
+          "sha256": "a7583d71f1cce11f09b5470cb8c1b817d81b25b325dd5303f328d04da1a7c6b8"
+        },
+        {
+          "path": "public/images/scene-method-v3-1200.png",
+          "width": 1200,
+          "bytes": 231155,
+          "sha256": "a963e6cc43e70eed9469f1f4dfc955d7cb2a7f7c7ada9fa14cff48284ca5e0f7"
+        }
+      ]
+    },
+    {
+      "name": "sources",
+      "master": "assets/collection-v3/sources.png",
+      "prompt": "Sources and provenance: three stone aqueducts flowing into one clear smoked glass basin, restrained orange channels connecting them, distinct traceable paths, no fake diagram labels.",
+      "transparency": true,
+      "decorative": true,
+      "financialData": false,
+      "variants": [
+        {
+          "path": "public/images/scene-sources-v3-360.avif",
+          "width": 360,
+          "bytes": 16834,
+          "sha256": "11a140d5526fc77328c2774f8e148fdd91274917753b51318876bc43a07515dc"
+        },
+        {
+          "path": "public/images/scene-sources-v3-360.png",
+          "width": 360,
+          "bytes": 38821,
+          "sha256": "9ce8a9459383cb4e6cbcc52788aacfc3a38f9d4aa005c0893c173a95359e2737"
+        },
+        {
+          "path": "public/images/scene-sources-v3-720.avif",
+          "width": 720,
+          "bytes": 52689,
+          "sha256": "6d976527f88e9735105d001ed8f812265fc9efd17a7ab46474872ef4ace50e7d"
+        },
+        {
+          "path": "public/images/scene-sources-v3-720.png",
+          "width": 720,
+          "bytes": 139282,
+          "sha256": "46893452b5cf45a7d1facdc9d8a4f141cd0df6128f2878c77cd1fe3ac7329b76"
+        },
+        {
+          "path": "public/images/scene-sources-v3-1200.avif",
+          "width": 1200,
+          "bytes": 123368,
+          "sha256": "6b754a7c648181d46d8a8c3f6710c80bc779a9ee6d1a6b3065cab23b29f26649"
+        },
+        {
+          "path": "public/images/scene-sources-v3-1200.png",
+          "width": 1200,
+          "bytes": 359739,
+          "sha256": "c12797e1a3fa9f2c429141cf4866e6ac8073345439f592e3f1bb092b804eed3d"
+        }
+      ]
+    },
+    {
+      "name": "health",
+      "master": "assets/collection-v3/health.png",
+      "prompt": "Data status: a precision stone-and-glass observatory with one clearly empty bay and two intact layered bays, orange inspection light, honest incompleteness and verification.",
+      "transparency": true,
+      "decorative": true,
+      "financialData": false,
+      "variants": [
+        {
+          "path": "public/images/scene-health-v3-360.avif",
+          "width": 360,
+          "bytes": 11943,
+          "sha256": "17156fd03992e7ff7f39691d193a5942fb01742ec505c62aae89d2b06cd55af7"
+        },
+        {
+          "path": "public/images/scene-health-v3-360.png",
+          "width": 360,
+          "bytes": 29035,
+          "sha256": "4eab209ba9f7aad20ef049ac09d149ce7a06a332c0d0843f7024d6eec7ab7621"
+        },
+        {
+          "path": "public/images/scene-health-v3-720.avif",
+          "width": 720,
+          "bytes": 31310,
+          "sha256": "3a01d46055a24a49e79bb4aaf26eb8cd658ff7d88366f6b525d87bf4cedb78db"
+        },
+        {
+          "path": "public/images/scene-health-v3-720.png",
+          "width": 720,
+          "bytes": 99651,
+          "sha256": "c9f69fc59bb76ff646aeeace0129f28b72602903d7b96c62b5e6843aec1a0950"
+        },
+        {
+          "path": "public/images/scene-health-v3-1200.avif",
+          "width": 1200,
+          "bytes": 73200,
+          "sha256": "c7008e546b21b8b0421e311d3be77ff757c03fedd38f8c616f819cc1f2f92f6d"
+        },
+        {
+          "path": "public/images/scene-health-v3-1200.png",
+          "width": 1200,
+          "bytes": 254811,
+          "sha256": "36ea6446a76e8952af11acb5efdb65a59462026a028255a919189a57dfab1eb5"
+        }
+      ]
+    },
+    {
+      "name": "academy",
+      "master": "assets/collection-v3/academy.png",
+      "prompt": "Academy and philosophy: open monumental stone amphitheatre facing a suspended orbital sphere, orange path winding toward it, a quiet place to learn and question.",
+      "transparency": true,
+      "decorative": true,
+      "financialData": false,
+      "variants": [
+        {
+          "path": "public/images/scene-academy-v3-360.avif",
+          "width": 360,
+          "bytes": 17286,
+          "sha256": "e7c73a1edafb23b3bd323ee07ce18242b9adf1a92b8722524fa56d4554ed88f4"
+        },
+        {
+          "path": "public/images/scene-academy-v3-360.png",
+          "width": 360,
+          "bytes": 34452,
+          "sha256": "2321d7f473a4c2c053000785091151f9bfaf9c3983a32798a637ba11bfb4d8f0"
+        },
+        {
+          "path": "public/images/scene-academy-v3-720.avif",
+          "width": 720,
+          "bytes": 50547,
+          "sha256": "72f88a79a956ba7dcfd237a0839b47bf5098cc50839541b830934a5de681d7c9"
+        },
+        {
+          "path": "public/images/scene-academy-v3-720.png",
+          "width": 720,
+          "bytes": 120155,
+          "sha256": "fdd4efa934cf0f36220dcd6125b30ad3a44d8e9133051753950d10652ec68b6c"
+        },
+        {
+          "path": "public/images/scene-academy-v3-1200.avif",
+          "width": 1200,
+          "bytes": 112806,
+          "sha256": "4155be9288ffc818077437b38b2984446710c48369e9d2d00ba452960de72ef2"
+        },
+        {
+          "path": "public/images/scene-academy-v3-1200.png",
+          "width": 1200,
+          "bytes": 308678,
+          "sha256": "38f9fef5da400e1f8deeef6796579c780a7040d358c731d9204ffc1a45e1a7dd"
+        }
+      ]
+    }
+  ]
+}

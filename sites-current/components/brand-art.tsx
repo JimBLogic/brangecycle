@@ -3,7 +3,7 @@ import {useState,useRef,useEffect} from 'react';
 import {artPolicy,type ArtName,type ArtPlacement} from '../lib/art-policy';
 export type {ArtName} from '../lib/art-policy';
 /** Both theme layers keep stable URLs and dimensions; CSS follows the pre-paint theme. */
-export function BrandArt({name,className='',priority=false,placement}:{name:ArtName;className?:string;priority?:boolean;placement?:ArtPlacement}){
+function LegacyBrandArt({name,className='',priority=false,placement}:{name:ArtName;className?:string;priority?:boolean;placement?:ArtPlacement}){
  const container=useRef<HTMLDivElement>(null);
  const [ready,setReady]=useState({dark:false,light:false});
  useEffect(()=>{let alive=true;for(const img of container.current?.querySelectorAll('img')??[]){if(!img.complete||!img.naturalWidth)continue;const theme=img.closest('picture')?.classList.contains('art-layer-light')?'light':'dark';void img.decode().catch(()=>undefined).then(()=>{if(alive&&img.naturalWidth)setReady(current=>({...current,[theme]:true}));});}return()=>{alive=false;};},[name]);
@@ -23,3 +23,5 @@ export function BrandArt({name,className='',priority=false,placement}:{name:ArtN
   })}
  </div>;
 }
+
+export function BrandArt(props:{name:ArtName;className?:string;priority?:boolean;placement?:ArtPlacement}){if(!props.name.startsWith('scene-'))return <LegacyBrandArt {...props}/>;const {name,className='',priority=false}=props;return <picture className={`brand-art collection-art ${className}`} data-art={name} data-placement="section"><source type="image/avif" srcSet={[360,720,1200].map(w=>`/images/${name}-v3-${w}.avif ${w}w`).join(', ')} sizes="(max-width: 600px) calc(100vw - 48px), (max-width: 1100px) 380px, 460px"/><img src={`/images/${name}-v3-720.png`} srcSet={[360,720,1200].map(w=>`/images/${name}-v3-${w}.png ${w}w`).join(', ')} sizes="(max-width: 600px) calc(100vw - 48px), (max-width: 1100px) 380px, 460px" width="1536" height="1024" alt="" loading={priority?'eager':'lazy'} fetchPriority={priority?'high':'low'} decoding="async"/></picture>;}
