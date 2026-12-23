@@ -1,7 +1,7 @@
 {
   "sourceProject": "appgprj_6ace4c9cb44881918b979e11d440c586",
-  "sitesVersion": 73,
-  "sitesCommit": "a81be5f6c858f764220eacc827c2af685a973d17",
+  "sitesVersion": 74,
+  "sitesCommit": "2ae38a768613530c87eecc8c83f1197be5784449",
   "pathPrefix": "sites-current/",
   "files": [
     {
@@ -117,7 +117,7 @@
     {
       "path": "app/globals.css",
       "mode": "100644",
-      "sha": "88c6ba849bd80ec099c380fffb4bcfa3cbf0dacd"
+      "sha": "7c52b6c20c5a2b13aeb261e48108fd769a4d12e8"
     },
     {
       "path": "app/layout.tsx",
@@ -257,7 +257,7 @@
     {
       "path": "components/beta-entry-notice.tsx",
       "mode": "100644",
-      "sha": "8e682b5ba54aa86986c504a462c4d63765808801"
+      "sha": "f1e7847145ab1d3a29fb8a0756939af69a202469"
     },
     {
       "path": "components/bitcoin-reference.tsx",
@@ -295,14 +295,24 @@
       "sha": "54b8b838d3b4bf08e80577a7854d5e206ba112c0"
     },
     {
+      "path": "components/component-audit.tsx",
+      "mode": "100644",
+      "sha": "40fee485eeb81e86c7efc500d6e8b156460e1ecb"
+    },
+    {
       "path": "components/composition-explorer.tsx",
       "mode": "100644",
       "sha": "ac8893c32e7d598592ddafdec9f8acbd5922033d"
     },
     {
+      "path": "components/concept-guide.tsx",
+      "mode": "100644",
+      "sha": "dfecd956f889c946730d65ec59d4c116a88af161"
+    },
+    {
       "path": "components/contextual-reading.tsx",
       "mode": "100644",
-      "sha": "499ce48f6672f6d465d5cc276cf039b6295f7c70"
+      "sha": "06e91b2c4b61edb2ac18a8d1eb53609aa659d5d7"
     },
     {
       "path": "components/daily-reading.tsx",
@@ -347,7 +357,7 @@
     {
       "path": "components/index-reading.tsx",
       "mode": "100644",
-      "sha": "9147a51ed7d91804a2fa6d93dc010de6d33a8b7d"
+      "sha": "9cfb3f0ae0a50a2d8766b1aa60aec432e652f04a"
     },
     {
       "path": "components/local-radar.tsx",
@@ -367,12 +377,12 @@
     {
       "path": "components/macro-bridge.tsx",
       "mode": "100644",
-      "sha": "05cb54c6af3bb8aca269f08b5db273937e276d47"
+      "sha": "d3b1e287375e77b87bb83982bd6bc736cb31569f"
     },
     {
       "path": "components/market-reading.tsx",
       "mode": "100644",
-      "sha": "497d91fb479bc7690d1f14448b7ef23d8943032f"
+      "sha": "4e2f3cac05bc604fe1c528a6c59ea063736418ce"
     },
     {
       "path": "components/orange-pulse.tsx",
@@ -382,7 +392,7 @@
     {
       "path": "components/pages.tsx",
       "mode": "100644",
-      "sha": "a641b3c1b31d0e74d4c35f1512929ef237002509"
+      "sha": "fb7395b77df827800ddc302c6d52f1431ddfc351"
     },
     {
       "path": "components/predictive-validation.tsx",
@@ -397,7 +407,12 @@
     {
       "path": "components/reading-mode.tsx",
       "mode": "100644",
-      "sha": "c5f51de33fc017e1439741861dd04bac2c158868"
+      "sha": "6ab0b2c6342551528d34b43c5022e1b62c6cc110"
+    },
+    {
+      "path": "components/reading-origin.ts",
+      "mode": "100644",
+      "sha": "63326fd813ce86512d6db3581981242b27e90915"
     },
     {
       "path": "components/research-desk.tsx",
@@ -452,12 +467,17 @@
     {
       "path": "components/shell.tsx",
       "mode": "100644",
-      "sha": "a8d2e87dadee37685daaf7d4cf2a601129e2fb5c"
+      "sha": "755eb3a5ebd820b1570543c2274248aa426cb7a0"
     },
     {
       "path": "components/signal-card.tsx",
       "mode": "100644",
-      "sha": "9b0625ef911a15c458b7e2f570a99cf3fd14c32c"
+      "sha": "c2c6ca71585123ce1dbd2750c838e87bc56f31bb"
+    },
+    {
+      "path": "components/signal-role.tsx",
+      "mode": "100644",
+      "sha": "3a1c527f44b6e450bade56986dc3c427fc4b02e9"
     },
     {
       "path": "components/signals-explorer.tsx",
@@ -473,6 +493,11 @@
       "path": "components/use-chart-history.ts",
       "mode": "100644",
       "sha": "242ddf1eb9db54ea791f3b4b6f1fa9fa781a9fda"
+    },
+    {
+      "path": "content/concepts.ts",
+      "mode": "100644",
+      "sha": "72184aa5b98c91eee5f7af7141c0fccb08306d76"
     },
     {
       "path": "content/lessons.ts",
@@ -1253,6 +1278,11 @@
       "path": "lib/radar-comparison.ts",
       "mode": "100644",
       "sha": "2922fe77ebc924ac3aff16e36e2a70a25d18ac3a"
+    },
+    {
+      "path": "lib/reading-evidence.ts",
+      "mode": "100644",
+      "sha": "dc84ff6754902711ccdd23cd377982ed05dce96a"
     },
     {
       "path": "lib/research-pairs.ts",
@@ -3240,6 +3270,11 @@
       "sha": "d146719348e179aea4c223630877352d6bd51858"
     },
     {
+      "path": "styles/concept-guide.css",
+      "mode": "100644",
+      "sha": "59c7b7d361232b3c0e31727e58e7eb5504116bf7"
+    },
+    {
       "path": "styles/daily-brief.css",
       "mode": "100644",
       "sha": "760460433d47c1a1511c7c3bcb148b97e61d98a9"
@@ -3343,6 +3378,11 @@
       "path": "tests/composition-explorer.test.mjs",
       "mode": "100644",
       "sha": "97b67cda069efb6386d30884a65f4bc74346c912"
+    },
+    {
+      "path": "tests/concept-guide.test.mjs",
+      "mode": "100644",
+      "sha": "2b7cd2461b2f54903ac24ebec56f2411fc7eeb1c"
     },
     {
       "path": "tests/conditional-read.test.mjs",

@@ -10,6 +10,7 @@
 @import '../styles/bitcoin-tools.css';
 @import '../styles/macro-dark-surfaces.css';
 @import '../styles/home-hero.css';
+@import '../styles/concept-guide.css';
 
 .shared-source-notice{display:grid;gap:.35rem;margin:1.1rem 0 1.6rem;padding:.9rem 1.1rem;border:1px solid var(--border);border-radius:12px;background:var(--surface);font-size:.8rem;line-height:1.55}.shared-source-notice strong{color:var(--link)}.shared-source-notice small{opacity:.75}
 

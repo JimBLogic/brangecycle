@@ -1,3 +1,4 @@
+import {GuideShelf} from './concept-guide';
 import {BY_KEY} from '../lib/economics/registry';
 import type {Edition,Locale} from '../lib/economics/types';
 import {dateText,link,say} from '../lib/routes';
@@ -24,6 +25,7 @@ export function MacroBridge({locale:l,edition:e,historical,mode}:{locale:Locale;
    <a href={link(l,'status')}>{say(l,'Ver estado de las fuentes','See source status')}</a></aside>
   </header>
   <nav className="bridge-nav" aria-label={say(l,'Secciones del monitor','Monitor sections')}><a href="#lectura-indice">{say(l,'Índice','Score')}</a>{chartSeries.length>0&&<a href="#dashboard">{say(l,'Gráfico','Chart')}</a>}{e&&<a href="#correlaciones">{say(l,'Correlaciones','Correlations')}</a>}<a href={link(l,'method')}>{say(l,'Método','Method')}</a><a href={link(l,'legal')}>{say(l,'Alcance y límites','Scope and limits')}</a></nav>
+  <GuideShelf locale={l}/>
   <IndexReading locale={l} edition={displayed} historical={archive} expandSimulator/>
   {chartSeries.length>0&&e&&<MacroBridgeChart locale={l} chartSeries={chartSeries} snapshotId={e.id} historic={mode==='archive'}/>}
   <div id="correlaciones">{e?<DepthPanel title={say(l,'Calcular correlaciones con esta edición','Calculate correlations with this edition')} summary={say(l,'Compara cambios mensuales; no se rellenan huecos.','Compare monthly changes without filling gaps.')}><ResearchPairLab locale={l} series={series}/></DepthPanel>:<p className="bridge-muted">{say(l,'Los gráficos y las correlaciones necesitan datos verificados. Puedes explorarlos en el monitor original.','Charts and correlations require verified data. Explore them in the original monitor.')}</p>}</div>

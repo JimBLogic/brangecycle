@@ -1,5 +1,6 @@
 'use client';
 import {createContext,useContext,useEffect,useId,useRef,useSyncExternalStore,type ReactNode} from 'react';
+import {outsideDialog,readingOrigin} from './reading-origin';
 import {flushSync} from 'react-dom';
 import {say} from '../lib/routes';
 import type {Locale} from '../lib/economics/types';
@@ -14,6 +15,7 @@ function readMode():ReadingMode{if(memory)return memory;try{return parseReadingM
 function subscribe(notify:()=>void){const storage=(e:StorageEvent)=>{if(e.key===null||e.key===MODE_KEY){memory=undefined;notify();}};const cleared=()=>{memory=undefined;notify();};window.addEventListener(CHANGE,notify);window.addEventListener('storage',storage);window.addEventListener('abcm:preferences-cleared',cleared);return ()=>{window.removeEventListener(CHANGE,notify);window.removeEventListener('storage',storage);window.removeEventListener('abcm:preferences-cleared',cleared);};}
 function select(mode:ReadingMode){memory=mode;try{localStorage.setItem(MODE_KEY,mode);}catch{/* preference still works in this page */}window.dispatchEvent(new Event(CHANGE));}
 const Context=createContext<ReadingMode>('simple');
+export const useReadingMode=()=>useContext(Context);
 export function ReadingModeProvider({children}:{children:ReactNode}){
  const mode=useSyncExternalStore(subscribe,readMode,serverMode);
  return <Context.Provider value={mode}>{children}</Context.Provider>;
@@ -57,7 +59,7 @@ export function DepthPanel({title,summary,id,children,className=''}:{title:React
 }
 export type ExplainContent={title:string;definition:string;limit:string;sourceLabel:string;sourceHref:string;furtherLabel?:string;furtherHref?:string};
 export function Explain({locale:l,content,label}:{locale:Locale;content:ExplainContent;label?:string}){
- const modal=useRef<HTMLDialogElement>(null), opener=useRef<HTMLButtonElement>(null), id=useId(), navigated=useRef(false);
+ const modal=useRef<HTMLDialogElement>(null), restore=useRef<(()=>void)|null>(null), id=useId(), navigated=useRef(false);
  function follow(e:React.MouseEvent<HTMLAnchorElement>){
   if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;
   navigated.current=true;
@@ -68,8 +70,8 @@ export function Explain({locale:l,content,label}:{locale:Locale;content:ExplainC
    for(let el=target;el;el=el.parentElement){if(el instanceof HTMLDetailsElement)el.open=true;}
   }
  }
- return <><button className="explain-trigger" type="button" aria-haspopup="dialog" ref={opener} onClick={()=>{navigated.current=false;modal.current?.showModal();}} aria-label={`${label??say(l,'Entender','Understand')}: ${content.title}`}>{label??say(l,'¿Qué significa?','What does it mean?')}</button>
- <dialog className="reading-dialog" ref={modal} aria-labelledby={id} onClick={e=>{if(e.currentTarget===e.target)e.currentTarget.close();}} onClose={()=>{if(!navigated.current)opener.current?.focus();}}>
+ return <><button className="explain-trigger" type="button" aria-haspopup="dialog" onClick={event=>{restore.current=readingOrigin(event.currentTarget);navigated.current=false;modal.current?.showModal();}} aria-label={`${label??say(l,'Entender','Understand')}: ${content.title}`}>{label??say(l,'¿Qué significa?','What does it mean?')}</button>
+ <dialog className="reading-dialog" ref={modal} aria-labelledby={id} onClick={outsideDialog} onClose={()=>{if(!navigated.current)restore.current?.();restore.current=null;}}>
   <div className="reading-dialog-inner"><div className="reading-dialog-heading"><h2 id={id}>{content.title}</h2><form method="dialog"><button className="button secondary" type="submit">{say(l,'Cerrar','Close')}</button></form></div>
   <p>{content.definition}</p><p><strong>{say(l,'Qué no te dice: ','What it does not tell you: ')}</strong>{content.limit}</p>
   <p><a href={content.sourceHref} onClick={follow}>{content.sourceLabel}</a></p>{content.furtherHref&&<p><a href={content.furtherHref} onClick={follow}>{content.furtherLabel}</a></p>}</div>

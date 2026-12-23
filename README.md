@@ -2,7 +2,7 @@
 
 Private development repository for JimBLogic’s Bitcoin and macro-cycle research product.
 
-## Sites v73
+## Sites v74
 
 The [BrangeCycle website](https://brangecycle.jimblogic.chatgpt.site) is served by Sites. Access to this GitHub repository remains private. The source checkout for this release is in [sites-current](sites-current/). The older draft branches are independent. Site deployment is a separate step from merging code.
 
@@ -15,5 +15,6 @@ From `sites-current/`, use Node 24, install dependencies with the committed pnpm
 | Sites version | Source commit | Scope |
 | --- | --- | --- |
 | 73 | `a81be5f6c858f764220eacc827c2af685a973d17` | Previous production release and rollback target |
+| 74 | `2ae38a768613530c87eecc8c83f1197be5784449` | Bilingual reading panels, mobile gestures and verified index breakdowns |
 
 To roll back the website, redeploy saved Sites version 73. The matching GitHub mirror is preserved in `backup/sites-v73-20261223`. The pre-import GitHub main branch is preserved in `backup/main-before-sites-v74-20261223`. Neither operation requires resetting stored data.

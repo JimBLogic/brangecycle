@@ -1,5 +1,6 @@
 'use client';
 import {useEffect,useRef} from 'react';
+import {outsideDialog} from './reading-origin';
 import {link,say} from '../lib/routes';
 import type {Locale} from '../lib/economics/types';
 
@@ -29,7 +30,7 @@ export function BetaEntryNotice({locale:l}:{locale:Locale}){
   const active=document.activeElement;
   if(!active||active===document.body||dialog.current?.contains(active))document.getElementById('main')?.focus({preventScroll:true});
  }
- return <dialog className="reading-dialog beta-entry-notice" ref={dialog} onClose={onClose} aria-labelledby="beta-entry-title" aria-describedby="beta-entry-purpose">
+ return <dialog className="reading-dialog beta-entry-notice" ref={dialog} onClick={outsideDialog} onClose={onClose} aria-labelledby="beta-entry-title" aria-describedby="beta-entry-purpose">
   <div className="reading-dialog-inner">
    <p className="eyebrow">BrangeCycle</p>
    <h2 id="beta-entry-title">{say(l,'Beta pública','Public beta')}</h2>
