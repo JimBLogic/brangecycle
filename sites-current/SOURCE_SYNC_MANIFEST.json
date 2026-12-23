@@ -1,0 +1,3683 @@
+{
+  "sourceProject": "appgprj_6ace4c9cb44881918b979e11d440c586",
+  "sitesVersion": 74,
+  "sitesCommit": "2ae38a768613530c87eecc8c83f1197be5784449",
+  "pathPrefix": "sites-current/",
+  "files": [
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "sha": "5377c23a04960082866dee6657ef7dcef5db480e"
+    },
+    {
+      "path": ".npmrc",
+      "mode": "100644",
+      "sha": "78b656a3caa891a78b73c03e6a1eb3ed7421e41a"
+    },
+    {
+      "path": ".openai/hosting.json",
+      "mode": "100644",
+      "sha": "7e673f81df4a947b84b8d3dfee69b0c2cec8a66c"
+    },
+    {
+      "path": "AGENTS.md",
+      "mode": "100644",
+      "sha": "5c5488b5c4b912dc0c69624485d97fe822a43b9b"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "sha": "4328ce18dc5167a2e7c360e3bf4061ef24715875"
+    },
+    {
+      "path": "app/[locale]/[[...path]]/page.tsx",
+      "mode": "100644",
+      "sha": "f42b2249694ead10716a07e918bfb2f21ba021ed"
+    },
+    {
+      "path": "app/api/bitcoin/route.ts",
+      "mode": "100644",
+      "sha": "41a3a14e35389ee4fa55b5908ae4bded89aad8a3"
+    },
+    {
+      "path": "app/api/changes/route.ts",
+      "mode": "100644",
+      "sha": "baf9f2fa1f231ff622da7daa870fc50b76e355cf"
+    },
+    {
+      "path": "app/api/compare/route.ts",
+      "mode": "100644",
+      "sha": "3630b63aa248cdba2ce42cf4ab60c632e23de4f9"
+    },
+    {
+      "path": "app/api/data/route.ts",
+      "mode": "100644",
+      "sha": "15e95fdaf2cd38658305692c9821d10094e609a8"
+    },
+    {
+      "path": "app/api/export/route.ts",
+      "mode": "100644",
+      "sha": "1619f885cbf04fa69d979c4a159f0989511f1520"
+    },
+    {
+      "path": "app/api/health/route.ts",
+      "mode": "100644",
+      "sha": "53758788805789087bb16d2df1dcfc1ca649cbd3"
+    },
+    {
+      "path": "app/api/jobs/check/route.ts",
+      "mode": "100644",
+      "sha": "b0919c21dd18ba8476f59273ef07cbe148a0f36d"
+    },
+    {
+      "path": "app/api/macro/bitcoin/route.ts",
+      "mode": "100644",
+      "sha": "84921098d37e03278325850af17856f8e8398e3d"
+    },
+    {
+      "path": "app/api/macro/data-manifest/route.ts",
+      "mode": "100644",
+      "sha": "6c1c8c9b4876eb8e2baf5741a9cf95669bcbe5fb"
+    },
+    {
+      "path": "app/api/macro/data/route.ts",
+      "mode": "100644",
+      "sha": "ee9db4065c8cc7591c2aa513fc0a3721dae6ce4c"
+    },
+    {
+      "path": "app/api/macro/health/route.ts",
+      "mode": "100644",
+      "sha": "491fbb2b075bb4f54e85653c73c8715c12a7a7a9"
+    },
+    {
+      "path": "app/api/macro/source-health/route.ts",
+      "mode": "100644",
+      "sha": "491fbb2b075bb4f54e85653c73c8715c12a7a7a9"
+    },
+    {
+      "path": "app/api/signals/[slug]/route.ts",
+      "mode": "100644",
+      "sha": "e8bccb0ce7e7359c9dcef2d51b541e700b489880"
+    },
+    {
+      "path": "app/api/snapshots/[id]/route.ts",
+      "mode": "100644",
+      "sha": "853e758ef15d5e55dd7f2915c985a6bd606b2846"
+    },
+    {
+      "path": "app/api/status/route.ts",
+      "mode": "100644",
+      "sha": "004a11849b89ade2dcb944b4b47d905bd25c88f0"
+    },
+    {
+      "path": "app/chatgpt-auth.ts",
+      "mode": "100644",
+      "sha": "a0ae2ed9a9771b5fc36a06af554a05c18b2a13b3"
+    },
+    {
+      "path": "app/globals.css",
+      "mode": "100644",
+      "sha": "7c52b6c20c5a2b13aeb261e48108fd769a4d12e8"
+    },
+    {
+      "path": "app/layout.tsx",
+      "mode": "100644",
+      "sha": "9705b8b2c19ddc3a68f35576c136aa0a67ccf75b"
+    },
+    {
+      "path": "app/mcp/route.ts",
+      "mode": "100644",
+      "sha": "6adeb382bda32f6e26e93da793aeabdf0cadfde9"
+    },
+    {
+      "path": "app/page.tsx",
+      "mode": "100644",
+      "sha": "8672994c8c858f888bdf57a4cce033aea2450f56"
+    },
+    {
+      "path": "app/robots.ts",
+      "mode": "100644",
+      "sha": "87fcde0e9a414f1448a227ccb0d37e9312aad6ec"
+    },
+    {
+      "path": "app/rss/[locale]/route.ts",
+      "mode": "100644",
+      "sha": "f97954ac68050630463c2a2aee4a96df8febdc2a"
+    },
+    {
+      "path": "app/sitemap.xml/route.ts",
+      "mode": "100644",
+      "sha": "cfc412b9626cf123d374b2ee1a1788b615844cbd"
+    },
+    {
+      "path": "assets/brand-identity-v3.json",
+      "mode": "100644",
+      "sha": "f80adf4f62f9f5b154f3de349cf72a63a62c5a05"
+    },
+    {
+      "path": "assets/brand-identity-v4.json",
+      "mode": "100644",
+      "sha": "ac713f51cc88db6ac5899464674d0ed8345660d8"
+    },
+    {
+      "path": "assets/collection-v3-inputs.json",
+      "mode": "100644",
+      "sha": "e2cee60618139eb85797c5eebdefc0231a1413bf"
+    },
+    {
+      "path": "assets/collection-v3/manifest.json",
+      "mode": "100644",
+      "sha": "b0495ed0e8859bee755b8688a92701b57e6bb509"
+    },
+    {
+      "path": "assets/image-prompts.json",
+      "mode": "100644",
+      "sha": "201d0af35231f1e4970fb537dc22ee93b10528d2"
+    },
+    {
+      "path": "assets/manifest.json",
+      "mode": "100644",
+      "sha": "7160059ce4f820ed736fb1a6846e7216dffceee9"
+    },
+    {
+      "path": "assets/social-card-en-v2.svg",
+      "mode": "100644",
+      "sha": "6f2db7cc8e3ed9fefdbc486818018096005b13f8"
+    },
+    {
+      "path": "assets/social-card-en-v3.svg",
+      "mode": "100644",
+      "sha": "bccfe5e5ee8ae1c1bdb96adb557f562258e8cd8b"
+    },
+    {
+      "path": "assets/social-card-en-v4.svg",
+      "mode": "100644",
+      "sha": "be62282db0ee0ee524a6e21f0657e9581b32d497"
+    },
+    {
+      "path": "assets/social-card-es-v2.svg",
+      "mode": "100644",
+      "sha": "74627c0be516166fadcc3ec751768d8de8f314fb"
+    },
+    {
+      "path": "assets/social-card-es-v3.svg",
+      "mode": "100644",
+      "sha": "1262f2ee6bbe13fbe5519b2db4f5d217d301db40"
+    },
+    {
+      "path": "assets/social-card-es-v4.svg",
+      "mode": "100644",
+      "sha": "a0bea41401cb2e2ac78c3f22c71c8a9ad100a62a"
+    },
+    {
+      "path": "build/connector-preview-plugin.mjs",
+      "mode": "100644",
+      "sha": "f29e9953bdac6f25be5f1b58e5a02ef0457bafbe"
+    },
+    {
+      "path": "build/connector-preview-worker.mjs",
+      "mode": "100644",
+      "sha": "f4d5f1974728c4b295d05a1422d7e2bce75635e5"
+    },
+    {
+      "path": "build/sites-vite-plugin.LICENSE",
+      "mode": "100644",
+      "sha": "4243cb4a9aaa50f954498e54c850773e9ba13eea"
+    },
+    {
+      "path": "build/sites-vite-plugin.ts",
+      "mode": "100644",
+      "sha": "2ece1b96530b40a7ea4981e6341b52771a07813e"
+    },
+    {
+      "path": "build/sites-worker.ts",
+      "mode": "100644",
+      "sha": "2509f4a51ee9abb297e746c6eae8f457eb82befb"
+    },
+    {
+      "path": "cloudflare-env.d.ts",
+      "mode": "100644",
+      "sha": "305c218f4da1e89005c2c5ee8b48cb69f3c45ad4"
+    },
+    {
+      "path": "components.json",
+      "mode": "100644",
+      "sha": "c8f5bb16f79ed774f67415a8dc2b4a38243e3e90"
+    },
+    {
+      "path": "components/academy.tsx",
+      "mode": "100644",
+      "sha": "cc6a9676aed9b458a3459fc1ef87acc3c9fe049f"
+    },
+    {
+      "path": "components/austrian-signal-readings.tsx",
+      "mode": "100644",
+      "sha": "fc33b0e565f29a308334075ff645a927fe6cc9c2"
+    },
+    {
+      "path": "components/beta-entry-notice.tsx",
+      "mode": "100644",
+      "sha": "f1e7847145ab1d3a29fb8a0756939af69a202469"
+    },
+    {
+      "path": "components/bitcoin-reference.tsx",
+      "mode": "100644",
+      "sha": "8d676485e7f2a262493848515dac795704105715"
+    },
+    {
+      "path": "components/bitcoin-units.tsx",
+      "mode": "100644",
+      "sha": "eec4f972f53769ff9dc20c768153ebea76a41970"
+    },
+    {
+      "path": "components/brand-art.tsx",
+      "mode": "100644",
+      "sha": "78173d45fd8383e7bdbdfed3e20ff647d16221ea"
+    },
+    {
+      "path": "components/brand-mark.tsx",
+      "mode": "100644",
+      "sha": "a1fa287046db602409a80e6b691050c39a2e8b6f"
+    },
+    {
+      "path": "components/brand-studio.tsx",
+      "mode": "100644",
+      "sha": "1d8fc2a00c1995ba16a7b8df9ed3c9cb25713220"
+    },
+    {
+      "path": "components/change-archive.tsx",
+      "mode": "100644",
+      "sha": "3e1da2e2d040f768cc76e4f593d47c9e4b50f2c6"
+    },
+    {
+      "path": "components/chart.tsx",
+      "mode": "100644",
+      "sha": "54b8b838d3b4bf08e80577a7854d5e206ba112c0"
+    },
+    {
+      "path": "components/component-audit.tsx",
+      "mode": "100644",
+      "sha": "40fee485eeb81e86c7efc500d6e8b156460e1ecb"
+    },
+    {
+      "path": "components/composition-explorer.tsx",
+      "mode": "100644",
+      "sha": "ac8893c32e7d598592ddafdec9f8acbd5922033d"
+    },
+    {
+      "path": "components/concept-guide.tsx",
+      "mode": "100644",
+      "sha": "dfecd956f889c946730d65ec59d4c116a88af161"
+    },
+    {
+      "path": "components/contextual-reading.tsx",
+      "mode": "100644",
+      "sha": "06e91b2c4b61edb2ac18a8d1eb53609aa659d5d7"
+    },
+    {
+      "path": "components/daily-reading.tsx",
+      "mode": "100644",
+      "sha": "b0cff978160786a701be18904641b5179e06d53d"
+    },
+    {
+      "path": "components/data-status.tsx",
+      "mode": "100644",
+      "sha": "5dad858633b2d9ab266ab2bc40d6541b45d33ea7"
+    },
+    {
+      "path": "components/deferred-composition.tsx",
+      "mode": "100644",
+      "sha": "8f910afeb4b4cf6df0777650b89bc63aeeceeeb2"
+    },
+    {
+      "path": "components/edition-comparison.tsx",
+      "mode": "100644",
+      "sha": "bae6a9cc12649899dd01361a20e097b2c16637fc"
+    },
+    {
+      "path": "components/feature-help.tsx",
+      "mode": "100644",
+      "sha": "ec7981b0e9e8f2c2a81e59aa7658a8eca7ba226c"
+    },
+    {
+      "path": "components/freshness-status.tsx",
+      "mode": "100644",
+      "sha": "d4d87af9b38174c61b0a694f37b6b3cb194eb525"
+    },
+    {
+      "path": "components/historical-comparison.tsx",
+      "mode": "100644",
+      "sha": "1072a8661f0c5a897370f7687c3a047c974520cd"
+    },
+    {
+      "path": "components/home-hero.tsx",
+      "mode": "100644",
+      "sha": "5ede2638943516ee3e533adf7bdf939522177e27"
+    },
+    {
+      "path": "components/index-reading.tsx",
+      "mode": "100644",
+      "sha": "9cfb3f0ae0a50a2d8766b1aa60aec432e652f04a"
+    },
+    {
+      "path": "components/local-radar.tsx",
+      "mode": "100644",
+      "sha": "681134a75ba8c28e0f5780c36b972063ba478052"
+    },
+    {
+      "path": "components/locale-link.tsx",
+      "mode": "100644",
+      "sha": "fb0dae15f62429c0a1c9352bbc3475a402a59fde"
+    },
+    {
+      "path": "components/macro-bridge-chart.tsx",
+      "mode": "100644",
+      "sha": "bdd81f5dab1ec4d3cc22680024a6dce684a086ce"
+    },
+    {
+      "path": "components/macro-bridge.tsx",
+      "mode": "100644",
+      "sha": "d3b1e287375e77b87bb83982bd6bc736cb31569f"
+    },
+    {
+      "path": "components/market-reading.tsx",
+      "mode": "100644",
+      "sha": "4e2f3cac05bc604fe1c528a6c59ea063736418ce"
+    },
+    {
+      "path": "components/orange-pulse.tsx",
+      "mode": "100644",
+      "sha": "e3d05fc38fd69779590c56dedb176ad249dfce76"
+    },
+    {
+      "path": "components/pages.tsx",
+      "mode": "100644",
+      "sha": "fb7395b77df827800ddc302c6d52f1431ddfc351"
+    },
+    {
+      "path": "components/predictive-validation.tsx",
+      "mode": "100644",
+      "sha": "19c7a0517cbe879dfd246eb7471d23b3249a4029"
+    },
+    {
+      "path": "components/reading-library.tsx",
+      "mode": "100644",
+      "sha": "c5c1b3351055ed7794f0f38f0442305a4af5efc0"
+    },
+    {
+      "path": "components/reading-mode.tsx",
+      "mode": "100644",
+      "sha": "6ab0b2c6342551528d34b43c5022e1b62c6cc110"
+    },
+    {
+      "path": "components/reading-origin.ts",
+      "mode": "100644",
+      "sha": "63326fd813ce86512d6db3581981242b27e90915"
+    },
+    {
+      "path": "components/research-desk.tsx",
+      "mode": "100644",
+      "sha": "21fda0afdbfc814f0612f7d45375fd66eb7740b8"
+    },
+    {
+      "path": "components/research-navigation.tsx",
+      "mode": "100644",
+      "sha": "49be88b510d755282bd6ed856122fe9fa582d668"
+    },
+    {
+      "path": "components/research-pair-lab.tsx",
+      "mode": "100644",
+      "sha": "21136b98b8025e743747ffcc65c5ea47fee3c5ee"
+    },
+    {
+      "path": "components/research-paths.tsx",
+      "mode": "100644",
+      "sha": "db2bee1b0795b9055243784a638575248764e514"
+    },
+    {
+      "path": "components/scenario-explorer.tsx",
+      "mode": "100644",
+      "sha": "dea655e2e8c6fc319496de8b999f041ae6507c52"
+    },
+    {
+      "path": "components/scope-guide.tsx",
+      "mode": "100644",
+      "sha": "86d058946c27133791ad8488b3fde423c3e0e23b"
+    },
+    {
+      "path": "components/score-simulator.tsx",
+      "mode": "100644",
+      "sha": "6eff9c0a404ff2e50634374950046193ff8ef1b2"
+    },
+    {
+      "path": "components/series-availability.tsx",
+      "mode": "100644",
+      "sha": "6f6752eb2cebe3555caaf3dda44719a1ff106a2e"
+    },
+    {
+      "path": "components/shared-source-notice.tsx",
+      "mode": "100644",
+      "sha": "e083910665b28875b46cf91e3196f3867ca45a56"
+    },
+    {
+      "path": "components/shell-controls.tsx",
+      "mode": "100644",
+      "sha": "2f8b8edccaed6f08d1cbb33d5e04d35a9d72df16"
+    },
+    {
+      "path": "components/shell.tsx",
+      "mode": "100644",
+      "sha": "755eb3a5ebd820b1570543c2274248aa426cb7a0"
+    },
+    {
+      "path": "components/signal-card.tsx",
+      "mode": "100644",
+      "sha": "c2c6ca71585123ce1dbd2750c838e87bc56f31bb"
+    },
+    {
+      "path": "components/signal-role.tsx",
+      "mode": "100644",
+      "sha": "3a1c527f44b6e450bade56986dc3c427fc4b02e9"
+    },
+    {
+      "path": "components/signals-explorer.tsx",
+      "mode": "100644",
+      "sha": "60cef2667d20be1c1b26f274d8ea2d69e4deb519"
+    },
+    {
+      "path": "components/status.tsx",
+      "mode": "100644",
+      "sha": "393050c746b14e8f788fa6fde28d9c2cd0edf8fc"
+    },
+    {
+      "path": "components/use-chart-history.ts",
+      "mode": "100644",
+      "sha": "242ddf1eb9db54ea791f3b4b6f1fa9fa781a9fda"
+    },
+    {
+      "path": "content/concepts.ts",
+      "mode": "100644",
+      "sha": "72184aa5b98c91eee5f7af7141c0fccb08306d76"
+    },
+    {
+      "path": "content/lessons.ts",
+      "mode": "100644",
+      "sha": "342e601935f33ef134bfb638b468319dab98bc25"
+    },
+    {
+      "path": "content/library.ts",
+      "mode": "100644",
+      "sha": "29af24be5fc9b6f1ee53b0cf60c4f30fbe581166"
+    },
+    {
+      "path": "content/question-bank.json",
+      "mode": "100644",
+      "sha": "648acfbf70956d02ee9fe8c6af1bb63500cc34f8"
+    },
+    {
+      "path": "db/index.ts",
+      "mode": "100644",
+      "sha": "19b379900d94124b674f07ffe2dbba8f70bd8d6d"
+    },
+    {
+      "path": "db/schema.ts",
+      "mode": "100644",
+      "sha": "3fd2e4799004db7d4426ff52a1176687923197cf"
+    },
+    {
+      "path": "db/store.ts",
+      "mode": "100644",
+      "sha": "eafa4ca56e7bd7f4182a79843ff4cffe0654c8d3"
+    },
+    {
+      "path": "docs/ABCM_INGESTION_PORT_20261027.md",
+      "mode": "100644",
+      "sha": "85bcbac77a4a6da30a96a3dfec296923952483b1"
+    },
+    {
+      "path": "docs/ABCM_SHARED_SOURCE.md",
+      "mode": "100644",
+      "sha": "7643a676f37182c32e42508d7f085ecee3aa1424"
+    },
+    {
+      "path": "docs/ASSET_PLACEMENT_MAP.md",
+      "mode": "100644",
+      "sha": "08ed0b9cfd805531342fc5a6ec93083eedf8ac2f"
+    },
+    {
+      "path": "docs/BRAND_ASSETS.md",
+      "mode": "100644",
+      "sha": "da5b0effaf63d5943254ff6bb79735b7780031db"
+    },
+    {
+      "path": "docs/BRAND_STUDIO_20261204.md",
+      "mode": "100644",
+      "sha": "944018bdcfe8c881037fad33157e0a9d2019dc25"
+    },
+    {
+      "path": "docs/BRANGE_MACRO_MIGRATION_20261204.md",
+      "mode": "100644",
+      "sha": "2f4deb2cf88f32b61cb6d6ee754f8113889808ad"
+    },
+    {
+      "path": "docs/COLLECTION_V3.md",
+      "mode": "100644",
+      "sha": "c140bbcb9519d9d53669c755a1467fe687815e1a"
+    },
+    {
+      "path": "docs/DARK_DEFAULT_REVIEW.md",
+      "mode": "100644",
+      "sha": "06927b337c68b02a71f9c5ec691e87aa11a3e244"
+    },
+    {
+      "path": "docs/DATA_OPERATIONS_RUNBOOK.md",
+      "mode": "100644",
+      "sha": "d066f2f67492cd4aa4ed14ae33ac334f1b51b804"
+    },
+    {
+      "path": "docs/DATA_STATUS_EXPLAINED.md",
+      "mode": "100644",
+      "sha": "ad264ff58dd33d86cc9a73b3fd99600be26313e6"
+    },
+    {
+      "path": "docs/DEVSECOPS_REVIEW_20261204.md",
+      "mode": "100644",
+      "sha": "a1dd7f1196d378d5c3273b6a66ff832d8d782dc5"
+    },
+    {
+      "path": "docs/ECONOMIC_INTERPRETATION_EDITORIAL.md",
+      "mode": "100644",
+      "sha": "4837b5375c920f2739f5364b79a884715f05a298"
+    },
+    {
+      "path": "docs/FEATURE_COMPREHENSION_AUDIT.md",
+      "mode": "100644",
+      "sha": "6e8e1e6a6c320d067e2fe0707b0db5a04d00f7c3"
+    },
+    {
+      "path": "docs/GITHUB_HANDOFF.md",
+      "mode": "100644",
+      "sha": "cd0a2c5ff0616bf96e051ca65a2f912df0da8695"
+    },
+    {
+      "path": "docs/GITHUB_SITES_RECONCILIATION.md",
+      "mode": "100644",
+      "sha": "f02283b8124b6e39d98533ca9f93913a7adf30f8"
+    },
+    {
+      "path": "docs/INDEX_READING_20261204.md",
+      "mode": "100644",
+      "sha": "c829792e97bddb7a9a9304d33fc63319e42bc860"
+    },
+    {
+      "path": "docs/MACRO_RECOVERY_V40_20261204.md",
+      "mode": "100644",
+      "sha": "81dee9ba3c2ed343809785b5a2fc4bcd25ecdc4e"
+    },
+    {
+      "path": "docs/MONITOR_RECOVERY_20261204.md",
+      "mode": "100644",
+      "sha": "896112a767e933ee5a958e50e3d62811978634cd"
+    },
+    {
+      "path": "docs/NATIVE_MACRO_START_20261204.md",
+      "mode": "100644",
+      "sha": "8c8c37bdbffb35bf7f8efe0eee5a0f5e67630729"
+    },
+    {
+      "path": "docs/PUBLIC_BETA.md",
+      "mode": "100644",
+      "sha": "a41a35682cdafd9bcaa384c58ee11510bc6c6675"
+    },
+    {
+      "path": "docs/READING_MODES_20261204.md",
+      "mode": "100644",
+      "sha": "02537ecbe96ee87924f389d7c1ee16265885cc79"
+    },
+    {
+      "path": "docs/RELEASE_ASSESSMENT.md",
+      "mode": "100644",
+      "sha": "e6968c67bc47a9f46ea58f540513300af89a1690"
+    },
+    {
+      "path": "docs/RELEASE_CHANGELOG.md",
+      "mode": "100644",
+      "sha": "e29a5eb8c61dc468c90928b93abc8916c394e154"
+    },
+    {
+      "path": "docs/RELIABILITY_BETA_2.md",
+      "mode": "100644",
+      "sha": "32dbd3e77808fe25401b97a9cd10e7ec52fefd54"
+    },
+    {
+      "path": "docs/RESEARCH_DESK_20261204.md",
+      "mode": "100644",
+      "sha": "c81e3f5ac03353958df57908930b799fa17ed4d5"
+    },
+    {
+      "path": "docs/REUSE_MAP.md",
+      "mode": "100644",
+      "sha": "0acb133721f6798fe67e741558490edcd9e10bf7"
+    },
+    {
+      "path": "docs/RUNBOOK.md",
+      "mode": "100644",
+      "sha": "2bac2ac7648ac4a6bade77e2c5e9d6f3b0e939ed"
+    },
+    {
+      "path": "docs/SPECIFICATION.md",
+      "mode": "100644",
+      "sha": "6d83c3d94d4a667e288f9ad564abf8a4cfbee9d7"
+    },
+    {
+      "path": "docs/THEME_ART_V2.md",
+      "mode": "100644",
+      "sha": "861861d3dc302e997cb64267baf68b3b10ec8b95"
+    },
+    {
+      "path": "docs/THEME_TRANSITION_NOTES.md",
+      "mode": "100644",
+      "sha": "c5c140ad5c90191bd409ae77cfffa87c4d418c21"
+    },
+    {
+      "path": "docs/TWO_DAY_SILENCE_ROOT_CAUSE.md",
+      "mode": "100644",
+      "sha": "b369b6be53553ab50e719a6ce82e26cc282ccde5"
+    },
+    {
+      "path": "docs/UIUX_REVIEW_20261026.md",
+      "mode": "100644",
+      "sha": "c29ccbc79688feb9258308f8f224d48ca64747dd"
+    },
+    {
+      "path": "docs/UX_ENGINEERING_20261029.md",
+      "mode": "100644",
+      "sha": "e9ed36dc2a3f9541ee678172b2f83dc817f1e507"
+    },
+    {
+      "path": "docs/UX_REVIEW_20261204.md",
+      "mode": "100644",
+      "sha": "d94fa1c918240b9380169d83ba3d1405c2544f54"
+    },
+    {
+      "path": "docs/VISUAL_SYSTEM_REVIEW.md",
+      "mode": "100644",
+      "sha": "3a9a06cbea9f70f60a7869d20f483602cf25a40a"
+    },
+    {
+      "path": "docs/daily-reading-study.md",
+      "mode": "100644",
+      "sha": "e90496e17cb1b811ead3a32357e8bc7e7ce8160e"
+    },
+    {
+      "path": "docs/interpretation-v1.1.md",
+      "mode": "100644",
+      "sha": "99331925c139253b813df9e3d9952d1f322867e7"
+    },
+    {
+      "path": "drizzle.config.ts",
+      "mode": "100644",
+      "sha": "c2b2f34376984744343453838ce66658ad9d9b6a"
+    },
+    {
+      "path": "drizzle/0000_complete_loki.sql",
+      "mode": "100644",
+      "sha": "5a70d992fb8439768cd6984a7edcda5810a3106f"
+    },
+    {
+      "path": "drizzle/0001_cute_trauma.sql",
+      "mode": "100644",
+      "sha": "4503cccb9145a050e58b2ff2b6a31791e5154a7d"
+    },
+    {
+      "path": "drizzle/meta/0000_snapshot.json",
+      "mode": "100644",
+      "sha": "4a6b342d29a066cc4f837fa912c3723944360955"
+    },
+    {
+      "path": "drizzle/meta/0001_snapshot.json",
+      "mode": "100644",
+      "sha": "def07375456afc1e92f5701e63942284bb877457"
+    },
+    {
+      "path": "drizzle/meta/_journal.json",
+      "mode": "100644",
+      "sha": "b10f27410449976a2eb2515efe3ede70d70e80cf"
+    },
+    {
+      "path": "eslint.config.mjs",
+      "mode": "100644",
+      "sha": "47320ef329a084818a489c7c2c9baa9141f22937"
+    },
+    {
+      "path": "evidence/source-sample.json",
+      "mode": "100644",
+      "sha": "22704d2a2e847681cea307e343185ffde5acee2a"
+    },
+    {
+      "path": "examples/d1/app/api/notes/route.ts",
+      "mode": "100644",
+      "sha": "07f8318c3c290d68163e95aa3e170ad92a235f27"
+    },
+    {
+      "path": "examples/d1/db/schema.ts",
+      "mode": "100644",
+      "sha": "7bb0c157110799b9b53c767517e0d192b7201f2e"
+    },
+    {
+      "path": "lib/archive-manifest.json",
+      "mode": "100644",
+      "sha": "7d9ff256fe21d02b2035b5be277bf074f0be3f53"
+    },
+    {
+      "path": "lib/archive-page.ts",
+      "mode": "100644",
+      "sha": "c0f46ab874e48a98232f3986dbb2e2b52a4e7a24"
+    },
+    {
+      "path": "lib/art-policy.ts",
+      "mode": "100644",
+      "sha": "4a41c2210c262d6c4dac0018181cef75d3ef2ea6"
+    },
+    {
+      "path": "lib/austrian-paths.ts",
+      "mode": "100644",
+      "sha": "00009387ca2c3ba6e4582443a2a5544bb4a55a36"
+    },
+    {
+      "path": "lib/austrian-sources.ts",
+      "mode": "100644",
+      "sha": "c3c2abba7bde7c660b3026bf94f6f73b25b26885"
+    },
+    {
+      "path": "lib/bitcoin-issuance.ts",
+      "mode": "100644",
+      "sha": "96e1fc6b4f19c572216feb0b748cb02770fe2d32"
+    },
+    {
+      "path": "lib/bitcoin-reference.ts",
+      "mode": "100644",
+      "sha": "b01b95fb253ae3641e7e7df0809a2706ba5b71fc"
+    },
+    {
+      "path": "lib/change-query.ts",
+      "mode": "100644",
+      "sha": "aca275f92da108fb8a1baf68652f6d41a466426a"
+    },
+    {
+      "path": "lib/chart-history.ts",
+      "mode": "100644",
+      "sha": "7d89da3f72045ff8856f2c14f076954a283fb250"
+    },
+    {
+      "path": "lib/chart-scale.ts",
+      "mode": "100644",
+      "sha": "bc88452593c597ea3b27dadacdd6d5d077a11f5e"
+    },
+    {
+      "path": "lib/composition-questions.ts",
+      "mode": "100644",
+      "sha": "9c87afabd12e01b174832284803e69dbbfc5e942"
+    },
+    {
+      "path": "lib/connector-context.ts",
+      "mode": "100644",
+      "sha": "6cdeac72bf2df63e0a73159af25e0b4564ed1d43"
+    },
+    {
+      "path": "lib/connector-contract.mts",
+      "mode": "100644",
+      "sha": "f146418508b4c272a4495ec5498b6f0554b1f966"
+    },
+    {
+      "path": "lib/connector-preview.d.ts",
+      "mode": "100644",
+      "sha": "bb3f498b67e3dfd93601626aa2675af07dfe711c"
+    },
+    {
+      "path": "lib/connectors.ts",
+      "mode": "100644",
+      "sha": "30b85c0dd699e7236ec1694e03466b03caa2a7dc"
+    },
+    {
+      "path": "lib/daily-reading-store.ts",
+      "mode": "100644",
+      "sha": "b4423cceec93117a2911d08d5dad5a5945662a7a"
+    },
+    {
+      "path": "lib/daily-reading.ts",
+      "mode": "100644",
+      "sha": "c9f5058b913d21f48ec5087df2b3933b32130834"
+    },
+    {
+      "path": "lib/economics/annual-base.ts",
+      "mode": "100644",
+      "sha": "24246eeb024773076532efdf8b077b2d09067114"
+    },
+    {
+      "path": "lib/economics/changes.ts",
+      "mode": "100644",
+      "sha": "4fc29d42cd37e1a3667b00198658c07ed477796a"
+    },
+    {
+      "path": "lib/economics/clock.ts",
+      "mode": "100644",
+      "sha": "731292f8573f482b16c0c50510b1eece9998eb83"
+    },
+    {
+      "path": "lib/economics/gold.ts",
+      "mode": "100644",
+      "sha": "804ef3331986f405c5479e495b206792ebcf0717"
+    },
+    {
+      "path": "lib/economics/index-math.ts",
+      "mode": "100644",
+      "sha": "6bda6cb0252972c57558f76433f8af8bf19c9ba3"
+    },
+    {
+      "path": "lib/economics/integrity.ts",
+      "mode": "100644",
+      "sha": "e5a8fd387f5da065b32577521883090bb70c1e22"
+    },
+    {
+      "path": "lib/economics/providers.ts",
+      "mode": "100644",
+      "sha": "ca9af175cfa013ebcb766b4293bf159261feae64"
+    },
+    {
+      "path": "lib/economics/registry.ts",
+      "mode": "100644",
+      "sha": "577572bd19bf29319c0c15cf7543158255b89664"
+    },
+    {
+      "path": "lib/economics/types.ts",
+      "mode": "100644",
+      "sha": "300b46fc1effe3424ade6890ad8b43e7075391bd"
+    },
+    {
+      "path": "lib/fred-provider-probe.ts",
+      "mode": "100644",
+      "sha": "3ceaeff1d242ece0f4a2815f4d6dcf3934ec4f03"
+    },
+    {
+      "path": "lib/historical-comparison.ts",
+      "mode": "100644",
+      "sha": "34c153ec8224dc131faad51d5f219490026f6f1c"
+    },
+    {
+      "path": "lib/home-coverage.ts",
+      "mode": "100644",
+      "sha": "52ab3016196f21d665fc2ec868e961f97f0eda54"
+    },
+    {
+      "path": "lib/http.ts",
+      "mode": "100644",
+      "sha": "bbeda21b2436b246d616c1b0754b7bf6b7916122"
+    },
+    {
+      "path": "lib/index-compositions.ts",
+      "mode": "100644",
+      "sha": "aae42aaf984d1b5758a9f3f993d213bd56009909"
+    },
+    {
+      "path": "lib/index-robustness.ts",
+      "mode": "100644",
+      "sha": "95cda992911ee0b96f0addd99b7347cedcf40d99"
+    },
+    {
+      "path": "lib/interpretation-trace.ts",
+      "mode": "100644",
+      "sha": "788b45982b8eef5ee221704d6b41c82649bbd945"
+    },
+    {
+      "path": "lib/job-request.ts",
+      "mode": "100644",
+      "sha": "60dd2a162347fa228359d0fb9662a86b8a0bcc2a"
+    },
+    {
+      "path": "lib/jobs.ts",
+      "mode": "100644",
+      "sha": "11d93c9994296cbcd23104d98bfdfe9344b13015"
+    },
+    {
+      "path": "lib/macro-core/app/api/bitcoin/route.ts",
+      "mode": "100644",
+      "sha": "6a213f05fa1b68dfcedcd1ee7ff1054c7cc68d1a"
+    },
+    {
+      "path": "lib/macro-core/app/api/data-manifest/route.ts",
+      "mode": "100644",
+      "sha": "023f666c16dcc65b401a9155f4fed3196cc7b987"
+    },
+    {
+      "path": "lib/macro-core/app/api/data/route.ts",
+      "mode": "100644",
+      "sha": "817d107ab5a876f8fc5ec6f834ef34e58d76b17f"
+    },
+    {
+      "path": "lib/macro-core/app/api/health/route.ts",
+      "mode": "100644",
+      "sha": "71ea00334a2969ff91574a227734368d140e5680"
+    },
+    {
+      "path": "lib/macro-core/app/api/source-health/route.ts",
+      "mode": "100644",
+      "sha": "241b5951f6bdb5e69ed9abb2b39192537fcc86d9"
+    },
+    {
+      "path": "lib/macro-core/app/data/bitcoin-consensus.mjs",
+      "mode": "100644",
+      "sha": "c0d1ded50d35dba1fe90c9de782833ca7a4ac1b5"
+    },
+    {
+      "path": "lib/macro-core/app/data/bitcoin-history.ts",
+      "mode": "100644",
+      "sha": "f302a5cc8775e0bebb48c46828315b7c75c18ef5"
+    },
+    {
+      "path": "lib/macro-core/app/data/bitcoin-spot.ts",
+      "mode": "100644",
+      "sha": "a2bee69b613ebe29a567a3252a15ed80f5bb3651"
+    },
+    {
+      "path": "lib/macro-core/app/data/coinlore.ts",
+      "mode": "100644",
+      "sha": "8dd2e1c7315c1a1e4ce593665ab1686d07ebc6c2"
+    },
+    {
+      "path": "lib/macro-core/app/data/eia-wti.ts",
+      "mode": "100644",
+      "sha": "6d8900616a6fd16ef33087434d4b714e8c455a41"
+    },
+    {
+      "path": "lib/macro-core/app/data/fred-rest.ts",
+      "mode": "100644",
+      "sha": "dbddc51ebf654ab9640bf67ccb41643cda94637e"
+    },
+    {
+      "path": "lib/macro-core/app/data/snapshot-health.ts",
+      "mode": "100644",
+      "sha": "57bfe81763c1756e89dc46f7ef15cba5ee751bee"
+    },
+    {
+      "path": "lib/macro-core/app/data/source-registry.ts",
+      "mode": "100644",
+      "sha": "91ad0a17e61c7ae7cba3927c7a5f15050cd00cc9"
+    },
+    {
+      "path": "lib/macro-core/app/data/upstream.ts",
+      "mode": "100644",
+      "sha": "45cb6eaf636ecdccd3751a91104bd7578e30965f"
+    },
+    {
+      "path": "lib/macro-core/app/data/world-bank-gold.ts",
+      "mode": "100644",
+      "sha": "d09677c3496ab9ed143c053585b18458004c3973"
+    },
+    {
+      "path": "lib/macro-core/app/learn/course.tsx",
+      "mode": "100644",
+      "sha": "d01fe8140add56181f8ed1657a3bf88256e41132"
+    },
+    {
+      "path": "lib/macro-core/app/learn/learn-home.tsx",
+      "mode": "100644",
+      "sha": "877310ec9fd7a1bedfc4bd65c6e9ac817dcf4cd1"
+    },
+    {
+      "path": "lib/macro-core/app/learn/lessons.ts",
+      "mode": "100644",
+      "sha": "ca5d0b74b418e364c5c53aeb627836050fbabb59"
+    },
+    {
+      "path": "lib/macro-core/app/learn/library.ts",
+      "mode": "100644",
+      "sha": "af690cb8666ed34911285d9829406b704bdbcaf2"
+    },
+    {
+      "path": "lib/macro-core/app/learn/monitor-guide.tsx",
+      "mode": "100644",
+      "sha": "ca8337fc9ce175e043232bb7ecafc924bb0d9961"
+    },
+    {
+      "path": "lib/macro-core/app/learn/question-bank.json",
+      "mode": "100644",
+      "sha": "27a74ebfa2cba4356185cacc61404ac0f0bc031d"
+    },
+    {
+      "path": "lib/macro-core/app/learn/quiz-engine.mjs",
+      "mode": "100644",
+      "sha": "45928b4bdf94aa0155a45eb6cb06501d54ef46f9"
+    },
+    {
+      "path": "lib/macro-core/app/monitor.tsx",
+      "mode": "100644",
+      "sha": "730b0dda9f8636003d2e2e3f30336f228ed1c1b3"
+    },
+    {
+      "path": "lib/macro-core/app/privacidad/ClearLocalPreferencesButton.tsx",
+      "mode": "100644",
+      "sha": "8a086aa5245d398c30bdbf9668f0557ccf7b7b36"
+    },
+    {
+      "path": "lib/macro-core/app/version.ts",
+      "mode": "100644",
+      "sha": "695748e9a539a086f6b65ab8876d28fcfd665997"
+    },
+    {
+      "path": "lib/macro-core/brange-scheduled.ts",
+      "mode": "100644",
+      "sha": "0583cf3b430647a474e24ff82726b44853297ca9"
+    },
+    {
+      "path": "lib/macro-core/db/refresh.ts",
+      "mode": "100644",
+      "sha": "f6681e383d64bc77a3d4327b3648251d755bfc0e"
+    },
+    {
+      "path": "lib/macro-core/db/runtime.ts",
+      "mode": "100644",
+      "sha": "7ee921cbf2e47c296f13b0758fa391923df0f436"
+    },
+    {
+      "path": "lib/macro-core/lib/bitcoin-provider.mjs",
+      "mode": "100644",
+      "sha": "af2d816a3ba5a02f2943393b01191f3172ee4130"
+    },
+    {
+      "path": "lib/macro-core/lib/bitcoin-quote.mjs",
+      "mode": "100644",
+      "sha": "1a2fbd2fcd219ccbc46a80a6a85915f2791183d2"
+    },
+    {
+      "path": "lib/macro-core/lib/chart-geometry.mjs",
+      "mode": "100644",
+      "sha": "c4f7a6bf974b7820e0c39130212da056d8ad9bbc"
+    },
+    {
+      "path": "lib/macro-core/lib/daily-refresh.mjs",
+      "mode": "100644",
+      "sha": "6612764026d3cd34c34bd0f8b3b9952cab3fb896"
+    },
+    {
+      "path": "lib/macro-core/lib/dashboard-recovery.mjs",
+      "mode": "100644",
+      "sha": "d7ca7c118e856dc62ca68c6cca57166b507861b6"
+    },
+    {
+      "path": "lib/macro-core/lib/edition-content.mjs",
+      "mode": "100644",
+      "sha": "0059dbd181cdd16dfe390c2e34894709400f9b47"
+    },
+    {
+      "path": "lib/macro-core/lib/execution-policy.mjs",
+      "mode": "100644",
+      "sha": "9edb13895b7800ff64611c7a0910185a8e41ce16"
+    },
+    {
+      "path": "lib/macro-core/lib/fred-download.mjs",
+      "mode": "100644",
+      "sha": "f424b7a3e871546e99697acb8b0c36f0b38e3ee0"
+    },
+    {
+      "path": "lib/macro-core/lib/gold-metadata.mjs",
+      "mode": "100644",
+      "sha": "23c3480e8c46467564478c1b0b83c1f23cebc1ac"
+    },
+    {
+      "path": "lib/macro-core/lib/local-preferences.ts",
+      "mode": "100644",
+      "sha": "ceb4af7269315473e295bf6bbe752cf0c2e8be27"
+    },
+    {
+      "path": "lib/macro-core/lib/madrid-display.mjs",
+      "mode": "100644",
+      "sha": "9b8f1e013d7a1f9760d1b687a7eb1da6f8826a0e"
+    },
+    {
+      "path": "lib/macro-core/lib/network-policy.ts",
+      "mode": "100644",
+      "sha": "dce02cc20b13f0c662cde79df1fb0b56df2365b0"
+    },
+    {
+      "path": "lib/macro-core/lib/observation-freshness.mjs",
+      "mode": "100644",
+      "sha": "705579cda382d2a598cf7b49f315d79b3af70059"
+    },
+    {
+      "path": "lib/macro-core/lib/observation-integrity.mjs",
+      "mode": "100644",
+      "sha": "353b5b392cfe745349f3304f960a5793fd852883"
+    },
+    {
+      "path": "lib/macro-core/lib/production-verification.mjs",
+      "mode": "100644",
+      "sha": "b8982d2b3ac24044fd983e7fdb38ac447e522be9"
+    },
+    {
+      "path": "lib/macro-core/lib/recovery-policy.mjs",
+      "mode": "100644",
+      "sha": "868561a760d5d8e207b54d5dfd7dd9b3cc71ab5b"
+    },
+    {
+      "path": "lib/macro-core/lib/refresh-diagnostics.mjs",
+      "mode": "100644",
+      "sha": "d3301d5eee5d49b8cd2debc00779ba042d7c2626"
+    },
+    {
+      "path": "lib/macro-core/lib/refresh-notice.mjs",
+      "mode": "100644",
+      "sha": "1166a8fb343aa7b03fea5fcb1cb4b1a7de760e47"
+    },
+    {
+      "path": "lib/macro-core/lib/refresh-policy.mjs",
+      "mode": "100644",
+      "sha": "c2efbc608fce97f1abe25668751bdd1cb9bfed1e"
+    },
+    {
+      "path": "lib/macro-core/lib/runtime-health.mjs",
+      "mode": "100644",
+      "sha": "8b3ed1cb145eecce2ac1e70b2638c637ffb7ef39"
+    },
+    {
+      "path": "lib/macro-core/lib/seo.ts",
+      "mode": "100644",
+      "sha": "1cc0b6d695222ccb1ad25d13c08265bd0a78eb06"
+    },
+    {
+      "path": "lib/macro-core/lib/series-quality.mjs",
+      "mode": "100644",
+      "sha": "5a49488cc8c9958f01709b12575a815ef3e5ab88"
+    },
+    {
+      "path": "lib/macro-core/lib/site-config.ts",
+      "mode": "100644",
+      "sha": "69c9fdaa2c72de21dec87ed793d9b765b1fe450d"
+    },
+    {
+      "path": "lib/macro-core/lib/snapshot-policy.mjs",
+      "mode": "100644",
+      "sha": "d980576fccbfc8d72b45f8120fde2c3520ddb026"
+    },
+    {
+      "path": "lib/macro-core/lib/snapshot-recovery.mjs",
+      "mode": "100644",
+      "sha": "96d5ce06904b4ec35075b2ce3fa03950f06d89e9"
+    },
+    {
+      "path": "lib/macro-core/lib/source-validation.mjs",
+      "mode": "100644",
+      "sha": "3d0d605f607af6a12677ec0bccd98b2b5c6eb393"
+    },
+    {
+      "path": "lib/macro-core/lib/timestamp.mjs",
+      "mode": "100644",
+      "sha": "df10b6cd7f6c62bfe1ed7c4be7d83a7720825f8a"
+    },
+    {
+      "path": "lib/macro-core/lib/upstream-policy.mjs",
+      "mode": "100644",
+      "sha": "a36fdf12ae5e0f809fefde8e9fcfed1329dfe132"
+    },
+    {
+      "path": "lib/market-interpretation.ts",
+      "mode": "100644",
+      "sha": "520ac29eef8b0a81e1e3a565a774743ffca54cb0"
+    },
+    {
+      "path": "lib/native-macro-job.ts",
+      "mode": "100644",
+      "sha": "4084db01a3a8de0ae0b8572e8b87413c57926627"
+    },
+    {
+      "path": "lib/operations.ts",
+      "mode": "100644",
+      "sha": "105ab2b3d946cfa5a3aef2b5122fd72f4895f375"
+    },
+    {
+      "path": "lib/operator-access.ts",
+      "mode": "100644",
+      "sha": "971701b287c0052d582a6c5106c404d80b16ba61"
+    },
+    {
+      "path": "lib/orange-pulse.ts",
+      "mode": "100644",
+      "sha": "ec9539acef9e5d09d6a39acc988c7ee0f5d91b2d"
+    },
+    {
+      "path": "lib/predictive-results.json",
+      "mode": "100644",
+      "sha": "a7a88c777a918a16c394e5999238342d689d9226"
+    },
+    {
+      "path": "lib/predictive-validation.mjs",
+      "mode": "100644",
+      "sha": "41eee9e29e0145d18671581468a4bdf841939786"
+    },
+    {
+      "path": "lib/production-refresh-policy.mjs",
+      "mode": "100644",
+      "sha": "e3cbdbffe7d320474716a438a0c5cce7048dacae"
+    },
+    {
+      "path": "lib/public-freshness.ts",
+      "mode": "100644",
+      "sha": "8a5fd13111aaab8e88ef7fd0d86fe44eedb07b80"
+    },
+    {
+      "path": "lib/public-release.ts",
+      "mode": "100644",
+      "sha": "a299f266d3aa4c7b08f546e4b454b6ac424e5e43"
+    },
+    {
+      "path": "lib/public-series.ts",
+      "mode": "100644",
+      "sha": "132697f4dcc632730bfa1590b43fa8993640058d"
+    },
+    {
+      "path": "lib/radar-comparison.ts",
+      "mode": "100644",
+      "sha": "2922fe77ebc924ac3aff16e36e2a70a25d18ac3a"
+    },
+    {
+      "path": "lib/reading-evidence.ts",
+      "mode": "100644",
+      "sha": "dc84ff6754902711ccdd23cd377982ed05dce96a"
+    },
+    {
+      "path": "lib/research-pairs.ts",
+      "mode": "100644",
+      "sha": "85d311735820d5775a172da3c9bdf0f30e1f6c4a"
+    },
+    {
+      "path": "lib/routes.ts",
+      "mode": "100644",
+      "sha": "90d492f45b646e812bfc5953f9f691741b29727f"
+    },
+    {
+      "path": "lib/scenario-editorial.ts",
+      "mode": "100644",
+      "sha": "d90003509953468002029af3adf140d0ea8933ef"
+    },
+    {
+      "path": "lib/scenario-evidence.ts",
+      "mode": "100644",
+      "sha": "5d68a471b9731db4dc050130daec4cc4991ecece"
+    },
+    {
+      "path": "lib/scheduled-ingestion.ts",
+      "mode": "100644",
+      "sha": "e4992ff69350e2894e53f8089bdee68d930bc4aa"
+    },
+    {
+      "path": "lib/score-reading.ts",
+      "mode": "100644",
+      "sha": "b88c844d764814dde6aa4cde05aec457927187c3"
+    },
+    {
+      "path": "lib/server.ts",
+      "mode": "100644",
+      "sha": "1798a7b95f966a8cf4f960640248fac287376e83"
+    },
+    {
+      "path": "lib/shared-source.ts",
+      "mode": "100644",
+      "sha": "572703b22ee16e936ac421d5606611cda82d285a"
+    },
+    {
+      "path": "lib/signal-method-display.ts",
+      "mode": "100644",
+      "sha": "bba4636a6b6676af1de6798b9965b2a6785643a9"
+    },
+    {
+      "path": "lib/signal-search.ts",
+      "mode": "100644",
+      "sha": "eb2d7d08e19bea79ff9e4bdb4773982d93e2983a"
+    },
+    {
+      "path": "lib/theme.ts",
+      "mode": "100644",
+      "sha": "73a7b3effd68aee3d1ce0f3e7f4a171401e38eda"
+    },
+    {
+      "path": "next.config.ts",
+      "mode": "100644",
+      "sha": "e9ffa3083ad279ecf95fd8eae59cb253e9a539c4"
+    },
+    {
+      "path": "package.json",
+      "mode": "100644",
+      "sha": "571eef3c6b9044dcb934007c9596f85374cce39d"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "mode": "100644",
+      "sha": "e99cfa0eeded4bda7de2313edf7c68078cb4d559"
+    },
+    {
+      "path": "pnpm-workspace.yaml",
+      "mode": "100644",
+      "sha": "ac1c599a25a65ea5c32a33f7951639df0c53cb9d"
+    },
+    {
+      "path": "postcss.config.mjs",
+      "mode": "100644",
+      "sha": "61e36849cf7cfa9f1f71b4a3964a4953e3e243d3"
+    },
+    {
+      "path": "public/_headers",
+      "mode": "100644",
+      "sha": "e7d742e19f7a25748d45e159249ca099046a58af"
+    },
+    {
+      "path": "public/apple-touch-icon-v2.png",
+      "mode": "100644",
+      "sha": "ba1799d3c6c7b14db55b60cb4f839456fd4d9e86"
+    },
+    {
+      "path": "public/apple-touch-icon-v3.png",
+      "mode": "100644",
+      "sha": "db8b8e1aa9343071187f90dc10d82a13c9b4678a"
+    },
+    {
+      "path": "public/apple-touch-icon-v4.png",
+      "mode": "100644",
+      "sha": "db8b8e1aa9343071187f90dc10d82a13c9b4678a"
+    },
+    {
+      "path": "public/brand-studio/bitcoin-banner-dark.svg",
+      "mode": "100644",
+      "sha": "4e2d93b61aed6c2c59fc2777d0ae9c300989a3f4"
+    },
+    {
+      "path": "public/brand-studio/bitcoin-banner-light.svg",
+      "mode": "100644",
+      "sha": "edb7bbf2bf1a41673b2ff63dafca865e59f88f48"
+    },
+    {
+      "path": "public/brand-studio/bitcoin-thumb-dark.svg",
+      "mode": "100644",
+      "sha": "3ea178ad67622e45d8febc469d9421acdfee9d25"
+    },
+    {
+      "path": "public/brand-studio/bitcoin-thumb-light.svg",
+      "mode": "100644",
+      "sha": "2e88c317e6797c26ace1f1326281973c3adc57fb"
+    },
+    {
+      "path": "public/brand-studio/emblem-dark.svg",
+      "mode": "100644",
+      "sha": "8bbce86435440d569a1e798c0831cbe30a1e15e1"
+    },
+    {
+      "path": "public/brand-studio/emblem-light.svg",
+      "mode": "100644",
+      "sha": "7324a206ea5e6521e0f03e8f566bb027225ccff9"
+    },
+    {
+      "path": "public/brand-studio/library-thumb-dark.svg",
+      "mode": "100644",
+      "sha": "8b0d875650544073f3ec8661ca77295ba51d6af9"
+    },
+    {
+      "path": "public/brand-studio/library-thumb-light.svg",
+      "mode": "100644",
+      "sha": "ddcd9c3fd08f6824e8148582b3821b1665a85817"
+    },
+    {
+      "path": "public/brand-studio/macro-banner-dark.svg",
+      "mode": "100644",
+      "sha": "4b09c90f4aaf1f82a880c6aeeb85c61520d0b345"
+    },
+    {
+      "path": "public/brand-studio/macro-banner-light.svg",
+      "mode": "100644",
+      "sha": "32d7a248f8c3156b516cde853d1425e5a529f44e"
+    },
+    {
+      "path": "public/favicon-v2.svg",
+      "mode": "100644",
+      "sha": "137bed97bf64e742616a6c221cd28471a43a2d67"
+    },
+    {
+      "path": "public/favicon-v3.svg",
+      "mode": "100644",
+      "sha": "996ec0606b1603efc0a1c23dc1bda49f00e8f654"
+    },
+    {
+      "path": "public/favicon-v4.svg",
+      "mode": "100644",
+      "sha": "996ec0606b1603efc0a1c23dc1bda49f00e8f654"
+    },
+    {
+      "path": "public/favicon.svg",
+      "mode": "100644",
+      "sha": "f46793356fc1841ffb4c828d2461723c8a5dd258"
+    },
+    {
+      "path": "public/file.svg",
+      "mode": "100644",
+      "sha": "16fe3d3a3ab9bd42e1616ec00066faba7e4aabe0"
+    },
+    {
+      "path": "public/globe.svg",
+      "mode": "100644",
+      "sha": "c7215fe0f2634ae9f51d15dacc09184f5343941a"
+    },
+    {
+      "path": "public/history/cpi-a68e057e653a864f.json",
+      "mode": "100644",
+      "sha": "12fbd92e29acaa0ebc4ca538d6096bab05061226"
+    },
+    {
+      "path": "public/history/debt-gdp-5504fb4d156fc186.json",
+      "mode": "100644",
+      "sha": "1532995f4d65852f9fd29321738e79068b97a0ed"
+    },
+    {
+      "path": "public/history/dollar-6ee56281c5299b72.json",
+      "mode": "100644",
+      "sha": "d496ff465efd53f57081094f71f04ca2f49f5885"
+    },
+    {
+      "path": "public/history/fed-funds-531c3beda68d2519.json",
+      "mode": "100644",
+      "sha": "6964d67c2b75227753532153d02b70dabff40030"
+    },
+    {
+      "path": "public/history/oil-dae8015ff58f1ff3.json",
+      "mode": "100644",
+      "sha": "796319f6ebcbd89134873b37c6029f335f11a317"
+    },
+    {
+      "path": "public/history/treasury-10y-c7abb2dd957aa0ff.json",
+      "mode": "100644",
+      "sha": "cb8e2a7f636220107f59e563dc999382024c15ae"
+    },
+    {
+      "path": "public/history/treasury-2y-5dfbbf46a2bfc93f.json",
+      "mode": "100644",
+      "sha": "82c4bdea30609f0b7712acb0801839314e0f4a49"
+    },
+    {
+      "path": "public/history/unemployment-d09d2ac53ade16ac.json",
+      "mode": "100644",
+      "sha": "919980c18d9d569176306130cf31f61a7aee3256"
+    },
+    {
+      "path": "public/history/yield-curve-13169802cff53c57.json",
+      "mode": "100644",
+      "sha": "cf0ed38de9224a04452c4788e2c7b58c656b0de9"
+    },
+    {
+      "path": "public/images/academy-icon-dark-v2-160.avif",
+      "mode": "100644",
+      "sha": "004366d6d33a4cff4c45ab5bb7394245c3000035"
+    },
+    {
+      "path": "public/images/academy-icon-dark-v2-160.jpg",
+      "mode": "100644",
+      "sha": "bc099a4894352dc2992030292cdbed086de51bb2"
+    },
+    {
+      "path": "public/images/academy-icon-dark-v2-320.avif",
+      "mode": "100644",
+      "sha": "0c1751f2d2f31830f87b5a7b82e858f631711294"
+    },
+    {
+      "path": "public/images/academy-icon-dark-v2-320.jpg",
+      "mode": "100644",
+      "sha": "de427f575206aeb08d0eb407c1491732edd70c16"
+    },
+    {
+      "path": "public/images/academy-icon-dark-v2-640.avif",
+      "mode": "100644",
+      "sha": "491db6bdb4f39c7fb3fbb48cd44c50772dfd8c2a"
+    },
+    {
+      "path": "public/images/academy-icon-dark-v2-640.jpg",
+      "mode": "100644",
+      "sha": "b2a9743a843c5e23d42ec4be52e67e5712b63677"
+    },
+    {
+      "path": "public/images/academy-icon-light-v2-160.avif",
+      "mode": "100644",
+      "sha": "ddc3ff0c406385aaaec45088798c2a8f23b76234"
+    },
+    {
+      "path": "public/images/academy-icon-light-v2-160.jpg",
+      "mode": "100644",
+      "sha": "85671052bbefb0ffe2173fd60f2371219e05f5c2"
+    },
+    {
+      "path": "public/images/academy-icon-light-v2-320.avif",
+      "mode": "100644",
+      "sha": "9749ee23723cf0699a761dc187790ef3daca0f5a"
+    },
+    {
+      "path": "public/images/academy-icon-light-v2-320.jpg",
+      "mode": "100644",
+      "sha": "ab1ba5316888213a9ae25ae43f731af858d1db8f"
+    },
+    {
+      "path": "public/images/academy-icon-light-v2-640.avif",
+      "mode": "100644",
+      "sha": "899a1552bb4eaa07b564820df24cc60ae4d4cc26"
+    },
+    {
+      "path": "public/images/academy-icon-light-v2-640.jpg",
+      "mode": "100644",
+      "sha": "8be74913872909853919150fa67a2521065eba03"
+    },
+    {
+      "path": "public/images/alerts-icon-dark-v2-160.avif",
+      "mode": "100644",
+      "sha": "11ad87d81296ced959fb035c04c487ff8ad4a7b9"
+    },
+    {
+      "path": "public/images/alerts-icon-dark-v2-160.jpg",
+      "mode": "100644",
+      "sha": "60c0764085dbe1bb66bda4dc61193c5115f8508c"
+    },
+    {
+      "path": "public/images/alerts-icon-dark-v2-320.avif",
+      "mode": "100644",
+      "sha": "b28c19a936742a00d4de5c2c9c775d8ef1cf19d1"
+    },
+    {
+      "path": "public/images/alerts-icon-dark-v2-320.jpg",
+      "mode": "100644",
+      "sha": "b8a5a06fae09792ddee24d1b5753f78917e366cd"
+    },
+    {
+      "path": "public/images/alerts-icon-dark-v2-640.avif",
+      "mode": "100644",
+      "sha": "a86d190455f575a7fafb6d69e822a606a6e936bd"
+    },
+    {
+      "path": "public/images/alerts-icon-dark-v2-640.jpg",
+      "mode": "100644",
+      "sha": "c79644097b9224f85bd50383b1481083859bcaca"
+    },
+    {
+      "path": "public/images/alerts-icon-light-v2-160.avif",
+      "mode": "100644",
+      "sha": "281f8093ab89fbe1863764cbe80d3a52fa5bb60f"
+    },
+    {
+      "path": "public/images/alerts-icon-light-v2-160.jpg",
+      "mode": "100644",
+      "sha": "7e3cfb7ea65f12e922590a370798e4376f939de8"
+    },
+    {
+      "path": "public/images/alerts-icon-light-v2-320.avif",
+      "mode": "100644",
+      "sha": "209e9b79677945465c57d764b9dac7494aacd4e8"
+    },
+    {
+      "path": "public/images/alerts-icon-light-v2-320.jpg",
+      "mode": "100644",
+      "sha": "2f770a8579614c09b17bbd1179c88a3bffa92f7b"
+    },
+    {
+      "path": "public/images/alerts-icon-light-v2-640.avif",
+      "mode": "100644",
+      "sha": "769a998b69d9bc67410a3ccb63b9b0597ccad77a"
+    },
+    {
+      "path": "public/images/alerts-icon-light-v2-640.jpg",
+      "mode": "100644",
+      "sha": "618cd8a02d0c6a26f45fa918cc4d859cb1464bb1"
+    },
+    {
+      "path": "public/images/archive-icon-dark-v2-160.avif",
+      "mode": "100644",
+      "sha": "972ab5cad84109611fffc1c6e492629dfc53354b"
+    },
+    {
+      "path": "public/images/archive-icon-dark-v2-160.jpg",
+      "mode": "100644",
+      "sha": "6ca1028d5bc89cdfea29ca9ae15ff7b2f021aa6f"
+    },
+    {
+      "path": "public/images/archive-icon-dark-v2-320.avif",
+      "mode": "100644",
+      "sha": "996603801c953b0b08f7a4d581d6c399f85df5b7"
+    },
+    {
+      "path": "public/images/archive-icon-dark-v2-320.jpg",
+      "mode": "100644",
+      "sha": "42be4f587507f887f9fd8b45b4fc1a29df2e2edd"
+    },
+    {
+      "path": "public/images/archive-icon-dark-v2-640.avif",
+      "mode": "100644",
+      "sha": "194fdff9f37538e8f544548f49145a7310e6601f"
+    },
+    {
+      "path": "public/images/archive-icon-dark-v2-640.jpg",
+      "mode": "100644",
+      "sha": "5b787907c710e09f50d70ee1bb014a1f2f32087d"
+    },
+    {
+      "path": "public/images/archive-icon-light-v2-160.avif",
+      "mode": "100644",
+      "sha": "ca1bdc574aeb2396994d593e4364539e2e06cc99"
+    },
+    {
+      "path": "public/images/archive-icon-light-v2-160.jpg",
+      "mode": "100644",
+      "sha": "a635f72dc66d8af10e50204b8918a715635329e6"
+    },
+    {
+      "path": "public/images/archive-icon-light-v2-320.avif",
+      "mode": "100644",
+      "sha": "9c54098665ad38ee1defc5c85b7f4526e16dfada"
+    },
+    {
+      "path": "public/images/archive-icon-light-v2-320.jpg",
+      "mode": "100644",
+      "sha": "3a8b5ec444e9bcb8c0f3e42ef9ed905b082f8d81"
+    },
+    {
+      "path": "public/images/archive-icon-light-v2-640.avif",
+      "mode": "100644",
+      "sha": "9d87db76434e69fb5a0013d3aa4804e0e2324825"
+    },
+    {
+      "path": "public/images/archive-icon-light-v2-640.jpg",
+      "mode": "100644",
+      "sha": "e9411a219d48f102cbd465a8a59ff23d84b0a4a9"
+    },
+    {
+      "path": "public/images/bitcoin-world-1440.avif",
+      "mode": "100644",
+      "sha": "8d2d36899754a7d22fd3775b1a739e51ebe4d9ec"
+    },
+    {
+      "path": "public/images/bitcoin-world-1440.jpg",
+      "mode": "100644",
+      "sha": "39dfe8d807b11dc2745cd5460d7bce36b86a196e"
+    },
+    {
+      "path": "public/images/bitcoin-world-480.avif",
+      "mode": "100644",
+      "sha": "f8318cbe19df8ef2e1ff021425423347031be231"
+    },
+    {
+      "path": "public/images/bitcoin-world-480.jpg",
+      "mode": "100644",
+      "sha": "6226ff45098a06eb0a99300098ce0e502be03615"
+    },
+    {
+      "path": "public/images/bitcoin-world-960.avif",
+      "mode": "100644",
+      "sha": "696123ca2b93ea6eb53287ce0dc7f8efb70aa3ab"
+    },
+    {
+      "path": "public/images/bitcoin-world-960.jpg",
+      "mode": "100644",
+      "sha": "862cbec350f88d759134584b9c8fad6ee69aa29b"
+    },
+    {
+      "path": "public/images/bitcoin-world-dark-v2-1440.avif",
+      "mode": "100644",
+      "sha": "2d86d37ed22cab30bfd8cb35ad292a80636c6858"
+    },
+    {
+      "path": "public/images/bitcoin-world-dark-v2-1440.jpg",
+      "mode": "100644",
+      "sha": "4d3f5a7f47a6b229876d65d43b306fc1da8a540a"
+    },
+    {
+      "path": "public/images/bitcoin-world-dark-v2-480.avif",
+      "mode": "100644",
+      "sha": "6ea80125ed8151b73fcd7e177c168457150743dc"
+    },
+    {
+      "path": "public/images/bitcoin-world-dark-v2-480.jpg",
+      "mode": "100644",
+      "sha": "61fc31aa6bf952513404affe9581f52a3455856d"
+    },
+    {
+      "path": "public/images/bitcoin-world-dark-v2-960.avif",
+      "mode": "100644",
+      "sha": "79d08e0579631bea37831459209af34609fbd69c"
+    },
+    {
+      "path": "public/images/bitcoin-world-dark-v2-960.jpg",
+      "mode": "100644",
+      "sha": "e6d9d9f436e674a0f4a5abf7c0ab3f7c992984cb"
+    },
+    {
+      "path": "public/images/bitcoin-world-light-v2-1440.avif",
+      "mode": "100644",
+      "sha": "85a97795c57c636d07f71e2211c63708ccfe623f"
+    },
+    {
+      "path": "public/images/bitcoin-world-light-v2-1440.jpg",
+      "mode": "100644",
+      "sha": "bb657ef4338c04e40087a9dc065788b39f14db13"
+    },
+    {
+      "path": "public/images/bitcoin-world-light-v2-480.avif",
+      "mode": "100644",
+      "sha": "22f7f04ccb65cf0b67b44d9cbad4c5928cc79139"
+    },
+    {
+      "path": "public/images/bitcoin-world-light-v2-480.jpg",
+      "mode": "100644",
+      "sha": "6369b9ef7df7734faf97dd34c6fd61d7287a2302"
+    },
+    {
+      "path": "public/images/bitcoin-world-light-v2-960.avif",
+      "mode": "100644",
+      "sha": "567cfd9b9564644e6485d0cdddbfcdd40fd5dff8"
+    },
+    {
+      "path": "public/images/bitcoin-world-light-v2-960.jpg",
+      "mode": "100644",
+      "sha": "c778047c5c87c9dda00662d06e777b5813061697"
+    },
+    {
+      "path": "public/images/changes-icon-dark-v2-160.avif",
+      "mode": "100644",
+      "sha": "8f6c1d69b7c7e4434ad7267357aae01d00de7691"
+    },
+    {
+      "path": "public/images/changes-icon-dark-v2-160.jpg",
+      "mode": "100644",
+      "sha": "8e3852f903d694a6fb1859ceb025025d4aa7aa45"
+    },
+    {
+      "path": "public/images/changes-icon-dark-v2-320.avif",
+      "mode": "100644",
+      "sha": "b446a4625d1753a27777bd82ddefffc814b7b243"
+    },
+    {
+      "path": "public/images/changes-icon-dark-v2-320.jpg",
+      "mode": "100644",
+      "sha": "b2708ca79b221ed6b4247899756fe5a2b9546a84"
+    },
+    {
+      "path": "public/images/changes-icon-dark-v2-640.avif",
+      "mode": "100644",
+      "sha": "cbc5081307fe9ccaf308c78e51caea0e8ec16ed1"
+    },
+    {
+      "path": "public/images/changes-icon-dark-v2-640.jpg",
+      "mode": "100644",
+      "sha": "4d4a725e31bbd7b591d239c414fc90c73006a077"
+    },
+    {
+      "path": "public/images/changes-icon-light-v2-160.avif",
+      "mode": "100644",
+      "sha": "8a217772fa35a8942f786c944fef6b6095073c0b"
+    },
+    {
+      "path": "public/images/changes-icon-light-v2-160.jpg",
+      "mode": "100644",
+      "sha": "c891f884d9bbdefb3b74d356d6949739d3687cc6"
+    },
+    {
+      "path": "public/images/changes-icon-light-v2-320.avif",
+      "mode": "100644",
+      "sha": "75219e55f559f1935d02526bea81fba71ce69bde"
+    },
+    {
+      "path": "public/images/changes-icon-light-v2-320.jpg",
+      "mode": "100644",
+      "sha": "64c6733482b36c265127e8a457b6548bb42dccf5"
+    },
+    {
+      "path": "public/images/changes-icon-light-v2-640.avif",
+      "mode": "100644",
+      "sha": "46f33519debff5098cc1615a28090fa11626837e"
+    },
+    {
+      "path": "public/images/changes-icon-light-v2-640.jpg",
+      "mode": "100644",
+      "sha": "f534cddb85973ccca0e825532297ae5d73c4b2e1"
+    },
+    {
+      "path": "public/images/citadel-classic-dark-v2-1440.avif",
+      "mode": "100644",
+      "sha": "505ef3d89294b306023d4ce9220319fa23742d6a"
+    },
+    {
+      "path": "public/images/citadel-classic-dark-v2-1440.jpg",
+      "mode": "100644",
+      "sha": "b57f100f3f76271722a08553595e02ea496d0058"
+    },
+    {
+      "path": "public/images/citadel-classic-dark-v2-160.avif",
+      "mode": "100644",
+      "sha": "32c816612ce5f29170951a52c80b81f3ebde0b1a"
+    },
+    {
+      "path": "public/images/citadel-classic-dark-v2-160.jpg",
+      "mode": "100644",
+      "sha": "1b8bb4decb8b189016c16837b509cf971251e681"
+    },
+    {
+      "path": "public/images/citadel-classic-dark-v2-320.avif",
+      "mode": "100644",
+      "sha": "dfcde15644d362dd1bbbb02971b20e0949681b5a"
+    },
+    {
+      "path": "public/images/citadel-classic-dark-v2-320.jpg",
+      "mode": "100644",
+      "sha": "d543c30c40138ffc57ecbabb36a98d61180f81fe"
+    },
+    {
+      "path": "public/images/citadel-classic-dark-v2-480.avif",
+      "mode": "100644",
+      "sha": "97276af89652231b03db0501b130ab126b274827"
+    },
+    {
+      "path": "public/images/citadel-classic-dark-v2-480.jpg",
+      "mode": "100644",
+      "sha": "17751cc48f1c56e5f30b6d669c8ea52cf260ea29"
+    },
+    {
+      "path": "public/images/citadel-classic-dark-v2-640.avif",
+      "mode": "100644",
+      "sha": "5b8e41678d8626465c93f4ad4ce89cc1b9571cc5"
+    },
+    {
+      "path": "public/images/citadel-classic-dark-v2-640.jpg",
+      "mode": "100644",
+      "sha": "d6debb1470a3c8af3f96126e5d2f98b57c03a56d"
+    },
+    {
+      "path": "public/images/citadel-classic-dark-v2-960.avif",
+      "mode": "100644",
+      "sha": "777600e3c60adfb994f0e2d8e26a9c3ace09b944"
+    },
+    {
+      "path": "public/images/citadel-classic-dark-v2-960.jpg",
+      "mode": "100644",
+      "sha": "8cb2209c2f1aac3bb5487299b6275cb9a1b94f53"
+    },
+    {
+      "path": "public/images/citadel-classic-light-v2-1440.avif",
+      "mode": "100644",
+      "sha": "90e7fffd3cd2292582322619a7e2a5606c1aa906"
+    },
+    {
+      "path": "public/images/citadel-classic-light-v2-1440.jpg",
+      "mode": "100644",
+      "sha": "ea653a4d33e4692763c1790bc3edb4f02d7494b2"
+    },
+    {
+      "path": "public/images/citadel-classic-light-v2-160.avif",
+      "mode": "100644",
+      "sha": "a39a50c472bf130642c3636e32edb804114d9bc0"
+    },
+    {
+      "path": "public/images/citadel-classic-light-v2-160.jpg",
+      "mode": "100644",
+      "sha": "21686d42cce3fe8e52d4ce51cf79b7f03fedbc7f"
+    },
+    {
+      "path": "public/images/citadel-classic-light-v2-320.avif",
+      "mode": "100644",
+      "sha": "d8d10da75db06723b4c82bd8381ffacc48c98d95"
+    },
+    {
+      "path": "public/images/citadel-classic-light-v2-320.jpg",
+      "mode": "100644",
+      "sha": "d0e09612020005b08d36a39c73640ec2b440d607"
+    },
+    {
+      "path": "public/images/citadel-classic-light-v2-480.avif",
+      "mode": "100644",
+      "sha": "e64e8f10fa81bee7808ba34a09213b0d722162d9"
+    },
+    {
+      "path": "public/images/citadel-classic-light-v2-480.jpg",
+      "mode": "100644",
+      "sha": "3a315c622f52cf6105f28ace8374bcac2b256d91"
+    },
+    {
+      "path": "public/images/citadel-classic-light-v2-640.avif",
+      "mode": "100644",
+      "sha": "fdfd28c189247964beb7726f1223779dcf2f58b0"
+    },
+    {
+      "path": "public/images/citadel-classic-light-v2-640.jpg",
+      "mode": "100644",
+      "sha": "7beff62d8e5f566f0c1ddb3c1e120c461ec6566d"
+    },
+    {
+      "path": "public/images/citadel-classic-light-v2-960.avif",
+      "mode": "100644",
+      "sha": "8df648785948cc35847ebfc0f7606e2f6ce5baf0"
+    },
+    {
+      "path": "public/images/citadel-classic-light-v2-960.jpg",
+      "mode": "100644",
+      "sha": "ed946a7f6183f7f60e9233ee3607e37cd56a6444"
+    },
+    {
+      "path": "public/images/citadel-dark-v2-1440.avif",
+      "mode": "100644",
+      "sha": "91ed84635b27a96d4a8fa4a7a6c0cd5fb408746d"
+    },
+    {
+      "path": "public/images/citadel-dark-v2-1440.jpg",
+      "mode": "100644",
+      "sha": "18c73b66054ad0e5b7f9ca442822a659f1b7beee"
+    },
+    {
+      "path": "public/images/citadel-dark-v2-480.avif",
+      "mode": "100644",
+      "sha": "0d2d2e9b7f2331285999c346b3eae7966d0d3403"
+    },
+    {
+      "path": "public/images/citadel-dark-v2-480.jpg",
+      "mode": "100644",
+      "sha": "bc86de7f4d3f198886a3547cf5c691eead42b6af"
+    },
+    {
+      "path": "public/images/citadel-dark-v2-960.avif",
+      "mode": "100644",
+      "sha": "c24bf4477fae6bd3861e8f9b1359108e6779adcf"
+    },
+    {
+      "path": "public/images/citadel-dark-v2-960.jpg",
+      "mode": "100644",
+      "sha": "809aeee00c4117c297b4cd03b153ac5ce14f773e"
+    },
+    {
+      "path": "public/images/citadel-light-v2-1440.avif",
+      "mode": "100644",
+      "sha": "7e19a198afe606d8e10d6fb423a5f3c99cdb282c"
+    },
+    {
+      "path": "public/images/citadel-light-v2-1440.jpg",
+      "mode": "100644",
+      "sha": "cf4bf6fd6ceba6289e1c3ee913581e88529bda10"
+    },
+    {
+      "path": "public/images/citadel-light-v2-480.avif",
+      "mode": "100644",
+      "sha": "0185ab3d9b2fc728c7711d66b7d87708e735b16f"
+    },
+    {
+      "path": "public/images/citadel-light-v2-480.jpg",
+      "mode": "100644",
+      "sha": "f8f8fbcdcbe7fb9c6274b488c1d96f0aa5c6dfe4"
+    },
+    {
+      "path": "public/images/citadel-light-v2-960.avif",
+      "mode": "100644",
+      "sha": "2f7625b7d93b1a3f96bfec8e45a1d77140680779"
+    },
+    {
+      "path": "public/images/citadel-light-v2-960.jpg",
+      "mode": "100644",
+      "sha": "fe2c4e943247e0b34224c1812c13bdf17a9ca9a3"
+    },
+    {
+      "path": "public/images/citadel-tower-dark-v2-1440.avif",
+      "mode": "100644",
+      "sha": "071bf8874589f30a5c6e2be26f8f877ba78883e6"
+    },
+    {
+      "path": "public/images/citadel-tower-dark-v2-1440.jpg",
+      "mode": "100644",
+      "sha": "ce9ef637138dccea931748cfd58c8d5fd2b9c937"
+    },
+    {
+      "path": "public/images/citadel-tower-dark-v2-480.avif",
+      "mode": "100644",
+      "sha": "10b74b198e98517c569c273e9ff2ffc7230e29dc"
+    },
+    {
+      "path": "public/images/citadel-tower-dark-v2-480.jpg",
+      "mode": "100644",
+      "sha": "6362f668e8f2ead5c80a6d3083472471cb39c7b5"
+    },
+    {
+      "path": "public/images/citadel-tower-dark-v2-960.avif",
+      "mode": "100644",
+      "sha": "47b2a671fb6431511eafb4872f760a614be50fd4"
+    },
+    {
+      "path": "public/images/citadel-tower-dark-v2-960.jpg",
+      "mode": "100644",
+      "sha": "de0e1492592e19c1308a2bbc7e6b00d0b504ebb6"
+    },
+    {
+      "path": "public/images/citadel-tower-light-v2-1440.avif",
+      "mode": "100644",
+      "sha": "458256a89be4f689018bcb5dd173ab3a5342f9d8"
+    },
+    {
+      "path": "public/images/citadel-tower-light-v2-1440.jpg",
+      "mode": "100644",
+      "sha": "28eba5a340fd9144d37d6291f2085a131a0e3278"
+    },
+    {
+      "path": "public/images/citadel-tower-light-v2-480.avif",
+      "mode": "100644",
+      "sha": "d24bfd61ffd3a99ba798e45f84d5de657af7fb57"
+    },
+    {
+      "path": "public/images/citadel-tower-light-v2-480.jpg",
+      "mode": "100644",
+      "sha": "08f0428240bc8f4ebab35725834361692eebe77a"
+    },
+    {
+      "path": "public/images/citadel-tower-light-v2-960.avif",
+      "mode": "100644",
+      "sha": "b14f53bfbbf33b33aa452d2a6661a6f63c6ec9f6"
+    },
+    {
+      "path": "public/images/citadel-tower-light-v2-960.jpg",
+      "mode": "100644",
+      "sha": "f9977dcc78ca56b92eae5ef1595e2fc7f64673f2"
+    },
+    {
+      "path": "public/images/exchange-dark-v2-1440.avif",
+      "mode": "100644",
+      "sha": "ea39fe9b05a796fc7f3a91ec1d959b82c5a4aa7b"
+    },
+    {
+      "path": "public/images/exchange-dark-v2-1440.jpg",
+      "mode": "100644",
+      "sha": "86788036af09fcc38437e7388d613c490d99f963"
+    },
+    {
+      "path": "public/images/exchange-dark-v2-480.avif",
+      "mode": "100644",
+      "sha": "eb1c4fd456c52941d44095fe1ff81efae21e8d23"
+    },
+    {
+      "path": "public/images/exchange-dark-v2-480.jpg",
+      "mode": "100644",
+      "sha": "25f48a986b1661e1aed3055145fc3dd632c14d57"
+    },
+    {
+      "path": "public/images/exchange-dark-v2-960.avif",
+      "mode": "100644",
+      "sha": "bcdc8107910686a889627ec29d44d2adee66827f"
+    },
+    {
+      "path": "public/images/exchange-dark-v2-960.jpg",
+      "mode": "100644",
+      "sha": "52d6ad521d738afc977f1e785957dcc0ddd45d56"
+    },
+    {
+      "path": "public/images/exchange-light-v2-1440.avif",
+      "mode": "100644",
+      "sha": "32c4b1ed885246864df8d8b94c45c68aef90c75f"
+    },
+    {
+      "path": "public/images/exchange-light-v2-1440.jpg",
+      "mode": "100644",
+      "sha": "b89751d105a41a7ceb237431709c045edb94eff8"
+    },
+    {
+      "path": "public/images/exchange-light-v2-480.avif",
+      "mode": "100644",
+      "sha": "c4ae192694fc5ab555fd2c3e8cfaddff699d4d1a"
+    },
+    {
+      "path": "public/images/exchange-light-v2-480.jpg",
+      "mode": "100644",
+      "sha": "600776ed44de45902f9454748dcd5d18dc32f262"
+    },
+    {
+      "path": "public/images/exchange-light-v2-960.avif",
+      "mode": "100644",
+      "sha": "fe4671f801888deebc8b88bcd2739cbd23eb9e24"
+    },
+    {
+      "path": "public/images/exchange-light-v2-960.jpg",
+      "mode": "100644",
+      "sha": "d66185520fc7537b221071e85774259d7ea8f906"
+    },
+    {
+      "path": "public/images/export-icon-dark-v2-160.avif",
+      "mode": "100644",
+      "sha": "7d7a22718841d033cefa6120ca317d3cc4d4e35f"
+    },
+    {
+      "path": "public/images/export-icon-dark-v2-160.jpg",
+      "mode": "100644",
+      "sha": "7603349fe500e4ebad51b0898cc16f2b429dd56b"
+    },
+    {
+      "path": "public/images/export-icon-dark-v2-320.avif",
+      "mode": "100644",
+      "sha": "a1491c0eef85cad063dae2755ee344fdeede2868"
+    },
+    {
+      "path": "public/images/export-icon-dark-v2-320.jpg",
+      "mode": "100644",
+      "sha": "f4140becd94671541b92ddbbee4d32d8272dea2a"
+    },
+    {
+      "path": "public/images/export-icon-dark-v2-640.avif",
+      "mode": "100644",
+      "sha": "88e3202fbaad4b9caa41fbe2adbba9cd3d9d1530"
+    },
+    {
+      "path": "public/images/export-icon-dark-v2-640.jpg",
+      "mode": "100644",
+      "sha": "a5ee3deb5f805c52543808862eeec5c35bdf49ec"
+    },
+    {
+      "path": "public/images/export-icon-light-v2-160.avif",
+      "mode": "100644",
+      "sha": "e38d09b6a7b89f218287d8b041f89956540e2000"
+    },
+    {
+      "path": "public/images/export-icon-light-v2-160.jpg",
+      "mode": "100644",
+      "sha": "b4ceec2d9e70c4624dc594c8da140924d097e36a"
+    },
+    {
+      "path": "public/images/export-icon-light-v2-320.avif",
+      "mode": "100644",
+      "sha": "4a0c1577b177d4c5cd114d275d7ca287b36e1573"
+    },
+    {
+      "path": "public/images/export-icon-light-v2-320.jpg",
+      "mode": "100644",
+      "sha": "749c54fa2b84761252b2e5c1c2c1f8f38cf2a47b"
+    },
+    {
+      "path": "public/images/export-icon-light-v2-640.avif",
+      "mode": "100644",
+      "sha": "d6e3a4f0c09c09316f4af5e14cdad96cdd60b8cb"
+    },
+    {
+      "path": "public/images/export-icon-light-v2-640.jpg",
+      "mode": "100644",
+      "sha": "515ccbb405eac390c8eab5e608da2a8fa58716a6"
+    },
+    {
+      "path": "public/images/method-icon-dark-v2-160.avif",
+      "mode": "100644",
+      "sha": "4d049c4d6138da11d70d07d5923615bf318614be"
+    },
+    {
+      "path": "public/images/method-icon-dark-v2-160.jpg",
+      "mode": "100644",
+      "sha": "8bea7478d395cec2d049eb5c469d91f1c5097824"
+    },
+    {
+      "path": "public/images/method-icon-dark-v2-320.avif",
+      "mode": "100644",
+      "sha": "611bff64b55ac88dc60115e7aded8b36e3c5c024"
+    },
+    {
+      "path": "public/images/method-icon-dark-v2-320.jpg",
+      "mode": "100644",
+      "sha": "1a762475cfaa24d886b76a0c0497d2489e26e0c1"
+    },
+    {
+      "path": "public/images/method-icon-dark-v2-640.avif",
+      "mode": "100644",
+      "sha": "fd343bddabb3bee3ad42e03aea673cecf712838a"
+    },
+    {
+      "path": "public/images/method-icon-dark-v2-640.jpg",
+      "mode": "100644",
+      "sha": "46e74b831d575b9020af4fab9d9dc6e7d9125ac3"
+    },
+    {
+      "path": "public/images/method-icon-light-v2-160.avif",
+      "mode": "100644",
+      "sha": "11095702a2d9353c3b343cee09ab79c5cbe07790"
+    },
+    {
+      "path": "public/images/method-icon-light-v2-160.jpg",
+      "mode": "100644",
+      "sha": "cf6f78dda2084812d20f3b07d0adb9aaa9c7c4e7"
+    },
+    {
+      "path": "public/images/method-icon-light-v2-320.avif",
+      "mode": "100644",
+      "sha": "3d82e9289ab17bd3a8b1a627e09e3964314ce934"
+    },
+    {
+      "path": "public/images/method-icon-light-v2-320.jpg",
+      "mode": "100644",
+      "sha": "874618c7876327d9a7a891cb10521e288ad569f3"
+    },
+    {
+      "path": "public/images/method-icon-light-v2-640.avif",
+      "mode": "100644",
+      "sha": "71c69b61f12068c2dd724a387639387d92096427"
+    },
+    {
+      "path": "public/images/method-icon-light-v2-640.jpg",
+      "mode": "100644",
+      "sha": "bf392397cec14a8d2404036ccf6841b998ce52d7"
+    },
+    {
+      "path": "public/images/radar-1440.avif",
+      "mode": "100644",
+      "sha": "e78a66f5a1d5ea81e3c1492f4fa3e52b96401367"
+    },
+    {
+      "path": "public/images/radar-1440.jpg",
+      "mode": "100644",
+      "sha": "60b78747d6490ae52eb2e34cd81c57fbd41fceb7"
+    },
+    {
+      "path": "public/images/radar-480.avif",
+      "mode": "100644",
+      "sha": "9d7158ce8d536982bf68c77a570a9df916bbfdd4"
+    },
+    {
+      "path": "public/images/radar-480.jpg",
+      "mode": "100644",
+      "sha": "10256a107ae9326527710d4a530d7122f135718c"
+    },
+    {
+      "path": "public/images/radar-960.avif",
+      "mode": "100644",
+      "sha": "d3a75b17eb59d7f010c4fc76c104276d34571968"
+    },
+    {
+      "path": "public/images/radar-960.jpg",
+      "mode": "100644",
+      "sha": "5af2b740a4d4fe7a06718beae5b1a66b4bae8f8b"
+    },
+    {
+      "path": "public/images/radar-dark-v2-1440.avif",
+      "mode": "100644",
+      "sha": "61787d2f91ca714c862b2150572512efade11e2f"
+    },
+    {
+      "path": "public/images/radar-dark-v2-1440.jpg",
+      "mode": "100644",
+      "sha": "579d928123e82b2e2c5fff916d550acda35cfacf"
+    },
+    {
+      "path": "public/images/radar-dark-v2-480.avif",
+      "mode": "100644",
+      "sha": "421749c5229be4566ffadb02324cabd3ceafef9a"
+    },
+    {
+      "path": "public/images/radar-dark-v2-480.jpg",
+      "mode": "100644",
+      "sha": "fd4e17932dfea64f034a852ff8604221398cf0a4"
+    },
+    {
+      "path": "public/images/radar-dark-v2-960.avif",
+      "mode": "100644",
+      "sha": "1824a0d69a3c06143fc50dea86d3ca784f4d8bc2"
+    },
+    {
+      "path": "public/images/radar-dark-v2-960.jpg",
+      "mode": "100644",
+      "sha": "95ee60278340f9598865298652f0c65adcb40ac9"
+    },
+    {
+      "path": "public/images/radar-icon-dark-v2-160.avif",
+      "mode": "100644",
+      "sha": "8c9ea7c31fa623c771a3adb5bd05a91503da3fdf"
+    },
+    {
+      "path": "public/images/radar-icon-dark-v2-160.jpg",
+      "mode": "100644",
+      "sha": "b80baf9e7a04b9318bec6f46cfba021a12f8540b"
+    },
+    {
+      "path": "public/images/radar-icon-dark-v2-320.avif",
+      "mode": "100644",
+      "sha": "1ac4f3da71160f9a164c516c1ea1046188953591"
+    },
+    {
+      "path": "public/images/radar-icon-dark-v2-320.jpg",
+      "mode": "100644",
+      "sha": "5be6161673ad89ba6a4a2e61de100a70e3a5e47f"
+    },
+    {
+      "path": "public/images/radar-icon-dark-v2-640.avif",
+      "mode": "100644",
+      "sha": "d447d18bbcabc4b9260eb0da94caa00bcc25ccd1"
+    },
+    {
+      "path": "public/images/radar-icon-dark-v2-640.jpg",
+      "mode": "100644",
+      "sha": "3fc6aa27e8684aa4e7166e8f08fc27f82482074b"
+    },
+    {
+      "path": "public/images/radar-icon-light-v2-160.avif",
+      "mode": "100644",
+      "sha": "ea495c872ba002992f12e06f0c8d40d077971c4f"
+    },
+    {
+      "path": "public/images/radar-icon-light-v2-160.jpg",
+      "mode": "100644",
+      "sha": "f4a4f345849c85a75fe84dc2f48a07f376f1548c"
+    },
+    {
+      "path": "public/images/radar-icon-light-v2-320.avif",
+      "mode": "100644",
+      "sha": "e5b4f71fe30a975d3ffe5e919684535bf3623a74"
+    },
+    {
+      "path": "public/images/radar-icon-light-v2-320.jpg",
+      "mode": "100644",
+      "sha": "4f59b5d3ed3b7ff95419f8bffe9f31da57138920"
+    },
+    {
+      "path": "public/images/radar-icon-light-v2-640.avif",
+      "mode": "100644",
+      "sha": "91dad894b794e780d1460a5fdcd1ec775cae02cd"
+    },
+    {
+      "path": "public/images/radar-icon-light-v2-640.jpg",
+      "mode": "100644",
+      "sha": "51240719bb640e76ab9299e2d47145419a782942"
+    },
+    {
+      "path": "public/images/radar-light-v2-1440.avif",
+      "mode": "100644",
+      "sha": "779809298d1d8c35cc4ced0b867fb8d625a89bbc"
+    },
+    {
+      "path": "public/images/radar-light-v2-1440.jpg",
+      "mode": "100644",
+      "sha": "fb87f83bff6a8d77fc6d25e813c3768446878d0e"
+    },
+    {
+      "path": "public/images/radar-light-v2-480.avif",
+      "mode": "100644",
+      "sha": "0c361a573dd7e43a81f45f607e60f87e847fff79"
+    },
+    {
+      "path": "public/images/radar-light-v2-480.jpg",
+      "mode": "100644",
+      "sha": "7712c10df64151fd95856e70d580f30053521dbb"
+    },
+    {
+      "path": "public/images/radar-light-v2-960.avif",
+      "mode": "100644",
+      "sha": "d67c3c5f665360bce27d19a1f8cc9df5524723c1"
+    },
+    {
+      "path": "public/images/radar-light-v2-960.jpg",
+      "mode": "100644",
+      "sha": "5c82e0a0513f517b1b6d169eaf35d8f042d76fa1"
+    },
+    {
+      "path": "public/images/scene-academy-v3-1200.avif",
+      "mode": "100644",
+      "sha": "f8c8667e34562e7489546817903a878659f803eb"
+    },
+    {
+      "path": "public/images/scene-academy-v3-1200.png",
+      "mode": "100644",
+      "sha": "ae309ed4271c81786e6cab0363ba8a1260f2b5b4"
+    },
+    {
+      "path": "public/images/scene-academy-v3-360.avif",
+      "mode": "100644",
+      "sha": "b71acbee18a9fd6f717f3850aa445d2f0dbd49ae"
+    },
+    {
+      "path": "public/images/scene-academy-v3-360.png",
+      "mode": "100644",
+      "sha": "1e59520fdd890f0d2ff95d28382ed9c609a3015a"
+    },
+    {
+      "path": "public/images/scene-academy-v3-720.avif",
+      "mode": "100644",
+      "sha": "91ac15d3c0a0384183ac0e543116f9a6c35093b6"
+    },
+    {
+      "path": "public/images/scene-academy-v3-720.png",
+      "mode": "100644",
+      "sha": "05ba477cfb12354cc616a4f98987b9e525428edf"
+    },
+    {
+      "path": "public/images/scene-bitcoin-v3-1200.avif",
+      "mode": "100644",
+      "sha": "6cbf6f465fd9f03a51157a0fffdd1bb5ee814e99"
+    },
+    {
+      "path": "public/images/scene-bitcoin-v3-1200.png",
+      "mode": "100644",
+      "sha": "b4b90e4c9f94d12988d2acf72ad4897480dc44e8"
+    },
+    {
+      "path": "public/images/scene-bitcoin-v3-360.avif",
+      "mode": "100644",
+      "sha": "62a581508869d8776da31e74095f78006ae3a6c6"
+    },
+    {
+      "path": "public/images/scene-bitcoin-v3-360.png",
+      "mode": "100644",
+      "sha": "3cc94573f9d0333a8b1d59ca0a22d7abbcc0e385"
+    },
+    {
+      "path": "public/images/scene-bitcoin-v3-720.avif",
+      "mode": "100644",
+      "sha": "d1092356d7be693241af51416a0e5e1873850b3c"
+    },
+    {
+      "path": "public/images/scene-bitcoin-v3-720.png",
+      "mode": "100644",
+      "sha": "9d1bfec65d46152b18979d616bf9591971d625df"
+    },
+    {
+      "path": "public/images/scene-changes-v3-1200.avif",
+      "mode": "100644",
+      "sha": "294579b78b2873ecf6c5d98f72dc0eddd45bfaf0"
+    },
+    {
+      "path": "public/images/scene-changes-v3-1200.png",
+      "mode": "100644",
+      "sha": "646bfffa53e8cf81a08885267ea72b93226228a7"
+    },
+    {
+      "path": "public/images/scene-changes-v3-360.avif",
+      "mode": "100644",
+      "sha": "33a2aab056cbff8d06d377b1206235bde1bda591"
+    },
+    {
+      "path": "public/images/scene-changes-v3-360.png",
+      "mode": "100644",
+      "sha": "0e69aeffede644a2c22abe0e5fa324edc362f592"
+    },
+    {
+      "path": "public/images/scene-changes-v3-720.avif",
+      "mode": "100644",
+      "sha": "f2490b6154df5ca18999a291163a565fddcd32dd"
+    },
+    {
+      "path": "public/images/scene-changes-v3-720.png",
+      "mode": "100644",
+      "sha": "9f6a3324af7e5adfc928edadf23820cec6085e0e"
+    },
+    {
+      "path": "public/images/scene-cycle-v3-1200.avif",
+      "mode": "100644",
+      "sha": "e325cb4878488feb6f0f9d7833df213578d9a9cd"
+    },
+    {
+      "path": "public/images/scene-cycle-v3-1200.png",
+      "mode": "100644",
+      "sha": "958bfbd2fd3a25ae8e1ef9abc0e7eedc8d84818b"
+    },
+    {
+      "path": "public/images/scene-cycle-v3-360.avif",
+      "mode": "100644",
+      "sha": "2bbe5d87265ed1d4e4c4eb5e645b37a6eb98b39a"
+    },
+    {
+      "path": "public/images/scene-cycle-v3-360.png",
+      "mode": "100644",
+      "sha": "74a8ac60b521874189a4b0cbff0df89993dd63df"
+    },
+    {
+      "path": "public/images/scene-cycle-v3-720.avif",
+      "mode": "100644",
+      "sha": "dbc402b3a9cbc21925e3c917f3717f6b4a3cf992"
+    },
+    {
+      "path": "public/images/scene-cycle-v3-720.png",
+      "mode": "100644",
+      "sha": "f672a117bda7bd82bcc38a0c2d03935748da47f9"
+    },
+    {
+      "path": "public/images/scene-explorer-v3-1200.avif",
+      "mode": "100644",
+      "sha": "230f819fa420e5048da43f6d12dc9527148e1a52"
+    },
+    {
+      "path": "public/images/scene-explorer-v3-1200.png",
+      "mode": "100644",
+      "sha": "14f7d0b8c063574937455bbb762c44e34dbd0ce3"
+    },
+    {
+      "path": "public/images/scene-explorer-v3-360.avif",
+      "mode": "100644",
+      "sha": "9cc9ef70c21c582fa9f346064326f65aa2afd6fd"
+    },
+    {
+      "path": "public/images/scene-explorer-v3-360.png",
+      "mode": "100644",
+      "sha": "5265fcf18c0dc0effc177bc12963ab60eb29b521"
+    },
+    {
+      "path": "public/images/scene-explorer-v3-720.avif",
+      "mode": "100644",
+      "sha": "6ee9c3c585af78c2a53fb35a74335d891065ba3a"
+    },
+    {
+      "path": "public/images/scene-explorer-v3-720.png",
+      "mode": "100644",
+      "sha": "23ac953ed349474d77e51abeb9fef311f8642faa"
+    },
+    {
+      "path": "public/images/scene-health-v3-1200.avif",
+      "mode": "100644",
+      "sha": "a1e081f7c670265474f36d97af347b1f361dcd0f"
+    },
+    {
+      "path": "public/images/scene-health-v3-1200.png",
+      "mode": "100644",
+      "sha": "e0566d5c9b784be7f7ce9b0c0dc8511c61bd3c57"
+    },
+    {
+      "path": "public/images/scene-health-v3-360.avif",
+      "mode": "100644",
+      "sha": "e77ce5c63c639ba4c803c7d0b5cce8fe250bfa87"
+    },
+    {
+      "path": "public/images/scene-health-v3-360.png",
+      "mode": "100644",
+      "sha": "f42d6347b6d14c410d062af66cb9631440be513f"
+    },
+    {
+      "path": "public/images/scene-health-v3-720.avif",
+      "mode": "100644",
+      "sha": "ec72fce282308119cbe51896ddb1dd43bb45e0fb"
+    },
+    {
+      "path": "public/images/scene-health-v3-720.png",
+      "mode": "100644",
+      "sha": "0d065f8e0484ef8a1e3ab9f0a62688d84a6c37a7"
+    },
+    {
+      "path": "public/images/scene-horizon-v3-1200.avif",
+      "mode": "100644",
+      "sha": "1b870698742d2ac2917867b8ef0e799a89873a95"
+    },
+    {
+      "path": "public/images/scene-horizon-v3-1200.png",
+      "mode": "100644",
+      "sha": "7ebdd52b6e09c534ecff6a129575740b876274b1"
+    },
+    {
+      "path": "public/images/scene-horizon-v3-360.avif",
+      "mode": "100644",
+      "sha": "e6e96e1c824f068c3292573a0bff4470604207f0"
+    },
+    {
+      "path": "public/images/scene-horizon-v3-360.png",
+      "mode": "100644",
+      "sha": "8302bc385aab434e60e9b5cc55f4a95103f3727c"
+    },
+    {
+      "path": "public/images/scene-horizon-v3-720.avif",
+      "mode": "100644",
+      "sha": "65e87d8bc859f19bea97ebe073a621ff4f9162a1"
+    },
+    {
+      "path": "public/images/scene-horizon-v3-720.png",
+      "mode": "100644",
+      "sha": "2375a5b1b3f4e89c965efcc8e9201e052729fc6c"
+    },
+    {
+      "path": "public/images/scene-method-v3-1200.avif",
+      "mode": "100644",
+      "sha": "b0dd3f52ff9f289b97b97f3a63da37ceba91be0b"
+    },
+    {
+      "path": "public/images/scene-method-v3-1200.png",
+      "mode": "100644",
+      "sha": "3d551ab1652d8e0873e96d1782c249f9dd81ba41"
+    },
+    {
+      "path": "public/images/scene-method-v3-360.avif",
+      "mode": "100644",
+      "sha": "2d2be343db2901918f3a1f8a8838151e002903a0"
+    },
+    {
+      "path": "public/images/scene-method-v3-360.png",
+      "mode": "100644",
+      "sha": "14e7cefc0acf676b2f526b1011abadabfd24ac55"
+    },
+    {
+      "path": "public/images/scene-method-v3-720.avif",
+      "mode": "100644",
+      "sha": "4a92e502dfc4cccda1a67b93130d9e94ee6c5251"
+    },
+    {
+      "path": "public/images/scene-method-v3-720.png",
+      "mode": "100644",
+      "sha": "a594d97a2e765457cea24c53fba46f01e74376a7"
+    },
+    {
+      "path": "public/images/scene-radar-v3-1200.avif",
+      "mode": "100644",
+      "sha": "8b121a21ac8f2a966b87b217b34a11159a5cbf79"
+    },
+    {
+      "path": "public/images/scene-radar-v3-1200.png",
+      "mode": "100644",
+      "sha": "bba455d92266bcf812757a20deb23f1aa81b349e"
+    },
+    {
+      "path": "public/images/scene-radar-v3-360.avif",
+      "mode": "100644",
+      "sha": "4d7190e98420f48775e44f46752e35ce766248cd"
+    },
+    {
+      "path": "public/images/scene-radar-v3-360.png",
+      "mode": "100644",
+      "sha": "3bf6b2f671644972665a6fe1d0a86a1f9de4e983"
+    },
+    {
+      "path": "public/images/scene-radar-v3-720.avif",
+      "mode": "100644",
+      "sha": "7962ccbd1ef9d32683f7f3c475233c5f75b00154"
+    },
+    {
+      "path": "public/images/scene-radar-v3-720.png",
+      "mode": "100644",
+      "sha": "9182d1dd2ae062ce646a28944529bbec3d640ad3"
+    },
+    {
+      "path": "public/images/scene-sources-v3-1200.avif",
+      "mode": "100644",
+      "sha": "dd995a93a8f2e642c1f9bf5d013f313274f050a3"
+    },
+    {
+      "path": "public/images/scene-sources-v3-1200.png",
+      "mode": "100644",
+      "sha": "db883bd78806ec5f782fb549c0b0f1e9d4230463"
+    },
+    {
+      "path": "public/images/scene-sources-v3-360.avif",
+      "mode": "100644",
+      "sha": "8438a4969206cb4ea6a6e71501d2590b069d7aa7"
+    },
+    {
+      "path": "public/images/scene-sources-v3-360.png",
+      "mode": "100644",
+      "sha": "1121205b1a2dc54b42cfbc6a8171cd31e03202fc"
+    },
+    {
+      "path": "public/images/scene-sources-v3-720.avif",
+      "mode": "100644",
+      "sha": "f85886cb4f4c089b1aa40faee955b84fd89e4fc8"
+    },
+    {
+      "path": "public/images/scene-sources-v3-720.png",
+      "mode": "100644",
+      "sha": "7e3f3220f12f13a7ca493df3273de17640c3af0d"
+    },
+    {
+      "path": "public/images/signals-icon-dark-v2-160.avif",
+      "mode": "100644",
+      "sha": "18084d7b875f3981b454cb9502dcb87d8afc3cf8"
+    },
+    {
+      "path": "public/images/signals-icon-dark-v2-160.jpg",
+      "mode": "100644",
+      "sha": "0faaa11b0554035897c08d72a2f4bd2aa2651598"
+    },
+    {
+      "path": "public/images/signals-icon-dark-v2-320.avif",
+      "mode": "100644",
+      "sha": "9b3d18e880242e25a9877a90712abdc16210ea28"
+    },
+    {
+      "path": "public/images/signals-icon-dark-v2-320.jpg",
+      "mode": "100644",
+      "sha": "abdc85308424e9f0077e624729ca1b256ea1b0c8"
+    },
+    {
+      "path": "public/images/signals-icon-dark-v2-640.avif",
+      "mode": "100644",
+      "sha": "3218a2d1b6213553fd74b3952fa304502dca059b"
+    },
+    {
+      "path": "public/images/signals-icon-dark-v2-640.jpg",
+      "mode": "100644",
+      "sha": "7e446fde22eb0134c3b64c50424b8f05a5aa8c97"
+    },
+    {
+      "path": "public/images/signals-icon-light-v2-160.avif",
+      "mode": "100644",
+      "sha": "b6050724fc82a78ef7a6e3cdcc1895481b255b62"
+    },
+    {
+      "path": "public/images/signals-icon-light-v2-160.jpg",
+      "mode": "100644",
+      "sha": "338bbbc630ee53217d8ef8a5fdd07dfe75f45109"
+    },
+    {
+      "path": "public/images/signals-icon-light-v2-320.avif",
+      "mode": "100644",
+      "sha": "ebf936b193d523ce06163ae7ab4792aa6bf26422"
+    },
+    {
+      "path": "public/images/signals-icon-light-v2-320.jpg",
+      "mode": "100644",
+      "sha": "5378b1532d2304fa5a412552d1625405eff46106"
+    },
+    {
+      "path": "public/images/signals-icon-light-v2-640.avif",
+      "mode": "100644",
+      "sha": "7a494da8c76362f06d5b3cf4812be91feb183d99"
+    },
+    {
+      "path": "public/images/signals-icon-light-v2-640.jpg",
+      "mode": "100644",
+      "sha": "d35f4c7eb6151ae2c3d08df4a22915c6e324ec2c"
+    },
+    {
+      "path": "public/images/summit-1440.avif",
+      "mode": "100644",
+      "sha": "11f6434385aa19515961dee28afdcd7920c1ad8f"
+    },
+    {
+      "path": "public/images/summit-1440.jpg",
+      "mode": "100644",
+      "sha": "80c82537ce1dfb3c98b910fc20a9f4890881dde2"
+    },
+    {
+      "path": "public/images/summit-480.avif",
+      "mode": "100644",
+      "sha": "7065536b3802bf7cc31e81977b621cd3eae6e67b"
+    },
+    {
+      "path": "public/images/summit-480.jpg",
+      "mode": "100644",
+      "sha": "a8d30ae95666f2470b2c9f430eba1008dce184c4"
+    },
+    {
+      "path": "public/images/summit-960.avif",
+      "mode": "100644",
+      "sha": "eed5ee46c9f82b500d20f0a11c4d841a4d31c38f"
+    },
+    {
+      "path": "public/images/summit-960.jpg",
+      "mode": "100644",
+      "sha": "cd0fc18046929d532dad0b51e45fc28fec547dee"
+    },
+    {
+      "path": "public/images/summit-dark-v2-1440.avif",
+      "mode": "100644",
+      "sha": "7163f0d1ae1015153dfb603503b662fc24cf045d"
+    },
+    {
+      "path": "public/images/summit-dark-v2-1440.jpg",
+      "mode": "100644",
+      "sha": "89c0ccdb18f1d7871a84f9f1abfeb9478efa4d74"
+    },
+    {
+      "path": "public/images/summit-dark-v2-480.avif",
+      "mode": "100644",
+      "sha": "27f492f48f667d57c74295a522c301672fbbf9d4"
+    },
+    {
+      "path": "public/images/summit-dark-v2-480.jpg",
+      "mode": "100644",
+      "sha": "ab86f24aa85cb751625c1ab0a9c33f55964fef9c"
+    },
+    {
+      "path": "public/images/summit-dark-v2-960.avif",
+      "mode": "100644",
+      "sha": "5c933b4f7da36e1fcd3eea98fc23edf40ad2b13b"
+    },
+    {
+      "path": "public/images/summit-dark-v2-960.jpg",
+      "mode": "100644",
+      "sha": "430745d9218974626481bb1bf45dd53e3b371d2a"
+    },
+    {
+      "path": "public/images/summit-light-v2-1440.avif",
+      "mode": "100644",
+      "sha": "125d729c40948f49b7e196afaee2d7255265423c"
+    },
+    {
+      "path": "public/images/summit-light-v2-1440.jpg",
+      "mode": "100644",
+      "sha": "cc99b962c2022e9012521e216e3778b23aff24ea"
+    },
+    {
+      "path": "public/images/summit-light-v2-480.avif",
+      "mode": "100644",
+      "sha": "c6abfca4f7d10fbc1e1dac57e91f9e8a14688d95"
+    },
+    {
+      "path": "public/images/summit-light-v2-480.jpg",
+      "mode": "100644",
+      "sha": "4ac53fef70f6c30df73857dbfc411ef13bbf87ef"
+    },
+    {
+      "path": "public/images/summit-light-v2-960.avif",
+      "mode": "100644",
+      "sha": "94ab5e483e712e176d6aa8aeb6d826ac3250bab4"
+    },
+    {
+      "path": "public/images/summit-light-v2-960.jpg",
+      "mode": "100644",
+      "sha": "61dfa89ad3a802ee1c649d498aba7851b565360e"
+    },
+    {
+      "path": "public/images/verified-icon-dark-v2-160.avif",
+      "mode": "100644",
+      "sha": "659c7bb4be87b7f8ee3acb225d8fbf655b4fe087"
+    },
+    {
+      "path": "public/images/verified-icon-dark-v2-160.jpg",
+      "mode": "100644",
+      "sha": "e2af3093920843bbeb0bfe6a6e39aca80d087d14"
+    },
+    {
+      "path": "public/images/verified-icon-dark-v2-320.avif",
+      "mode": "100644",
+      "sha": "6d92402eb7740a6c7966c12c379d25a7a58a7e37"
+    },
+    {
+      "path": "public/images/verified-icon-dark-v2-320.jpg",
+      "mode": "100644",
+      "sha": "aa9ec9660c5d9a64fc13e75a411f7905999f6b93"
+    },
+    {
+      "path": "public/images/verified-icon-dark-v2-640.avif",
+      "mode": "100644",
+      "sha": "186429122606e5ed2e7f0185a43e1a3cf06479a2"
+    },
+    {
+      "path": "public/images/verified-icon-dark-v2-640.jpg",
+      "mode": "100644",
+      "sha": "3a2a10f42f0680a628c147ef143648cf999be517"
+    },
+    {
+      "path": "public/images/verified-icon-light-v2-160.avif",
+      "mode": "100644",
+      "sha": "0f64e2724de5ef9ab6b1fa4beb34cab3ade03a70"
+    },
+    {
+      "path": "public/images/verified-icon-light-v2-160.jpg",
+      "mode": "100644",
+      "sha": "6a0d22808663aff337c9f7232119cebfff08207f"
+    },
+    {
+      "path": "public/images/verified-icon-light-v2-320.avif",
+      "mode": "100644",
+      "sha": "34244474a6031b0aed63f1ba13b9f5232af2a6d6"
+    },
+    {
+      "path": "public/images/verified-icon-light-v2-320.jpg",
+      "mode": "100644",
+      "sha": "5c5d61a0bf8c115cf9a8aa4f54c75a2423baaba4"
+    },
+    {
+      "path": "public/images/verified-icon-light-v2-640.avif",
+      "mode": "100644",
+      "sha": "8b2c0fd9c46a17b93836cfaaf8048250e060040c"
+    },
+    {
+      "path": "public/images/verified-icon-light-v2-640.jpg",
+      "mode": "100644",
+      "sha": "841c99fc4f77c0a1145ae54de578c63e6bc25031"
+    },
+    {
+      "path": "public/logo-dark-v2.svg",
+      "mode": "100644",
+      "sha": "2463c5cf150a18e299c18cdc0b99b571f93f8bff"
+    },
+    {
+      "path": "public/logo-dark-v3.svg",
+      "mode": "100644",
+      "sha": "8c1fd95267cb91826c123523855f81e83b4fa41e"
+    },
+    {
+      "path": "public/logo-dark-v4.svg",
+      "mode": "100644",
+      "sha": "256f702e99e790c267b873546913f11f25d9e946"
+    },
+    {
+      "path": "public/logo-light-v2.svg",
+      "mode": "100644",
+      "sha": "d3f67fa0845c056ef3b6e0adff4c05e07e3905b7"
+    },
+    {
+      "path": "public/logo-light-v3.svg",
+      "mode": "100644",
+      "sha": "3a8e1970d786d8d1e2dabd30059325edbd52dfe9"
+    },
+    {
+      "path": "public/logo-light-v4.svg",
+      "mode": "100644",
+      "sha": "131d3952494d1a2921ae1cebbdafbbe44667440e"
+    },
+    {
+      "path": "public/logo-mono-v2.svg",
+      "mode": "100644",
+      "sha": "ac45cd9549788412954531ca82cd5cedd5294450"
+    },
+    {
+      "path": "public/logo-mono-v3.svg",
+      "mode": "100644",
+      "sha": "7d3a952026777a2433aea5fa8c7748eba1df1827"
+    },
+    {
+      "path": "public/logo-mono-v4.svg",
+      "mode": "100644",
+      "sha": "7d3a952026777a2433aea5fa8c7748eba1df1827"
+    },
+    {
+      "path": "public/logo-mono.svg",
+      "mode": "100644",
+      "sha": "0df234eaaad96d067b101dc8c12547d1c6d2f33c"
+    },
+    {
+      "path": "public/logo.svg",
+      "mode": "100644",
+      "sha": "28b4f51d56ec0ae869282d4323d80df3a2e29aa1"
+    },
+    {
+      "path": "public/monogram-v2.svg",
+      "mode": "100644",
+      "sha": "137bed97bf64e742616a6c221cd28471a43a2d67"
+    },
+    {
+      "path": "public/monogram-v3.svg",
+      "mode": "100644",
+      "sha": "996ec0606b1603efc0a1c23dc1bda49f00e8f654"
+    },
+    {
+      "path": "public/monogram-v4.svg",
+      "mode": "100644",
+      "sha": "996ec0606b1603efc0a1c23dc1bda49f00e8f654"
+    },
+    {
+      "path": "public/monogram.svg",
+      "mode": "100644",
+      "sha": "714ab877e7f4dba4b1085119f363c27c4af3666d"
+    },
+    {
+      "path": "public/og-brand.png",
+      "mode": "100644",
+      "sha": "25756e31057d7f1b6a4090adc9e83c34f7f6a62d"
+    },
+    {
+      "path": "public/og-en-v2.png",
+      "mode": "100644",
+      "sha": "f3e78c7bec5074e818b7d3dd3b492d07703e3df5"
+    },
+    {
+      "path": "public/og-en-v3.png",
+      "mode": "100644",
+      "sha": "deb1a0ec839c50af78f65c2be52e4a47ee98fe0e"
+    },
+    {
+      "path": "public/og-en-v4.png",
+      "mode": "100644",
+      "sha": "03a8404990359f4f4da9468d093ce3e354982521"
+    },
+    {
+      "path": "public/og-es-v2.png",
+      "mode": "100644",
+      "sha": "ecbd9237adc71f7772ad6e568811665dce3e41e8"
+    },
+    {
+      "path": "public/og-es-v3.png",
+      "mode": "100644",
+      "sha": "4839a47bbc6fce673a393fac801a067ee9404b9c"
+    },
+    {
+      "path": "public/og-es-v4.png",
+      "mode": "100644",
+      "sha": "74484610356e63e02d092e1d9b1a180cc05b449e"
+    },
+    {
+      "path": "public/window.svg",
+      "mode": "100644",
+      "sha": "d05e7a1bc066341298657dcc304dbadc4ddcab9d"
+    },
+    {
+      "path": "release-manifest.json",
+      "mode": "100644",
+      "sha": "51daec9c18ff1fabef43761b47a9088d72fe267e"
+    },
+    {
+      "path": "scripts/assets.py",
+      "mode": "100644",
+      "sha": "10bfdabd70945474837d541d0da251039ead82e4"
+    },
+    {
+      "path": "scripts/audit-visual-system.mjs",
+      "mode": "100644",
+      "sha": "e420df30e2bc23b737477a5919c305aafdde4858"
+    },
+    {
+      "path": "scripts/build-bitcoin-theme-assets.mjs",
+      "mode": "100644",
+      "sha": "2429742677b5a9015cf26b55e12431e4f957e489"
+    },
+    {
+      "path": "scripts/build-brand-assets.mjs",
+      "mode": "100644",
+      "sha": "54d4db2f23966c936841d19d9814b5dc1b42f5cd"
+    },
+    {
+      "path": "scripts/build-citadel-art.mjs",
+      "mode": "100644",
+      "sha": "ae6a6841e99d5fbc0b3fc0fd73b2abe9f97a0af8"
+    },
+    {
+      "path": "scripts/build-collection-v3.mjs",
+      "mode": "100644",
+      "sha": "10b4a58c49ed46bff685b46f135d4700f51effff"
+    },
+    {
+      "path": "scripts/build-learning-icons.mjs",
+      "mode": "100644",
+      "sha": "eb44aa130cc8bef093a334c9d08af569fa5db638"
+    },
+    {
+      "path": "scripts/build-radar-theme-assets.mjs",
+      "mode": "100644",
+      "sha": "97f5d6d0d93f5695b131497da4a3de0b8d4a6797"
+    },
+    {
+      "path": "scripts/build-section-art.mjs",
+      "mode": "100644",
+      "sha": "98397f095947f2a6c7456950d794a3e5741cfc11"
+    },
+    {
+      "path": "scripts/build-summit-theme-assets.mjs",
+      "mode": "100644",
+      "sha": "df3281bb903ddb9db06db2a1dada2c5c45db93e2"
+    },
+    {
+      "path": "scripts/build-vector-brand.mjs",
+      "mode": "100644",
+      "sha": "b5bbb7474c8d464e20098dbc982a3b0f69f54b5e"
+    },
+    {
+      "path": "scripts/build-verified.sh",
+      "mode": "100755",
+      "sha": "6c69cf3ad6855c25c312b67f02fd1afffb97b63d"
+    },
+    {
+      "path": "scripts/check-brand-assets.mjs",
+      "mode": "100644",
+      "sha": "023fee72cfef5f4cc20ba1f5445fd50f138d2e52"
+    },
+    {
+      "path": "scripts/check-crypto-apis.mjs",
+      "mode": "100644",
+      "sha": "2bf983eea5ccd1bfaff6af613e2e12ec9ae8e768"
+    },
+    {
+      "path": "scripts/check-hosted-brand-theme.mjs",
+      "mode": "100644",
+      "sha": "5b2f57d45429b136c71a709de9a2b9c123fd6040"
+    },
+    {
+      "path": "scripts/check-hosted-visual-system.mjs",
+      "mode": "100644",
+      "sha": "d86da4f5ac3154824427548281957b2349dc4790"
+    },
+    {
+      "path": "scripts/check-uiux-contrast.mjs",
+      "mode": "100644",
+      "sha": "e8b542df8d4b7a7258aa2e14dbc093bb397440aa"
+    },
+    {
+      "path": "scripts/collect-source-sample.mjs",
+      "mode": "100644",
+      "sha": "5f864995c9a3481b2bd4ab3ece8b105e3f2b5218"
+    },
+    {
+      "path": "scripts/connector-preview/connector-preview-session.mjs",
+      "mode": "100644",
+      "sha": "aa2d2d92f663e547e4af956e3f0475a6198b1bf2"
+    },
+    {
+      "path": "scripts/connector-preview/host-binding.mjs",
+      "mode": "100644",
+      "sha": "88e6efb56e6ceb044dd3c9127d26960b5bb9c5e9"
+    },
+    {
+      "path": "scripts/connector-preview/protocol.mjs",
+      "mode": "100644",
+      "sha": "6476ba302de4ee408ba549fc0d790861185dd919"
+    },
+    {
+      "path": "scripts/diagnose-private.mjs",
+      "mode": "100644",
+      "sha": "3c1084aaba911bf62da65d24f79b3ad2e487cb01"
+    },
+    {
+      "path": "scripts/execution-profile.mjs",
+      "mode": "100644",
+      "sha": "f27aec211320d9a5fd0dbbb07f5c508222b2b8d4"
+    },
+    {
+      "path": "scripts/export-scenario-catalogue.mjs",
+      "mode": "100644",
+      "sha": "58b6cc80e851edc0b28ec808c961cde05d057395"
+    },
+    {
+      "path": "scripts/hosted-smoke.mjs",
+      "mode": "100644",
+      "sha": "df7322d7be333bd773a127b39d7ee8813aa8622a"
+    },
+    {
+      "path": "scripts/import-abcm-history.mjs",
+      "mode": "100644",
+      "sha": "179fac9671801f77321576e01af1b90ad07faf69"
+    },
+    {
+      "path": "scripts/install-ci.mjs",
+      "mode": "100644",
+      "sha": "22bd7d555c8f2a996d5bfe5be0ba9a5a43a1bf7f"
+    },
+    {
+      "path": "scripts/install-ci.sh",
+      "mode": "100755",
+      "sha": "7b4a810e1663afb4572d167eb78e09b3db07be10"
+    },
+    {
+      "path": "scripts/install-pnpm.sh",
+      "mode": "100755",
+      "sha": "573ecdb89461a5922386ec9ccf5a83504fa9caae"
+    },
+    {
+      "path": "scripts/native-screenshot.mjs",
+      "mode": "100644",
+      "sha": "2a9299e3d1399a6e5652615ade176bc565dcb954"
+    },
+    {
+      "path": "scripts/npm-install.mjs",
+      "mode": "100644",
+      "sha": "64ade63f6092ed209b1a76718145d80de38b34f2"
+    },
+    {
+      "path": "scripts/package-brand-assets.mjs",
+      "mode": "100644",
+      "sha": "adb1b3c75ad24c6a934d526240adbf0bfb4fcf2c"
+    },
+    {
+      "path": "scripts/pnpm-install.mjs",
+      "mode": "100644",
+      "sha": "ae92c9fe150ee780e46f590947ceacd03b7226ad"
+    },
+    {
+      "path": "scripts/production-refresh.mjs",
+      "mode": "100644",
+      "sha": "ed3a64f5d2751ecd2680d940767b95f9806c7383"
+    },
+    {
+      "path": "scripts/profile-private-reads.mjs",
+      "mode": "100644",
+      "sha": "cec560dd938037951f78d602778748169d4d8bd5"
+    },
+    {
+      "path": "scripts/render-brand-proof.mjs",
+      "mode": "100644",
+      "sha": "b3d3a11e9280609dfd5b20f92867ddbd49e19125"
+    },
+    {
+      "path": "scripts/restore-export.mjs",
+      "mode": "100644",
+      "sha": "0c23ce602422533df66ad0eeebe8db5650624520"
+    },
+    {
+      "path": "scripts/run-framework.mjs",
+      "mode": "100644",
+      "sha": "166b0c2487819135ddfb30c9267e790ebb8c498f"
+    },
+    {
+      "path": "scripts/scan-secrets.mjs",
+      "mode": "100644",
+      "sha": "5a283deacbb008d75d703d869e889755ace2397c"
+    },
+    {
+      "path": "scripts/sites-env.mjs",
+      "mode": "100644",
+      "sha": "1eeedb5e13e4b9af70d89446d981dfd4cd92a3fd"
+    },
+    {
+      "path": "scripts/sites-env.sh",
+      "mode": "100755",
+      "sha": "728416424d5d2f4c9a746d53621668225645356c"
+    },
+    {
+      "path": "scripts/validate-index.mjs",
+      "mode": "100644",
+      "sha": "356d9703d2093385137a3b15f6051efddbbc44de"
+    },
+    {
+      "path": "scripts/validate-predictive.mjs",
+      "mode": "100644",
+      "sha": "ff805a7b709280d624f9335244de74ac3d89fb99"
+    },
+    {
+      "path": "styles/bitcoin-tools.css",
+      "mode": "100644",
+      "sha": "47661d21a06bd23436ad9c2afef28ec93d057a8a"
+    },
+    {
+      "path": "styles/brand-studio.css",
+      "mode": "100644",
+      "sha": "25e263b84dad6c3f0cb6cb8fdd0033a6d944d4d4"
+    },
+    {
+      "path": "styles/brangecycle.css",
+      "mode": "100644",
+      "sha": "d146719348e179aea4c223630877352d6bd51858"
+    },
+    {
+      "path": "styles/concept-guide.css",
+      "mode": "100644",
+      "sha": "59c7b7d361232b3c0e31727e58e7eb5504116bf7"
+    },
+    {
+      "path": "styles/daily-brief.css",
+      "mode": "100644",
+      "sha": "760460433d47c1a1511c7c3bcb148b97e61d98a9"
+    },
+    {
+      "path": "styles/home-hero.css",
+      "mode": "100644",
+      "sha": "384da385519be27a6d6efff4605bc54539e379e1"
+    },
+    {
+      "path": "styles/index-reading.css",
+      "mode": "100644",
+      "sha": "8b17a4c97d0174bd1f35cb31c0104ff7ea48bb7a"
+    },
+    {
+      "path": "styles/interaction-landscapes.css",
+      "mode": "100644",
+      "sha": "0a8247ffb454d0343066f93ecfd9fb3417b335a1"
+    },
+    {
+      "path": "styles/macro-dark-surfaces.css",
+      "mode": "100644",
+      "sha": "3f2596b336347baf2061c8e6f41ddf6f8ce47dc0"
+    },
+    {
+      "path": "styles/macro-monitor.css",
+      "mode": "100644",
+      "sha": "6d7c13205683897cb3fdeb499d2d808cef04b4bc"
+    },
+    {
+      "path": "styles/monitor-recovery.css",
+      "mode": "100644",
+      "sha": "024b0dfbfeb13f8d7748ef57810accd7025e4be1"
+    },
+    {
+      "path": "styles/reading-mode.css",
+      "mode": "100644",
+      "sha": "7214b69c493ddcf14b6beb619c73a9a167c29381"
+    },
+    {
+      "path": "styles/research-desk.css",
+      "mode": "100644",
+      "sha": "5aee303300cf2a1314abe0dd0ea79280a133a58e"
+    },
+    {
+      "path": "tests/austrian-sources.test.mjs",
+      "mode": "100644",
+      "sha": "779acf4e32935307ce360c9096a23d6ee9c6bea6"
+    },
+    {
+      "path": "tests/bitcoin-history-source.test.mjs",
+      "mode": "100644",
+      "sha": "acf642ed4de587433ad3144bfc0f726a69bce526"
+    },
+    {
+      "path": "tests/bitcoin-public-ui.test.mjs",
+      "mode": "100644",
+      "sha": "919ddf929a9e8d0d39505c439f28025641535900"
+    },
+    {
+      "path": "tests/brand-art-render.test.mjs",
+      "mode": "100644",
+      "sha": "6cd41d1e16c81a4a2b028f847659fd018ee3af2d"
+    },
+    {
+      "path": "tests/brand-studio.test.mjs",
+      "mode": "100644",
+      "sha": "ad3d1b4916e13622806c044979cc5f318b940665"
+    },
+    {
+      "path": "tests/cache.test.mjs",
+      "mode": "100644",
+      "sha": "f5919d34e4fe5b0f8cc592ceaa23ced4f540dd21"
+    },
+    {
+      "path": "tests/change-archive.test.mjs",
+      "mode": "100644",
+      "sha": "5eb2284ef1a6258a6c48412e7057e0828ac15a67"
+    },
+    {
+      "path": "tests/chart-history.test.mjs",
+      "mode": "100644",
+      "sha": "d22cb87120c987cce02f82681d48eab8271014de"
+    },
+    {
+      "path": "tests/chart-interpretation.test.mjs",
+      "mode": "100644",
+      "sha": "562a10ccc1c0fa6e1c7b8b68968e8c56d325368f"
+    },
+    {
+      "path": "tests/coinlore.test.mjs",
+      "mode": "100644",
+      "sha": "3fa6b266082c283ae2ff1ce92c20887e59619005"
+    },
+    {
+      "path": "tests/collection-v3.test.mjs",
+      "mode": "100644",
+      "sha": "c8fc43ae2d083fd251bc091495a92ada40729592"
+    },
+    {
+      "path": "tests/composition-explorer.test.mjs",
+      "mode": "100644",
+      "sha": "97b67cda069efb6386d30884a65f4bc74346c912"
+    },
+    {
+      "path": "tests/concept-guide.test.mjs",
+      "mode": "100644",
+      "sha": "2b7cd2461b2f54903ac24ebec56f2411fc7eeb1c"
+    },
+    {
+      "path": "tests/conditional-read.test.mjs",
+      "mode": "100644",
+      "sha": "2f4e3c2596a535476e225dd04fc8fcefea19e5d2"
+    },
+    {
+      "path": "tests/d1-adapter.mjs",
+      "mode": "100644",
+      "sha": "f3270b09b9672d7bfea9527933267e8001ecddee"
+    },
+    {
+      "path": "tests/daily-reading.test.mjs",
+      "mode": "100644",
+      "sha": "b92b67dcbf18ef56694670bfc12670e6518e76c9"
+    },
+    {
+      "path": "tests/economics.test.mjs",
+      "mode": "100644",
+      "sha": "224359efe97309f782a4c116e4225e7d90197624"
+    },
+    {
+      "path": "tests/edge-transport.test.mjs",
+      "mode": "100644",
+      "sha": "df179c64772bd07d690417779361952c7e8eca7c"
+    },
+    {
+      "path": "tests/eia-wti.test.mjs",
+      "mode": "100644",
+      "sha": "65d04ad0c332af13adb9ef3ec96cd87c0faf5acc"
+    },
+    {
+      "path": "tests/fixtures/abcm-shared-1.5.json",
+      "mode": "100644",
+      "sha": "f215f3186c94b2db3a5ece21b1372dfd934525f6"
+    },
+    {
+      "path": "tests/fixtures/canonical-segments.json",
+      "mode": "100644",
+      "sha": "0797de7dbb82b2c9e4d37e9f4c863bd7c80f22a7"
+    },
+    {
+      "path": "tests/fred-collection.test.mjs",
+      "mode": "100644",
+      "sha": "ead4c7656707c75f65cf63df049ba16c8bca018e"
+    },
+    {
+      "path": "tests/fred-provider-probe.test.mjs",
+      "mode": "100644",
+      "sha": "a3d2d05fa62fdb0554cebc3e694cc1ea5deb8be2"
+    },
+    {
+      "path": "tests/freshness-status.test.mjs",
+      "mode": "100644",
+      "sha": "3a15c7dbdc4f891ffdc4afd21a04f1828978dfbe"
+    },
+    {
+      "path": "tests/home-coverage.test.mjs",
+      "mode": "100644",
+      "sha": "d6c6ca12004a16cba5df54d764a2ce0a6d83d310"
+    },
+    {
+      "path": "tests/index-math.test.mjs",
+      "mode": "100644",
+      "sha": "7a558d7d010cfdc30be0f17acf3968f24481ce7d"
+    },
+    {
+      "path": "tests/job-request.test.mjs",
+      "mode": "100644",
+      "sha": "697982969a6112c89a706d3f8ffcc516348c1d1e"
+    },
+    {
+      "path": "tests/loader.mjs",
+      "mode": "100644",
+      "sha": "d594cffbd699ca9a5983bc764bb6138243cbae9e"
+    },
+    {
+      "path": "tests/macro-migration.test.mjs",
+      "mode": "100644",
+      "sha": "0d22d7f3c3bce1e03275d201ea7efe876c1b9a3f"
+    },
+    {
+      "path": "tests/monitor-recovery.test.mjs",
+      "mode": "100644",
+      "sha": "a93b89473ac645b17c21356d7ced65933ad22c7f"
+    },
+    {
+      "path": "tests/native-macro-job.test.mjs",
+      "mode": "100644",
+      "sha": "3e6df74e11cdd367f85c5d2d9f7940ff5e811661"
+    },
+    {
+      "path": "tests/operations.test.mjs",
+      "mode": "100644",
+      "sha": "fd3990ff4e7080295d0cf21ec4cea6ea5d34a75e"
+    },
+    {
+      "path": "tests/overview-render.test.mjs",
+      "mode": "100644",
+      "sha": "ca62783c5bf4013081846e48f4fc72baef4b3d8d"
+    },
+    {
+      "path": "tests/predictive-validation.test.mjs",
+      "mode": "100644",
+      "sha": "c61c14fbc60db670685e597ac29f5dc0a53172d5"
+    },
+    {
+      "path": "tests/production-refresh.test.mjs",
+      "mode": "100644",
+      "sha": "bc8d379bfa81e5ee8a6598b0d5a6ddc9ca418e84"
+    },
+    {
+      "path": "tests/public-freshness.test.mjs",
+      "mode": "100644",
+      "sha": "6cb31d25d918c4c7c1ed93c6fd0774a6fae34a54"
+    },
+    {
+      "path": "tests/public-monitor-ui.test.mjs",
+      "mode": "100644",
+      "sha": "aa53fac726e1109655efac3cd2787c4a300698d5"
+    },
+    {
+      "path": "tests/public-release.test.mjs",
+      "mode": "100644",
+      "sha": "3a323d4680bdd39833727a0afb4bc6843ea67b1c"
+    },
+    {
+      "path": "tests/radar-public-archive.test.mjs",
+      "mode": "100644",
+      "sha": "ce280396cffe81ad30eb7b120feb6640346eab3e"
+    },
+    {
+      "path": "tests/read-view.test.mjs",
+      "mode": "100644",
+      "sha": "64e9db4e7eac4beb12ac94e58980fe838170735d"
+    },
+    {
+      "path": "tests/reading-mode.test.mjs",
+      "mode": "100644",
+      "sha": "b1485b7d1beaaf3d017b30ff2bcdce906f73b4dd"
+    },
+    {
+      "path": "tests/recovery-policy.test.mjs",
+      "mode": "100644",
+      "sha": "ea2da99776b5c81c4fce7e55337aa77c1304e873"
+    },
+    {
+      "path": "tests/reliability-v66.test.mjs",
+      "mode": "100644",
+      "sha": "daf3022931cb70202ea49fd032d11399ff88bfb9"
+    },
+    {
+      "path": "tests/research-desk.test.mjs",
+      "mode": "100644",
+      "sha": "09f09cb0f00870503232e083c62648c95b6bd0ef"
+    },
+    {
+      "path": "tests/research-workspace.test.mjs",
+      "mode": "100644",
+      "sha": "78c562afb59b5ce98594a163cd5faf6d11376818"
+    },
+    {
+      "path": "tests/runtime.test.mjs",
+      "mode": "100644",
+      "sha": "ee24062f1c8fc8d2a286755156c5106fa76d4aa7"
+    },
+    {
+      "path": "tests/scheduled-ingestion.test.mjs",
+      "mode": "100644",
+      "sha": "cda315452c3a172e1d71adb2ef88dc0ae4f97d9a"
+    },
+    {
+      "path": "tests/score-reading.test.mjs",
+      "mode": "100644",
+      "sha": "89a95a07f1aa8e26ab0e3cf59fd9b7f2da9b7753"
+    },
+    {
+      "path": "tests/series-availability.test.mjs",
+      "mode": "100644",
+      "sha": "727eef85546663c4d0b5196203ac609cd453efb8"
+    },
+    {
+      "path": "tests/shared-source.test.mjs",
+      "mode": "100644",
+      "sha": "03be1f59f62fa13f7cf990aa371fcb5f13a948c7"
+    },
+    {
+      "path": "tests/signal-search.test.mjs",
+      "mode": "100644",
+      "sha": "50ea1a0e2d7457009434c66dac709a601e8ec52e"
+    },
+    {
+      "path": "tests/snapshot-chart-api.test.mjs",
+      "mode": "100644",
+      "sha": "abd963e9dea290c507d826993a0e4e930003cbf4"
+    },
+    {
+      "path": "tests/theme.test.mjs",
+      "mode": "100644",
+      "sha": "c62b3f928c86901d46221fd041e9750d24b196bf"
+    },
+    {
+      "path": "tests/treasury-date-contract.test.mjs",
+      "mode": "100644",
+      "sha": "b593f4b61635c76c9d477ae5b1090783d599b06b"
+    },
+    {
+      "path": "tests/ux-stability.test.mjs",
+      "mode": "100644",
+      "sha": "fb634a835cdc4d85da1c336bb98d281e31f2de6b"
+    },
+    {
+      "path": "tests/visual-system.test.mjs",
+      "mode": "100644",
+      "sha": "59ade9c3787a49379861a75d1ad4f2cc070525be"
+    },
+    {
+      "path": "tests/world-bank-gold.test.mjs",
+      "mode": "100644",
+      "sha": "ea42425f7859270ef3ecb9509d8f065d9bca9e3b"
+    },
+    {
+      "path": "tsconfig.json",
+      "mode": "100644",
+      "sha": "be170f57ec372cc118f2d343092a53b85fc189a4"
+    },
+    {
+      "path": "vendor/abcm/LICENSE",
+      "mode": "100644",
+      "sha": "f1671c5e6c69fce93cc636a96980c7b25286a329"
+    },
+    {
+      "path": "vendor/abcm/bitcoin-consensus.mjs",
+      "mode": "100644",
+      "sha": "218739193a7804a6450cacdbb6e89dd3991c83f3"
+    },
+    {
+      "path": "vendor/abcm/bitcoin-provider.mjs",
+      "mode": "100644",
+      "sha": "172b6b29634661e1f9b7aac5403c325c15d705b0"
+    },
+    {
+      "path": "vendor/abcm/bitcoin-quote.mjs",
+      "mode": "100644",
+      "sha": "52ff5005f193f780cd17047f8d43a1554da13d31"
+    },
+    {
+      "path": "vendor/abcm/chart-geometry.mjs",
+      "mode": "100644",
+      "sha": "ff968315d1c24ca6c2d4798b860e9bf8307241bc"
+    },
+    {
+      "path": "vendor/abcm/model.ts",
+      "mode": "100644",
+      "sha": "6c776075979af218763f3a1a6c044edfd7174b27"
+    },
+    {
+      "path": "vendor/abcm/observation-integrity.mjs",
+      "mode": "100644",
+      "sha": "cbad502dd104b174dfd5a566d0c24da758b0e1d2"
+    },
+    {
+      "path": "vendor/abcm/quiz-engine.mjs",
+      "mode": "100644",
+      "sha": "05a7e72610d4b6fc09c937bd91835e19b46980b9"
+    },
+    {
+      "path": "vendor/abcm/series-quality.mjs",
+      "mode": "100644",
+      "sha": "ddfb58c0de863341d59001def12bac3228a1b44f"
+    },
+    {
+      "path": "vendor/abcm/source-policy.ts",
+      "mode": "100644",
+      "sha": "910f0e1c0066205ffd9b891c0ecbce94ab79d521"
+    },
+    {
+      "path": "vendor/abcm/timestamp.mjs",
+      "mode": "100644",
+      "sha": "1528eb41c98fc6b1faadee3593ae1f9424f0afee"
+    },
+    {
+      "path": "vendor/shadcn-tailwind-4.13.0.LICENSE.md",
+      "mode": "100644",
+      "sha": "fad4d887a681dd49233e5ed01ee2c7a1513089a0"
+    },
+    {
+      "path": "vendor/shadcn-tailwind-4.13.0.css",
+      "mode": "100644",
+      "sha": "7807c58eb94de8b764b9b6b7b5d8cde6d012b17f"
+    },
+    {
+      "path": "vite.config.ts",
+      "mode": "100644",
+      "sha": "95f8220ead42d1c163ae4033bce44225eab09811"
+    }
+  ]
+}

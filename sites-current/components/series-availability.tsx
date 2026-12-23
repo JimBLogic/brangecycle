@@ -1,0 +1,43 @@
+import {SERIES} from '../lib/economics/registry';
+import type {Edition,Locale,Point} from '../lib/economics/types';
+import {publicSeries} from '../lib/public-release';
+import {dateText,link,num,say,unitText} from '../lib/routes';
+
+type PublicValues={latest:Record<string,Point|null>;freshness:readonly {key:string;status:string;error:string|null}[]};
+export function RestrictedSeriesNotice({locale:l,sourceUrl,bitcoin=false}:{locale:Locale;sourceUrl:string;bitcoin?:boolean}){
+ return <aside className="reading notice"><strong>{say(l,'No publicada en la beta','Not published in the beta')}</strong>
+  <p>{bitcoin?say(l,'La cotización y el histórico diario son distintos. La referencia de CoinLore está en Bitcoin. El histórico de Blockchain.com se consulta en origen.','The CoinLore reference is on the Bitcoin page. The separate daily history is available at Blockchain.com.'):say(l,'Esta serie se identifica aquí, pero sus cifras no se redistribuyen mientras se revisan los permisos.','This series is documented here, but its values are not redistributed while permissions are reviewed.')}</p>
+  <a href={sourceUrl}>{say(l,'Consultar la fuente original','Check the original source')}</a>
+ </aside>;
+}
+
+export function SeriesAvailability({locale:l,edition,macro}:{locale:Locale;edition?:Edition|null;macro?:PublicValues|null}){
+ const rows=SERIES.map(d=>{
+  if(!publicSeries(d.key))return {d,state:'restricted',value:null,period:null};
+  const o=edition?.observations[d.key],pt=macro?.latest[d.key];
+  const f=macro?.freshness.find(x=>x.key===d.key);
+  const value=typeof pt?.value==='number'?pt.value:o?.value;
+  if(typeof value!=='number'||!Number.isFinite(value))return {d,state:'missing',value:null,period:null};
+  const date=pt?.date??o?.observationDate;
+  const month=d.frequency==='monthly'&&date;
+  const quarter=d.frequency==='quarterly'&&date;
+  const period=month?date.slice(0,7):quarter?`${date.slice(0,4)} · ${l==='es'?'T':'Q'}${Math.ceil(Number(date.slice(5,7))/3)}`:dateText(l,date);
+  const stale=f?.status==='stale'||o?.freshnessStatus==='STALE';
+  const retained=!!f?.error||f?.status==='last-known-good'||o?.freshnessStatus==='OLD';
+  return {d,state:stale?'stale':retained?'retained':'available',value,period};
+ });
+ const copy:Record<string,[string,string]>={restricted:['No publicada en la beta','Not published in the beta'],missing:['Sin dato guardado','No saved observation'],stale:['Dato atrasado','Stale observation'],retained:['Último dato válido','Last valid observation'],available:['Dato disponible','Observation available']};
+ const first=['bitcoin','federalDebt','debtToGdp','gold','sp500','vix','creditSpread'];
+ const rank=(k:string)=>first.includes(k)?first.indexOf(k):-1+first.length+1;
+ rows.sort((a,b)=>rank(a.d.key)-rank(b.d.key));
+ return <section id="todas-las-series" className="reading series-availability" aria-labelledby="all-series-title">
+  <h2 id="all-series-title">{say(l,'Todas las series','All series')}</h2>
+  <p>{say(l,`${rows.length} series · ${rows.filter(r=>r.value!==null).length} con dato visible. Si falta un dato o no se publica en la beta, puedes ir a su fuente.`,`${rows.length} series · ${rows.filter(r=>r.value!==null).length} with visible data. If a value is missing or not published in the beta, you can go to its source.`)}</p>
+  <ul>{rows.map(({d,state,value,period})=><li key={d.key} data-series={d.key} data-series-state={state}>
+   <a className="series-title" href={link(l,'signals',d.slug)}>{d.name[l]}</a>
+   <span className="badge">{say(l,copy[state][0],copy[state][1])}</span>
+   {value!==null&&<span><strong>{num(l,value)}</strong> {unitText(l,d.unit)}{period&&<> · {period}</>}</span>}
+   <a href={d.sourceUrl} aria-label={say(l,`Fuente original: ${d.name.es}`,`Original source: ${d.name.en}`)}>{say(l,'Fuente original','Original source')}</a>
+  </li>)}</ul>
+ </section>;
+}

@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {Transport} from '../lib/economics/providers.ts';
+test('Cloudflare-compatible manual redirects reject unapproved destinations',async()=>{let count=0;const t=new Transport(async(_url,options)=>{count++;assert.equal(options.redirect,'manual');return new Response('',{status:302,headers:{location:'https://evil.test/data'}});});assert.equal(await t.json('https://api.kraken.com/','kraken',[]),null);assert.equal(count,1);assert.equal(t.checks[0].errorCode,'HTTP_302');});

@@ -1,0 +1,201 @@
+/* One reading surface, regardless of how many topics or cards link to it. */
+.guide-shelf,.concept-panel,.signal-audit,.component-audit {
+  --guide-accent:color-mix(in srgb,var(--orange) 11%,var(--surface));
+  min-inline-size:0;
+  overflow-wrap:anywhere;
+  color:var(--text);
+  font-size:1rem;
+  line-height:1.55;
+}
+.guide-shelf {
+  margin-block:1.25rem;
+  padding:clamp(.85rem,2.1vw,1.35rem);
+  border:1px solid var(--border);
+  border-radius:1rem;
+  background:var(--surface);
+}
+.guide-shelf[data-depth=advanced] {border-inline-start:3px solid var(--orange)}
+.guide-heading {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.55rem 1rem}
+.guide-heading h2,.brange-macro .guide-heading h2 {
+  margin:0;
+  font-size:clamp(1.125rem,2vw,1.38rem);
+  line-height:1.3;
+  color:var(--text);
+  text-transform:none;
+  letter-spacing:-.025em;
+}
+.guide-groups,.concept-options,.concept-sources,.concept-tools {display:flex;align-items:center;flex-wrap:wrap;gap:.4rem .55rem}
+.guide-groups {gap:.15rem}
+.guide-groups button,.concept-options button,.concept-tools button,button.concept-trigger {
+  min-block-size:44px;
+  max-inline-size:100%;
+  display:inline-flex;
+  align-items:center;
+  gap:.5rem;
+  border:1px solid transparent;
+  background:transparent;
+  font:inherit;
+  font-size:.9rem;
+  line-height:1.35;
+  font-weight:600;
+  color:var(--link);
+  padding:.55rem .3rem;
+  border-radius:.6rem;
+  text-align:start;
+  cursor:pointer;
+  overflow-wrap:anywhere;
+  touch-action:manipulation;
+}
+.guide-groups button {padding-inline:.6rem;color:var(--muted);border-radius:0;border-bottom:2px solid transparent}
+.guide-groups button[aria-pressed=true] {border-bottom-color:var(--orange);color:var(--link)}
+.concept-options {margin-block-start:.8rem}
+.concept-options button {padding:.6rem .8rem;border-color:var(--border);background:var(--card);color:var(--text)}
+.concept-options .concept-more {background:transparent;color:var(--link);border-style:dashed}
+.concept-info {
+  flex:none;
+  display:inline-grid;
+  place-items:center;
+  width:1.15rem;
+  height:1.15rem;
+  border:1.5px solid currentColor;
+  color:var(--link);
+  font:italic bold .875rem/1 Georgia,serif;
+  border-radius:50%;
+}
+.guide-insight,.concept-technical,.signal-audit {
+  border-inline-start:3px solid var(--orange);
+  padding:.8rem 1rem;
+  background:var(--guide-accent);
+  border-radius:0 .6rem .6rem 0;
+  margin:1rem 0 0;
+}
+.guide-insight strong {color:var(--link);margin-inline-end:.55rem}
+html:has(dialog:is(.concept-panel,.reading-dialog)[open]) {overflow:hidden;scrollbar-gutter:stable}
+dialog.concept-panel {
+  background:var(--surface);
+  color:var(--text);
+  margin:auto 0 0 auto;
+  padding:0;
+  width:100%;
+  max-width:100%;
+  max-height:91vh;
+  max-height:91dvh;
+  overflow:auto;
+  overscroll-behavior:contain;
+  border:1px solid var(--border);
+  border-radius:1.3rem 1.3rem 0 0;
+  text-align:start;
+}
+.concept-panel::backdrop {background:rgb(0 0 0 / .62)}
+.concept-inner {min-height:100%;--inset:clamp(1rem,4vw,2rem)}
+.concept-tools {
+  position:sticky;
+  inset-block-start:0;
+  z-index:1;
+  background:var(--surface);
+  padding:.5rem var(--inset);
+  border-bottom:1px solid var(--border);
+}
+.concept-tools form {margin:0 0 0 auto}
+.concept-tools button {border-color:var(--border);padding-inline:.85rem}
+.concept-close span {font:1.35rem/1 system-ui}
+.concept-body {padding:1.3rem var(--inset) calc(2rem + env(safe-area-inset-bottom))}
+.concept-body h2 {margin:0;font-size:clamp(1.45rem,4vw,2rem);line-height:1.15;letter-spacing:-.03em;scroll-margin-block-start:5rem}
+.concept-body h3 {font-size:1rem;margin:1.25rem 0 0;color:var(--link);letter-spacing:normal}
+.concept-body p {font-size:1rem;line-height:1.55;color:var(--text);margin:.4rem 0 0}
+.concept-body .reading-mode {width:fit-content;margin-top:1rem;background:var(--bg)}
+.concept-body .reading-mode button {padding-inline:1rem}
+.concept-example {margin-top:1rem;background:var(--card);border-radius:.7rem;padding:.85rem 1rem}
+:is(.concept-example,.concept-technical) h3 {margin:0}
+.concept-sources {margin-top:1.25rem;border-block:1px solid var(--border);padding-block:.5rem;gap:.25rem 1rem}
+.concept-sources a {display:inline-flex;align-items:center;min-height:44px;font-size:.925rem;text-decoration:underline;text-underline-offset:.2em}
+.concept-body small {display:block;margin-top:1.25rem;font-size:.825rem;color:var(--muted)}
+:is(.concept-panel,.guide-shelf,.component-audit) :is(button,a):focus-visible,button.concept-trigger:focus-visible {
+  outline:3px solid var(--link);outline-offset:2px;scroll-margin-block:5rem 1rem;
+}
+@media (min-width:42rem) {
+  dialog.concept-panel {width:min(35rem,90vw);height:100vh;height:100dvh;max-height:100%;border-radius:0;border-width:0 0 0 1px}
+}
+@media (hover:hover) {
+  .guide-groups button:hover,.concept-options button:hover,.concept-tools button:hover,button.concept-trigger:hover {background:var(--bg);color:var(--link);border-color:var(--link)}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .concept-panel[open] {animation:open-guide .16s ease-out}
+  @keyframes open-guide {from {transform:translateY(.5rem)}}
+}
+@media (forced-colors:active) {
+  .guide-groups button[aria-pressed=true] {outline:2px solid Highlight}
+}
+.simple-components,.component-audit {margin-block:1.2rem;border-block:1px solid var(--border);padding-block:.5rem}
+.simple-components summary,.trace-card summary {cursor:pointer;font-size:1rem;font-weight:650;min-height:44px;padding:.65rem 0;color:var(--link)}
+.simple-components>div {border-top:1px solid var(--border);padding-block:.8rem}
+.simple-components p,.trace-card p,.signal-audit p {font-size:1rem;line-height:1.55;margin:.4rem 0;color:var(--text)}
+.signal-audit {margin-block:1.3rem}
+.signal-audit h2,.component-audit h3 {font-size:1.25rem;line-height:1.3;margin:.5rem 0;color:var(--text)}
+.signal-traces {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));gap:1rem;margin-top:1rem}
+.trace-layout {display:grid;gap:1rem;grid-template-columns:minmax(0,1fr);margin:1rem 0}
+.trace-select {display:grid;gap:.45rem;min-width:0;font-size:1rem}
+.trace-select select {
+  width:100%;min-height:48px;appearance:none;border:1px solid var(--border);border-radius:.5rem;
+  padding:.55rem 2rem .55rem .65rem;background:linear-gradient(45deg,transparent 50%,var(--link) 50%) right 1.15rem center / .35rem .35rem no-repeat,linear-gradient(135deg,var(--link) 50%,transparent 50%) right .8rem center / .35rem .35rem no-repeat var(--card);
+}
+.trace-bars {display:none}
+.trace-detail,.trace-card {min-inline-size:0}
+.trace-card {background:var(--card);border-radius:.85rem;padding:clamp(.85rem,2vw,1.3rem);overflow-wrap:anywhere}
+.trace-card h4 {font-size:1.16rem;line-height:1.3;margin:0 0 .45rem}
+.trace-card h5 {font-size:1rem;margin:1rem 0 .4rem;color:var(--link)}
+.trace-card code {display:block;white-space:normal;overflow-wrap:anywhere;padding:.8rem;margin:.75rem 0;border-radius:.6rem;background:var(--bg);color:var(--link);font-size:.925rem}
+.trace-card .trace-caption,.trace-source p {font-size:.9rem;color:var(--muted)}
+.trace-values {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5rem),1fr));gap:.8rem;margin:1rem 0}
+.trace-values dt {color:var(--muted);font-size:.875rem}
+.trace-values dd {font:600 1rem/1.45 ui-monospace,monospace;margin:0}
+.trace-card .trace-test {border-block:1px solid var(--border);padding:.8rem 0;margin-top:1rem}
+.trace-links {display:flex;align-items:center;gap:.15rem .75rem;flex-wrap:wrap}
+.trace-links a {display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;font-size:.925rem}
+.trace-source {margin-bottom:.8rem}
+.trace-announcement {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(min-width:55rem){
+ .trace-layout {grid-template-columns:minmax(16rem,.9fr) minmax(0,1.3fr);align-items:start}
+ .trace-select {display:none}
+ .trace-bars {display:grid;gap:.25rem}
+ .trace-bars button {display:grid;grid-template-columns:1fr auto;align-items:center;gap:.5rem;background:transparent;color:var(--text);border:1px solid transparent;border-radius:.55rem;font-size:.95rem;min-height:48px;padding:.65rem;text-align:start;cursor:pointer}
+ .trace-bars button b {font-variant-numeric:tabular-nums;color:var(--muted)}
+ .trace-bars button:is(:hover,[aria-pressed=true]) {background:var(--card);border-color:var(--border)}
+ .trace-bars button[aria-pressed=true] {border-color:var(--orange)}
+ .trace-track {display:block;grid-column:1/-1;position:relative;background:var(--border);height:5px;border-radius:4px}
+ .trace-track[data-split=true]::before {content:'';position:absolute;left:50%;height:13px;top:-4px;border-left:1px solid var(--text)}
+ .trace-track span {position:absolute;top:0;height:100%;background:var(--orange);border-radius:4px}
+ .trace-track span[data-negative=true] {background:var(--positive)}
+}
+.guide-mobile {display:none}
+@media (max-width:39.99rem) {
+ .guide-heading .guide-groups,.guide-topics[data-mobile-open=false] {display:none}
+ .guide-mobile {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem;margin-top:.7rem}
+ .guide-mobile button {
+   display:flex;align-items:center;justify-content:space-between;gap:.2rem;
+   min-height:44px;background:var(--card);border:1px solid var(--border);border-radius:.5rem;
+   color:var(--text);font-size:.875rem;line-height:1.28;text-align:start;padding:.4rem .55rem;
+   cursor:pointer;overflow-wrap:anywhere;touch-action:manipulation;
+ }
+ .guide-mobile button span {color:var(--link);font-size:1.1rem}
+ .guide-mobile button[aria-expanded=true] {border-color:var(--orange);color:var(--link)}
+ .guide-topics .concept-options {display:grid;grid-template-columns:minmax(0,1fr)}
+ .guide-topics .concept-options button {padding-block:.4rem}
+}
+.concept-tools .sheet-grip {display:none}
+@media (max-width:41.999rem) {
+ .concept-tools {display:grid;grid-template-columns:1fr minmax(44px,25%) 1fr;padding-inline:.6rem;gap:.25rem}
+ .concept-tools .concept-back {grid-area:1/1;justify-self:start;padding-inline:.55rem}
+ .concept-tools form {grid-area:1/3;min-width:0}
+ .concept-tools .concept-close {padding-inline:.55rem}
+ .concept-tools .sheet-grip {
+   display:grid;place-items:center;grid-area:1/2;width:100%;min-height:44px;
+   border:0;padding:0;cursor:grab;touch-action:none;user-select:none;
+ }
+ .sheet-grip span {height:5px;width:min(80%,3.2rem);background:var(--muted);border-radius:1rem}
+ .sheet-grip:active {cursor:grabbing}
+ .sheet-grip:active span {background:var(--link)}
+}
+@media (max-width:41.999rem) and (prefers-reduced-motion:no-preference) {
+ .concept-panel[open] {translate:0 var(--pull,0px)}
+}

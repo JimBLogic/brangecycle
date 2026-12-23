@@ -1,0 +1,235 @@
+{
+  "version": 1,
+  "createdAt": "2026-10-14T05:33:56.902Z",
+  "optimization": "Encoding and proportional resizing only; original artwork preserved.",
+  "assets": [
+    {
+      "name": "summit",
+      "master": "assets/masters/summit-v1.png",
+      "width": 1774,
+      "height": 887,
+      "generatedWith": "built-in image_gen",
+      "decorative": true,
+      "containsFinancialData": false,
+      "variants": [
+        {
+          "path": "public/images/summit-480.avif",
+          "width": 480,
+          "height": 240,
+          "bytes": 5708,
+          "sha256": "603a2c3b59650bf439e6741a382a1984b4b31432dda1d5edb84f286354b10a5e"
+        },
+        {
+          "path": "public/images/summit-480.jpg",
+          "width": 480,
+          "height": 240,
+          "bytes": 10282,
+          "sha256": "a792cbd4516629511be301e544eaa82b8bb7dd08ff60867e1f73a2c0bbe74768"
+        },
+        {
+          "path": "public/images/summit-960.avif",
+          "width": 960,
+          "height": 480,
+          "bytes": 18697,
+          "sha256": "baf788bdea5b415dbaeabc1c785e0e62bfca6de002737f77e4cf440111743cea"
+        },
+        {
+          "path": "public/images/summit-960.jpg",
+          "width": 960,
+          "height": 480,
+          "bytes": 34396,
+          "sha256": "4c7e37af82db6511647a4d73a0487babd068318412be0bbabac8f6e0a5a9736e"
+        },
+        {
+          "path": "public/images/summit-1440.avif",
+          "width": 1440,
+          "height": 720,
+          "bytes": 38082,
+          "sha256": "8d4c16c6fa627b56cd4be3a05033b8574a00b01f1eb08e5edc3f369de5787d3f"
+        },
+        {
+          "path": "public/images/summit-1440.jpg",
+          "width": 1440,
+          "height": 720,
+          "bytes": 70311,
+          "sha256": "26791673f4d25d3a94267e826eb8820f4110330c3c6cfeed941408f532f4aa88"
+        }
+      ],
+      "downloadVariants": [
+        {
+          "path": "assets/downloads/summit-480.webp",
+          "width": 480,
+          "height": 240,
+          "bytes": 10352,
+          "sha256": "ab4c282f9a1dd23335ee9147685b2f3814f55563c596e3b76f7a4e3fa1b0897c"
+        },
+        {
+          "path": "assets/downloads/summit-960.webp",
+          "width": 960,
+          "height": 480,
+          "bytes": 35382,
+          "sha256": "9fdb7a694f7fac359af4fdb5899419d9a4e0ecb6d941ded2a24198d15c8c3125"
+        },
+        {
+          "path": "assets/downloads/summit-1440.webp",
+          "width": 1440,
+          "height": 720,
+          "bytes": 68930,
+          "sha256": "4f7d1aefd79115cb65294c77bfe944f9ee43fdf7ccda276d22c2bbcb8f86ec38"
+        }
+      ]
+    },
+    {
+      "name": "radar",
+      "master": "assets/masters/radar-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "generatedWith": "built-in image_gen",
+      "decorative": true,
+      "containsFinancialData": false,
+      "variants": [
+        {
+          "path": "public/images/radar-480.avif",
+          "width": 480,
+          "height": 320,
+          "bytes": 5446,
+          "sha256": "a5622668c154346395932ed791b3e74c2911889aa603b7729e27293f4f0f815e"
+        },
+        {
+          "path": "public/images/radar-480.jpg",
+          "width": 480,
+          "height": 320,
+          "bytes": 10173,
+          "sha256": "cbe67fc64acd0034f2c7f2ace84284629a605ea6cf7e815ad29c99bcdce142ea"
+        },
+        {
+          "path": "public/images/radar-960.avif",
+          "width": 960,
+          "height": 640,
+          "bytes": 17940,
+          "sha256": "64a2ed968c33d5e230026725bfc8502a0b3c9260799b698f0d2281635a09e68c"
+        },
+        {
+          "path": "public/images/radar-960.jpg",
+          "width": 960,
+          "height": 640,
+          "bytes": 33842,
+          "sha256": "13c3e1679610a94088529af01644a0609de58f317d95362f198411af07e6fdf2"
+        },
+        {
+          "path": "public/images/radar-1440.avif",
+          "width": 1440,
+          "height": 960,
+          "bytes": 34371,
+          "sha256": "307172e9660d1342a70356cf025d865f33307bf4bedd9903e96518f72de1192b"
+        },
+        {
+          "path": "public/images/radar-1440.jpg",
+          "width": 1440,
+          "height": 960,
+          "bytes": 66608,
+          "sha256": "67e2ded66060a0cd6c639b88d9b772ecd1f6c32b549e8f1160809c84c3f54f98"
+        }
+      ],
+      "downloadVariants": [
+        {
+          "path": "assets/downloads/radar-480.webp",
+          "width": 480,
+          "height": 320,
+          "bytes": 9536,
+          "sha256": "a8fa541b14ae1281dddc31725478b654008e783208dd32f95dde0e5645bd2a59"
+        },
+        {
+          "path": "assets/downloads/radar-960.webp",
+          "width": 960,
+          "height": 640,
+          "bytes": 31638,
+          "sha256": "a557a782966a3d7d5d30eab74175a7ce037e65d1b1b8e0fdc87f2375dd80389b"
+        },
+        {
+          "path": "assets/downloads/radar-1440.webp",
+          "width": 1440,
+          "height": 960,
+          "bytes": 60000,
+          "sha256": "e9df4ee104ea22f971394a51d85e29bf0b999dac8fa1970396d01ea216652af3"
+        }
+      ]
+    },
+    {
+      "name": "bitcoin-world",
+      "master": "assets/masters/bitcoin-world-v1.png",
+      "width": 1774,
+      "height": 887,
+      "generatedWith": "built-in image_gen",
+      "decorative": true,
+      "containsFinancialData": false,
+      "variants": [
+        {
+          "path": "public/images/bitcoin-world-480.avif",
+          "width": 480,
+          "height": 240,
+          "bytes": 7955,
+          "sha256": "95d42ac23cb86b6e5540f320c36bc0c4bc10e0453875481606d769a7b4a94f95"
+        },
+        {
+          "path": "public/images/bitcoin-world-480.jpg",
+          "width": 480,
+          "height": 240,
+          "bytes": 12963,
+          "sha256": "c56ca06f63dd41d7b3cf74adf9561d2c29ebbcc9e36d507e65235b47652a1d10"
+        },
+        {
+          "path": "public/images/bitcoin-world-960.avif",
+          "width": 960,
+          "height": 480,
+          "bytes": 27210,
+          "sha256": "dffccf4420c65d143c9053fc8af50dc7f267ab7608f51858a2a1764b5910c6d5"
+        },
+        {
+          "path": "public/images/bitcoin-world-960.jpg",
+          "width": 960,
+          "height": 480,
+          "bytes": 44511,
+          "sha256": "6f81caa3462623fdbc448674b3879135043c7284274cacc7273be62228197190"
+        },
+        {
+          "path": "public/images/bitcoin-world-1440.avif",
+          "width": 1440,
+          "height": 720,
+          "bytes": 54019,
+          "sha256": "dfa5c006acd914223590f93e15886d7b960da07bb344fb71ca522bffe60b8dcf"
+        },
+        {
+          "path": "public/images/bitcoin-world-1440.jpg",
+          "width": 1440,
+          "height": 720,
+          "bytes": 92223,
+          "sha256": "f01ee066797e33c3919d029585dc39a351e669bac4448c1e38fa2b2d56091b12"
+        }
+      ],
+      "downloadVariants": [
+        {
+          "path": "assets/downloads/bitcoin-world-480.webp",
+          "width": 480,
+          "height": 240,
+          "bytes": 13704,
+          "sha256": "716eba3f0390bf45021e9ff3e48593a32a6f323d1381c40fbd1aadf8abea15ae"
+        },
+        {
+          "path": "assets/downloads/bitcoin-world-960.webp",
+          "width": 960,
+          "height": 480,
+          "bytes": 47394,
+          "sha256": "1f1b9ea734fe5956e02a8627ccf18184122d53520f885909c19ee9b4ff279a48"
+        },
+        {
+          "path": "assets/downloads/bitcoin-world-1440.webp",
+          "width": 1440,
+          "height": 720,
+          "bytes": 93662,
+          "sha256": "14f57720c5a180ccdcef0b0c8fcd5ee19c62ca8576409311523ce5781cc67ca0"
+        }
+      ]
+    }
+  ]
+}

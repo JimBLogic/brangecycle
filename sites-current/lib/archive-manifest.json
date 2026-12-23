@@ -1,0 +1,88 @@
+{
+  "source": "ABCM",
+  "edition": "2026-12-04T07:58:52.946Z",
+  "sha256": "18dcad3abf75d30fad20bf964715841a3d381ff31f0b240c9b5c1bc78a4bb81e",
+  "series": {
+    "fedFunds": {
+      "id": "FEDFUNDS",
+      "unit": "%",
+      "frequency": "monthly",
+      "file": "fed-funds-531c3beda68d2519.json",
+      "count": 726,
+      "first": "1954-07-01",
+      "last": "2014-12-01"
+    },
+    "treasury10y": {
+      "id": "DGS10",
+      "unit": "%",
+      "frequency": "daily",
+      "file": "treasury-10y-c7abb2dd957aa0ff.json",
+      "count": 13234,
+      "first": "1962-01-02",
+      "last": "2014-12-31"
+    },
+    "treasury2y": {
+      "id": "DGS2",
+      "unit": "%",
+      "frequency": "daily",
+      "file": "treasury-2y-5dfbbf46a2bfc93f.json",
+      "count": 9642,
+      "first": "1976-06-01",
+      "last": "2014-12-31"
+    },
+    "yieldCurve": {
+      "id": "T10Y2Y",
+      "unit": "percentage points",
+      "frequency": "daily",
+      "file": "yield-curve-13169802cff53c57.json",
+      "count": 9642,
+      "first": "1976-06-01",
+      "last": "2014-12-31"
+    },
+    "cpi": {
+      "id": "CPIAUCSL",
+      "unit": "index · 1982–84 = 100",
+      "frequency": "monthly",
+      "file": "cpi-a68e057e653a864f.json",
+      "count": 816,
+      "first": "1947-01-01",
+      "last": "2014-12-01"
+    },
+    "unemployment": {
+      "id": "UNRATE",
+      "unit": "%",
+      "frequency": "monthly",
+      "file": "unemployment-d09d2ac53ade16ac.json",
+      "count": 804,
+      "first": "1948-01-01",
+      "last": "2014-12-01"
+    },
+    "debtToGdp": {
+      "id": "GFDEGDQ188S",
+      "unit": "%",
+      "frequency": "quarterly",
+      "file": "debt-gdp-5504fb4d156fc186.json",
+      "count": 196,
+      "first": "1966-01-01",
+      "last": "2014-10-01"
+    },
+    "oil": {
+      "id": "DCOILWTICO",
+      "unit": "USD / barrel",
+      "frequency": "daily",
+      "file": "oil-dae8015ff58f1ff3.json",
+      "count": 6581,
+      "first": "1986-01-02",
+      "last": "2014-12-31"
+    },
+    "dollar": {
+      "id": "DTWEXBGS",
+      "unit": "index · Jan 2006 = 100",
+      "frequency": "daily",
+      "file": "dollar-6ee56281c5299b72.json",
+      "count": 2272,
+      "first": "2006-01-02",
+      "last": "2014-12-31"
+    }
+  }
+}

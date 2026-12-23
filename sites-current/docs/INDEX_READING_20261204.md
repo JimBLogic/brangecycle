@@ -1,0 +1,9 @@
+# Experimental score reading
+
+The simple landing page, cycle page and research desk now explain the withheld state and link to data health. The production database inspection found no new native macro snapshot or refresh attempt in the new collector. The existing derived shared-source archive had three records, latest 28 October 2026; the legacy Brange edition pointer was 27 October. The freshness gate remains unchanged. This branch neither initiates collection nor fabricates a current score.
+
+The observed reading must reconcile coverage, aggregate and signal formulas. Its main interpretation uses the strongest weighted deviation from the arithmetic reference (not a statistical or economic neutral level). A frozen archived version is shown separately only when it matches the withheld view's exact edition ID, passes the existing archive integrity check and can reproduce its score. It never powers a current diagnosis. A recent provider check is distinct from a new edition.
+
+The classroom simulator covers 0–100 in 51 editorial intervals: 0–1, ..., 98–99, and 100. Adjacent prompts are independently written, combining conditional credit, money, real activity and price/fiscal hypotheses with source and counterevidence. The interval chooses a question to examine rather than declaring a regime or causal threshold. The original Hayek and Mises English excerpts are marked as quotes and linked with context; neither author endorses the score or is assigned an opinion about current data.
+
+QA: typecheck and 140 tests passed. Managed Chrome confirmed opening the simulator, changing 50 to 52, navigating to 100 by keyboard, seeing different two-point prompts and revealing the source quote while the real score remained withheld. Verified archived and observed cases using the repository evidence fixture, not a production refresh.

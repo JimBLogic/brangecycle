@@ -1,0 +1,19 @@
+{
+  "tool": "built-in image_gen",
+  "createdAt": "2026-10-14T04:49:35.048Z",
+  "purpose": "Decorative brand artwork, not financial observations or chart content",
+  "prompts": [
+    {
+      "name": "summit",
+      "prompt": "Use case: stylized-concept. Asset type: production decorative landscape header for BrangeCycle, a private Bitcoin and macroeconomics research dashboard. Primary request: a cinematic Austrian Alpine mountain range at dawn, dark graphite rugged foreground, snowy summit in the right half catching warm Bitcoin-orange light. Visual inspiration: premium dark financial editorial design, orange-and-charcoal mountain brand references. Composition: wide landscape 2:1, the left 45 percent quiet near-black atmospheric negative space, peaks clear in the right half, natural horizon, a restrained thin orange orbital arc behind the main summit as an abstract cycle motif. Palette: charcoal #0E0F11, slate #111820, off-white snow #F8F7F3, warm #F7931A sunrise. Medium: polished cinematic matte photography, fine rock and mist texture, understated and credible. Constraints: only scenery and abstract arc; no text, letters, wordmarks, watermark, numerals, financial charts, bars, candlesticks, graphs, price lines, dashboard UI, or promises of rising prices. Must work as an image beside accessible HTML text, not a screenshot of a website. No exaggerated neon or fantasy towers."
+    },
+    {
+      "name": "radar",
+      "prompt": "Use case: stylized-concept. Asset type: decorative My Radar and cycle-analysis card/header for BrangeCycle. Primary request: elegant orbital cycles on a deep graphite field: a small warm orange luminous sphere surrounded by delicate elliptical silver and amber rings, faint dust and softly lit edges, deliberate premium financial research aesthetic. Composition: wide landscape 3:2, orbit subject slightly right of center, generous uncluttered dark margin around it for responsive crop. Palette: #0E0F11 and #111820 black charcoal, muted #AEBBC8 metallic rings, restrained #F7931A orange. Medium: refined cinematic 3D still with realistic material texture and shallow atmospheric depth. Constraints: abstract metaphor only; no real financial data, graph axes, line charts, numbers, letters, text, icons, logo, watermark, compass directions, dashboard, UI, people. Avoid sci-fi cockpit, busy glowing grid, rainbow colors. Keep detail subdued and readable when integrated with real HTML titles."
+    },
+    {
+      "name": "bitcoin-world",
+      "prompt": "Use case: stylized-concept. Asset type: decorative Bitcoin and macro context header for BrangeCycle. Primary request: a cinematic partial globe in shadow with a fine warm orange glow along the horizon and subtle amber network threads across the curved surface, viewed from low orbit. A credible editorial metaphor for global money and Bitcoin, using elegant charcoal and orange brand language. Composition: wide landscape 2:1, planet occupies lower right two-thirds; calm near-black space at upper left. Medium: refined photorealistic 3D editorial illustration, muted continent outlines and a little cloud texture. Palette: #0E0F11, #111820, charcoal, ivory glints and sparse #F7931A network glow. Constraints: decorative illustration only, network threads must not represent measured flows or claim live data. No text, letters, numbers, wordmark, logo, currency price, coins, charts, arrows, bars, UI, watermark, flags or geographic labels. No exaggerated neon or cyberpunk. Understated, premium, calm and thoughtful."
+    }
+  ]
+}
