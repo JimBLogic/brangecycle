@@ -1,0 +1,20 @@
+/* Each theme selects a separate composition, not a filter. */
+.studio-art{display:block;position:relative;min-width:0;overflow:hidden;background:var(--surface);border-radius:11px}
+.studio-art{background-image:var(--studio-dark);background-size:cover;background-position:center}
+html[data-theme=light] .studio-art{background-image:var(--studio-light)}
+.studio-heading{display:flex;align-items:center;gap:.8rem;margin-bottom:1rem}
+.studio-heading h2,.studio-heading p{margin:0}
+.studio-heading p,.studio-card small{color:var(--muted)}
+.studio-emblem{width:3.1rem;flex:none;border:1px solid var(--border)}
+.studio-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));gap:.75rem}
+.studio-card{min-width:0;display:grid;grid-template-columns:clamp(3.4rem,20vw,6.25rem) minmax(0,1fr);align-items:center;gap:.75rem;padding:.65rem;background:var(--surface);border:1px solid var(--border);border-radius:14px;color:var(--text);text-decoration:none}
+.studio-card:hover{border-color:var(--link)}
+.studio-card:focus-visible{outline:2px solid var(--link);outline-offset:3px}
+.studio-card strong,.studio-card small{display:block;overflow-wrap:anywhere}
+.studio-card small{font-size:.875rem;line-height:1.45;margin-top:.25rem}
+.studio-banner{display:grid;gap:.9rem;align-items:center;min-width:0;border:1px solid var(--border);background:var(--surface);border-radius:14px;padding:.65rem;margin:1.1rem 0}
+.studio-banner .studio-art{width:100%}
+.studio-banner-copy{padding:.1rem .25rem .4rem}
+.studio-banner-copy h2{margin:0 0 .25rem;font-size:clamp(1.1rem,3vw,1.35rem);line-height:1.25}
+.studio-banner-copy p{margin:0;color:var(--muted)}
+@media(min-width:730px){.studio-banner{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);padding:.8rem;gap:1.2rem}}

@@ -1,0 +1,50 @@
+{
+  "brand": "BrangeCycle",
+  "visibleWord": "rangeCycle",
+  "accessibleName": "BrangeCycle",
+  "symbol": "Circular orange coin with white Bitcoin B and dark center; supplies the initial B",
+  "lightWordAccent": "#AD4900",
+  "generation": "Original vector paths and live text; existing illustrations unchanged",
+  "assets": [
+    {
+      "path": "public/logo-dark-v4.svg",
+      "bytes": 733,
+      "sha256": "83c26cec7afcd858ba4a1f435fc653e19427d9a43be867341bf9c4e98b2d7e7b"
+    },
+    {
+      "path": "public/logo-light-v4.svg",
+      "bytes": 733,
+      "sha256": "1925dd8dedba5ea04680fb2225094c0b19ef84438adfa0e8035521b97403c771"
+    },
+    {
+      "path": "public/logo-mono-v4.svg",
+      "bytes": 730,
+      "sha256": "9cb28539831ef5f3634aca644cd05e4d60b20a4f1102ef11c212e8ebd5e88f53"
+    },
+    {
+      "path": "public/monogram-v4.svg",
+      "bytes": 601,
+      "sha256": "7e5798dd32e298570f09e87ea110e0bb820170e8ebddef3be0395bc5e6e76d05"
+    },
+    {
+      "path": "public/favicon-v4.svg",
+      "bytes": 601,
+      "sha256": "7e5798dd32e298570f09e87ea110e0bb820170e8ebddef3be0395bc5e6e76d05"
+    },
+    {
+      "path": "public/og-es-v4.png",
+      "bytes": 193456,
+      "sha256": "2772b6b9bb1fff5478d81c2904b5d7a636cf723b4004b2a6a3d606f53c1477be"
+    },
+    {
+      "path": "public/og-en-v4.png",
+      "bytes": 189390,
+      "sha256": "cf8c9a25a5563c2407d5a5d6a2b2a731419aeb4b907e180eab797d1edaf641a2"
+    },
+    {
+      "path": "public/apple-touch-icon-v4.png",
+      "bytes": 7726,
+      "sha256": "13ec93bea0c667e88addf4ff4299ea506724d9d9b60fed256c3c1847dbcdff1b"
+    }
+  ]
+}

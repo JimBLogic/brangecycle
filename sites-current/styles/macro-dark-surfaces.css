@@ -1,0 +1,75 @@
+/* Portfolio-inspired graphite layers. Keep the legacy ink token for chart
+   panels/buttons, and keep on-dark text independent of page surfaces. */
+:root[data-theme=dark] .brange-macro {
+  color-scheme: dark;
+  --paper: #151a21;
+  --paper2: #1b222b;
+  --on-dark: #f3f0e8;
+  --macro-copy: #c6ccd5;
+  --macro-hover: #26303c;
+  --macro-rule: #3a4552;
+  --muted: #a9b3c0;
+  --line: var(--macro-rule);
+  color: var(--on-dark);
+}
+:root[data-theme=dark] .brange-macro :is(.hero, .academy-hero) {
+  background: linear-gradient(130deg, #212832 0%, var(--paper) 69%);
+}
+:root[data-theme=dark] .brange-macro .regime-card {
+  background: #10141a;
+  border: 1px solid var(--macro-rule);
+}
+:root[data-theme=dark] .brange-macro :is(.primary, .secondary, .consent-dialog>button, .detail-close, .privacy-clear-control button, .learn-actions button, .lesson-footer button) {
+  border-color: var(--macro-rule);
+}
+:root[data-theme=dark] .brange-macro :is(.primary, .secondary, .metric-card, .pillar-grid button, .knowledge-check button):is(:hover, :focus-visible):not(:disabled),
+:root[data-theme=dark] .brange-macro .metric-card.selected {
+  background: var(--macro-hover);
+  color: var(--on-dark);
+}
+:root[data-theme=dark] .brange-macro .series-tabs button.active {
+  background: var(--paper2);
+  color: var(--on-dark);
+}
+:root[data-theme=dark] .brange-macro :is(.market-tape>a, .market-definitions p, .snapshot-status, .privacy-language, .cycle-methodology, .detail-dialog, .academy-home, .course-shell, .score-equation>div, .answer-review, .quiz-options label, .bitcoin-consensus) {
+  background: var(--paper);
+  color: var(--on-dark);
+}
+:root[data-theme=dark] .brange-macro :is(.austrian-path, .method-status, .score-equation>div.unavailable, .knowledge-check, .learning-standard, .band-caption, .detail-disclaimer) {
+  background: var(--paper2);
+  color: var(--on-dark);
+}
+:root[data-theme=dark] .brange-macro :is(.privacy-shell, .consent-dialog, .site-legal-footer, .market-definitions b, .metric-pressure b) {
+  color: var(--on-dark);
+}
+:root[data-theme=dark] .brange-macro :is(.bitcoin-path, .band-scale>div.active, .knowledge-check button.correct) {
+  color: #161619;
+}
+:root[data-theme=dark] .brange-macro :is(.lesson-point, .lesson-footer, .path-card, .academy-paths, .academy-top, .academy-principles article, .score-equation, .band-scale, .band-scale>div, .pillar-lineage, .method-status, .market-tape-wrap, .pillar-grid button) {
+  border-color: var(--macro-rule);
+}
+:root[data-theme=dark] .brange-macro :is(.lede, .snapshot-status p, .market-definitions p, .consent-dialog>p, .method-head p, .method-status small, .equation-head b, .equation-math span, .equation-state span, .score-equation small, .pillar-grid p, .pillar-grid button>span, .pillar-score.withheld :is(strong,small), .pillar-lineage p, .band-scale>div:not(.active), .band-caption, .ammous-intro p, .ammous-grid p, .detail-layer p, .academy-hero p, .academy-principles p, .lesson header p, .answer-review small, .quiz-meta, .quiz-options label.muted, .lesson-sources small) {
+  color: var(--macro-copy);
+}
+:root[data-theme=dark] .brange-macro :is(.method-status.complete strong, .equation-state em, .pillar-state, .success) {
+  color: #a5d9ad;
+}
+:root[data-theme=dark] .brange-macro :is(.method-status.provisional strong, .pillar-state.provisional, .snapshot-status .next-refresh b) {
+  color: #ffbf78;
+}
+:root[data-theme=dark] .brange-macro :is(.method-status.withheld strong, .score-equation>div.unavailable .equation-state em, .pillar-state.withheld, .retry) {
+  color: #ffad95;
+}
+:root[data-theme=dark] .brange-macro :is(.quiz-options label.correct, .knowledge-check button.correct) {
+  background: #253e32;
+  color: #d7efdc;
+  border-color: #709b7c;
+}
+:root[data-theme=dark] .brange-macro :is(.quiz-options label.wrong, .knowledge-check button.wrong, .bitcoin-consensus.divergent) {
+  background: #442c29;
+  color: #ffd3c6;
+  border-color: #ac7466;
+}
+:root[data-theme=dark] .brange-macro :is(a, button, summary):focus-visible {
+  outline-color: #ffad53;
+}

@@ -1,0 +1,66 @@
+{
+  "slope": {
+    "status": "ok",
+    "asOf": "2026-10-13",
+    "cutoff": "2023-01",
+    "horizonMonths": 12,
+    "embargoMonths": 2,
+    "minDailyObservations": 15,
+    "train": {
+      "n": 81,
+      "start": "2015-02",
+      "end": "2021-10",
+      "lastTarget": "2022-10"
+    },
+    "test": {
+      "n": 32,
+      "start": "2023-01",
+      "end": "2025-09",
+      "lastTarget": "2026-09"
+    },
+    "omittedOrigins": [
+      "2024-10"
+    ],
+    "extrapolated": 21,
+    "model": {
+      "mae": 1.699035,
+      "rmse": 1.893519
+    },
+    "baseline": {
+      "mae": 0.278125,
+      "rmse": 0.318689
+    }
+  },
+  "index": {
+    "status": "ok",
+    "policy": "brange-public-beta-4",
+    "asOf": "2026-10-13",
+    "cutoff": "2023-01",
+    "horizonMonths": 12,
+    "embargoMonths": 2,
+    "train": {
+      "n": 68,
+      "start": "2016-03",
+      "end": "2021-10",
+      "lastTarget": "2022-10"
+    },
+    "test": {
+      "n": 32,
+      "start": "2023-01",
+      "end": "2025-09",
+      "lastTarget": "2026-09"
+    },
+    "omittedOrigins": [
+      "2024-10"
+    ],
+    "extrapolated": 0,
+    "model": {
+      "mae": 0.355064,
+      "rmse": 0.446003
+    },
+    "baseline": {
+      "mae": 0.278125,
+      "rmse": 0.318689
+    }
+  }
+}

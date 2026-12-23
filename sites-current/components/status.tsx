@@ -1,0 +1,3 @@
+import type {Edition,Locale} from '../lib/economics/types';
+import {say,dateText,num,stateText,link} from '../lib/routes';
+export function StatusStrip({locale,edition}:{locale:Locale;edition:Edition|null}){return <div className="status-strip"><div><span className="eyebrow">{say(locale,'Última edición guardada','Last stored edition')}</span><strong>{dateText(locale,edition?.committedAt,true)}</strong></div><div><span className="eyebrow">{say(locale,'Estado del modelo','Model status')}</span><strong>{stateText(locale,edition?.status??'WITHHELD')} {edition?`· ${num(locale,edition.inputsCoverage.usableWeight*100,0)}% ${say(locale,'del peso','of weight')}`:''}</strong></div><a href={link(locale,'status')}>{say(locale,'Ver salud de los datos','View data health')} ↗</a></div>}

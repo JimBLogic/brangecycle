@@ -1,0 +1,93 @@
+@import '../styles/brangecycle.css';
+@import '../styles/interaction-landscapes.css';
+@import '../styles/macro-monitor.css';
+@import '../styles/reading-mode.css';
+@import '../styles/brand-studio.css';
+@import '../styles/research-desk.css';
+@import '../styles/index-reading.css';
+@import '../styles/monitor-recovery.css';
+@import '../styles/daily-brief.css';
+@import '../styles/bitcoin-tools.css';
+@import '../styles/macro-dark-surfaces.css';
+@import '../styles/home-hero.css';
+
+.shared-source-notice{display:grid;gap:.35rem;margin:1.1rem 0 1.6rem;padding:.9rem 1.1rem;border:1px solid var(--border);border-radius:12px;background:var(--surface);font-size:.8rem;line-height:1.55}.shared-source-notice strong{color:var(--link)}.shared-source-notice small{opacity:.75}
+
+
+.beta-entry-notice{border-block-start:3px solid var(--orange)}
+.beta-entry-notice .eyebrow{margin-bottom:.4rem}
+.beta-entry-notice p{margin-block:0 .9rem}
+.beta-entry-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.45rem 1rem}
+.beta-entry-actions>a{display:inline-flex;align-items:center;min-height:44px}
+.beta-entry-actions .button{min-height:44px}
+@media(max-width:380px){.beta-entry-actions{flex-direction:column;align-items:stretch}.beta-entry-actions .button{width:100%}}
+
+/* Author readings use the existing light/dark palette and native disclosure. */
+.austrian-readings,.austrian-card,.index-robustness{scroll-margin-top:6rem}
+.austrian-card-stack{display:grid;gap:.65rem}
+.austrian-card{border:1px solid var(--border);border-radius:.7rem;overflow-wrap:anywhere}
+.austrian-card summary{min-height:44px;padding:.7rem .85rem;cursor:pointer}
+.austrian-card summary>span:first-child{display:inline-grid;gap:.2rem;vertical-align:middle;max-width:100%;margin-inline-end:.65rem}
+.austrian-card summary small,.austrian-status{font-size:.875rem}
+.austrian-card-body{padding:.1rem .85rem .85rem}
+.austrian-card-body h4{margin:1rem 0 .4rem}
+.austrian-card-body blockquote{margin:.5rem 0;padding-inline-start:.85rem;border-inline-start:3px solid currentColor}
+.austrian-card-body p{margin:.55rem 0}
+.austrian-card-body dt{font-weight:650;margin-top:.65rem}
+.austrian-card-body dd{margin-inline-start:0}
+
+/* Comparison is responsive without a chart dependency or a second data fetch. */
+.comp-explorer{padding:.75rem;min-width:0}
+.comp-explorer h3{margin:.5rem 0}
+.comp-badge{display:inline-block;font-weight:650;border:1px solid var(--border);border-radius:.5rem;padding:.4rem .6rem}
+.comp-range{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.45rem;align-items:center;margin:.45rem 0}
+.comp-range input{width:100%;margin:0}
+.comp-range button,.comp-pickers select{min-height:44px}
+.comp-range output{grid-column:1/-1;font-weight:700}
+.comp-pickers,.comp-examples{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.75rem;margin:.75rem 0}
+.comp-pickers label{display:grid;gap:.3rem;min-width:0}
+.comp-pickers select{max-width:100%;min-width:0}
+.comp-example{min-width:0;padding:.85rem;border:1px solid var(--border);border-radius:.7rem;overflow-wrap:anywhere}
+.comp-example h4{margin:0 0 .45rem}
+.comp-totals{display:grid;gap:.2rem}
+.comp-totals strong{font-size:clamp(1.05rem,3vw,1.35rem)}
+.comp-floor{font-weight:600}
+.comp-arithmetic,.comp-practice{padding:.5rem .75rem;min-width:0}
+.comp-arithmetic summary,.comp-practice summary{cursor:pointer;min-height:44px}
+#composiciones-1000,#ejercicios-indice{scroll-margin-top:6rem}
+.comp-mobile-table-help{display:none}
+.comp-table:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media (max-width:45rem){.comp-mobile-table-help{display:block}}
+
+/* Bitcoin panorama: fetch just the active artwork. Keep the existing responsive box. */
+.landscape-hero .btc-panorama{
+ --btc-image:url('/images/bitcoin-world-dark-v2-480.jpg');
+ --btc-avif:url('/images/bitcoin-world-dark-v2-480.avif');
+ background-image:var(--btc-image);background-image:image-set(var(--btc-avif) type('image/avif'),var(--btc-image) type('image/jpeg'));
+ background-size:cover;background-position:72% 45%;
+}
+:root[data-theme=light] .landscape-hero .btc-panorama{--btc-image:url('/images/bitcoin-world-light-v2-480.jpg');--btc-avif:url('/images/bitcoin-world-light-v2-480.avif')}
+@media(min-width:541px),(min-resolution:1.75dppx){
+ .landscape-hero .btc-panorama{--btc-image:url('/images/bitcoin-world-dark-v2-960.jpg');--btc-avif:url('/images/bitcoin-world-dark-v2-960.avif')}
+ :root[data-theme=light] .landscape-hero .btc-panorama{--btc-image:url('/images/bitcoin-world-light-v2-960.jpg');--btc-avif:url('/images/bitcoin-world-light-v2-960.avif')}
+}
+@media(min-width:1080px){
+ .landscape-hero .btc-panorama{--btc-image:url('/images/bitcoin-world-dark-v2-1440.jpg');--btc-avif:url('/images/bitcoin-world-dark-v2-1440.avif');background-position:70% 50%}
+ :root[data-theme=light] .landscape-hero .btc-panorama{--btc-image:url('/images/bitcoin-world-light-v2-1440.jpg');--btc-avif:url('/images/bitcoin-world-light-v2-1440.avif')}
+}
+.btc-orbit{position:absolute;inset:auto max(1rem,6%) 11%;display:grid;place-items:center;justify-self:end;width:clamp(2.5rem,6vw,4rem);aspect-ratio:1;border-radius:50%;background:#f7931a;color:#271401;outline:1px solid #ffbb59}
+.btc-orbit svg{width:63%;height:63%}
+.btc-orbit::after{content:'';position:absolute;inset:0;border:2px solid #f7931a;border-radius:inherit;pointer-events:none;opacity:0}
+@media(prefers-reduced-motion:no-preference){.btc-orbit::after{animation:btc-orange-ring .8s cubic-bezier(.2,.6,.35,1) 1}}
+@keyframes btc-orange-ring{from{transform:scale(1);opacity:.8}to{transform:scale(1.48);opacity:0}}
+@media(max-width:600px){.comp-explorer{padding-inline:.25rem}.comp-arithmetic,.comp-practice{padding-inline:.35rem}}
+.comp-loading{min-height:3rem;padding:.75rem}
+.comp-range :is(button,input),.comp-pickers select,.locale{touch-action:manipulation}
+.comp-range button:active:not(:disabled),.comp-pickers select:active{border-color:var(--orange)}
+
+.validation-study {margin-block:2rem;overflow-wrap:anywhere}
+.validation-study table {width:100%;min-width:0;table-layout:fixed;font-variant-numeric:tabular-nums}
+.validation-study caption {text-align:start;margin-bottom:.75rem}
+.validation-study :is(th,td) {padding:.7rem .25rem;text-align:end;white-space:normal}
+.validation-study th:first-child {text-align:start;width:45%}
+.validation-study summary {cursor:pointer;padding-block:.9rem;font-weight:650}

@@ -1,0 +1,58 @@
+/* The score and its coverage share the same reading in both homepage modes. */
+.home-coverage {
+  display: grid;
+  gap: .65rem;
+  min-width: 0;
+  font-size: .9rem;
+  line-height: 1.48;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.home-coverage h2 {
+  margin: 0;
+  color: var(--muted);
+  font-size: .8rem;
+  font-weight: 650;
+  letter-spacing: .06em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  scroll-margin-top: 7rem;
+}
+.home-coverage h3 { margin: 0; font-size: 1rem; letter-spacing: 0 }
+.home-coverage p { margin: 0; color: var(--muted); font-size: .875rem }
+.coverage-metrics, .coverage-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35rem 1rem;
+}
+.coverage-score {
+  color: var(--text);
+  font-size: clamp(3.2rem,7vw,5rem);
+  line-height: 1.05;
+  letter-spacing: -.06em;
+  font-weight: 550;
+}
+.coverage-score span { margin-inline-start: .25rem; font-size: 1rem; letter-spacing: 0; color: var(--muted) }
+.coverage-weight { display: grid; flex: 1 1 6rem; gap: .15rem; color: var(--muted); font-size: .85rem }
+.coverage-weight strong { font-size: 1.5rem; line-height: 1.18; color: var(--text) }
+.coverage-track { height: .35rem; background: var(--border); border-radius: .2rem }
+.coverage-track div { height: 100%; background: var(--orange); border-radius: inherit }
+.coverage-status { color: var(--muted); gap: .15rem .65rem }
+.coverage-status strong { color: var(--positive) }
+[data-home-coverage="partial"] .coverage-status strong, .coverage-empty strong { color: var(--warning) }
+.coverage-limits { border-block: 1px solid var(--border); padding-block: .65rem }
+.coverage-limits ul { display: grid; gap: .55rem; margin: .4rem 0 .65rem; padding: 0; list-style: none }
+.coverage-limits li { margin: 0; padding: 0 }
+.home-coverage .coverage-date { color: var(--text) }
+.coverage-empty a { display: inline-flex; align-items: center; min-height: 44px }
+.lab-coverage { padding: 1rem; border: 1px solid var(--border); border-radius: .7rem; background: var(--surface); min-width: 0 }
+.lab-coverage > small { display: block; overflow-wrap: anywhere; color: var(--muted); margin-block-start: .5rem }
+@media (min-width: 740px) {
+  .lab-hero:has(.lab-coverage) { grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); align-items: center }
+}
+@media (min-width: 769px) {
+  .cycle-summary:has(.home-coverage) { grid-template-columns: minmax(18rem, .85fr) minmax(0, 1.4fr) }
+}
+[data-home-coverage="withheld"] .coverage-score { font-size: 1.25rem; letter-spacing: normal }
+[data-home-coverage="withheld"] .coverage-status strong { color: var(--warning) }

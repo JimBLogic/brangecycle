@@ -1,0 +1,9 @@
+# Two home experiences
+
+Simple keeps the branded panorama and editorial overview. Advanced replaces it with a research desk, not a series of opened accordions. The shared preference still persists across languages. Both experiences read the same available edition: no routes write, no new sources are fetched and neither the official index nor its automatic correlations are modified.
+
+The exploratory lab offers 12 series and 24/36/60 calendar-month windows ending in the latest shared closed month. It calculates Pearson on matched first differences (rate/spread series) or percentage changes (strictly positive levels); daily histories become monthly means with 12 distinct observations or more. At least 24 valid paired changes and nonzero variance are required. No cross-gap filling. The point count, window, source links, paired change table and scatter plot make the result inspectable. Exclusion of an unfinished month uses the edition check date; these series are not a point-in-time vintage backtest.
+
+Ten official formulas and their base weights are shared with the cycle page, and edition-specific terms and contributions are keyed to the existing independent trace. The worked example is labelled illustrative. Three documented theory lenses pair a primary reading with checks, alternatives and limits proposed by BrangeCycle. No financial advice or attributed opinion on current data.
+
+QA: 137 tests passed, including a stored evidence edition with formatted verified components and a real paired result, and synthetic counterexamples for gaps, constants and date validity. Managed Chrome confirmed full mode replacement, both controls, English persistence, window controls, the linked Gold source, and no document overflow at measured 320, 768 and 1280 CSS px. Local browser preview had no verified edition, so no computed production reading was claimed.

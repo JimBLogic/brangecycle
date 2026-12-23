@@ -1,0 +1,90 @@
+import { referenceCalculation } from '../vendor/abcm/model';
+import type { ChangeEvent, Edition, ModelResult, Point } from './economics/types';
+import { BY_KEY } from './economics/registry';
+import type { Data } from './macro-core/app/monitor';
+
+export const PUBLIC_MODEL = 'brange-public-beta-4';
+// Official US series and World Bank monthly gold. No market data or
+// third-party spreads until the actual data source authorizes public reuse.
+import {PUBLIC_SERIES_KEYS as APPROVED,publicSeries} from './public-series';
+export {publicSeries};
+function restrict<T>(record: Record<string,T>) {
+  return Object.fromEntries([...APPROVED].flatMap(key => Object.hasOwn(record,key) ? [[key,record[key]]] : []));
+}
+const point = (p:Point) => ({date:p.date,value:p.value});
+function safeSeries(series:Record<string,Point[]>) {
+  return Object.fromEntries(Object.entries(restrict(series)).map(([k,rows])=>[k,rows.map(point)]));
+}
+function calculate(series:Record<string,Point[]>,withhold:boolean, asOf:number) {
+  const inputs=Object.fromEntries([...APPROVED].map(key=>[key,series[key]??[]]));
+  // The model expects empty arrays for unavailable inputs.
+  Object.assign(inputs,{creditSpread:[],sp500:[],vix:[],bitcoin:[]});
+  const result=referenceCalculation(inputs,series.treasuryDebt??[],[],null,asOf);
+  const model=result.model as ModelResult;
+  return {model: applyHold(model,withhold), changes:result.changes};
+}
+function applyHold(model: ModelResult,withhold:boolean):ModelResult {
+  if (!withhold) return model;
+  return {...model,modelStatus:'withheld',modelInputsAvailable:0,modelReady:false,availableWeight:0,
+    engineReady:Object.fromEntries(Object.keys(model.engineReady).map(k=>[k,false])),
+    signalReady:Object.fromEntries(Object.keys(model.signalReady).map(k=>[k,false])),
+    signals:model.signals.map(s=>({key:s.key,value:null})),regime:'mixed-transition',
+    scores:Object.fromEntries(Object.keys(model.scores).map(k=>[k,null]))};
+}
+export function publicEvents(events:ChangeEvent[]):ChangeEvent[] {
+  return events.filter(e=>e.seriesId!==null&&publicSeries(e.seriesId)).map(e=>({
+    id:e.id,kind:e.kind,seriesId:e.seriesId,date:e.date,before:e.before,after:e.after,
+    snapshotId:e.snapshotId,previousSnapshotId:e.previousSnapshotId,importance:e.importance,
+    sourceUrl:BY_KEY[e.seriesId!]?.sourceUrl??null,
+  }));
+}
+export function publicEdition(e:Edition|null,lastCheck?:string|null):Edition|null {
+  if (!e) return null;
+  const now=Date.now();
+  const checked=Date.parse(lastCheck ?? e.checkedAt);
+  const expired=!Number.isFinite(checked) || checked>now+60000 || now-checked>36*3600000;
+  return projectEdition(expired ? {...e,status:'WITHHELD'} : e,now);
+}
+// A pinned reading uses the observation cut-off, never the reader's clock.
+// Older editions are reconstructions under the stated public policy.
+export function publicHistoricalEdition(e:Edition|null):Edition|null {
+  if(!e)return null;
+  const cutoff=Date.parse(e.checkedAt);
+  if(!Number.isFinite(cutoff)||!Number.isFinite(Date.parse(e.committedAt)))return null;
+  if(Object.entries(e.series).some(([key,points])=>publicSeries(key)&&points.some(p=>!(Date.parse(p.date)<=cutoff))))return null;
+  return projectEdition(e,cutoff);
+}
+function projectEdition(e:Edition|null,asOf:number):Edition|null {
+  if(!e)return null;
+  const series=safeSeries(e.series),{model}=calculate(series,e.status==='WITHHELD',asOf);
+  return {id:e.id,schemaVersion:e.schemaVersion,modelVersion:PUBLIC_MODEL,
+    sourcePolicyVersion:PUBLIC_MODEL,checkedAt:e.checkedAt,committedAt:e.committedAt,
+    effectiveAsOf:Object.values(series).map(s=>s.at(-1)?.date??'').sort().at(-1)??'',
+    contentHash:'',inputsCoverage:{available:model.modelInputsAvailable,total:model.modelInputsTotal,usableWeight:model.availableWeight},
+    status:model.modelStatus.toUpperCase() as Edition['status'],observations:restrict(e.observations),series,model,
+    sourceChecks:[],events:publicEvents(e.events),previousSnapshotId:e.previousSnapshotId};
+}
+export function publicMacro(d:Data) {
+  const series=safeSeries(d.series),{model,changes}=calculate(series,d.provenance.modelStatus==='withheld',Date.now());
+  const publicHealth=(d.health?.indicators??[]).filter(row=>publicSeries(row.indicator));
+  const available=publicHealth.length ? publicHealth.filter(row=>row.status==='HEALTHY').length
+    : d.freshness.filter(row=>publicSeries(row.key)&&row.status==='live'&&!row.error).length;
+  return {
+    editionVariant:PUBLIC_MODEL,observedAt:d.observedAt,requestedAt:d.requestedAt,refreshMode:d.refreshMode,
+    cache:d.cache?{generatedAt:d.cache.generatedAt,validUntil:d.cache.validUntil,nextDailyAt:d.cache.nextDailyAt,
+      ttlSeconds:d.cache.ttlSeconds,editionTtlSeconds:d.cache.editionTtlSeconds,mode:d.cache.mode}:undefined,
+    series,latest:Object.fromEntries(Object.entries(series).map(([k,s])=>[k,s.at(-1)??null])),
+    bitcoin:{price:null,change24h:null,marketCap:null,supply:null,stockToFlow:null,blockHeight:null,
+      hashRate:null,difficulty:null,feeFast:null,feeHour:null},
+    derived:{changes,scores:model.scores,regime:model.regime,
+      correlations:model.correlations,correlationEvidence:model.correlationEvidence,ratios:model.ratios,
+      ratioEvidence:model.ratioEvidence,sixForce:model.sixForce},
+    freshness:d.freshness.filter(f=>publicSeries(f.key)).map(f=>({
+      key:f.key,id:f.id,observedAt:f.observedAt,status:f.status,error:f.error?'SOURCE_UNAVAILABLE':null,source:f.source,
+    })),
+    provenance:{fred:'Official macroeconomic series',bitcoinPrice:'not-in-public-beta',bitcoinNetwork:'not-in-public-beta',
+      fredTotal:publicHealth.length||d.freshness.filter(f=>publicSeries(f.key)).length,fredAvailable:available,
+      mode:d.provenance.mode,modelStatus:model.modelStatus,availableWeight:model.availableWeight,modelReady:model.modelReady,
+      modelInputsAvailable:model.modelInputsAvailable,modelInputsTotal:model.modelInputsTotal,engineReady:model.engineReady,signalReady:model.signalReady},
+  };
+}
