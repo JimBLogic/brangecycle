@@ -1,5 +1,5 @@
 'use client';
-import {useState,useRef,useEffect} from 'react';
+import {useState,useRef,useEffect,useCallback} from 'react';
 import {useReadingMode} from './reading-mode';
 import {DailyReadingPanel} from './daily-reading';
 import type {DailyReading} from '../lib/daily-reading';
@@ -7,35 +7,59 @@ import type {Locale} from '../lib/economics/types';
 import {editionDay,priorDay,validDay} from '../lib/compare-day';
 import {dateText,num,say} from '../lib/routes';
 import {COMPONENTS,pick} from '../lib/market-interpretation';
+import {comparisonAttribution} from '../lib/comparison-attribution';
+import {defaultComparison,parseReadingComparison,resolveReadingComparison,readingComparisonQuery,READING_LOCATION_EVENT,type ComparisonSelection,type ComparisonChoice} from '../lib/reading-comparison-location';
 
 const choices={previous:['Edición anterior','Previous edition'],day:['1 día','1 day'],week:['1 semana','1 week'],month:['1 mes','1 month'],custom:['Elegir fecha','Pick date']} as const;
-type Choice=keyof typeof choices;
-export function Comparison({locale:l,reading}:{locale:Locale;reading:DailyReading}){
+type Choice=ComparisonChoice;
+export function Comparison({locale:l,reading,initialSelection=defaultComparison}:{locale:Locale;reading:DailyReading;initialSelection?:ComparisonSelection}){
  const advanced=useReadingMode()==='advanced';
- const [choice,select]=useState<Choice>('previous');
- const [date,setDate]=useState('');
+ const [choice,select]=useState<Choice>(initialSelection.choice);
+ const [date,setDate]=useState(initialSelection.date);
  const [result,setResult]=useState<DailyReading|null>(reading);
  const [error,setError]=useState(0);
  const current=useRef<AbortController|null>(null);
- useEffect(()=>()=>current.current?.abort(),[]);
+ const defaultResult=useRef<DailyReading|null>(initialSelection.choice==='previous'?reading:null);
  const day=reading.at?editionDay(reading.at):'';
- async function choose(next:Choice,custom=''){
+ const choose=useCallback(async(next:Choice,custom='',record=true)=>{
   current.current?.abort();
   select(next);setError(0);
   const target=next==='custom'?custom:next==='previous'?'':priorDay(day,next);
   setDate(target);
-  if(next==='previous'){setResult(reading);return;}
+  const valid=next==='previous'||validDay(target)&&target<day;
+  if(record&&valid){
+   const url=location.pathname+readingComparisonQuery({choice:next,date:target})+'#daily-brief-title';
+   if(url!==location.pathname+location.search+location.hash){
+    history.pushState(history.state,'',url);
+    window.dispatchEvent(new Event(READING_LOCATION_EVENT));
+   }
+  }
+  if(next==='previous'&&defaultResult.current){setResult(defaultResult.current);return;}
   setResult(null);
-  if(!validDay(target)||target>=day)return;
+  if(!valid||!reading.at)return;
   const controller=current.current=new AbortController();
   try{
-   const res=await fetch('/api/reading?'+new URLSearchParams({at:reading.at!,date:target}),{signal:controller.signal});
+   const query=new URLSearchParams({at:reading.at,...(next==='previous'?{previous:'1'}:{date:target})});
+   const res=await fetch('/api/reading?'+query,{signal:controller.signal});
    if(!res.ok)throw res.status;
    const body=await res.json() as DailyReading;
    if(body.at!==reading.at)throw 409;
-   if(!controller.signal.aborted)setResult(body);
+   if(!controller.signal.aborted){
+    if(next==='previous')defaultResult.current=body;
+    setResult(body);
+   }
   }catch(e){if(!controller.signal.aborted)setError(e===409?409:503);}
- }
+ },[day,reading.at]);
+ useEffect(()=>{
+  const sync=()=>{
+   const state=resolveReadingComparison(parseReadingComparison(location.search),day);
+   void choose(state.choice,state.date,false);
+  };
+  window.addEventListener('popstate',sync);
+  return ()=>{window.removeEventListener('popstate',sync);current.current?.abort();};
+ },[choose,day]);
+ const attribution=result?.components&&typeof result.previousScore==='number'&&typeof result.currentScore==='number'?comparisonAttribution(result.components,result.previousScore,result.currentScore):null;
+ const signed=(n:number|null|undefined)=>n==null?'—':(n>0?'+':'')+num(l,n,2);
  const controls=day&&!['stale','partial'].includes(reading.state)?<div className="period">
   <div className="period-label">{say(l,'Comparar la última edición con','Compare the latest edition with')}</div>
   <div className="period-options" role="group" aria-label={say(l,'Periodo de comparación','Comparison period')}>
@@ -52,14 +76,15 @@ export function Comparison({locale:l,reading}:{locale:Locale;reading:DailyReadin
   {result?.previousScore!=null&&result.currentScore!=null&&<div className="period-score">
    <span>{say(l,'Índice','Score')} <b>{result.previousScore} → {result.currentScore}</b></span>
    <strong>{result.currentScore>result.previousScore?'+':''}{result.currentScore-result.previousScore} pt</strong>
-   <small>{say(l,'Cobertura','Coverage')} {result.previousWeight==null?'—':num(l,100*result.previousWeight)} % → {result.currentWeight==null?'—':num(l,100*result.currentWeight)} %</small>
-   {(result.previousWeight!==result.currentWeight||result.components?.some(c=>(c.before===null)!==(c.after===null)))&&<small>{say(l,'Ha cambiado el peso disponible. Parte de la diferencia puede deberse a la cobertura.','Available weight changed. Coverage can explain part of the difference.')}</small>}
+   <small>{say(l,'Referencia histórica recalculada · Cobertura','Reconstructed historical baseline · Coverage')} {result.previousWeight==null?'—':num(l,100*result.previousWeight)} % → {result.currentWeight==null?'—':num(l,100*result.currentWeight)} %</small>
+   {(result.previousWeight!==result.currentWeight||result.components?.some(c=>(c.before===null)!==(c.after===null)))&&<small>{say(l,'Ha cambiado el conjunto de señales disponibles. Parte de la diferencia puede deberse a la cobertura.','The set of available signals changed. Coverage can explain part of the difference.')}</small>}
   </div>}
   {result?.components&&<details className="period-components">
    <summary>{say(l,'Ver qué señales cambiaron','See which signals changed')}</summary>
    <p>{say(l,'La referencia se reconstruye con las observaciones guardadas y el método público actual en su fecha original. No es una copia del índice privado. El peso nominal no cambia; una señal ausente no equivale a cero.','The baseline is reconstructed from stored observations under today’s public method at its original date, not copied from the private score. Nominal weights are unchanged; a missing signal is not zero.')}</p>
-   <div className="table-wrap"><table><thead><tr>{[say(l,'Señal','Signal'),say(l,'Peso','Weight'),say(l,'Antes','Before'),say(l,'Después','After'),say(l,'Cambio','Change')].map(t=><th key={t} scope="col">{t}</th>)}</tr></thead>
-    <tbody>{result.components.map(c=><tr key={c.key}><th scope="row">{pick(COMPONENTS[c.key].name,l)}</th><td>{num(l,c.weight*100)} %</td><td>{c.before??'—'}</td><td>{c.after??'—'}</td><td>{c.before===null||c.after===null?'—':(c.after>c.before?'+':'')+(c.after-c.before)}</td></tr>)}</tbody></table></div>
+   {attribution&&<p className="comparison-attribution"><strong>{say(l,'Cambio real del índice sin redondear','Unrounded score change')}: {signed(attribution.exactDelta)} pt.</strong> {say(l,'El índice publicado se redondea una vez al final.','The published score is rounded only at the end.')} {say(l,'Cambio mostrado','Displayed change')}: {signed(attribution.displayedDelta)} pt.</p>}
+   <div className="table-wrap" role="region" aria-label={say(l,'Comparación de componentes del índice','Score component comparison')} tabIndex={0}><table><thead><tr>{[say(l,'Señal','Signal'),say(l,'Peso','Weight'),say(l,'Antes','Before'),say(l,'Después','After'),say(l,'Cambio','Change'),...(attribution?[say(l,'Aporte al cambio del índice','Contribution to score change')]:[])].map(t=><th key={t} scope="col">{t}</th>)}</tr></thead>
+    <tbody>{result.components.map(c=><tr key={c.key}><th scope="row">{pick(COMPONENTS[c.key].name,l)}</th><td>{num(l,c.weight*100)} %</td><td>{c.before??'—'}</td><td>{c.after??'—'}</td><td>{c.before===null||c.after===null?'—':(c.after>c.before?'+':'')+(c.after-c.before)}</td>{attribution&&<td>{signed(attribution.contributions[c.key])}</td>}</tr>)}</tbody></table></div>
   </details>}
  </div>:null;
  return <DailyReadingPanel locale={l} reading={result??reading} advanced={advanced} controls={controls} pending={!result}/>;

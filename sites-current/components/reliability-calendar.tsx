@@ -7,6 +7,10 @@ const labels={
  incomplete:['Intento sin cierre verificado','Attempt without verified completion'],
  'no-record':['Sin registro verificable','No verifiable record'],pending:['Ventana abierta','Window open'],
 } as const;
+const shortLabels={
+ published:['Publicada','Published'],unchanged:['Sin cambios','Unchanged'],
+ incomplete:['Sin cierre','Incomplete'],'no-record':['Sin registro','No record'],pending:['Abierta','Open'],
+} as const;
 
 export function ReliabilityCalendar({locale:l,data:r}:{locale:Locale;data:Reliability|null}){
  return <section id="reliability" className="reading reliability-calendar" aria-labelledby="reliability-title">
@@ -21,12 +25,12 @@ export function ReliabilityCalendar({locale:l,data:r}:{locale:Locale;data:Reliab
    <ol className="reliability-grid" aria-label={say(l,'Calendario de comprobaciones','Check calendar')}>
     {r.windows.map(w=><li key={w.date} data-window-state={w.state}>
      <time dateTime={w.date}>{w.date.slice(8,10)}/{w.date.slice(5,7)}</time>
-     <span>{say(l,labels[w.state][0],labels[w.state][1])}</span>
-     {w.onTime&&<small>{say(l,'A tiempo','On time')}</small>}
+     <span aria-label={say(l,labels[w.state][0],labels[w.state][1])}>{say(l,shortLabels[w.state][0],shortLabels[w.state][1])}</span>
+     {w.verifiedAttempts>0&&<small>{w.onTime?say(l,'Antes de 06:00','Before 06:00'):say(l,'Después de 06:00','After 06:00')}</small>}
     </li>)}
    </ol>
    <p>{say(l,`Publicadas: ${r.published} · Sin cambios: ${r.unchanged} · Intentos incompletos: ${r.incomplete} · Sin registro: ${r.noRecord} · Ventana abierta: ${r.pending}.`,`Published: ${r.published} · Unchanged: ${r.unchanged} · Incomplete: ${r.incomplete} · No record: ${r.noRecord} · Open: ${r.pending}.`)}</p>
-   <details><summary>{say(l,'Evidencia por fecha','Evidence by date')}</summary><div className="table-wrap"><table>
+   <details><summary>{say(l,'Evidencia por fecha','Evidence by date')}</summary><div className="table-wrap" role="region" aria-label={say(l,'Evidencia de comprobaciones por fecha','Check evidence by date')} tabIndex={0}><table>
     <thead><tr>{[say(l,'Ventana','Window'),say(l,'Resultado','Result'),say(l,'Intentos verificados / total','Verified / total attempts'),say(l,'Primer cierre','First completion'),say(l,'Edición de referencia','Referenced edition')].map(t=><th key={t} scope="col">{t}</th>)}</tr></thead>
     <tbody>{[...r.windows].reverse().map(w=><tr key={w.date}><th scope="row">{w.date}</th><td>{say(l,labels[w.state][0],labels[w.state][1])}</td><td>{w.verifiedAttempts}/{w.attempts}</td><td>{dateText(l,w.firstCompletedAt,true)}</td><td>{dateText(l,w.latestEditionAt,true)}</td></tr>)}</tbody>
    </table></div></details>

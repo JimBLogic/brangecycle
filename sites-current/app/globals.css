@@ -107,3 +107,14 @@
 .reliability-grid span,.reliability-grid small{font-size:.875rem}
 @media(min-width:480px){.reliability-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(min-width:880px){.reliability-grid{grid-template-columns:repeat(7,minmax(0,1fr))}}
+
+/* The calendar is a data dashboard, not a narrow prose column. */
+.reading.reliability-calendar{max-width:min(100%,68rem)}
+.reliability-calendar>p{max-width:85ch}
+.reliability-calendar .reliability-grid li{margin:0;min-height:5.25rem;border-color:var(--border);border-inline-start-width:4px;background:var(--surface)}
+.reliability-calendar .reliability-grid li[data-window-state="published"]{border-inline-start-color:var(--positive)}
+.reliability-calendar .reliability-grid li[data-window-state="unchanged"]{border-inline-start-color:var(--link)}
+.reliability-calendar .reliability-grid li[data-window-state="incomplete"]{border-inline-start-color:var(--warning)}
+.reliability-calendar .reliability-totals>div{border-color:var(--border);background:var(--surface)}
+.period-components{margin-block:.75rem}
+@media(min-width:880px){.reliability-calendar .reliability-grid li{min-height:5.5rem;padding:.7rem}}

@@ -1,7 +1,7 @@
 {
   "sourceProject": "appgprj_6ace4c9cb44881918b979e11d440c586",
-  "sitesVersion": 77,
-  "sitesCommit": "787f33e6631cf1599eb3c2aa83dbc2677fc561fe",
+  "sitesVersion": 78,
+  "sitesCommit": "d492e0162ed6fa757845c27c677c27d096b07def",
   "pathPrefix": "sites-current/",
   "files": [
     {
@@ -32,7 +32,7 @@
     {
       "path": "app/[locale]/[[...path]]/page.tsx",
       "mode": "100644",
-      "sha": "78fcde3e25d4ac39858c3b919db366623e13caf7"
+      "sha": "ad49f2422390f1d08fc5bd056fc10b0d72ab3ed2"
     },
     {
       "path": "app/api/bitcoin-reference/route.ts",
@@ -102,7 +102,7 @@
     {
       "path": "app/api/reading/route.ts",
       "mode": "100644",
-      "sha": "166f35e1377b30f7e217a78d3e80f2b7f4fe83f1"
+      "sha": "63dd35db75a80e1af75626820759857eb810380f"
     },
     {
       "path": "app/api/reliability/route.ts",
@@ -132,7 +132,7 @@
     {
       "path": "app/globals.css",
       "mode": "100644",
-      "sha": "18e470c34c3879f1779376a1056c25f21f860aef"
+      "sha": "a9d202a62b0086a1cc69dd501b484cc5e456fd4b"
     },
     {
       "path": "app/layout.tsx",
@@ -312,7 +312,7 @@
     {
       "path": "components/comparison.tsx",
       "mode": "100644",
-      "sha": "35041e0be57ee3ccc9439b4d1d415ba178d3312e"
+      "sha": "61a69ac044c3c806c13df72b0aae405b76a00548"
     },
     {
       "path": "components/component-audit.tsx",
@@ -387,7 +387,7 @@
     {
       "path": "components/locale-link.tsx",
       "mode": "100644",
-      "sha": "fb0dae15f62429c0a1c9352bbc3475a402a59fde"
+      "sha": "a4547530b3aefd55ae043b7ef986981c57cc2ad1"
     },
     {
       "path": "components/macro-bridge-chart.tsx",
@@ -412,7 +412,7 @@
     {
       "path": "components/pages.tsx",
       "mode": "100644",
-      "sha": "fdb8504706335bc6dc4db5629f2d94806de95d2b"
+      "sha": "1affb5f40dcdd48861dc081af648b09778d89889"
     },
     {
       "path": "components/predictive-validation.tsx",
@@ -437,7 +437,7 @@
     {
       "path": "components/reliability-calendar.tsx",
       "mode": "100644",
-      "sha": "b88d19b952c39f9cd1ce0985ced0db487b51b4d8"
+      "sha": "4df7875bc1f5e6685174105fd3351b16beef377e"
     },
     {
       "path": "components/research-desk.tsx",
@@ -682,7 +682,7 @@
     {
       "path": "docs/RELIABILITY_REVIEW_20261228.md",
       "mode": "100644",
-      "sha": "9fede6aa1e819d484cd4c3fc011dbebd703bd755"
+      "sha": "899c1aeab64cb85b5ab1b34a47800412760901a4"
     },
     {
       "path": "docs/RESEARCH_DESK_20261204.md",
@@ -853,6 +853,11 @@
       "path": "lib/compare-day.ts",
       "mode": "100644",
       "sha": "af91b592329185d2ee7811b7a6a718ac27b6f4e1"
+    },
+    {
+      "path": "lib/comparison-attribution.ts",
+      "mode": "100644",
+      "sha": "1d041295c1e636ea9ab38ea803dae266510a7711"
     },
     {
       "path": "lib/composition-questions.ts",
@@ -1323,6 +1328,11 @@
       "path": "lib/radar-comparison.ts",
       "mode": "100644",
       "sha": "2922fe77ebc924ac3aff16e36e2a70a25d18ac3a"
+    },
+    {
+      "path": "lib/reading-comparison-location.ts",
+      "mode": "100644",
+      "sha": "05437119b0286680d6517ae4211cbff4d1df4974"
     },
     {
       "path": "lib/reading-evidence.ts",
@@ -3422,7 +3432,12 @@
     {
       "path": "tests/comparison-day.test.mjs",
       "mode": "100644",
-      "sha": "ee0757fd5ecbc7b52a6ee78e3714dea741359acb"
+      "sha": "2348d6a1e4855a8ff70a6f30414936f5fb38b675"
+    },
+    {
+      "path": "tests/comparison-location.test.mjs",
+      "mode": "100644",
+      "sha": "596245ac1fddb8a0857efcf8a67fa3ff2626bbd1"
     },
     {
       "path": "tests/composition-explorer.test.mjs",

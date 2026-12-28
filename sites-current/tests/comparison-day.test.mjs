@@ -64,3 +64,11 @@ test('historic projection withholds an edition with future, duplicate or absent 
  const changed={...raw.series,creditSpread:[{date:'2026-10-12',value:99999}],vix:[{date:'2026-10-12',value:99999}]};
  assert.deepEqual(reconstructPreviousIndex({...base,series:JSON.stringify(changed)},meta),useful);
 });
+
+test('reading endpoint rejects ambiguous previous/date selectors',async()=>{
+ const {GET}=await import('../app/api/reading/route.ts');
+ for(const q of ['previous=1&date=2026-12-20','previous=1&previous=1','previous=0','date=2026-12-20&date=2026-12-19']){
+  const r=await GET(new Request('https://example.test/api/reading?'+q));
+  assert.equal(r.status,400);
+ }
+});
