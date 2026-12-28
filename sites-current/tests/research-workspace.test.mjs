@@ -9,9 +9,12 @@ test('mobile shows a short visible navigation and exposes each remaining destina
  for(const locale of ['es','en']){
   const body=renderToStaticMarkup(React.createElement(ResearchNavigation,{locale,active:'bitcoin',mobile:true}));
   const primary=body.split('<details')[0],more=body.split('<details')[1];
-  for(const key of ['home','macro','signals'])assert.ok(primary.includes(`href="${link(locale,key)}"`));
-  assert.equal((primary.match(/<a /g)??[]).length,3);
-  assert.match(more,/class="mobile-more" data-active="true"/);
+  for(const key of ['home','macro','bitcoin','learn','radar','signals'])assert.ok(primary.includes(`href="${link(locale,key)}"`));
+  assert.equal((primary.match(/<a /g)??[]).length,7);
+  assert.ok(primary.includes('href="'+link(locale,'home')+'#daily-brief-title"'));
+  assert.ok(primary.includes('href="'+link(locale,'bitcoin')+'" aria-current="page"'));
+  assert.equal((primary.split('</div>')[0].match(/<a /g)??[]).length,5);
+  assert.doesNotMatch(more,/data-active="true"/);
   for(const key of Object.keys(ROUTES))assert.equal(body.split(`href="${link(locale,key)}"`).length,2);
  }
 });

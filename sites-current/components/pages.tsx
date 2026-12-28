@@ -7,14 +7,14 @@ import type {BitcoinReference} from '../lib/macro-core/app/data/coinlore';
 import {BitcoinUnits} from './bitcoin-units';
 import {RestrictedSeriesNotice,SeriesAvailability} from './series-availability';
 import type {ReactNode} from 'react';
-import {DailyReadingPanel} from './daily-reading';
+import {Comparison} from './comparison';
 import {dailyReading,type DailyReading} from '../lib/daily-reading';
 import {homeCoverage} from '../lib/home-coverage';
 import {HomeCoveragePanel} from './home-hero';
 import {IndexReading} from './index-reading';
 import {inputKeys,signalNames,formulas} from '../lib/signal-method-display';
 import {ResearchDesk} from './research-desk';
-import {ReadingExperience,SwitchReading} from './reading-mode';
+import {ReadingExperience} from './reading-mode';
 import {StudioReaderPaths} from './brand-studio';
 import {ResearchPaths,ReadingGuide} from './research-paths';
 import {SERIES,BY_KEY,BY_SLUG,WEIGHTS,MODEL_VERSION,POLICY_VERSION,VERSION} from '../lib/economics/registry';
@@ -36,10 +36,16 @@ import {DepthPanel} from './reading-mode';
 type Props={locale:Locale;edition:Edition|null;historical?:Edition|null;quote:Quote|null;events:ChangeEvent[];lastCheck:string|null;lastOutcome?:string|null;tail:string;page:string;now:number;reading?:DailyReading;afterHero?:ReactNode;belowReading?:ReactNode;freshnessStatus?:ReactNode;};
 export function PageIntro({locale,title,description,eyebrow='BRANGECYCLE RESEARCH',art}:{locale:Locale;title:string;description:string;eyebrow?:string;art?:ArtName}){return <div className={`page-intro ${art?'has-art':''} ${art==='bitcoin-world'?'landscape-hero':''} ${art?.endsWith('-icon')||art==='scene-academy'?'compact-intro':''}`}>{art==='bitcoin-world'?<div className="intro-art landscape-backdrop btc-panorama" aria-hidden="true"><span className="btc-orbit"><svg viewBox="0 0 32 32" width="32" height="32" focusable="false"><path fill="currentColor" d="M22.8 12.6c.4-2.6-1.6-4-4.3-4.9l.9-3.5-2.1-.5-.8 3.4-1.7-.4.8-3.4-2.1-.5-.9 3.5-4.2-1-.6 2.3s1.6.4 1.5.4c.9.2 1.1.8 1 1.3l-2.4 9.6c-.1.3-.4.7-1 .6l-1.5-.4-1 2.5 4.2 1.1-.9 3.5 2.1.5.9-3.5 1.7.4-.9 3.5 2.1.5.9-3.5c3.6.7 6.3.4 7.4-2.8.9-2.6 0-4.1-1.9-5.1 1.4-.3 2.5-1.2 2.7-3.6zm-4.2 7.1c-.6 2.5-4.9 1.1-6.3.7l1.1-4.4c1.4.3 5.9 1.1 5.2 3.7zm.6-7.1c-.6 2.3-4.1 1.1-5.2.8l1-4c1.2.3 4.8.9 4.2 3.2z" transform="translate(2 1)"/></svg></span></div>:art&&<BrandArt name={art} className="intro-art" priority/>}<div className="intro-copy"><span className="eyebrow">{eyebrow}</span><h1>{title}</h1><p className="lead">{description}</p><span className="candidate-label">{say(locale,'INVESTIGACIÓN · DATOS VERIFICABLES','RESEARCH · VERIFIABLE DATA')}</span></div></div>}
 function Unavailable({locale}:{locale:Locale}){return <div className="notice"><strong>{say(locale,'Aún no hay una edición económica validada','No validated economic edition yet')}</strong><p>{say(locale,'El sistema está preparado para recibir datos oficiales. No mostramos precios ni un índice hasta que una ingesta haya terminado y se haya guardado de forma durable.','The system is ready for official observations. Prices and scores are shown only after a completed, durably saved intake.')}</p><a href={link(locale,'status')}>{LABELS.status[locale]} ↗</a></div>}
-function HomeHero({locale:l}:{locale:Locale}){return <section className="hero landscape-hero" aria-labelledby="home-brand-heading"><BrandArt name="summit" className="hero-art landscape-backdrop" placement="panorama" priority/><div className="hero-copy"><span className="eyebrow">{say(l,'BITCOIN · ECONOMÍA AUSTRÍACA · MACRO GLOBAL','BITCOIN · AUSTRIAN ECONOMICS · GLOBAL MACRO')}</span><h1 id="home-brand-heading" className="home-brand-heading">{say(l,'Comprende el ciclo.','Understand the cycle.')}<br/><span className="orange">{say(l,'Cuestiona el relato.','Question the narrative.')}</span></h1><p className="official-subheader">{say(l,'Bitcoin y ciclos macroeconómicos desde una perspectiva austríaca.','Bitcoin & macro cycles through an Austrian lens.')}</p><div className="hero-bottom"><p className="home-reading-shortcut"><a href="#daily-brief-title">{say(l,'Qué cambió','What changed')}</a>{say(l,' · Por qué importa · Cómo verificarlo',' · Why it matters · How to verify it')}</p><div className="actions home-hero-actions"><a className="button primary" href="#home-coverage-title">{say(l,'Ver el índice','See the score')}</a><SwitchReading locale={l} mode="advanced" targetId="research-desk-title"/><a className="button secondary home-hero-data" href={link(l,'signals')}>{say(l,'Ver los datos','Explore the evidence')}</a></div></div></div></section>;}
+function HomeHero({locale:l,edition}:{locale:Locale;edition:Edition|null}){const c=homeCoverage(edition,l);return <section className="hero landscape-hero" aria-labelledby="home-brand-heading"><BrandArt name="summit" className="hero-art landscape-backdrop" placement="panorama" priority/><div className="hero-copy"><span className="eyebrow">{say(l,'BITCOIN · ECONOMÍA AUSTRÍACA · MACRO GLOBAL','BITCOIN · AUSTRIAN ECONOMICS · GLOBAL MACRO')}</span><h1 id="home-brand-heading" className="home-brand-heading">{say(l,'Comprende el ciclo.','Understand the cycle.')}<br/><span className="orange">{say(l,'Cuestiona el relato.','Question the narrative.')}</span></h1><p className="official-subheader">{say(l,'Bitcoin y ciclos macroeconómicos desde una perspectiva austríaca.','Bitcoin & macro cycles through an Austrian lens.')}</p><div className="hero-bottom">
+ <div className="headline-score"><strong>{c?.score!=null?c.score+'/100':'—'}</strong>
+ <span>{say(l,'Presión experimental','Experimental pressure')}<br/>{c?dateText(l,c.editionAt)+' · '+c.weightPercent+' % '+say(l,'de cobertura','coverage'):say(l,'Sin edición verificada','No verified edition')}</span></div>
+ <div className="actions home-hero-actions"><a className="button primary" href="#home-coverage-title">{say(l,'Ver el índice','See the score')}</a><a className="button secondary" href="#daily-brief-title">{say(l,'Qué cambió','What changed')}</a></div></div></div></section>;}
 export function Overview(p:Props){
  const reading=p.reading??dailyReading(null,null);
- return <><HomeHero locale={p.locale}/>{p.afterHero}<GuideShelf locale={p.locale}/><ReadingExperience simple={<><DailyReadingPanel locale={p.locale} reading={reading}/>{p.belowReading}<DailyOverview {...p}/></>} advanced={<><DailyReadingPanel locale={p.locale} reading={reading} advanced/>{p.belowReading}<div id="cycle-reading"><ResearchDesk locale={p.locale} edition={p.edition} historical={p.historical}/></div></>}/></>;
+ return <><HomeHero locale={p.locale} edition={p.edition}/>{p.afterHero}
+ <Comparison locale={p.locale} reading={reading}/>{p.belowReading}
+ <ReadingExperience simple={<DailyOverview {...p}/>} advanced={<div id="cycle-reading"><ResearchDesk locale={p.locale} edition={p.edition} historical={p.historical}/></div>}/>
+ <GuideShelf locale={p.locale}/></>;
 }
 function FeaturedSignals({locale:l,edition:e,keys}:{locale:Locale;edition:Edition|null;keys:string[]}) {
  const available=keys.filter(key=>{
@@ -54,9 +60,9 @@ function FeaturedSignals({locale:l,edition:e,keys}:{locale:Locale;edition:Editio
 
 function DailyOverview(p:Props){const {locale:l,edition:e}=p;return <>
 
- <StatusStrip locale={l} edition={e}/><ReadingCompass locale={l}/><DepthPanel title={say(l,'Ampliar la guía de lectura','Expand the reading guide')}><ReadingGuide locale={l}/></DepthPanel>{!e&&<Unavailable locale={l}/>}<div id="cycle-reading"><CycleSummary locale={l} edition={e} home/><IndexReading locale={l} edition={e} historical={p.historical}/></div>
+ <StatusStrip locale={l} edition={e}/>{!e&&<Unavailable locale={l}/>}<div id="cycle-reading"><CycleSummary locale={l} edition={e} home/><IndexReading locale={l} edition={e} historical={p.historical}/></div>
  <section className="section" id="key-signals"><div className="section-heading"><h2>{say(l,'Señales para orientarte','Signals to orient you')}</h2><a href={link(l,'signals')}>{say(l,'Las 20 señales','All 20 signals')} ↗</a></div><FeaturedSignals locale={l} edition={e} keys={['m2','yieldCurve','gold','dollar','treasury10y','industrialProduction','cpi','fedFunds','oil','unemployment']}/>
- </section><StudioReaderPaths locale={l}/><ResearchPaths locale={l}/>
+ </section><details className="more-paths"><summary>{say(l,"Aprender y explorar","Learn and explore")}</summary><ReadingCompass locale={l}/><DepthPanel title={say(l,'Ampliar la guía de lectura','Expand the reading guide')}><ReadingGuide locale={l}/></DepthPanel><StudioReaderPaths locale={l}/><ResearchPaths locale={l}/></details>
  </>}
 export function CycleSummary({locale:l,edition:e,home=false}:{locale:Locale;edition:Edition|null;home?:boolean}){
  return <section className="cycle-summary section"><div className="score-block">

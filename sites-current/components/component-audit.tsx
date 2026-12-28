@@ -119,6 +119,10 @@ export function ComponentAudit({locale:l,rows}:{locale:Locale;rows:EvidenceRow[]
   <h3 id={titleId}>{live?say(l,'Qué se compensa en el índice','What offsets what in the score'):say(l,'Cómo se ponderan las señales','How the components are weighted')}</h3>
   <p>{live?say(l,'Desvío en puntos respecto a 50. El signo indica la dirección del aporte al nivel actual. Para medir cambios necesitas otra edición.','Point deviation from 50. Signs show direction at the current level. Measuring change requires a second edition.'):say(l,'Pesos originales del modelo. Sin una edición verificada solo puedes examinar las reglas.','Original model weights. Without a verified edition you can inspect the rules only.')}</p>
   <div className="trace-layout">
+   {live&&<div className="mobile-offsets">{[1,-1].map(sign=>{
+     const row=rows.filter(x=>sign*(x.deviation??0)>0).sort((a,b)=>sign*((b.deviation??0)-(a.deviation??0)))[0];
+     return row&&<button type="button" key={row.key} aria-pressed={selected.key===row.key} onClick={()=>choose(row.key)}>{signalNames[row.key][i]} <b>{signed(l,row.deviation)} pt</b></button>;
+    })}</div>}
    <label className="trace-select">{say(l,'Examinar una señal','Inspect a component')}
     <select value={selected.key} onChange={event=>choose(event.target.value as Signal)}>
      {rows.map(r=><option key={r.key} value={r.key}>{signalNames[r.key][i]} · {live?(r.score===null?say(l,'Fuera','Excluded'):signed(l,r.deviation)):num(l,r.weight*100)+' %'}</option>)}

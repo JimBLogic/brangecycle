@@ -42,3 +42,13 @@ test('ES/EN main and Monitor wire the automatic status with no controls or write
  assert.match(monitor,/if \(needsReadback\) void load\(controller.signal\)/);
  assert.match(monitor,/Guardar referencia local/);
 });
+
+test('today’s 05:00 window is distinct from a recent previous-window check',()=>{
+ for(const locale of ['es','en']){
+  const html=render(locale,{...row,checkedToday:false});
+  assert.match(html,/data-window="not-verified"/);
+  assert.match(html,locale==='es'?/aún sin cierre verificado/:/no verified completion yet/);
+  assert.match(render(locale,row),/data-window="verified"/);
+  assert.match(render(locale,{...row,lastCheckedAt:'bad'}),/data-window="not-verified"/);
+ }
+});
