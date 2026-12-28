@@ -43,7 +43,7 @@ test('full preflight binds the integration to this checkout and fails for missin
   assert.throws(() => releasePlan([], root, env), /Missing independent verification file/);
   for (const file of ['test_verify_public_score.py', 'test-unchanged-native-readback.mjs', 'verify-public-score.py', 'fixtures/public-macro-2026-12-28.json.gz']) writeFileSync(path.join(verification, file), '');
   assert.equal(releasePlan([], root, env).scope, 'FULL_OFFLINE_GATE');
-  assert.equal(releasePlan([], root, env).checks.length, 6);
+  assert.equal(releasePlan([], root, env).checks.length, 8);
   assert.throws(() => releasePlan(['--verification-dir', verification], alternate, env), /exact sites-current checkout/);
-  assert.equal(releasePlan(['--site-only'], alternate, env).checks.length, 4);
+  assert.equal(releasePlan(['--site-only'], alternate, env).checks.length, 5);
 });

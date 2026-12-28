@@ -1,0 +1,46 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {gunzipSync} from 'node:zlib';
+import assert from 'node:assert/strict';
+import {buildHistoricalLab} from '../lib/historical-lab.ts';
+import {BY_KEY} from '../lib/economics/registry.ts';
+import {PUBLIC_MODEL} from '../lib/public-release.ts';
+import {publicSeries} from '../lib/public-series.ts';
+
+const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
+const read=path=>JSON.parse(readFileSync(path,'utf8'));
+const inputPath='evidence/history-lab/public-edition-20261228.json.gz';
+const raw=gunzipSync(readFileSync(inputPath));
+const native=JSON.parse(raw);
+assert.equal(native.editionVariant,PUBLIC_MODEL);
+assert.equal(native.editionAt,'2026-12-28T04:02:40.411Z');
+assert.equal(native.sourceUrl,'https://brangecycle.jimblogic.chatgpt.site/api/macro/data');
+assert.match(native.sourceResponseSha256,/^[a-f0-9]{64}$/);
+assert.equal(Object.keys(native.series).length,16);
+assert.ok(Object.keys(native.series).every(k=>publicSeries(k)&&Object.hasOwn(BY_KEY,k)));
+const manifest=read('lib/archive-manifest.json');
+const archive={},archiveHashes={};
+for(const [key,e] of Object.entries(manifest.series)){
+  const def=BY_KEY[key];
+  assert.ok(publicSeries(key)&&def?.download);
+  assert.deepEqual([e.id,e.unit,e.frequency],[def.id,def.unit,def.frequency]);
+  assert.match(e.file,/^[a-z0-9-]+-[a-f0-9]{16}\.json$/);
+  const bytes=readFileSync('public/history/'+e.file),hash=digest(bytes);
+  assert.ok(e.file.endsWith('-'+hash.slice(0,16)+'.json'));
+  const points=JSON.parse(bytes);
+  assert.equal(points.length,e.count);
+  assert.equal(points[0].date,e.first);
+  assert.equal(points.at(-1).date,e.last);
+  archive[key]=points;archiveHashes[key]=hash;
+}
+const report=buildHistoricalLab({nativeSeries:native.series,archiveSeries:archive,nativeEditionAt:native.editionAt,archiveEditionAt:manifest.edition,from:'2000-01-01',to:'2026-11-30'});
+const sum=field=>Object.values(report.seriesCoverage).reduce((n,s)=>n+s[field],0);
+assert.deepEqual([sum('nativeCount'),sum('archiveCount'),sum('combinedCount')],[16241,43913,60154]);
+const artifact={...report,integrity:{nativeFixtureSha256:digest(raw),nativeResponseSha256:native.sourceResponseSha256,archiveManifestSha256:digest(readFileSync('lib/archive-manifest.json')),archiveFilesSha256:archiveHashes}};
+const output=JSON.stringify(artifact)+'\n';
+const path='lib/historical-lab-report.json';
+const mode=process.argv[2];
+if(mode==='--check')assert.equal(readFileSync(path,'utf8'),output,'Historical report is not byte reproducible');
+else if(mode==='--write')writeFileSync(path,output);
+else throw Error('Use --check or --write; no network calls.');
+console.log(JSON.stringify({status:'PASS_HISTORICAL_LAB',mode,sha256:digest(output),months:report.rows.length,scoredMonths:report.rows.filter(r=>r.score!==null).length,firstScored:report.firstScoredDate,lastScored:report.lastScoredDate,checkpoints:report.rows.filter(r=>['2008-09-30','2020-03-31','2022-06-30','2026-11-30'].includes(r.date)).map(({date,score,coverage})=>({date,score,coverage}))}));

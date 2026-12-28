@@ -1,0 +1,12 @@
+{
+  "status": "PASS_INDEPENDENT_HISTORICAL_LAB",
+  "report_sha256": "2d80be470ec8c689b894785f5729009b56fd485ab45400cdfe323c8a0db89650",
+  "checkedMonths": 323,
+  "scoredMonths": 131,
+  "signalChecks": 3230,
+  "evidenceDateValueChecks": 5491,
+  "decimalExactCompositeDifferences": 0,
+  "decimalSignalHalfTieDifferences": {
+    "labour": 56
+  }
+}

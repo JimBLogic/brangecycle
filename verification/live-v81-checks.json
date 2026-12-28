@@ -1,0 +1,151 @@
+{
+  "status": "PASS_LIVE_READ_ONLY",
+  "siteVersion": 81,
+  "sourceCommit": "3b9b30af9830162ae7b8f78132a4d52a5e0a7a95",
+  "beforeEdition": "2026-12-28T04:02:40.411Z",
+  "afterEdition": "2026-12-28T04:02:40.411Z",
+  "seriesCount": 16241,
+  "seriesKeys": 16,
+  "score": 51,
+  "coverage": 0.87,
+  "exactEqualFields": [
+    "series",
+    "latest",
+    "bitcoin",
+    "derived",
+    "freshness",
+    "provenance",
+    "observedAt",
+    "requestedAt",
+    "editionVariant",
+    "refreshMode"
+  ],
+  "routes": [
+    {
+      "path": "/es/laboratorio-historico?period=2008",
+      "status": 200,
+      "size": 497991,
+      "sha256": "2d6f078bcf1a7849396abaaec8ac8ca317060a4af342b10e35442b3bcd5f63e8"
+    },
+    {
+      "path": "/en/historical-lab?period=2020&month=2020-03-31&compare=2022-06-30",
+      "status": 200,
+      "size": 499620,
+      "sha256": "50b02544d119f1d8f24f2cccd409d129322cf25da1939ab5ba68327ef1255440"
+    },
+    {
+      "path": "/es/ciclo",
+      "status": 200,
+      "size": 226133,
+      "sha256": "98f58fad240aca6bd14ebb802bd81805ea6dd53555ba70cccf30023f69e0d870"
+    },
+    {
+      "path": "/en/cycle",
+      "status": 200,
+      "size": 216955,
+      "sha256": "c81cf21583197dcfcd0cd42a1ac3427e107d1217b372a93b12c0b3acd119c492"
+    },
+    {
+      "path": "/es/",
+      "status": 200,
+      "size": 177027,
+      "sha256": "e2ee49a2cb70406090cd42abcd8c6a7ff915ffedb9ba2e58d33f9afb94bd7085"
+    },
+    {
+      "path": "/en/",
+      "status": 200,
+      "size": 175844,
+      "sha256": "576b3d62a7792fa885e1e2c4b34dbef3b3acae96e8dc74f6ee47df0b67939700"
+    },
+    {
+      "path": "/es/monitor-macro",
+      "status": 200,
+      "size": 886800,
+      "sha256": "0adb9cf10336c48f6f2a31967efe0b348f208d9eb30324c286d844b0ebf8a143"
+    },
+    {
+      "path": "/en/macro-monitor",
+      "status": 200,
+      "size": 882472,
+      "sha256": "7f66345332d23cd2127df2e617f27f09fe80a9593941b3c8e58995c0e342e7bd"
+    },
+    {
+      "path": "/es/estado-datos",
+      "status": 200,
+      "size": 104621,
+      "sha256": "a4f00189dc76c9d4a6094d75066ad1f7ab350dba391edf3f4236cd4868e51b75"
+    },
+    {
+      "path": "/en/data-status",
+      "status": 200,
+      "size": 102785,
+      "sha256": "6bcb19cb82aae4aa0f61439f5b6cc4e1cee58dec086ca1fb06cb7c32aa49b364"
+    },
+    {
+      "path": "/es/senales/industrial-production",
+      "status": 200,
+      "size": 60225,
+      "sha256": "9c8b175ae582f297c6088f95edab58dd2c439d4ab3f9a79d90b33e5ae865a80c"
+    },
+    {
+      "path": "/en/signals/industrial-production",
+      "status": 200,
+      "size": 59218,
+      "sha256": "47d0af8b3531f6538c30fc2d174fcd958ed3b25b080916aa38bf6fd3f2621067"
+    },
+    {
+      "path": "/api/health",
+      "status": 200,
+      "size": 332,
+      "sha256": "576b63497dfba422f14a3428d9ee051669e8b8f2a96c7e5b2a350daf9a59aaf4"
+    },
+    {
+      "path": "/api/reliability",
+      "status": 200,
+      "size": 8723,
+      "sha256": "46aa7c24239542be9425f237b42bb16bf863045958453fc1ca9fe3a02d646c3e"
+    },
+    {
+      "path": "/api/macro/data",
+      "status": 200,
+      "size": 593211,
+      "sha256": "94101bd5d79d2c94aba6101412d4ad2f856fc938766a21330287224dbe80ee46"
+    },
+    {
+      "path": "/api/bitcoin-reference",
+      "status": 200,
+      "size": 227,
+      "sha256": "b4604cceae46a0ee6aaa95794be34157d0908cf97934a8eeb1388db39e3349e9"
+    },
+    {
+      "path": "/api/bitcoin",
+      "status": 503,
+      "size": 58,
+      "sha256": "7138ad599e95fdc6f6eb92c6d84660444c5d234c5cedf17db5f8d05636d7b668"
+    }
+  ],
+  "health": {
+    "service": "BrangeCycle",
+    "audience": "public-beta",
+    "editionVariant": "brange-public-beta-4",
+    "status": "AVAILABLE",
+    "editionAt": "2026-12-28T04:02:40.411Z"
+  },
+  "reliabilitySummary": {
+    "schema": "brange-public-reliability-v1",
+    "timezone": "Europe/Madrid",
+    "windowHour": 5,
+    "onTimeHour": 6,
+    "asOf": "2026-12-28T14:22:23.399Z",
+    "verified": 21,
+    "onTime": 18,
+    "published": 21,
+    "unchanged": 0,
+    "incomplete": 0,
+    "noRecord": 7,
+    "pending": 0,
+    "streak": 3,
+    "ignoredMalformed": 0
+  },
+  "noProviderCollectionRequested": true
+}
