@@ -22,6 +22,8 @@ export function ReliabilityCalendar({locale:l,data:r}:{locale:Locale;data:Reliab
     <div><strong>{r.streak}</strong><span>{say(l,'Cierres consecutivos','Consecutive verified windows')}</span></div>
    </div>
    <p>{say(l,'Cada ventana empieza a las 05:00 de Madrid/Menorca. Una comprobación sin cambios también cuenta si hay evidencia guardada; una edición nueva no es necesaria.','Each window starts at 05:00 Madrid/Menorca time. An unchanged check counts when durable evidence exists; a new edition is not required.')}</p>
+   <p>{say(l,'Registro consultado','Log read at')}: <time dateTime={r.asOf}>{dateText(l,r.asOf,true)}</time> ({say(l,'hora de Menorca','Menorca time')}). {say(l,'La fiabilidad mide cierres, no la cobertura del modelo.','Reliability measures completed windows, not model coverage.')}</p>
+   {r.windows.at(-1)?.verifiedAttempts===0&&Date.parse(r.asOf)>=Date.parse(r.windows.at(-1)!.from)+3600000&&<p role="status">{say(l,'Plazo de las 06:00 superado; cierre pendiente.','06:00 target missed; verified completion pending.')}</p>}
    <ol className="reliability-grid" aria-label={say(l,'Calendario de comprobaciones','Check calendar')}>
     {r.windows.map(w=><li key={w.date} data-window-state={w.state}>
      <time dateTime={w.date}>{w.date.slice(8,10)}/{w.date.slice(5,7)}</time>

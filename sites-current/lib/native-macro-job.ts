@@ -1,12 +1,13 @@
 import {env} from "cloudflare:workers";
 import {POST as collect,readPersistedEdition,recoverPartialEdition} from './macro-core/app/api/data/route';
-import {completedDaily,readRefreshEvidence} from './macro-core/db/refresh';
+import {readRefreshEvidence} from './macro-core/db/refresh';
 import {madridRefreshWindow} from './macro-core/lib/daily-refresh.mjs';
 import {hasUsableIndex,isRecoveryWindow} from './macro-core/lib/recovery-policy.mjs';
 import {readLatestMacroSnapshot} from './macro-core/db/runtime';
+import {verifyDurableRefresh,type RefreshProofRow} from './durable-refresh-proof';
 
 const ENDPOINT='https://brangecycle.jimblogic.chatgpt.site/api/macro/data';
-type Attempt={id?:string;outcome?:string;mode?:string;snapshot_at?:string;provider_checked_at?:string;finished_at?:string;error_code?:string};
+type Attempt=RefreshProofRow & {id?:string;outcome?:string;mode?:string;snapshot_at?:string;provider_checked_at?:string;finished_at?:string;error_code?:string};
 type Edition={requestedAt?:string;provenance?:{modelStatus?:string;availableWeight?:number};series?:Record<string,unknown[]>;derived?:{scores?:{composite?:number|null}};health?:{indicators?:Array<{indicator:string;status:string}>}};
 const readEdition=async():Promise<Edition|null>=>{
  const response=await readPersistedEdition(new Request(ENDPOINT));
@@ -16,20 +17,19 @@ export { isMacroOwner } from './operator-access';
 const dependencies={collect,recover:recoverPartialEdition,readEdition,readRefreshEvidence,readLatestMacroSnapshot,now:Date.now};
 export async function inspectNativeMacro(deps=dependencies){
  const now=deps.now();
- const [evidence,snapshot,edition]=await Promise.all([deps.readRefreshEvidence(),deps.readLatestMacroSnapshot(),deps.readEdition()]);
+ const [evidence,snapshot,edition]=await Promise.all([deps.readRefreshEvidence(now),deps.readLatestMacroSnapshot(),deps.readEdition()]);
  const attempt=evidence.lastAttempt as Attempt|null;
  const stored=!!snapshot&&!!edition&&snapshot.requestedAt===edition.requestedAt;
- const persisted=stored&&!!attempt&&attempt.snapshot_at===edition.requestedAt&&!!attempt.provider_checked_at&&!!attempt.finished_at&&['published','unchanged'].includes(attempt.outcome??'');
+ const proof=verifyDurableRefresh(attempt,now);
+ const persisted=stored&&attempt?.snapshot_at===edition.requestedAt&&!!proof;
  const boundary=madridRefreshWindow(now);
  const recoveryAt=Date.parse(evidence.lastRecoveryAt??'');
  const recoveryUsed=Number.isFinite(recoveryAt)&&recoveryAt>=boundary;
  const lastValidDaily=evidence.latestValidDaily;
- const lastDailyFinished=Date.parse(lastValidDaily?.finished_at??'');
- const lastDailyChecked=Date.parse(lastValidDaily?.provider_checked_at??'');
- const priorConfirmed=stored&&lastValidDaily?.snapshot_at===edition.requestedAt&&
-  Number.isFinite(lastDailyChecked)&&lastDailyChecked<=lastDailyFinished&&lastDailyFinished>=boundary&&lastDailyFinished<=now;
- // A failed 06:00 recovery is still a failure, but cannot erase the separately verified 05:00 check.
- const checkedToday=completedDaily(evidence,now)&&(!!persisted||!!priorConfirmed);
+ const priorProof=verifyDurableRefresh(lastValidDaily,now);
+ const priorConfirmed=stored&&lastValidDaily?.snapshot_at===edition.requestedAt&&!!priorProof&&priorProof.start>=boundary;
+ // A failed 06:00 recovery cannot erase the separately verified 05:00 check.
+ const checkedToday=!!(persisted&&proof&&proof.start>=boundary)||!!priorConfirmed;
  const modelStatus=stored?edition.provenance?.modelStatus??'withheld':'withheld';
  const availableWeight=stored?edition.provenance?.availableWeight??null:null;
  const series=stored?Object.values(edition.series??{}).filter(v=>Array.isArray(v)&&v.length>0).length:0;

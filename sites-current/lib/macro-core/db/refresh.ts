@@ -1,16 +1,22 @@
 import { getBindings, ensureDatabase } from "./runtime";
 import { madridRefreshWindow } from "../lib/daily-refresh.mjs";
+import {verifyDurableRefresh} from "../../durable-refresh-proof";
 
 export const REFRESH_LEASE_MS = 180_000;
 const MINIMUM_INTERVAL_MS = 900_000;
-export async function readRefreshEvidence() {
+export async function readRefreshEvidence(now=Date.now()) {
   const {db} = getBindings();
-  const latest = await db.prepare(`SELECT id, started_at, finished_at, outcome, mode, snapshot_at, provider_checked_at, error_code
-    FROM macro_refresh_attempts ORDER BY started_at DESC, id DESC LIMIT 1`).first();
-  const latestValidDaily = await db.prepare(`SELECT snapshot_at,provider_checked_at,finished_at FROM macro_refresh_attempts
-    WHERE mode IN ('daily','recovery') AND outcome IN ('published','unchanged')
-      AND snapshot_at IS NOT NULL AND provider_checked_at IS NOT NULL
-    ORDER BY finished_at DESC,id DESC LIMIT 1`).first<{snapshot_at:string;provider_checked_at:string;finished_at:string}>();
+  const latest = await db.prepare(`SELECT a.id,a.started_at,a.finished_at,a.outcome,a.mode,a.snapshot_at,a.provider_checked_at,a.error_code,
+  CASE WHEN EXISTS (SELECT 1 FROM macro_snapshots s WHERE s.requested_at=a.snapshot_at) THEN 1 ELSE 0 END AS snapshot_exists
+  FROM macro_refresh_attempts a ORDER BY a.started_at DESC,a.id DESC LIMIT 1`).first();
+  const candidates=await db.prepare(`SELECT a.started_at,a.finished_at,a.outcome,a.mode,a.snapshot_at,a.provider_checked_at,
+  CASE WHEN EXISTS (SELECT 1 FROM macro_snapshots s WHERE s.requested_at=a.snapshot_at) THEN 1 ELSE 0 END AS snapshot_exists
+  FROM macro_refresh_attempts a WHERE a.mode IN ('daily','recovery') AND a.outcome IN ('published','unchanged')
+  AND a.started_at>=? AND a.started_at<=? ORDER BY a.finished_at DESC,a.id DESC LIMIT 33`)
+  .bind(new Date(madridRefreshWindow(now)).toISOString(),new Date(now).toISOString())
+  .all<{started_at:string;finished_at:string;outcome:string;mode:string;snapshot_at:string;provider_checked_at:string;snapshot_exists:number}>();
+  const latestValidDaily=candidates.success===true&&Array.isArray(candidates.results)&&candidates.results.length<=32
+   ?candidates.results.find(row=>verifyDurableRefresh(row,now)!==null)??null:null;
   const checked = await db.prepare(`SELECT MAX(provider_checked_at) AS at FROM macro_refresh_attempts WHERE outcome IN ('published','unchanged')`).first<{at:string|null}>();
   const daily = await db.prepare(`SELECT MAX(finished_at) AS at FROM macro_refresh_attempts
     WHERE mode IN ('daily','recovery') AND outcome IN ('published','unchanged')`).first<{at:string|null}>();

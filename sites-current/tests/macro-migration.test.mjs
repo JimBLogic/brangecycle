@@ -7,7 +7,7 @@ import {renderToStaticMarkup} from 'react-dom/server';
 const native=new DatabaseSync(':memory:');
 const migration=readFileSync('drizzle/0001_cute_trauma.sql','utf8');
 native.exec(readFileSync('drizzle/0000_complete_loki.sql','utf8'));native.exec(migration);
-function wrap(sql,params=[]){return {bind:(...args)=>wrap(sql,args),async all(){return {results:native.prepare(sql).all(...params)}},async first(){return native.prepare(sql).get(...params)??null},async run(){return {success:true,meta:native.prepare(sql).run(...params)}}};}
+function wrap(sql,params=[]){return {bind:(...args)=>wrap(sql,args),async all(){return {success:true,results:native.prepare(sql).all(...params)}},async first(){return native.prepare(sql).get(...params)??null},async run(){return {success:true,meta:native.prepare(sql).run(...params)}}};}
 globalThis.__brangeTestEnv={DB:{prepare:sql=>wrap(sql),batch:async xs=>Promise.all(xs.map(x=>x.run()))}};
 const {GET,POST}=await import('../app/api/macro/data/route.ts');
 const {GET:health}=await import('../app/api/macro/health/route.ts');

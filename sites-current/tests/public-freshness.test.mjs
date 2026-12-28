@@ -33,7 +33,7 @@ test('public health uses actual durable attempt evidence, not manual attempts or
  const d=new DatabaseSync(':memory:');
  try{
   d.exec(readFileSync('drizzle/0000_complete_loki.sql','utf8')); d.exec(readFileSync('drizzle/0001_cute_trauma.sql','utf8'));
-  const wrap=(query,bindings=[])=>({bind:(...args)=>wrap(query,args),first:async()=>d.prepare(query).get(...bindings)??null});
+  const wrap=(query,bindings=[])=>({bind:(...args)=>wrap(query,args),first:async()=>d.prepare(query).get(...bindings)??null,all:async()=>({success:true,results:d.prepare(query).all(...bindings)})});
   globalThis.__brangeTestEnv.DB={prepare:q=>wrap(q)};
   assert.equal((await readPublicFreshness(now)).state,'unverified');
   const insert=d.prepare('INSERT INTO macro_refresh_attempts (id,started_at,finished_at,outcome,mode,provider_checked_at,error_code,snapshot_at) VALUES (?,?,?,?,?,?,?,?)');
@@ -53,7 +53,16 @@ test('public health uses actual durable attempt evidence, not manual attempts or
   assert.equal(unbacked.lastCheckedAt,fake);
   assert.equal(unbacked.lastVerifiedAt,t);
   assert.equal(unbacked.state,'partial');
+  const crossStart='2026-12-10T03:59:59.000Z',crossCheck='2026-12-10T04:00:02.000Z',crossEnd='2026-12-10T04:00:03.000Z';
+  d.prepare('INSERT INTO macro_snapshots VALUES (?,?,?,?,?,?,?,?)').run('cross',crossCheck,'daily','mixed','{}','{}','{}',crossCheck);
+  insert.run('cross',crossStart,crossEnd,'published','daily',crossCheck,null,crossCheck);
+  // Remove the later valid close: a cross-window success cannot renew the clock.
+  d.prepare("DELETE FROM macro_refresh_attempts WHERE id='daily-secret'").run();
+  const cross=await readPublicFreshness(now);
+  assert.equal(cross.checkedToday,false);assert.equal(cross.lastVerifiedAt,null);
   assert.equal((await readPublicFreshness(Date.parse('2026-12-11T04:30:00.000Z'))).checkedToday,false);
+  globalThis.__brangeTestEnv.DB={prepare:()=>{throw new Error('offline')}};
+  assert.equal((await readPublicFreshness(now)).state,'unavailable');
  }finally{delete globalThis.__brangeTestEnv.DB;d.close();}
 });
 

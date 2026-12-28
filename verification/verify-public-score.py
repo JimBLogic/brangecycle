@@ -13,6 +13,7 @@ import decimal as dec
 import hashlib
 import gzip
 import json
+import re
 from pathlib import Path
 
 D = dec.Decimal
@@ -31,6 +32,57 @@ APPROVED = {
 MONTHLY = {"m2", "fedFunds", "cpi", "unemployment", "industrialProduction",
            "capacityUtilization", "manufacturingSurvey", "gold"}
 QUARTERLY = {"federalDebt", "debtToGdp", "realGdpGrowth"}
+# Pinned independent copy of the documented beta-4 input limits. Do not
+# silently coerce strings, booleans or out-of-domain observations.
+BOUNDS = {
+    "m2": (0, 10**7), "fedFunds": (-10, 100),
+    "treasury10y": (-20, 100), "treasury2y": (-20, 100),
+    "yieldCurve": (-100, 100), "cpi": (1, 10**5),
+    "unemployment": (0, 100), "federalDebt": (0, 10**12),
+    "debtToGdp": (0, 1000), "oil": (-100, 10**4),
+    "gold": (1, 10**7), "dollar": (1, 10**5),
+    "industrialProduction": (0, 10**5), "capacityUtilization": (0, 100),
+    "realGdpGrowth": (-100, 1000), "manufacturingSurvey": (-1000, 1000),
+}
+
+
+def unique_object(items):
+    obj = {}
+    for key, value in items:
+        if key in obj:
+            raise ValueError(f"Duplicate JSON member: {key}")
+        obj[key] = value
+    return obj
+
+
+def reject_constant(value):
+    raise ValueError(f"Non-finite JSON constant: {value}")
+
+
+def read_points(values, key, now):
+    if not isinstance(values, list) or len(values) > 10000:
+        raise ValueError(f"Invalid series shape: {key}")
+    points = []
+    for row in values:
+        if not isinstance(row, dict) or type(row.get("value")) is not D:
+            raise ValueError(f"Invalid numeric type in {key}")
+        date, value = row.get("date"), row["value"]
+        if not isinstance(date, str) or re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", date) is None:
+            raise ValueError(f"Invalid date label in {key}")
+        day = dt.date.fromisoformat(date)
+        if not value.is_finite() or day > now.date():
+            raise ValueError(f"Invalid/future observation in {key}")
+        if key == "treasuryDebt":
+            if value <= 0:
+                raise ValueError(f"Out-of-domain observation in {key}")
+        else:
+            lower, upper = BOUNDS[key]
+            if not lower <= value <= upper:
+                raise ValueError(f"Out-of-domain observation in {key}")
+        points.append((day, value))
+    if any(a[0] >= b[0] for a, b in zip(points, points[1:])):
+        raise ValueError(f"Duplicate or unsorted observation in {key}")
+    return points
 
 
 def parse_stamp(text):
@@ -52,6 +104,11 @@ def fresh(points, key, now):
         end = month_end(day)
         if day.day not in (1, end.day):
             return []
+        # The regional manufacturing survey can be published during its
+        # reference month. Its stored label is a conservative age anchor,
+        # not a release timestamp. Completed-period series still use month end.
+        if key == "manufacturingSurvey":
+            end = day
         limit = 75
     elif key in QUARTERLY:
         if day.day != 1 or day.month not in (1, 4, 7, 10):
@@ -134,22 +191,17 @@ def main():
     parser.add_argument("--as-of", help="UTC time of the public score read; defaults to saved edition time")
     args = parser.parse_args()
     payload = gzip.decompress(args.json.read_bytes()) if args.json.suffix == ".gz" else args.json.read_bytes()
-    data = json.loads(payload, parse_float=D, parse_int=D)
+    data = json.loads(payload, parse_float=D, parse_int=D, object_pairs_hook=unique_object, parse_constant=reject_constant)
     if data["editionVariant"] != "brange-public-beta-4":
         raise ValueError("This audit is pinned to public beta 4.")
     if data["provenance"]["modelStatus"] == "withheld":
         raise ValueError("A withheld current model is not a published score; audit a valid dated edition.")
     now = parse_stamp(args.as_of or data["requestedAt"])
-    if set(data["series"]) - APPROVED:
+    if not isinstance(data["series"], dict) or set(data["series"]) - APPROVED:
         raise ValueError("Unexpected series in public payload.")
     rows = {}
     for key, values in data["series"].items():
-        points = [(dt.date.fromisoformat(p["date"]), D(p["value"])) for p in values]
-        if any(not v.is_finite() or day > now.date() for day, v in points):
-            raise ValueError(f"Invalid/future observation in {key}")
-        if any(a[0] >= b[0] for a, b in zip(points, points[1:])):
-            raise ValueError(f"Duplicate or unsorted observation in {key}")
-        rows[key] = fresh(points, key, now)
+        rows[key] = fresh(read_points(values, key, now), key, now)
     evidence = {}
 
     def move(key, days, percentage=True, daily=False):
@@ -203,8 +255,10 @@ def main():
             D(WEIGHTS[a] * scores[a] + WEIGHTS[b] * scores[b]) / (WEIGHTS[a] + WEIGHTS[b]))
     expected = data["derived"]["scores"]
     computed = {**scores, **pillars, "composite": score}
-    mismatches = [k for k, v in computed.items() if k not in expected or expected[k] != v]
-    if data["provenance"]["availableWeight"] != D(units)/100:
+    mismatches = [k for k, v in computed.items() if k not in expected or expected[k] != v
+                  or (expected[k] is not None and type(expected[k]) is not D)]
+    if (type(data["provenance"]["availableWeight"]) is not D
+            or data["provenance"]["availableWeight"] != D(units)/100):
         mismatches.append("availableWeight")
     report = {"scope": "Offline public-score arithmetic, not provider or forecast verification",
               "input_sha256": hashlib.sha256(payload).hexdigest(),
