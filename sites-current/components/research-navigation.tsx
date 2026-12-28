@@ -4,14 +4,14 @@ import {LABELS,link,say} from '../lib/routes';
 import type {Locale} from '../lib/economics/types';
 export const RESEARCH_GROUPS=[
  {id:'home',es:'Ahora',en:'Overview',pages:['home']},
- {id:'macro',es:'Macro',en:'Macro',pages:['macro','cycle','signals']},
+ {id:'macro',es:'Macro',en:'Macro',pages:['macro','cycle','signals','history']},
  {id:'bitcoin',es:'Bitcoin',en:'Bitcoin',pages:['bitcoin']},
  {id:'learn',es:'Aprender',en:'Learn',pages:['learn']},
  {id:'tracking',es:'Radar',en:'Radar',pages:['radar','briefs']},
  {id:'trust',es:'Más',en:'More',pages:['status','method','sources','privacy','about','legal','changelog']},
 ] as const;
 const MOBILE_PRIMARY=['home','macro','bitcoin','learn','radar'] as const;
-const MOBILE_MORE=['cycle','briefs','status','method','sources','privacy','about','legal','changelog'] as const;
+const MOBILE_MORE=['cycle','history','briefs','status','method','sources','privacy','about','legal','changelog'] as const;
 const mobileNames={home:['Ahora','Now'],macro:['Macro','Macro'],bitcoin:['Bitcoin','Bitcoin'],learn:['Aprender','Learn'],radar:['Radar','Radar']};
 export function ResearchNavigation({locale,active,mobile=false}:{locale:Locale;active:string;mobile?:boolean}){
  const root=useRef<HTMLDivElement>(null);

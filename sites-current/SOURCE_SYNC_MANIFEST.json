@@ -1,7 +1,7 @@
 {
   "sourceProject": "appgprj_6ace4c9cb44881918b979e11d440c586",
-  "sitesVersion": 80,
-  "sitesCommit": "0fdc12372019949e16a8318394770c64418c5b42",
+  "sitesVersion": 81,
+  "sitesCommit": "3b9b30af9830162ae7b8f78132a4d52a5e0a7a95",
   "pathPrefix": "sites-current/",
   "files": [
     {
@@ -27,12 +27,12 @@
     {
       "path": "README.md",
       "mode": "100644",
-      "sha": "4a96e3f85103b156344a01ac7aaa9a6413775d19"
+      "sha": "8e6280e1248ab3b911d4e334c5b7fbaf1aaaf30f"
     },
     {
       "path": "app/[locale]/[[...path]]/page.tsx",
       "mode": "100644",
-      "sha": "ad49f2422390f1d08fc5bd056fc10b0d72ab3ed2"
+      "sha": "d9b6bd95424b3047a81ddd0e0d49a5a21eaa1ddd"
     },
     {
       "path": "app/api/bitcoin-reference/route.ts",
@@ -132,7 +132,7 @@
     {
       "path": "app/globals.css",
       "mode": "100644",
-      "sha": "a9d202a62b0086a1cc69dd501b484cc5e456fd4b"
+      "sha": "4235ea1332cb2df5e0db5174b17bfae00f29b576"
     },
     {
       "path": "app/layout.tsx",
@@ -370,6 +370,11 @@
       "sha": "1072a8661f0c5a897370f7687c3a047c974520cd"
     },
     {
+      "path": "components/historical-lab.tsx",
+      "mode": "100644",
+      "sha": "d6576404bcd56473a8c324f03507e2df9eea33de"
+    },
+    {
       "path": "components/home-hero.tsx",
       "mode": "100644",
       "sha": "5ede2638943516ee3e533adf7bdf939522177e27"
@@ -387,7 +392,7 @@
     {
       "path": "components/locale-link.tsx",
       "mode": "100644",
-      "sha": "a4547530b3aefd55ae043b7ef986981c57cc2ad1"
+      "sha": "d7816ee138cdf3e0dba58ccfb76ddc164d8efa0e"
     },
     {
       "path": "components/macro-bridge-chart.tsx",
@@ -412,7 +417,7 @@
     {
       "path": "components/pages.tsx",
       "mode": "100644",
-      "sha": "1affb5f40dcdd48861dc081af648b09778d89889"
+      "sha": "99b4b3f4d75dd53e1a9bd5ec05bb14db00ef55ff"
     },
     {
       "path": "components/predictive-validation.tsx",
@@ -447,7 +452,7 @@
     {
       "path": "components/research-navigation.tsx",
       "mode": "100644",
-      "sha": "504914365d4fb504489ed8873f2dc26360fa1c25"
+      "sha": "39436e1def01ae7ef35a133a6321e28136d9e99a"
     },
     {
       "path": "components/research-pair-lab.tsx",
@@ -635,6 +640,11 @@
       "sha": "f02283b8124b6e39d98533ca9f93913a7adf30f8"
     },
     {
+      "path": "docs/HISTORICAL_LAB_20261228.md",
+      "mode": "100644",
+      "sha": "4b13d101f90ad825be4c73d8cb3c99e4f2b68521"
+    },
+    {
       "path": "docs/INDEX_READING_20261204.md",
       "mode": "100644",
       "sha": "c829792e97bddb7a9a9304d33fc63319e42bc860"
@@ -682,7 +692,7 @@
     {
       "path": "docs/RELEASE_GATE.md",
       "mode": "100644",
-      "sha": "6a67693b4cdc84f1698f6452ab47697de9d019d1"
+      "sha": "23c3f0cfe096a396fc24aab32822c710b7a61a0c"
     },
     {
       "path": "docs/RELIABILITY_BETA_2.md",
@@ -793,6 +803,31 @@
       "path": "eslint.config.mjs",
       "mode": "100644",
       "sha": "47320ef329a084818a489c7c2c9baa9141f22937"
+    },
+    {
+      "path": "evidence/history-lab/archive-parity.json",
+      "mode": "100644",
+      "sha": "b18e1ab759624ad70a7c865098782f422fe41e5b"
+    },
+    {
+      "path": "evidence/history-lab/browser-qa.json",
+      "mode": "100644",
+      "sha": "584dafa6523622c2146088f33d677337d69276b9"
+    },
+    {
+      "path": "evidence/history-lab/independent-verification.json",
+      "mode": "100644",
+      "sha": "9ef47acac55bf69c5b4c476347575eded721fd52"
+    },
+    {
+      "path": "evidence/history-lab/public-edition-20261228.json.gz",
+      "mode": "100644",
+      "sha": "fff6433a30db1beaea115cefcf75a619473dc494"
+    },
+    {
+      "path": "evidence/history-lab/release-gate.json",
+      "mode": "100644",
+      "sha": "e795f0680ac79f6286db7984875120ed1d55d48e"
     },
     {
       "path": "evidence/source-sample.json",
@@ -947,7 +982,7 @@
     {
       "path": "lib/economics/registry.ts",
       "mode": "100644",
-      "sha": "2349da723853876085c0b4640fc1976f5fe8da14"
+      "sha": "96dbdcb89162cbc834d7548fee54959494b853b3"
     },
     {
       "path": "lib/economics/types.ts",
@@ -963,6 +998,26 @@
       "path": "lib/historical-comparison.ts",
       "mode": "100644",
       "sha": "3f613e80f0fa8ca04102954fa3dc551397d0ac0f"
+    },
+    {
+      "path": "lib/historical-lab-export.ts",
+      "mode": "100644",
+      "sha": "d4650f0fe719693d181d4dc2f334f987d2e583d1"
+    },
+    {
+      "path": "lib/historical-lab-report.json",
+      "mode": "100644",
+      "sha": "6b94da0b5eb79606eef2379bde9a2eeb43df3bce"
+    },
+    {
+      "path": "lib/historical-lab-selection.ts",
+      "mode": "100644",
+      "sha": "29c99f0fb6d457dff0c93d1c415a72dec1c08a9c"
+    },
+    {
+      "path": "lib/historical-lab.ts",
+      "mode": "100644",
+      "sha": "7da87581c579bc71376614fe463163158617fef7"
     },
     {
       "path": "lib/home-coverage.ts",
@@ -1362,7 +1417,7 @@
     {
       "path": "lib/routes.ts",
       "mode": "100644",
-      "sha": "90d492f45b646e812bfc5953f9f691741b29727f"
+      "sha": "558b22d2b16d9b7affe7ed3116c979bf2ea09e0b"
     },
     {
       "path": "lib/scenario-editorial.ts",
@@ -1417,7 +1472,7 @@
     {
       "path": "package.json",
       "mode": "100644",
-      "sha": "ecf8abfbe9268973825e0e5cb2712d8b7eb69b9b"
+      "sha": "9d29331d56c1c94482d7dae74f4448b0f697f054"
     },
     {
       "path": "pnpm-lock.yaml",
@@ -3140,6 +3195,11 @@
       "sha": "10b4a58c49ed46bff685b46f135d4700f51effff"
     },
     {
+      "path": "scripts/build-historical-lab.mjs",
+      "mode": "100644",
+      "sha": "3e93391265e9b5d504a536e3bfe531b38ccfdae3"
+    },
+    {
       "path": "scripts/build-learning-icons.mjs",
       "mode": "100644",
       "sha": "eb44aa130cc8bef093a334c9d08af569fa5db638"
@@ -3287,7 +3347,7 @@
     {
       "path": "scripts/release-check.mjs",
       "mode": "100644",
-      "sha": "e53c1b6b372164303a665cb69e9347363f7ab2d6"
+      "sha": "9af377f3ea23eac925c6de7fbc3ef2031fe8bb9a"
     },
     {
       "path": "scripts/render-brand-proof.mjs",
@@ -3330,6 +3390,11 @@
       "sha": "ff805a7b709280d624f9335244de74ac3d89fb99"
     },
     {
+      "path": "scripts/verify-historical-lab.py",
+      "mode": "100644",
+      "sha": "862aed40e0f5cb0e1024edbbfb14373c9931d591"
+    },
+    {
       "path": "styles/bitcoin-tools.css",
       "mode": "100644",
       "sha": "47661d21a06bd23436ad9c2afef28ec93d057a8a"
@@ -3353,6 +3418,11 @@
       "path": "styles/daily-brief.css",
       "mode": "100644",
       "sha": "760460433d47c1a1511c7c3bcb148b97e61d98a9"
+    },
+    {
+      "path": "styles/historical-lab.css",
+      "mode": "100644",
+      "sha": "e76557f9c7ffdf831ec055e272e1757e3aa3b16e"
     },
     {
       "path": "styles/home-hero.css",
@@ -3530,6 +3600,16 @@
       "sha": "e4f62362e5743113143f11fb4d5d1571eddb0141"
     },
     {
+      "path": "tests/historical-lab-engine.test.mjs",
+      "mode": "100644",
+      "sha": "1e073ac288c8f02902032d85bfe2765f5f6844af"
+    },
+    {
+      "path": "tests/historical-lab-ui.test.mjs",
+      "mode": "100644",
+      "sha": "a93272fd6cecf93e02f3b6fe2093650d6bef7606"
+    },
+    {
       "path": "tests/home-coverage.test.mjs",
       "mode": "100644",
       "sha": "d6c6ca12004a16cba5df54d764a2ce0a6d83d310"
@@ -3627,7 +3707,7 @@
     {
       "path": "tests/release-check.test.mjs",
       "mode": "100644",
-      "sha": "fdda4e9c350c51ba29ac4e7830f1013dca741f5a"
+      "sha": "b8ec3d11e56131573416f1762f06e6ec81eb7def"
     },
     {
       "path": "tests/reliability-v66.test.mjs",

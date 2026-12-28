@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
 const fixtureName = 'fixtures/public-macro-2026-12-28.json.gz';
 const auditFiles = ['test_verify_public_score.py', 'test-unchanged-native-readback.mjs', 'verify-public-score.py', fixtureName];
-const baseChecks = ['test', 'typecheck', 'lint', 'build'];
+const baseChecks = ['test', 'typecheck', 'lint', 'history:check', 'build'];
 const checksum = file => createHash('sha256').update(readFileSync(file)).digest('hex');
 
 export function releasePlan(args, root = projectRoot, env = process.env) {
@@ -30,6 +30,7 @@ export function releasePlan(args, root = projectRoot, env = process.env) {
     const integrationSite = path.join(path.dirname(realpathSync(path.join(verificationDir, 'test-unchanged-native-readback.mjs'))), '../sites-current');
     if (!existsSync(integrationSite) || realpathSync(integrationSite) !== realpathSync(root)) throw Error('Independent integration script must resolve to this exact sites-current checkout.');
     const python = env.BRANGE_PYTHON || (process.platform === 'win32' ? 'python' : 'python3');
+    checks.push({ name: 'independent-historical-arithmetic', command: python, args: [path.join(root, 'scripts', 'verify-historical-lab.py')] });
     checks.push({ name: 'independent-public-arithmetic', command: python, args: [path.join(verificationDir, 'test_verify_public_score.py'), '-v'] });
     checks.push({ name: 'synthetic-unchanged-native-readback', command: process.execPath, args: ['--import', './tests/loader.mjs', path.join(verificationDir, 'test-unchanged-native-readback.mjs')] });
   }
@@ -61,6 +62,8 @@ function main() {
     const evidence = { schema: 'brangecycle-release-gate-v1', scope: plan.scope, node: process.version,
       platform: process.platform, packageSha256: checksum(path.join(plan.root, 'package.json')),
       lockfileSha256: checksum(path.join(plan.root, 'pnpm-lock.yaml')),
+      historicalReportSha256: checksum(path.join(plan.root, 'lib/historical-lab-report.json')),
+      historicalFixtureSha256: checksum(path.join(plan.root, 'evidence/history-lab/public-edition-20261228.json.gz')),
       ...(plan.scope === 'FULL_OFFLINE_GATE' ? { fixtureSha256: checksum(path.join(plan.verificationDir, fixtureName)), independentFilesSha256: Object.fromEntries(auditFiles.filter(file => file !== fixtureName).map(file => [file, checksum(path.join(plan.verificationDir, file))])) } : {}),
       limitations: 'Local checks only; no provider collection, deployment, scheduled-run proof, live data validation or mirror parity assertion.' };
     const result = runChecks(plan);

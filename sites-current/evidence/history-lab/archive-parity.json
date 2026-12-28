@@ -1,0 +1,25 @@
+{
+  "archiveEdition": "2026-12-04T07:58:52.946Z",
+  "nativeEdition": "2026-12-28T04:02:40.411Z",
+  "sourceIdsCompared": 16,
+  "nativeObservations": 16241,
+  "additionalVerifiedHistory": 43913,
+  "combined": 60154,
+  "overlapDates": 16160,
+  "overlapExact": 16104,
+  "overlapRepresentationDifferencesBelow1eMinus10": 43,
+  "overlapNontrivialDifferences": 13,
+  "nativeOnly": 81,
+  "staticFilesMatchingArchiveExactly": 9,
+  "sourcePolicy": "public-only; no extra history reimported",
+  "indproAnnualMeans": {
+    "archive": {
+      "2017": 98.89014166666668,
+      "2022": 100.00000833333333
+    },
+    "native": {
+      "2017": 98.89014166666668,
+      "2022": 100.00000833333333
+    }
+  }
+}

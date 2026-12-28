@@ -1,0 +1,65 @@
+{
+  "scope": "local browser QA, simulated CSS iframe viewports; not physical devices",
+  "desktop": {
+    "innerWidth": 1363,
+    "clientWidth": 1348,
+    "scrollWidth": 1348,
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "languages": [
+      "es",
+      "en"
+    ],
+    "interaction": [
+      "period 2008 withheld/55%",
+      "period 2020 March 61/87%",
+      "June 2022 compared +7",
+      "next April 2020 65/87%, +11",
+      "ES\u2192EN preserves selection and comparison",
+      "CSV actual download 36 rows 2019-01-31 to 2021-12-31"
+    ]
+  },
+  "iframes": [
+    {
+      "width": 320,
+      "clientWidth": 305,
+      "scrollWidth": 305,
+      "language": "es",
+      "theme": [
+        "light",
+        "dark"
+      ],
+      "allThreeTablesExpanded": true,
+      "tableInternalScrollWidths": [
+        311,
+        332,
+        361
+      ],
+      "tableClientWidth": 243,
+      "mobileNav": true
+    },
+    {
+      "width": 390,
+      "clientWidth": 375,
+      "scrollWidth": 375,
+      "language": "en",
+      "theme": [
+        "light"
+      ],
+      "mobileNav": true
+    },
+    {
+      "width": 768,
+      "clientWidth": 753,
+      "scrollWidth": 753,
+      "language": "es",
+      "theme": [
+        "light"
+      ],
+      "mobileNav": true
+    }
+  ],
+  "scopeLimit": "No real mobile OS/Safari/touch verification; local test harness not shipped; live smoke separate"
+}

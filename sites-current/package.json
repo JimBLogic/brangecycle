@@ -14,6 +14,7 @@
     "db:generate": "drizzle-kit generate",
     "test": "node --import ./tests/loader.mjs --test --test-reporter=tap tests/*.test.mjs",
     "typecheck": "tsc --noEmit",
+    "history:check": "node --import ./tests/loader.mjs scripts/build-historical-lab.mjs --check",
     "release:check": "node scripts/release-check.mjs"
   },
   "dependencies": {

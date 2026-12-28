@@ -15,6 +15,7 @@ Independent educational research, not a financial recommendation or a calibrated
 | What changed, and when? | [Overview](https://brangecycle.jimblogic.chatgpt.site/es/) — compare dated editions, see the baseline actually used. |
 | Why does the index have that value? | [Cycle](https://brangecycle.jimblogic.chatgpt.site/es/ciclo) — signal contributions, coverage and methodology. |
 | Are the sources and daily checks reliable? | [Data status](https://brangecycle.jimblogic.chatgpt.site/es/estado-datos#reliability) — daily windows and observation coverage separately. |
+| How would the model read earlier economic periods? | [Historical lab](https://brangecycle.jimblogic.chatgpt.site/es/laboratorio-historico) — 323 retrospective cutoffs, with explicit coverage and missing scores. |
 | How can I inspect the data? | [Signals](https://brangecycle.jimblogic.chatgpt.site/es/senales) and [Macro monitor](https://brangecycle.jimblogic.chatgpt.site/es/monitor-macro). |
 | How can I learn and reproduce? | [Learn](https://brangecycle.jimblogic.chatgpt.site/es/aprender), [Method](https://brangecycle.jimblogic.chatgpt.site/es/metodo), [current review](docs/RELIABILITY_REVIEW_20261228.md). |
 
@@ -22,7 +23,7 @@ Independent educational research, not a financial recommendation or a calibrated
 
 - Vinext/React SSR with a BrangeCycle-specific Sites D1 binding (DB). The native macro collector is authoritative. ABCM is a versioned historical/transition reference, not the current job's database.
 - Immutable native economic editions are distinct from daily attempts, source verification times and Bitcoin reference quotes. No new edition is needed for an unchanged successful check.
-- Public visitors read persisted observations; the legacy transition reader may consult ABCM's saved read-only API when native data is unavailable, and cache derived edition references. Normal native readback does not initiate provider collection.
+- Public visitors read persisted observations. The legacy transition path may retain a locally saved ABCM edition, but does not query ABCM during native outage. Normal native readback does not initiate provider collection. The historical lab independently reuses the nine local checksum-addressed archive files.
 - Owner-only fixed-shape job interfaces use persisted lease and retry controls. Public visitors cannot trigger collection. Scheduled execution and proof of observed completion are separate matters.
 - The publication variant is `brange-public-beta-4`; private-model results must not be used as if they were public results. Historic snapshots are projections at their original cutoff, not current readings.
 
@@ -34,10 +35,12 @@ Use Node 24 and the committed pnpm lockfile. Install through the Sites dependenc
 npm run typecheck
 npm run lint
 npm test
+npm run history:check
+python3 scripts/verify-historical-lab.py
 npm run build
 ```
 
-Tests use isolated SQLite, captured samples and synthetic edge cases. They do not update hosted D1. For active rules see [public beta](docs/PUBLIC_BETA.md), [data-state definitions](docs/DATA_STATUS_EXPLAINED.md), [latest evidence contract](docs/RELIABILITY_REVIEW_20261228.md). Earlier release documents and `release-manifest.json` are historical evidence of the private release candidate, not present-day operational status.
+Tests use isolated SQLite, captured samples and synthetic edge cases. They do not update hosted D1. [Historical lab protocol and limits](docs/HISTORICAL_LAB_20261228.md). For active rules see [public beta](docs/PUBLIC_BETA.md), [data-state definitions](docs/DATA_STATUS_EXPLAINED.md), [latest evidence contract](docs/RELIABILITY_REVIEW_20261228.md). Earlier release documents and `release-manifest.json` are historical evidence of the private release candidate, not present-day operational status.
 
 ## Public read interfaces
 
