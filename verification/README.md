@@ -14,3 +14,16 @@ The independent decimal arithmetic reproduces the ten component labels/values (n
 [Arithmetic report](arithmetic-2026-12-28.json) · [live v78 checks](live-v78-checks.json) · [source review](../sites-current/docs/RELIABILITY_REVIEW_20261228.md).
 
 The results establish arithmetic agreement for this dated input, not a claim that providers' measurements are independently verified, that the index is predictive, or that future editions will match. For every other edition use its own observations, public policy and explicit as-of time. A withheld edition is intentionally not a score.
+
+## Exact-edition unchanged health integration (v79)
+
+From the repository root:
+
+```sh
+cd sites-current
+node --import ./tests/loader.mjs ../verification/test-unchanged-native-readback.mjs
+```
+
+[Recorded output](unchanged-native-readback.json) demonstrates the native read entry point with a synthetic older edition and valid later unchanged check, using a local SQLite database. Health goes from zero to 16 public eligible observations while leaving the edition timestamp and snapshot count unchanged; zero provider fetches and read-path writes. This is intentionally a synthetic integration result, not a live unchanged run.
+
+[Final v79 live readback](live-v79-checks.json) and [independent v79 arithmetic](arithmetic-v79-2026-12-28.json) verify the survey health-only correction while preserving every permitted observation and score.
