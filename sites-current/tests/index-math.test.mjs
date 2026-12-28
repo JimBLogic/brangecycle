@@ -162,3 +162,19 @@ test('quarterly debt expires from quarter end and Treasury requires a current cu
   assert.equal(old.sixForce.forces.debt.available,false);
   assert.equal(old.ratios.debtToM2,null);
 });
+
+test('in-month regional survey freshness does not incorrectly wait for month end; full-period inputs still do',async()=>{
+ const {referencePeriodEnd,observationAgeDays,seriesFreshForKey}=await import('../lib/macro-core/lib/observation-freshness.mjs');
+ const now=Date.parse('2026-12-28T04:02:40.411Z');
+ const point={date:'2026-12-01',value:24.3902435303};
+ const row=[point];
+ // FRED CFSBCACTIVITYMFG reports December's value in the December 22 release.
+ assert.equal(seriesFreshForKey(row,'manufacturingSurvey',75,now),true);
+ assert.ok(observationAgeDays('manufacturingSurvey',point.date,now)>27);
+ assert.equal(referencePeriodEnd('manufacturingSurvey',point.date,now),null);
+ assert.equal(seriesFreshForKey(row,'m2',75,now),false);
+ assert.equal(seriesFreshForKey(row,'cpi',75,now),false);
+ assert.equal(seriesFreshForKey([{date:'2027-01-01',value:1}],'manufacturingSurvey',75,now),false);
+ assert.equal(seriesFreshForKey([{date:'2026-12-15',value:1}],'manufacturingSurvey',75,now),false);
+ assert.equal(seriesFreshForKey([{date:'2026-10-01',value:1}],'manufacturingSurvey',75,now),false);
+});

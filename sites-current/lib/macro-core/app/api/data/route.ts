@@ -1,3 +1,4 @@
+import {readVerifiedEditionCheck} from '@/lib/public-reliability';
 import {hasSignalScores} from '../../../../economics/index-math';
 import {annualBase} from '../../../../economics/annual-base';
 import {saveBitcoinReference} from '@/lib/bitcoin-reference';
@@ -791,7 +792,8 @@ export async function readPersistedEdition(request: Request) {
         Number.isFinite(storedBitcoin.blockHeight) || Number.isFinite(storedBitcoin.feeFast) || Number.isFinite(storedBitcoin.feeHour),
         Number.isFinite(storedBitcoin.supply) || Number.isFinite(storedBitcoin.hashRate) || Number.isFinite(storedBitcoin.difficulty),
       );
-      const health = snapshotHealth(persisted);
+      const verifiedEditionCheck=await readVerifiedEditionCheck(persisted.requestedAt);
+      const health = snapshotHealth(persisted,Date.now(),verifiedEditionCheck);
       const storedFreshness = (metrics.freshness ?? []).map((item) => {
         const audited = health.indicators.find(row => row.indicator === item.key);
         const recovered = item.status === "stale" && audited?.freshness.state === "FRESH" && !item.error;

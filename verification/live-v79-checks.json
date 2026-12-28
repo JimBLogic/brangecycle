@@ -1,0 +1,598 @@
+{
+  "source_commit": "49cfd933f18a43d5970131b3879e65ed56c2bb93",
+  "sites_version": 79,
+  "previous_sites_version": 78,
+  "recorded_live_checks": {
+    "/api/health": {
+      "status": 200,
+      "ms": 12300,
+      "bytes": 332,
+      "json": {
+        "service": "BrangeCycle",
+        "audience": "public-beta",
+        "editionVariant": "brange-public-beta-4",
+        "status": "AVAILABLE",
+        "editionAt": "2026-12-28T04:02:40.411Z",
+        "freshness": {
+          "lastCheckedAt": "2026-12-28T04:02:40.411Z",
+          "lastVerifiedAt": "2026-12-28T04:02:40.411Z",
+          "lastAttemptAt": "2026-12-28T04:02:26.090Z",
+          "checkedToday": true,
+          "state": "checked"
+        }
+      }
+    },
+    "/api/macro/data": {
+      "status": 200,
+      "ms": 13462,
+      "bytes": 593211,
+      "as_of": "2026-12-28T12:19:50.970607+00:00",
+      "edition": "2026-12-28T04:02:40.411Z",
+      "score": 51,
+      "coverage": 0.87,
+      "observations": 16241,
+      "restricted": []
+    },
+    "/api/reliability": {
+      "status": 200,
+      "ms": 11613,
+      "bytes": 8723,
+      "schema": "brange-public-reliability-v1",
+      "timezone": "Europe/Madrid",
+      "windowHour": 5,
+      "onTimeHour": 6,
+      "asOf": "2026-12-28T12:19:48.958Z",
+      "verified": 21,
+      "onTime": 18,
+      "published": 21,
+      "unchanged": 0,
+      "incomplete": 0,
+      "noRecord": 7,
+      "pending": 0,
+      "streak": 3,
+      "ignoredMalformed": 0,
+      "window_summary": [
+        [
+          "2026-12-01",
+          "no-record",
+          false
+        ],
+        [
+          "2026-12-02",
+          "no-record",
+          false
+        ],
+        [
+          "2026-12-03",
+          "no-record",
+          false
+        ],
+        [
+          "2026-12-04",
+          "published",
+          false
+        ],
+        [
+          "2026-12-05",
+          "published",
+          true
+        ],
+        [
+          "2026-12-06",
+          "published",
+          true
+        ],
+        [
+          "2026-12-07",
+          "published",
+          true
+        ],
+        [
+          "2026-12-08",
+          "published",
+          true
+        ],
+        [
+          "2026-12-09",
+          "published",
+          true
+        ],
+        [
+          "2026-12-10",
+          "published",
+          true
+        ],
+        [
+          "2026-12-11",
+          "published",
+          true
+        ],
+        [
+          "2026-12-12",
+          "published",
+          true
+        ],
+        [
+          "2026-12-13",
+          "published",
+          true
+        ],
+        [
+          "2026-12-14",
+          "published",
+          true
+        ],
+        [
+          "2026-12-15",
+          "published",
+          true
+        ],
+        [
+          "2026-12-16",
+          "published",
+          false
+        ],
+        [
+          "2026-12-17",
+          "published",
+          true
+        ],
+        [
+          "2026-12-18",
+          "no-record",
+          false
+        ],
+        [
+          "2026-12-19",
+          "no-record",
+          false
+        ],
+        [
+          "2026-12-20",
+          "published",
+          true
+        ],
+        [
+          "2026-12-21",
+          "published",
+          true
+        ],
+        [
+          "2026-12-22",
+          "published",
+          true
+        ],
+        [
+          "2026-12-23",
+          "published",
+          true
+        ],
+        [
+          "2026-12-24",
+          "no-record",
+          false
+        ],
+        [
+          "2026-12-25",
+          "no-record",
+          false
+        ],
+        [
+          "2026-12-26",
+          "published",
+          false
+        ],
+        [
+          "2026-12-27",
+          "published",
+          true
+        ],
+        [
+          "2026-12-28",
+          "published",
+          true
+        ]
+      ]
+    },
+    "/api/bitcoin-reference": {
+      "status": 200,
+      "ms": 2189,
+      "bytes": 227,
+      "json": {
+        "schema": "brange-bitcoin-reference-v1",
+        "scope": "saved-public-reference-not-live",
+        "provider": "CoinLore",
+        "usd": 48588.177368421,
+        "eur": 45417.31291335785,
+        "syncedAt": "2026-12-28T04:02:01.000Z",
+        "checkedAt": "2026-12-28T04:02:30.831Z"
+      }
+    },
+    "/api/bitcoin": {
+      "status": 503,
+      "ms": 1142,
+      "bytes": 58,
+      "json": {
+        "status": "UNAVAILABLE",
+        "error": "SPOT_NOT_IN_PUBLIC_BETA"
+      }
+    },
+    "/es/": {
+      "status": 200,
+      "ms": 10101,
+      "bytes": 176701,
+      "calendar_cells": 0
+    },
+    "/en/": {
+      "status": 200,
+      "ms": 5447,
+      "bytes": 175555,
+      "calendar_cells": 0
+    },
+    "/es/estado-datos": {
+      "status": 200,
+      "ms": 5015,
+      "bytes": 106615,
+      "calendar_cells": 28,
+      "calendar_present": true
+    },
+    "/en/data-status": {
+      "status": 200,
+      "ms": 3266,
+      "bytes": 104669,
+      "calendar_cells": 28,
+      "calendar_present": true
+    },
+    "/es/monitor-macro": {
+      "status": 200,
+      "ms": 7418,
+      "bytes": 886478,
+      "calendar_cells": 0
+    },
+    "/en/macro-monitor": {
+      "status": 200,
+      "ms": 3578,
+      "bytes": 882190,
+      "calendar_cells": 0
+    },
+    "/es/bitcoin": {
+      "status": 200,
+      "ms": 706,
+      "bytes": 67548,
+      "calendar_cells": 0,
+      "reference_link": true
+    },
+    "/en/bitcoin": {
+      "status": 200,
+      "ms": 1940,
+      "bytes": 67250,
+      "calendar_cells": 0,
+      "reference_link": true
+    },
+    "/es/?compare=week": {
+      "status": 200,
+      "ms": 2935,
+      "bytes": 177011,
+      "calendar_cells": 0,
+      "selected": "1 semana",
+      "comparison": " Índice   50  →  51   + 1  pt  Referencia histórica recalculada · Cobertura   87  % →  87  % ",
+      "attribution": " Cambio real del índice sin redondear :  +1,08  pt.   El índice publicado se redondea una vez al final.   Cambio mostrado :  +1  pt."
+    },
+    "/en/?compare=week": {
+      "status": 200,
+      "ms": 8059,
+      "bytes": 175884,
+      "calendar_cells": 0,
+      "selected": "1 week",
+      "comparison": " Score   50  →  51   + 1  pt  Reconstructed historical baseline · Coverage   87  % →  87  % ",
+      "attribution": " Unrounded score change :  +1.08  pt.   The published score is rounded only at the end.   Displayed change :  +1  pt."
+    },
+    "/es/?compare=custom&date=2026-12-21": {
+      "status": 200,
+      "ms": 4876,
+      "bytes": 177153,
+      "calendar_cells": 0,
+      "selected": "Elegir fecha",
+      "comparison": " Índice   50  →  51   + 1  pt  Referencia histórica recalculada · Cobertura   87  % →  87  % ",
+      "attribution": " Cambio real del índice sin redondear :  +1,08  pt.   El índice publicado se redondea una vez al final.   Cambio mostrado :  +1  pt."
+    },
+    "/en/?compare=month": {
+      "status": 200,
+      "ms": 3635,
+      "bytes": 171523,
+      "calendar_cells": 0,
+      "selected": "1 month",
+      "comparison": null,
+      "attribution": null
+    },
+    "/api/reading?at=2026-12-28T04%3A02%3A40.411Z&date=2026-12-27": {
+      "status": 200,
+      "ms": 880,
+      "bytes": 2025,
+      "at": "2026-12-28T04:02:40.411Z",
+      "baselineAt": "2026-12-27T04:01:30.835Z",
+      "state": "quiet",
+      "previousScore": 51,
+      "currentScore": 51,
+      "previousWeight": 0.87,
+      "currentWeight": 0.87,
+      "verification": {
+        "checkedAt": "2026-12-28T04:02:40.411Z",
+        "outcome": "published",
+        "editionAt": "2026-12-28T04:02:40.411Z"
+      },
+      "components": [
+        {
+          "key": "money",
+          "weight": 0.14,
+          "before": 87,
+          "after": 87
+        },
+        {
+          "key": "monetaryStance",
+          "weight": 0.13,
+          "before": 45,
+          "after": 45
+        },
+        {
+          "key": "creditRisk",
+          "weight": 0.13,
+          "before": null,
+          "after": null
+        },
+        {
+          "key": "termStructure",
+          "weight": 0.1,
+          "before": 35,
+          "after": 35
+        },
+        {
+          "key": "production",
+          "weight": 0.12,
+          "before": 32,
+          "after": 32
+        },
+        {
+          "key": "labour",
+          "weight": 0.08,
+          "before": 23,
+          "after": 23
+        },
+        {
+          "key": "consumerPrices",
+          "weight": 0.09,
+          "before": 70,
+          "after": 70
+        },
+        {
+          "key": "resourcesFx",
+          "weight": 0.06,
+          "before": 33,
+          "after": 33
+        },
+        {
+          "key": "debtBurden",
+          "weight": 0.09,
+          "before": 66,
+          "after": 66
+        },
+        {
+          "key": "fiscalImpulse",
+          "weight": 0.06,
+          "before": 55,
+          "after": 55
+        }
+      ]
+    },
+    "/api/reading?at=2026-12-28T04%3A02%3A40.411Z&date=2026-12-21": {
+      "status": 200,
+      "ms": 1935,
+      "bytes": 2082,
+      "at": "2026-12-28T04:02:40.411Z",
+      "baselineAt": "2026-12-21T05:02:08.006Z",
+      "state": "changed",
+      "previousScore": 50,
+      "currentScore": 51,
+      "previousWeight": 0.87,
+      "currentWeight": 0.87,
+      "verification": {
+        "checkedAt": "2026-12-28T04:02:40.411Z",
+        "outcome": "published",
+        "editionAt": "2026-12-28T04:02:40.411Z"
+      },
+      "components": [
+        {
+          "key": "money",
+          "weight": 0.14,
+          "before": 85,
+          "after": 87
+        },
+        {
+          "key": "monetaryStance",
+          "weight": 0.13,
+          "before": 45,
+          "after": 45
+        },
+        {
+          "key": "creditRisk",
+          "weight": 0.13,
+          "before": null,
+          "after": null
+        },
+        {
+          "key": "termStructure",
+          "weight": 0.1,
+          "before": 35,
+          "after": 35
+        },
+        {
+          "key": "production",
+          "weight": 0.12,
+          "before": 32,
+          "after": 32
+        },
+        {
+          "key": "labour",
+          "weight": 0.08,
+          "before": 23,
+          "after": 23
+        },
+        {
+          "key": "consumerPrices",
+          "weight": 0.09,
+          "before": 70,
+          "after": 70
+        },
+        {
+          "key": "resourcesFx",
+          "weight": 0.06,
+          "before": 22,
+          "after": 33
+        },
+        {
+          "key": "debtBurden",
+          "weight": 0.09,
+          "before": 66,
+          "after": 66
+        },
+        {
+          "key": "fiscalImpulse",
+          "weight": 0.06,
+          "before": 55,
+          "after": 55
+        }
+      ]
+    },
+    "/api/reading?at=2026-12-28T04%3A02%3A40.411Z&date=2026-11-28": {
+      "status": 200,
+      "ms": 1683,
+      "bytes": 287,
+      "at": "2026-12-28T04:02:40.411Z",
+      "baselineAt": null,
+      "state": "baseline",
+      "previousScore": null,
+      "currentScore": null,
+      "previousWeight": null,
+      "currentWeight": null,
+      "verification": {
+        "checkedAt": "2026-12-28T04:02:40.411Z",
+        "outcome": "published",
+        "editionAt": "2026-12-28T04:02:40.411Z"
+      },
+      "components": null
+    },
+    "/api/reading?at=2026-12-28T04%3A02%3A40.411Z&previous=1": {
+      "status": 200,
+      "ms": 1975,
+      "bytes": 2025,
+      "at": "2026-12-28T04:02:40.411Z",
+      "baselineAt": "2026-12-27T04:01:30.835Z",
+      "state": "quiet",
+      "previousScore": 51,
+      "currentScore": 51,
+      "previousWeight": 0.87,
+      "currentWeight": 0.87,
+      "verification": {
+        "checkedAt": "2026-12-28T04:02:40.411Z",
+        "outcome": "published",
+        "editionAt": "2026-12-28T04:02:40.411Z"
+      },
+      "components": [
+        {
+          "key": "money",
+          "weight": 0.14,
+          "before": 87,
+          "after": 87
+        },
+        {
+          "key": "monetaryStance",
+          "weight": 0.13,
+          "before": 45,
+          "after": 45
+        },
+        {
+          "key": "creditRisk",
+          "weight": 0.13,
+          "before": null,
+          "after": null
+        },
+        {
+          "key": "termStructure",
+          "weight": 0.1,
+          "before": 35,
+          "after": 35
+        },
+        {
+          "key": "production",
+          "weight": 0.12,
+          "before": 32,
+          "after": 32
+        },
+        {
+          "key": "labour",
+          "weight": 0.08,
+          "before": 23,
+          "after": 23
+        },
+        {
+          "key": "consumerPrices",
+          "weight": 0.09,
+          "before": 70,
+          "after": 70
+        },
+        {
+          "key": "resourcesFx",
+          "weight": 0.06,
+          "before": 33,
+          "after": 33
+        },
+        {
+          "key": "debtBurden",
+          "weight": 0.09,
+          "before": 66,
+          "after": 66
+        },
+        {
+          "key": "fiscalImpulse",
+          "weight": 0.06,
+          "before": 55,
+          "after": 55
+        }
+      ]
+    }
+  },
+  "source_check": {
+    "official_reference": "https://fred.stlouisfed.org/series/CFSBCACTIVITYMFG",
+    "fred_page_displayed_value": 24.39024,
+    "fred_page_updated_at": "2026-12-22 09:05 CST",
+    "stored_value": 24.3902435303,
+    "same_observation": true,
+    "freshness_before": "stale",
+    "freshness_after": "live",
+    "healthy_public_series_before": 15,
+    "healthy_public_series_after": 16,
+    "public_catalog_total": 16,
+    "native_authenticated_status": "HEALTHY"
+  },
+  "native_status": {
+    "edition_at": "2026-12-28T04:02:40.411Z",
+    "provider_checked_at": "2026-12-28T04:02:40.411Z",
+    "weight": 1,
+    "verified": true,
+    "other_nonhealthy": [
+      "sp500:DEGRADED",
+      "vix:DEGRADED",
+      "bitcoin:STALE"
+    ]
+  },
+  "comparison": {
+    "same_edition": true,
+    "same_observations": true,
+    "canonical_observation_sha256_v78": "b804a11f1520df281c02a95f65711a3067d5dea05e6e65dd4039ddb556dc53ef",
+    "canonical_observation_sha256_v79": "b804a11f1520df281c02a95f65711a3067d5dea05e6e65dd4039ddb556dc53ef",
+    "same_scores": true,
+    "same_weights": true
+  },
+  "arithmetic_status": "PASS",
+  "limits": "No new collection or stored rewrite. Current public health correction only; first natural v79 close and physical mobile devices remain unverified."
+}

@@ -62,3 +62,22 @@ test('completion across the 05:00 boundary never proves the current daily window
  const cross={...complete,last_success_start:'2026-12-10T03:59:59.000Z',last_success:check,last_daily:'2026-12-10T04:00:03.000Z'};
  assert.equal(publicFreshnessFromRow(cross,now).checkedToday,false);
 });
+
+test('old snapshot health is refreshed only by a matching valid unchanged check; stale observations stay stale',async()=>{
+ const {snapshotHealth}=await import('../lib/macro-core/app/data/snapshot-health.ts');
+ const at='2026-12-25T04:02:00.000Z',checkedAt='2026-12-28T04:02:00.000Z',now=Date.parse('2026-12-28T10:00:00Z');
+ const snapshot={requestedAt:at,metrics:{series:{m2:[{date:'2026-11-01',value:100}],
+  cpi:[{date:'2026-09-01',value:100}],oil:[{date:'2026-12-23',value:90}],
+  manufacturingSurvey:[{date:'2026-12-01',value:24.3902435303}]},
+  freshness:[{key:'m2',source:'api',status:'live'},{key:'cpi',source:'api',status:'live'},
+   {key:'oil',source:'api',status:'last-known-good'},{key:'manufacturingSurvey',source:'api',status:'stale'}]},provenance:{}};
+ const health=(proof,key)=>snapshotHealth(snapshot,now,proof).indicators.find(x=>x.indicator===key);
+ assert.equal(health(null,'m2').status,'STALE');
+ assert.equal(health({editionAt:'2026-12-24T04:02:00.000Z',checkedAt},'m2').status,'STALE');
+ const proof={editionAt:at,checkedAt};
+ assert.equal(health(proof,'m2').status,'HEALTHY');
+ assert.equal(health(proof,'cpi').status,'STALE');
+ assert.equal(health(proof,'oil').status,'STALE');
+ assert.equal(health(proof,'manufacturingSurvey').status,'HEALTHY');
+ assert.equal(health(proof,'manufacturingSurvey').freshness.age_basis,'survey_month_label');
+});
