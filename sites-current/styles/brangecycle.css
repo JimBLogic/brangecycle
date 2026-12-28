@@ -192,3 +192,11 @@
 .series-availability>ul>li a{display:inline-flex;align-items:center;min-height:44px}
 .index-equation span{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .score-simulator>label select{max-width:100%;margin-inline-start:.35rem;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:.5rem;padding:.45rem}
+
+/* Read-only data status: five counts, readable without a color legend. */
+.series-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5rem),1fr));gap:.5rem;margin:1rem 0}
+.series-summary>div{display:flex;flex-direction:column;justify-content:space-between;min-width:0;padding:.65rem .75rem;border:1px solid var(--line);border-radius:.6rem;gap:.3rem}
+.series-summary dt{font-size:.875rem;line-height:1.35;overflow-wrap:anywhere;color:var(--muted)}
+.series-summary dd{margin:0;font-size:1.5rem;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums}
+.series-summary-link{display:inline-flex;align-items:center;min-height:44px}
+.freshness-window{font-weight:600}

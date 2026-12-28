@@ -37,6 +37,10 @@ export function FreshnessStatus({locale:l,check,editionAt,compact=false}:{
       {savedAt&&<> · {say(l,'Edición guardada','Saved edition')}: {stamp(savedAt)}</>}
       {(checkedAt||lastDifferentAttempt||savedAt)&&<> ({say(l,'hora de Menorca','Menorca time')})</>}
     </p>
+    <p className="freshness-window" data-window={check.checkedToday&&state!=='unverified'?'verified':'not-verified'}>{check.checkedToday&&state!=='unverified'
+      ?say(l,'Ventana diaria (desde las 05:00): comprobación completada.','Daily window (since 05:00): check completed.')
+      :say(l,'Ventana diaria (desde las 05:00): aún sin cierre verificado.','Daily window (since 05:00): no verified completion yet.')}
+    </p>
     <p>{say(l,'La comprobación es automática, no en tiempo real. La fecha de cada dato depende del calendario de su fuente.','Checks run automatically, not in real time. Each observation date follows its source’s release calendar.')}</p>
   </aside>;
 }

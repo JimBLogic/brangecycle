@@ -36,16 +36,20 @@ function parse(row:Row|undefined,current?:BriefIndex):BriefEdition|null{
     freshness:freshness.filter(f=>publicSeries(f.key))};
  }catch{return null;}
 }
-export async function readDailyReading(edition:Edition|null,now=Date.now()){
+export async function readDailyReading(edition:Edition|null,now=Date.now(),before?:string){
  if(!edition)return dailyReading(null,null,now);
  try{
   const at=edition.committedAt;
   const {db}=getBindings();
-  const data=await db.prepare(`SELECT requested_at AS at,
+  const select=`SELECT requested_at AS at,
    scores_json AS scores, provenance_json AS meta,
    metrics_json -> '$.latest' AS latest, metrics_json -> '$.freshness' AS freshness
-   FROM macro_snapshots WHERE requested_at<=? ORDER BY requested_at DESC LIMIT 2`).bind(at).all<Row>();
+   FROM macro_snapshots`;
+  const data=before?await db.prepare(`SELECT * FROM (${select} WHERE requested_at=? LIMIT 1)
+    UNION ALL SELECT * FROM (${select} WHERE requested_at<? ORDER BY requested_at DESC LIMIT 1)
+    ORDER BY at DESC`).bind(at,before).all<Row>():
+   await db.prepare(`${select} WHERE requested_at<=? ORDER BY requested_at DESC LIMIT 2`).bind(at).all<Row>();
   if(data.results[0]?.at!==at)return dailyReading(null,null,now);
   return dailyReading(parse(data.results[0],verifiedHomeIndex(edition)),parse(data.results[1]),now);
- }catch{return dailyReading(null,null,now);}
+ }catch(error){if(before)throw error;return dailyReading(null,null,now);}
 }

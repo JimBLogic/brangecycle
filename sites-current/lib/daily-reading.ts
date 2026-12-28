@@ -35,6 +35,6 @@ export function dailyReading(current:BriefEdition|null,previous:BriefEdition|nul
  const opposition=lead?.key==='dollar'&&!lead.revision&&btc&&!btc.revision&&
    btc.before.date===lead.before.date&&btc.after.date===lead.after.date&&btc.before.date!==btc.after.date&&
    btc.delta!==0&&Math.sign(btc.delta)===Math.sign(lead.delta)?btc:null;
- return {at:current.at,baselineAt:previous.at,moves,lead,opposition,state:lead?'changed' as const:moves.length?'quiet' as const:'not-comparable' as const};
+ return {at:current.at,baselineAt:previous.at,previousScore:previous.index,currentScore:current.index,previousWeight:previous.meta.availableWeight,currentWeight:current.meta.availableWeight,moves,lead,opposition,state:lead?'changed' as const:moves.length?'quiet' as const:'not-comparable' as const};
 }
 export type DailyReading=ReturnType<typeof dailyReading>;

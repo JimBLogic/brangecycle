@@ -51,7 +51,7 @@ export function ResearchDesk({locale:l,edition:e,historical}:{locale:Locale;edit
     return <article className="lab-formula" key={k}><h3>{signalNames[k][i]}</h3><span>{say(l,'Peso base','Base weight')} {num(l,w*100,0)} % {row?.points!=null?('· '+say(l,'Aporte','Contribution')+' '+num(l,row.points,2)) :''}</span><code>{formulas[k]}</code>
     <p>{say(l,'Puntuación comprobada','Verified component')}: <strong>{num(l,audit?.matches?audit.score:null,0)}</strong></p>
     {audit?.matches&&<ul className="lab-inputs">{audit.inputs.map(t=><li key={t.name}>{t.name}: {num(l,t.value,4)} {t.unit}{t.end?' ('+(t.start?t.start+' → ':'')+t.end+')':''}</li>)}</ul>}
-    <div className="lab-source-links">{inputKeys[k].map(input=><a key={input} href={link(l,'signals',BY_KEY[input].slug)}>{BY_KEY[input].name[l]}</a>)}</div></article>;
+    <div className="lab-source-links">{k==='fiscalImpulse'&&audit?.matches&&audit.inputs[0]?.series==='treasuryDebt'?<a href="https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/debt-to-the-penny">{say(l,'Deuda diaria del Tesoro','Daily Treasury debt')}</a>:inputKeys[k].map(input=><a key={input} href={link(l,'signals',BY_KEY[input].slug)}>{BY_KEY[input].name[l]}</a>)}</div></article>;
    })}</div>
    <p><a href={link(l,'cycle')+'#market-reading'}>{say(l,'Ver trazas, cobertura y escenarios del modelo','See model traces, coverage and scenarios')}</a></p>
   </section>

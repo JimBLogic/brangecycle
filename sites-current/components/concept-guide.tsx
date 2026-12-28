@@ -4,7 +4,7 @@ import {concepts,groupNames,groups,referencesFor,reviewed,seriesTopic,type Topic
 import {say} from '../lib/routes';
 import type {Locale} from '../lib/economics/types';
 import {outsideDialog,readingOrigin,sheetGesture} from './reading-origin';
-import {ReadingModeControl,useReadingMode} from './reading-mode';
+import {useReadingMode} from './reading-mode';
 
 type Request = {locale:Locale;topic:Topic;macro?:boolean;restore:()=>void};
 const Guide = createContext<((request:Request)=>void)|null>(null);
@@ -76,6 +76,13 @@ function SheetGrip({locale:l}:{locale:Locale}){
  ><span aria-hidden="true"/></button>;
 }
 
+function TechnicalNote({locale,body,expanded}:{locale:Locale;body:string;expanded:boolean}){
+ const [show,setShow]=useState(expanded);
+ return <details className="concept-technical" open={show} onToggle={event=>setShow(event.currentTarget.open)}>
+  <summary>{say(locale,'Nota técnica','Technical note')}</summary>{show&&<p>{body}</p>}
+ </details>;
+}
+
 type Step={topic:Topic;scroll:number;returnTo?:Topic};
 function ConceptPanel({locale:l,topic,restore,macro,onDismiss}:Omit<Request,'restore'>&{restore?:()=>void;onDismiss:()=>void}){
  const ref=useRef<HTMLDialogElement>(null),heading=useRef<HTMLHeadingElement>(null);
@@ -127,8 +134,7 @@ function ConceptPanel({locale:l,topic,restore,macro,onDismiss}:Omit<Request,'res
    <div className="concept-body">
     <h2 id={id} ref={heading} tabIndex={-1}>{item.title[index]}</h2>
     <p>{item.definition[index]}</p>
-    <ReadingModeControl locale={l}/>
-    {advanced&&<div className="concept-technical"><h3>{say(l,'Nota técnica','Technical note')}</h3><p>{item.technical[index]}</p></div>}
+    <TechnicalNote key={step.topic+mode} locale={l} body={item.technical[index]} expanded={advanced}/>
     <div className="concept-example"><h3>{say(l,'Ejemplo','Example')}</h3><p>{item.example[index]}</p></div>
     <h3>{say(l,'Lectura austríaca','Austrian perspective')}</h3><p>{item.austrian[index]}</p>
     <h3>Bitcoin</h3><p>{item.bitcoin[index]}</p>

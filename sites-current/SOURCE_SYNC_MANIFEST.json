@@ -1,7 +1,7 @@
 {
   "sourceProject": "appgprj_6ace4c9cb44881918b979e11d440c586",
-  "sitesVersion": 74,
-  "sitesCommit": "2ae38a768613530c87eecc8c83f1197be5784449",
+  "sitesVersion": 76,
+  "sitesCommit": "098f887aca5a66a88e9b8945eedefcb7f8af25cf",
   "pathPrefix": "sites-current/",
   "files": [
     {
@@ -32,7 +32,7 @@
     {
       "path": "app/[locale]/[[...path]]/page.tsx",
       "mode": "100644",
-      "sha": "f42b2249694ead10716a07e918bfb2f21ba021ed"
+      "sha": "0f6b1b2938d012900c21f030a66ad5acee2998b1"
     },
     {
       "path": "app/api/bitcoin/route.ts",
@@ -93,6 +93,11 @@
       "path": "app/api/macro/source-health/route.ts",
       "mode": "100644",
       "sha": "491fbb2b075bb4f54e85653c73c8715c12a7a7a9"
+    },
+    {
+      "path": "app/api/reading/route.ts",
+      "mode": "100644",
+      "sha": "166f35e1377b30f7e217a78d3e80f2b7f4fe83f1"
     },
     {
       "path": "app/api/signals/[slug]/route.ts",
@@ -295,9 +300,14 @@
       "sha": "54b8b838d3b4bf08e80577a7854d5e206ba112c0"
     },
     {
+      "path": "components/comparison.tsx",
+      "mode": "100644",
+      "sha": "a057e56c44281e602e60030a23343f7b6d94c235"
+    },
+    {
       "path": "components/component-audit.tsx",
       "mode": "100644",
-      "sha": "40fee485eeb81e86c7efc500d6e8b156460e1ecb"
+      "sha": "b954abc054b01bc60dd0a36934635828109841dc"
     },
     {
       "path": "components/composition-explorer.tsx",
@@ -307,7 +317,7 @@
     {
       "path": "components/concept-guide.tsx",
       "mode": "100644",
-      "sha": "dfecd956f889c946730d65ec59d4c116a88af161"
+      "sha": "01110f2991692b190dd8c7a9c999b06b2b95c495"
     },
     {
       "path": "components/contextual-reading.tsx",
@@ -317,7 +327,7 @@
     {
       "path": "components/daily-reading.tsx",
       "mode": "100644",
-      "sha": "b0cff978160786a701be18904641b5179e06d53d"
+      "sha": "01e8165d4000202d7c59737c96c375d25c2fa40e"
     },
     {
       "path": "components/data-status.tsx",
@@ -342,7 +352,7 @@
     {
       "path": "components/freshness-status.tsx",
       "mode": "100644",
-      "sha": "d4d87af9b38174c61b0a694f37b6b3cb194eb525"
+      "sha": "0f7da6a2306dd7dbfb68d8fdd0848cbb8f48d290"
     },
     {
       "path": "components/historical-comparison.tsx",
@@ -392,7 +402,7 @@
     {
       "path": "components/pages.tsx",
       "mode": "100644",
-      "sha": "fb7395b77df827800ddc302c6d52f1431ddfc351"
+      "sha": "fdb8504706335bc6dc4db5629f2d94806de95d2b"
     },
     {
       "path": "components/predictive-validation.tsx",
@@ -417,12 +427,12 @@
     {
       "path": "components/research-desk.tsx",
       "mode": "100644",
-      "sha": "21fda0afdbfc814f0612f7d45375fd66eb7740b8"
+      "sha": "6950d165fabbc9a80cbd01e8760251d0d6af14ba"
     },
     {
       "path": "components/research-navigation.tsx",
       "mode": "100644",
-      "sha": "49be88b510d755282bd6ed856122fe9fa582d668"
+      "sha": "504914365d4fb504489ed8873f2dc26360fa1c25"
     },
     {
       "path": "components/research-pair-lab.tsx",
@@ -452,7 +462,7 @@
     {
       "path": "components/series-availability.tsx",
       "mode": "100644",
-      "sha": "6f6752eb2cebe3555caaf3dda44719a1ff106a2e"
+      "sha": "6d408d83df9aed5a8fc29b60d90c04d6c47d57af"
     },
     {
       "path": "components/shared-source-notice.tsx",
@@ -578,6 +588,11 @@
       "path": "docs/DATA_STATUS_EXPLAINED.md",
       "mode": "100644",
       "sha": "ad264ff58dd33d86cc9a73b3fd99600be26313e6"
+    },
+    {
+      "path": "docs/DATA_STATUS_REVIEW_20261228.md",
+      "mode": "100644",
+      "sha": "a1ac113947f697440c9beaf636d86ebba0c02f3a"
     },
     {
       "path": "docs/DEVSECOPS_REVIEW_20261204.md",
@@ -815,6 +830,11 @@
       "sha": "bc88452593c597ea3b27dadacdd6d5d077a11f5e"
     },
     {
+      "path": "lib/compare-day.ts",
+      "mode": "100644",
+      "sha": "af91b592329185d2ee7811b7a6a718ac27b6f4e1"
+    },
+    {
       "path": "lib/composition-questions.ts",
       "mode": "100644",
       "sha": "9c87afabd12e01b174832284803e69dbbfc5e942"
@@ -842,12 +862,12 @@
     {
       "path": "lib/daily-reading-store.ts",
       "mode": "100644",
-      "sha": "b4423cceec93117a2911d08d5dad5a5945662a7a"
+      "sha": "4a120cdb4432a2c50cf7d3872acb70211a773770"
     },
     {
       "path": "lib/daily-reading.ts",
       "mode": "100644",
-      "sha": "c9f5058b913d21f48ec5087df2b3933b32130834"
+      "sha": "ccc29c5af8b1f1fe12bf9c5fc463d0150aee390a"
     },
     {
       "path": "lib/economics/annual-base.ts",
@@ -3267,12 +3287,12 @@
     {
       "path": "styles/brangecycle.css",
       "mode": "100644",
-      "sha": "d146719348e179aea4c223630877352d6bd51858"
+      "sha": "7201967eff4282ca37aa2dbbc1c9cb027e51d5de"
     },
     {
       "path": "styles/concept-guide.css",
       "mode": "100644",
-      "sha": "59c7b7d361232b3c0e31727e58e7eb5504116bf7"
+      "sha": "39b3b993e9dfac433fa76d01cd0b8f7196a278d5"
     },
     {
       "path": "styles/daily-brief.css",
@@ -3375,6 +3395,11 @@
       "sha": "c8fc43ae2d083fd251bc091495a92ada40729592"
     },
     {
+      "path": "tests/comparison-day.test.mjs",
+      "mode": "100644",
+      "sha": "47f54a805ca53eb7bbabc449bb7d4e2f96860185"
+    },
+    {
       "path": "tests/composition-explorer.test.mjs",
       "mode": "100644",
       "sha": "97b67cda069efb6386d30884a65f4bc74346c912"
@@ -3437,7 +3462,7 @@
     {
       "path": "tests/freshness-status.test.mjs",
       "mode": "100644",
-      "sha": "3a15c7dbdc4f891ffdc4afd21a04f1828978dfbe"
+      "sha": "fae100a2dc96ddd2bd12b8cb58de2e330b595f68"
     },
     {
       "path": "tests/home-coverage.test.mjs",
@@ -3542,7 +3567,7 @@
     {
       "path": "tests/research-workspace.test.mjs",
       "mode": "100644",
-      "sha": "78c562afb59b5ce98594a163cd5faf6d11376818"
+      "sha": "eb476c8c0398eb1987d98669f42a18a5ed681c71"
     },
     {
       "path": "tests/runtime.test.mjs",
@@ -3562,7 +3587,7 @@
     {
       "path": "tests/series-availability.test.mjs",
       "mode": "100644",
-      "sha": "727eef85546663c4d0b5196203ac609cd453efb8"
+      "sha": "dc69f6ab96d97241325240abb6ed6674fb35ae5b"
     },
     {
       "path": "tests/shared-source.test.mjs",
