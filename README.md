@@ -1,13 +1,13 @@
 # BrangeCycle
 Private development repository for JimBLogic’s Bitcoin and macro-cycle research product. [Public beta (ES)](https://brangecycle.jimblogic.chatgpt.site/es/) · [English](https://brangecycle.jimblogic.chatgpt.site/en/).
 
-## Sites v79
+## Sites v80
 
-The authoritative deployed application is mirrored in [sites-current](sites-current/); [the source sync manifest](sites-current/SOURCE_SYNC_MANIFEST.json) enumerates 749 files by Git blob hash. This repository remains private. The prior versions are retained in Git and Sites. No GitHub Actions ingestion or deployment has been enabled.
+The authoritative deployed application is mirrored in [sites-current](sites-current/); [the source sync manifest](sites-current/SOURCE_SYNC_MANIFEST.json) enumerates 755 files by Git blob hash. This repository remains private. The prior versions are retained in Git and Sites. No GitHub Actions ingestion or deployment has been enabled.
 
 - [Reliability calendar](https://brangecycle.jimblogic.chatgpt.site/es/estado-datos#reliability): 21/28 durable closes, 18 before 06:00, consecutive streak 3; missing windows explicitly marked.
 - [Historical weekly comparison](https://brangecycle.jimblogic.chatgpt.site/es/?compare=week#daily-brief-title): same-method reconstruction of Dec 21 = 50/100 at 87%, Dec 28 = 51/100 at 87%; exact change +1.08046 points. Switch language or use back/forward without losing the comparison.
-- [Independent arithmetic reproduction](verification/README.md): 16/16 score outputs agree, 4/4 independent Python tests, stored public data fixture.
+- [Independent arithmetic reproduction](verification/README.md): 16/16 score outputs agree, 8/8 independent Python tests, stored public data fixture.
 - [Source review](sites-current/docs/RELIABILITY_REVIEW_20261228.md) and [operational gaps](verification/operational-gaps-2026-12-28.md). [Bitcoin public reference](https://brangecycle.jimblogic.chatgpt.site/es/bitcoin) is distinct from withheld historical BTC data.
 
 ### Release record
@@ -22,11 +22,18 @@ The authoritative deployed application is mirrored in [sites-current](sites-curr
 | 78 | `d492e0162ed6fa757845c27c677c27d096b07def` | Persistent comparison URL, weighted attribution and refined calendar |
 
 | 79 | `49cfd933f18a43d5970131b3879e65ed56c2bb93` | CFSEC survey freshness and unchanged-edition health correction |
+| 80 | `0fdc12372019949e16a8318394770c64418c5b42` | Durable verification parity, strict fallback equivalence, archived predecessor independence and repeatable release gate |
 
-### Verification 28 December 2026
+### v80 resilience and release gate
+
+- [Roundtable and durable controls](sites-current/docs/LONG_TERM_RESILIENCE_20261228.md): shared proof validation for public calendar, banner and owner state; exact-edition freshness; strict overlap for equivalent market fallbacks; no live ABCM dependency on native outage. Existing derived chart IDs and historical archive remain intact.
+- [Repeatable release gate](sites-current/docs/RELEASE_GATE.md): `cd sites-current && npm run release:check` with locked dependencies. **322/322 tests + 8/8 independent arithmetic checks**, typecheck, lint, production build and synthetic SQLite unchanged readback (0 provider calls, 0 writes). [Gate record](verification/release-gate-v80-2026-12-28.json).
+- [Live v80 readback](verification/live-v80-checks.json): 20 HTTP 200, one intended restricted-spot 503; all 16,241 observations and scores equal v79, public 51/100 at 87%, 21/28 verified windows. Owner-native 05:02:40 Madrid closure remains verified. No new collection or scheduler changes. First actual closure with v80 is pending.
+
+### v79 Verification 28 December 2026
 
 306/306 source tests, TypeScript, lint and Worker build passed. 20 public routes returned HTTP 200; restricted old spot returned the expected unavailable 503. At desktop viewport 1363px, verified both languages, light/dark, no document overflow, calendar and underlying evidence; relative and custom comparison, direct links, back/forward and language preservation. Physical devices and mobile browser widths not verified in this pass. v78 public payload matched v76 bytes exactly. v79 corrected contextual health without modifying a raw observation or score: all 16,241 observations match, all 16 score outputs match, 51/100 at 87%, and the canonical series SHA-256 matches `b804a11f1520df281c02a95f65711a3067d5dea05e6e65dd4039ddb556dc53ef`. Public health now shows 16/16 available series rather than 15/16; the [official FRED CFSEC survey](https://fred.stlouisfed.org/series/CFSBCACTIVITYMFG) confirms the December point was published on Dec 22. The four restricted catalog series remain excluded. No fresh collection was initiated.
 
 Reproduce from `sites-current/` with Node 24, pinned pnpm lockfile and `npm run typecheck`, `npm run lint`, `npm test`, `npm run build`. The [Sites source README](sites-current/README.md) explains data boundaries. [Final live v79 QA](verification/live-v79-checks.json), [v78 interface QA](verification/live-v78-checks.json) and independent [v79 arithmetic](verification/arithmetic-v79-2026-12-28.json) are separate repository-only evidence.
 
-Rollback to saved Sites v78, v77 or v76 if needed, without resetting stored data. Historic pre-import and v73 backups remain available. Native closure verification for the first day after the release remains pending. A read-only check is scheduled after the normal window. Private native data still show Bitcoin history stale and S&P/VIX degraded; those restrictions are not altered.
+Rollback to saved Sites v79, v78, v77 or v76 if needed, without resetting stored data. Historic pre-import and v73 backups remain available. Native closure verification for the first day after the release remains pending. A read-only check is scheduled after the normal window. Private native status reports S&P/VIX degraded and the durable Bitcoin spot quote stale (15-minute SLO); historical BTC is a distinct metric and its recovery remains to be verified. Redistribution restrictions are unchanged.

@@ -62,6 +62,15 @@ export function compareSeries(primary,backup,tolerance=0.011,now=Date.now()) {
   const status=!b.length?'unavailable':!fresh?'stale':!overlap.length?'uncompared':!recentOverlap?'stale-comparison':maxDifference>tolerance?'divergent':overlap.length<5?'insufficient':'matched';
   return {status,pointsCompared:overlap.length,primaryDate,backupDate,commonDate,maxDifference,tolerance,fresh,automaticPromotion:false};
 }
+/** Only proven recent equivalence can replace a primary series. The same-provider
+ * continuity path may revalidate an earlier selected backup, but not a stale or
+ * insufficient comparison. Distinct metrics are never governed by this gate. */
+export function canSelectComparedFallback(check, needs, previousSource, previousDate, candidateSource) {
+  if (check.status !== 'matched') return false;
+  if (needs) return true;
+  return Boolean(candidateSource && previousSource === candidateSource && previousDate &&
+    check.fresh && check.backupDate && check.backupDate >= previousDate);
+}
 export function seriesFresh(points,maxAgeDays,now=Date.now()) {
   const last=normalizeSeries(points,now).at(-1);
   return Boolean(last && now-Date.parse(last.date)<=maxAgeDays*86400000);

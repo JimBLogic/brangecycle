@@ -24,23 +24,24 @@ test('adapter recomputes local model and hash, retains newer local observations 
  assert.equal(next.edition.contentHash,await sha256(canonical(editionHashInput(next.edition))));
  assert.deepEqual(next.edition.events,[]);assert.equal(next.edition.modelVersion,fixture.engineVersion);
 });
-test('shared reads use only GET, coalesce reads, persist valid data, reject rollback and recover after cold-start outage',async()=>{
+test('native outage uses only verified saved history; does not contact predecessor or rewrite archive',async()=>{
  const original=globalThis.fetch;const rows=new Map();let calls=0;
  try{
-  globalThis.fetch=async(url,options)=>{calls++;assert.equal(url,ABCM_URL);assert.equal(options.method,'GET');assert.equal(options.redirect,'manual');assert.equal(options.headers.Authorization,undefined);return Response.json(copy())};
-  const s=store(rows);const [a,b]=await Promise.all([readShared(s),readShared(s)]);assert.equal(calls,1);assert.equal(a.edition.id,b.edition.id);assert.equal(a.provenance.mode,'ABCM_SHARED');assert.equal(rows.size,1);
+  const archived=await adaptABCM(copy(),null,now);
+  rows.set(archived.edition.id,{source_at:fixture.requestedAt,payload_json:JSON.stringify(archived)});
+  const before=JSON.stringify([...rows]);
+  globalThis.fetch=async()=>{calls++;throw new Error('ordinary read must not contact ABCM')};
+  const s=store(rows);const [a,b]=await Promise.all([readShared(s),readShared(s)]);
+  assert.equal(calls,0);assert.equal(a.edition.id,b.edition.id);assert.equal(a.provenance.mode,'LAST_VALID_SHARED');
+  assert.equal(a.provenance.origin,ABCM_URL);assert.equal(a.provenance.sourceEditionAt,fixture.requestedAt);
+  assert.equal(a.provenance.reason,'NATIVE_EDITION_UNAVAILABLE');assert.equal(a.lastCheck,null);
+  assert.equal(a.lastOutcome,'DEGRADED');assert.equal(JSON.stringify([...rows]),before);
   assert.equal((await sharedSnapshot(s,a.edition.id)).contentHash,a.edition.contentHash);
-  globalThis.fetch=async()=>{throw new Error('offline')};
-  const cold=await readShared(store(rows));assert.equal(cold.provenance.mode,'LAST_VALID_SHARED');assert.equal(cold.edition.id,a.edition.id);assert.equal(cold.provenance.sourceEditionAt,fixture.requestedAt);assert.equal(rows.size,1);
-  globalThis.fetch=async()=>{const d=copy();d.requestedAt='2026-10-26T18:40:21.477Z';for(const f of d.freshness)f.last_success=d.requestedAt;return Response.json(d)};
-  const regressed=await readShared(store(rows));assert.equal(regressed.provenance.reason,'SOURCE_EDITION_REGRESSION');assert.equal(regressed.edition.id,a.edition.id);
-  globalThis.fetch=async()=>new Response(null,{status:302,headers:{Location:'https://other.example'}});
-  const redirected=await readShared(store(rows));assert.equal(redirected.provenance.reason,'SOURCE_HTTP_302');assert.equal(rows.size,1);
-  globalThis.fetch=async()=>Response.json({demo:true});
-  const invalid=await readShared(store(rows));assert.equal(invalid.provenance.reason,'INCOMPATIBLE_SOURCE');assert.equal(rows.size,1);
+  const cold=await readShared(store(rows));assert.equal(cold.edition.id,a.edition.id);assert.equal(cold.lastCheck,null);assert.equal(calls,0);
+  assert.equal(JSON.stringify([...rows]),before);
  }finally{globalThis.fetch=original}
 });
-test('unavailable ABCM retains local edition and never claims a new upstream check',async()=>{
+test('native outage retains local edition and never claims a new upstream check',async()=>{
  const original=globalThis.fetch;try{globalThis.fetch=async()=>{throw Error('offline')};const local=(await adaptABCM(copy(),null,now)).edition;const v=await readShared(store(new Map(),local));assert.equal(v.provenance.mode,'LOCAL_FALLBACK');assert.equal(v.edition.id,local.id);assert.equal(v.lastCheck,null);assert.equal(v.provenance.retrievedAt,null)}finally{globalThis.fetch=original}
 });
 

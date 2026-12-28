@@ -1,0 +1,60 @@
+{
+  "schema": "brangecycle-release-gate-v1",
+  "scope": "FULL_OFFLINE_GATE",
+  "node": "v24.24.0",
+  "platform": "linux",
+  "packageSha256": "c8c6c752e3d0800746bcb632bb2b7de72c58fab6f4362be096a0c95cccf4fc19",
+  "lockfileSha256": "384176348f5f913b36dd8d9940bcaba85afa17ea4f846fbc08b08fab5483cf04",
+  "fixtureSha256": "a4fb0729048d86bc9e72bf54e409efdaf8269750087d9f93ec9ebfa0eb25c6af",
+  "independentFilesSha256": {
+    "test_verify_public_score.py": "19461c0789f8d3c49608913948fc1cf4a61cd6e476894f14250a91343ed477c3",
+    "test-unchanged-native-readback.mjs": "764fb56c23c16ece871e1884ea8681ad074745935bd8dd96dfc39f7428b9868f",
+    "verify-public-score.py": "a050a7ca5d363f81ae5ffecbc544eceede1d10f7d0b39ae3529ec0ac091b8793"
+  },
+  "limitations": "Local checks only; no provider collection, deployment, scheduled-run proof, live data validation or mirror parity assertion.",
+  "status": "PASS_FULL_OFFLINE_GATE",
+  "results": [
+    {
+      "name": "test",
+      "status": "PASS",
+      "elapsedMs": 14936,
+      "exitCode": 0
+    },
+    {
+      "name": "typecheck",
+      "status": "PASS",
+      "elapsedMs": 7000,
+      "exitCode": 0
+    },
+    {
+      "name": "lint",
+      "status": "PASS",
+      "elapsedMs": 25047,
+      "exitCode": 0
+    },
+    {
+      "name": "build",
+      "status": "PASS",
+      "elapsedMs": 5944,
+      "exitCode": 0
+    },
+    {
+      "name": "independent-public-arithmetic",
+      "status": "PASS",
+      "elapsedMs": 1395,
+      "exitCode": 0
+    },
+    {
+      "name": "synthetic-unchanged-native-readback",
+      "status": "PASS",
+      "elapsedMs": 800,
+      "exitCode": 0
+    }
+  ],
+  "site_version": 80,
+  "site_commit": "0fdc12372019949e16a8318394770c64418c5b42",
+  "source_tests": 322,
+  "source_failures": 0,
+  "independent_tests": 8,
+  "independent_failures": 0
+}

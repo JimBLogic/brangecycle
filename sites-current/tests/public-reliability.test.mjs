@@ -105,3 +105,14 @@ test('fresh unchanged confirmation is bound to the exact older saved edition',as
   assert.equal(db.writes,0);
  }finally{delete globalThis.__brangeTestEnv.DB;db.close();}
 });
+
+test('current open window after deadline is explicitly late, distinct from unreadable log',()=>{
+ const r=projectReliability([],Date.parse('2026-12-28T10:00:00.000Z'));
+ for(const locale of ['es','en']){
+  const html=renderToStaticMarkup(h(ReliabilityCalendar,{locale,data:r}));
+  assert.match(html,locale==='es'?/Plazo de las 06:00 superado/:/06:00 target missed/);
+  assert.match(html,locale==='es'?/Registro consultado/:/Log read at/);
+  const unreadable=renderToStaticMarkup(h(ReliabilityCalendar,{locale,data:null}));
+  assert.doesNotMatch(unreadable,/06:00 target missed|Plazo de las 06:00 superado/);
+ }
+});

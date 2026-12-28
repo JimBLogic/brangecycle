@@ -12,7 +12,7 @@ import { madridRefreshWindow, nextMadridRefreshWindow } from "@/lib/macro-core/l
 import { parseFredDownload } from "@/lib/macro-core/lib/fred-download.mjs";
 import { snapshotHealth } from "../../data/snapshot-health";
 import { treasuryDebtPoints, retainHistory, eligibleScores, quarterlyDebtInBillions, retainedSeriesIsNewer } from "@/lib/macro-core/lib/observation-integrity.mjs";
-import { finiteObservation, normalizeSeries, parseCboeCsv, alignedDifference, compareSeries, seriesFresh } from "@/lib/macro-core/lib/series-quality.mjs";
+import { finiteObservation, normalizeSeries, parseCboeCsv, alignedDifference, compareSeries, canSelectComparedFallback, seriesFresh } from "@/lib/macro-core/lib/series-quality.mjs";
 import { observationAgeDays, seriesFreshForKey } from "@/lib/macro-core/lib/observation-freshness.mjs";
 import { SOURCE_POLICY_VERSION } from "@/lib/macro-core/lib/snapshot-policy.mjs";
 import { hasUsableIndex, improvesRecovery, isRecoveryWindow } from "@/lib/macro-core/lib/recovery-policy.mjs";
@@ -339,10 +339,9 @@ async function fillMacroFallbacks(results: Record<string, SeriesResult>) {
     // newer backup and incorrectly calls it unverified despite this live check.
     const previousSource = previous?.metrics?.freshness?.find((row: {key:string;source?:string}) => row.key === key)?.source;
     const previousDate = previous?.metrics?.series?.[key]?.at(-1)?.date;
-    const revalidated = previousSource === candidate.source && check.status === "matched" &&
-      seriesFresh(candidate.points, 14) && Boolean(previousDate) &&
-      (candidate.points.at(-1)?.date ?? "") >= (previousDate ?? "");
-    if ((needs(key) || revalidated) && !["divergent","stale-comparison"].includes(check.status)) select(key,candidate);
+    // Uncompared or insufficient overlaps are diagnostic evidence, not proof
+    // of equivalence. Preserve any durable prior series through retention below.
+    if (canSelectComparedFallback(check, needs(key), previousSource, previousDate, candidate.source)) select(key,candidate);
   }
   return { checks, blsCheckedAt };
 }
@@ -800,7 +799,7 @@ export async function readPersistedEdition(request: Request) {
         return { ...item, status: audited?.status === "STALE" ? "stale" : recovered ? "live" : item.status };
       });
       const storedScores = persisted.scores as Record<string, number>;
-      const lastChecked = Date.parse(updateEvidence?.lastValidProviderQueryAt ?? '');
+      const lastChecked = Date.parse(verifiedEditionCheck?.checkedAt ?? '');
       const storedModelExpired = Date.now() - Math.max(persistedAt, Number.isFinite(lastChecked) ? lastChecked : 0) > 36 * 60 * 60_000;
       // Missing legacy ten-signal components are not reconstructed from parent
       // scores: those are different formulas and cannot serve as substitutes.
@@ -817,7 +816,7 @@ export async function readPersistedEdition(request: Request) {
         contextModelVersion: CONTEXT_MODEL_VERSION,
         siteRelease: SITE_RELEASE,
         appVersion: APP_VERSION,
-        updateEvidence,
+        updateEvidence: updateEvidence?{...updateEvidence,lastValidProviderQueryAt:verifiedEditionCheck?.checkedAt??null}:null,
         requestedAt: generatedAt,
         observedAt: generatedAt,
         refreshMode: manual ? "manual-cooldown" : currentMainEdition ? "daily-edition" : "stale-while-refresh",

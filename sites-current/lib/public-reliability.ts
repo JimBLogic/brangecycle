@@ -1,6 +1,7 @@
 import {getBindings} from './macro-core/db/runtime';
 import {madridRefreshWindow,nextMadridRefreshWindow} from './macro-core/lib/daily-refresh.mjs';
 import {editionDay} from './compare-day';
+import {canonicalRefreshStamp as stamp,verifyDurableRefresh as validSuccess} from './durable-refresh-proof';
 
 export const RELIABILITY_WINDOWS=28;
 const LIMIT=2048;
@@ -23,11 +24,6 @@ export type Reliability={
  incomplete:number;noRecord:number;pending:number;streak:number;ignoredMalformed:number;
 };
 
-function stamp(value:string|null):number|null{
- if(typeof value!=='string'||!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(value))return null;
- const n=Date.parse(value);
- return Number.isFinite(n)&&new Date(n).toISOString()===value?n:null;
-}
 function windowStarts(now:number){
  const newest=madridRefreshWindow(now);
  const starts=[newest];
@@ -37,15 +33,6 @@ function windowStarts(now:number){
  return starts;
 }
 function isMode(mode:string):mode is Mode{return mode==='daily'||mode==='recovery';}
-function isOutcome(outcome:string):outcome is Outcome{return outcome==='published'||outcome==='unchanged';}
-function validSuccess(row:Row,now:number) {
- const start=stamp(row.started_at),finish=stamp(row.finished_at),checked=stamp(row.provider_checked_at),edition=stamp(row.snapshot_at);
- if(!isMode(row.mode)||!isOutcome(row.outcome)||row.snapshot_exists!==1||
-    start===null||finish===null||checked===null||edition===null||
-    checked<start||finish<checked||finish>now||finish>=nextMadridRefreshWindow(madridRefreshWindow(start))||
-    edition>checked||(row.outcome==='published'&&edition!==checked))return null;
- return {finish,checked,edition,outcome:row.outcome};
-}
 export type EditionCheck={checkedAt:string;outcome:Outcome;editionAt:string};
 
 

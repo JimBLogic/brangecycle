@@ -1,0 +1,391 @@
+{
+  "/api/health": {
+    "status": 200,
+    "ms": 3575,
+    "bytes": 332,
+    "json": {
+      "service": "BrangeCycle",
+      "audience": "public-beta",
+      "editionVariant": "brange-public-beta-4",
+      "status": "AVAILABLE",
+      "editionAt": "2026-12-28T04:02:40.411Z",
+      "freshness": {
+        "lastCheckedAt": "2026-12-28T04:02:40.411Z",
+        "lastVerifiedAt": "2026-12-28T04:02:40.411Z",
+        "lastAttemptAt": "2026-12-28T04:02:26.090Z",
+        "checkedToday": true,
+        "state": "checked"
+      }
+    }
+  },
+  "/api/macro/data": {
+    "status": 200,
+    "ms": 3841,
+    "bytes": 593211,
+    "edition": "2026-12-28T04:02:40.411Z",
+    "score": 51,
+    "coverage": 0.87,
+    "observations": 16241,
+    "series_equal": true,
+    "scores_equal": true,
+    "restricted": []
+  },
+  "/api/reliability": {
+    "status": 200,
+    "ms": 2648,
+    "bytes": 8723,
+    "schema": "brange-public-reliability-v1",
+    "timezone": "Europe/Madrid",
+    "windowHour": 5,
+    "onTimeHour": 6,
+    "asOf": "2026-12-28T12:38:05.186Z",
+    "verified": 21,
+    "onTime": 18,
+    "published": 21,
+    "unchanged": 0,
+    "incomplete": 0,
+    "noRecord": 7,
+    "pending": 0,
+    "streak": 3,
+    "ignoredMalformed": 0,
+    "window_summary": [
+      [
+        "2026-12-01",
+        "no-record",
+        false
+      ],
+      [
+        "2026-12-02",
+        "no-record",
+        false
+      ],
+      [
+        "2026-12-03",
+        "no-record",
+        false
+      ],
+      [
+        "2026-12-04",
+        "published",
+        false
+      ],
+      [
+        "2026-12-05",
+        "published",
+        true
+      ],
+      [
+        "2026-12-06",
+        "published",
+        true
+      ],
+      [
+        "2026-12-07",
+        "published",
+        true
+      ],
+      [
+        "2026-12-08",
+        "published",
+        true
+      ],
+      [
+        "2026-12-09",
+        "published",
+        true
+      ],
+      [
+        "2026-12-10",
+        "published",
+        true
+      ],
+      [
+        "2026-12-11",
+        "published",
+        true
+      ],
+      [
+        "2026-12-12",
+        "published",
+        true
+      ],
+      [
+        "2026-12-13",
+        "published",
+        true
+      ],
+      [
+        "2026-12-14",
+        "published",
+        true
+      ],
+      [
+        "2026-12-15",
+        "published",
+        true
+      ],
+      [
+        "2026-12-16",
+        "published",
+        false
+      ],
+      [
+        "2026-12-17",
+        "published",
+        true
+      ],
+      [
+        "2026-12-18",
+        "no-record",
+        false
+      ],
+      [
+        "2026-12-19",
+        "no-record",
+        false
+      ],
+      [
+        "2026-12-20",
+        "published",
+        true
+      ],
+      [
+        "2026-12-21",
+        "published",
+        true
+      ],
+      [
+        "2026-12-22",
+        "published",
+        true
+      ],
+      [
+        "2026-12-23",
+        "published",
+        true
+      ],
+      [
+        "2026-12-24",
+        "no-record",
+        false
+      ],
+      [
+        "2026-12-25",
+        "no-record",
+        false
+      ],
+      [
+        "2026-12-26",
+        "published",
+        false
+      ],
+      [
+        "2026-12-27",
+        "published",
+        true
+      ],
+      [
+        "2026-12-28",
+        "published",
+        true
+      ]
+    ]
+  },
+  "/api/bitcoin-reference": {
+    "status": 200,
+    "ms": 2564,
+    "bytes": 227,
+    "json": {
+      "schema": "brange-bitcoin-reference-v1",
+      "scope": "saved-public-reference-not-live",
+      "provider": "CoinLore",
+      "usd": 48588.177368421,
+      "eur": 45417.31291335785,
+      "syncedAt": "2026-12-28T04:02:01.000Z",
+      "checkedAt": "2026-12-28T04:02:30.831Z"
+    }
+  },
+  "/api/bitcoin": {
+    "status": 503,
+    "ms": 2254,
+    "bytes": 58,
+    "json": {
+      "status": "UNAVAILABLE",
+      "error": "SPOT_NOT_IN_PUBLIC_BETA"
+    }
+  },
+  "/es/": {
+    "status": 200,
+    "ms": 5125,
+    "bytes": 176907,
+    "calendar": false,
+    "freshness_link": true,
+    "recorded_label": true
+  },
+  "/en/": {
+    "status": 200,
+    "ms": 7266,
+    "bytes": 175757,
+    "calendar": false,
+    "freshness_link": true,
+    "recorded_label": true
+  },
+  "/es/estado-datos": {
+    "status": 200,
+    "ms": 3641,
+    "bytes": 104505,
+    "calendar": true,
+    "freshness_link": true,
+    "recorded_label": true
+  },
+  "/en/data-status": {
+    "status": 200,
+    "ms": 6226,
+    "bytes": 102705,
+    "calendar": true,
+    "freshness_link": true,
+    "recorded_label": true
+  },
+  "/es/monitor-macro": {
+    "status": 200,
+    "ms": 6634,
+    "bytes": 886684,
+    "calendar": false,
+    "freshness_link": true,
+    "recorded_label": true
+  },
+  "/en/macro-monitor": {
+    "status": 200,
+    "ms": 3901,
+    "bytes": 882392,
+    "calendar": false,
+    "freshness_link": true,
+    "recorded_label": true
+  },
+  "/es/bitcoin": {
+    "status": 200,
+    "ms": 5174,
+    "bytes": 67548,
+    "calendar": false,
+    "freshness_link": false,
+    "recorded_label": false
+  },
+  "/en/bitcoin": {
+    "status": 200,
+    "ms": 1984,
+    "bytes": 67250,
+    "calendar": false,
+    "freshness_link": false,
+    "recorded_label": false
+  },
+  "/es/?compare=week": {
+    "status": 200,
+    "ms": 4466,
+    "bytes": 177217,
+    "calendar": false,
+    "freshness_link": true,
+    "recorded_label": true
+  },
+  "/en/?compare=week": {
+    "status": 200,
+    "ms": 5631,
+    "bytes": 176086,
+    "calendar": false,
+    "freshness_link": true,
+    "recorded_label": true
+  },
+  "/es/?compare=custom&date=2026-12-21": {
+    "status": 200,
+    "ms": 7392,
+    "bytes": 177359,
+    "calendar": false,
+    "freshness_link": true,
+    "recorded_label": true
+  },
+  "/en/?compare=month": {
+    "status": 200,
+    "ms": 5388,
+    "bytes": 172053,
+    "calendar": false,
+    "freshness_link": true,
+    "recorded_label": true
+  },
+  "/api/reading?at=2026-12-28T04%3A02%3A40.411Z&date=2026-12-27": {
+    "status": 200,
+    "ms": 2626,
+    "bytes": 2025,
+    "response_sha256": "1396f9f271e74425ef5ea75b23c5c5005c6bf3193fed7c6ddfe686550741767b",
+    "keys": [
+      "at",
+      "baselineAt",
+      "moves",
+      "lead",
+      "opposition",
+      "verification",
+      "components",
+      "previousScore",
+      "currentScore",
+      "previousWeight",
+      "currentWeight",
+      "state"
+    ]
+  },
+  "/api/reading?at=2026-12-28T04%3A02%3A40.411Z&date=2026-12-21": {
+    "status": 200,
+    "ms": 6863,
+    "bytes": 2082,
+    "response_sha256": "52239abdea82f904498fa009117d99b8312e35306843c24e782d93253ada3ccd",
+    "keys": [
+      "at",
+      "baselineAt",
+      "moves",
+      "lead",
+      "opposition",
+      "verification",
+      "components",
+      "previousScore",
+      "currentScore",
+      "previousWeight",
+      "currentWeight",
+      "state"
+    ]
+  },
+  "/api/reading?at=2026-12-28T04%3A02%3A40.411Z&date=2026-11-28": {
+    "status": 200,
+    "ms": 2415,
+    "bytes": 287,
+    "response_sha256": "96af1ce8243b7d8e29e15f964a45598fdffc033afc0785a87ef3650ddc4c6c7a",
+    "keys": [
+      "at",
+      "baselineAt",
+      "moves",
+      "lead",
+      "opposition",
+      "verification",
+      "components",
+      "previousScore",
+      "currentScore",
+      "state"
+    ]
+  },
+  "/api/reading?at=2026-12-28T04%3A02%3A40.411Z&previous=1": {
+    "status": 200,
+    "ms": 4838,
+    "bytes": 2025,
+    "response_sha256": "1396f9f271e74425ef5ea75b23c5c5005c6bf3193fed7c6ddfe686550741767b",
+    "keys": [
+      "at",
+      "baselineAt",
+      "moves",
+      "lead",
+      "opposition",
+      "verification",
+      "components",
+      "previousScore",
+      "currentScore",
+      "previousWeight",
+      "currentWeight",
+      "state"
+    ]
+  }
+}

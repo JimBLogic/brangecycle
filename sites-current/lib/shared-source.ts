@@ -60,7 +60,6 @@ export function readShared(store:Store):Promise<SharedView>{
 async function resolveShared(store:Store):Promise<SharedView>{
  const [state,quote]=await Promise.all([store.readState(),store.quote()]);let saved:Saved|null=null;
  try{await setup(store.db);const rows=await store.db.prepare('SELECT payload_json FROM shared_source_editions ORDER BY source_at DESC LIMIT 8').all<{payload_json:string}>();for(const row of rows.results){saved=await verifiedSaved(row.payload_json);if(saved?.provenance.origin===ABCM_URL)break;saved=null;}}catch{/* Local validated edition remains available if cache storage fails. */}
- const baseline=saved?.edition??state.edition;
  // Once the Brange collector has its first valid edition, use the same local
  // D1 payload as the full monitor. A visit never triggers macro collection.
  try {
@@ -82,18 +81,11 @@ async function resolveShared(store:Store):Promise<SharedView>{
   }
  }catch{/* Preserve the established transition fallback until valid local data exists. */}
 
- let selected=saved,error:string|null=null;
- try{
-  const response=await fetch(ABCM_URL,{method:'GET',redirect:'manual',signal:AbortSignal.timeout(8000),headers:{Accept:'application/json'}});
-  if(!response.ok)throw new Error(`SOURCE_HTTP_${response.status}`);if(!response.headers.get('content-type')?.includes('application/json'))throw new Error('SOURCE_CONTENT_TYPE');
-  const body=await response.text();if(body.length>4000000)throw new Error('SOURCE_TOO_LARGE');const input=validateABCM(JSON.parse(body));
-  if(saved&&input.requestedAt<saved.provenance.sourceEditionAt!)throw new Error('SOURCE_EDITION_REGRESSION');
-  selected=await adaptABCM(input,baseline);
-  const payload=JSON.stringify(selected);
-  await setup(store.db);
-  await store.db.prepare('INSERT INTO shared_source_editions(id,source_at,payload_json) VALUES (?,?,?) ON CONFLICT(id) DO UPDATE SET source_at=excluded.source_at,payload_json=excluded.payload_json WHERE excluded.source_at>=shared_source_editions.source_at').bind(selected.edition.id,input.requestedAt,payload).run();
- }catch(e){console.warn('ABCM_SHARED_READ_FAILED',e instanceof Error?{name:e.name,message:e.message.slice(0,160)}:{name:'Unknown'});error=e instanceof Error&&/^[A-Z_0-9]+$/.test(e.message)?e.message:e instanceof Error?`SOURCE_UNAVAILABLE:${e.name}:${e.message.slice(0,160)}`:'SOURCE_UNAVAILABLE';if(selected!==saved)selected=saved;}
- if(selected){const p={...selected.provenance,mode:error?'LAST_VALID_SHARED' as const:'ABCM_SHARED' as const,status:error?'UNAVAILABLE' as const:'READY' as const,reason:error};const edition=serveEdition(selected.edition,Date.now(),Object.values(selected.edition.observations).map(o=>o.lastSuccessfulCheckAt??'').sort()[0]||null)!;return {edition,provenance:p,quote:quote&&Date.parse(quote.observedAt??'')>(Date.parse(selected.quote?.observedAt??'')||0)?quote:selected.quote,lastCheck:p.sourceEditionAt,lastOutcome:error?'DEGRADED':'COMPLETED'};}
+ // The predecessor is an archive, not a live dependency. A failure to
+ // read native Brange must never fan out to another project's service or
+ // attribute a fresh check to a cached historical edition.
+ const error='NATIVE_EDITION_UNAVAILABLE';
+ if(saved){const p={...saved.provenance,mode:'LAST_VALID_SHARED' as const,status:'UNAVAILABLE' as const,reason:error};const edition=serveEdition(saved.edition,Date.now(),Object.values(saved.edition.observations).map(o=>o.lastSuccessfulCheckAt??'').sort()[0]||null)!;return {edition,provenance:p,quote:quote&&Date.parse(quote.observedAt??'')>(Date.parse(saved.quote?.observedAt??'')||0)?quote:saved.quote,lastCheck:null,lastOutcome:'DEGRADED'};}
  const local=serveCurrent(state.edition,state.checks,state.run);if(!local)throw new Error('NO_VALID_EDITION');
  return {edition:local,quote,lastCheck:state.run?.completed_at??null,lastOutcome:state.run?.status??null,provenance:{mode:'LOCAL_FALLBACK',origin:ABCM_URL,sourceEditionAt:null,sourceRelease:null,retrievedAt:null,retainedLocalKeys:[],status:'UNAVAILABLE',reason:error,cacheSeconds:TTL/1000,archiveScope:'Local archive'}};
 }

@@ -1,7 +1,7 @@
 {
   "sourceProject": "appgprj_6ace4c9cb44881918b979e11d440c586",
-  "sitesVersion": 79,
-  "sitesCommit": "49cfd933f18a43d5970131b3879e65ed56c2bb93",
+  "sitesVersion": 80,
+  "sitesCommit": "0fdc12372019949e16a8318394770c64418c5b42",
   "pathPrefix": "sites-current/",
   "files": [
     {
@@ -362,7 +362,7 @@
     {
       "path": "components/freshness-status.tsx",
       "mode": "100644",
-      "sha": "58dbc557cc859472076df3352e61af85c86c6516"
+      "sha": "baaba74b98d05a63d252a93c92f67342f406d193"
     },
     {
       "path": "components/historical-comparison.tsx",
@@ -437,7 +437,7 @@
     {
       "path": "components/reliability-calendar.tsx",
       "mode": "100644",
-      "sha": "4df7875bc1f5e6685174105fd3351b16beef377e"
+      "sha": "82d153f8c4eb176b459e8a04e4b0595977d84d97"
     },
     {
       "path": "components/research-desk.tsx",
@@ -482,7 +482,7 @@
     {
       "path": "components/shared-source-notice.tsx",
       "mode": "100644",
-      "sha": "e083910665b28875b46cf91e3196f3867ca45a56"
+      "sha": "bb57bf409cbb637092098d361c3cc7caeddc3513"
     },
     {
       "path": "components/shell-controls.tsx",
@@ -640,6 +640,11 @@
       "sha": "c829792e97bddb7a9a9304d33fc63319e42bc860"
     },
     {
+      "path": "docs/LONG_TERM_RESILIENCE_20261228.md",
+      "mode": "100644",
+      "sha": "f111c4ce7f5997586711d0cb1acb779b7556bafd"
+    },
+    {
       "path": "docs/MACRO_RECOVERY_V40_20261204.md",
       "mode": "100644",
       "sha": "81dee9ba3c2ed343809785b5a2fc4bcd25ecdc4e"
@@ -673,6 +678,11 @@
       "path": "docs/RELEASE_CHANGELOG.md",
       "mode": "100644",
       "sha": "e29a5eb8c61dc468c90928b93abc8916c394e154"
+    },
+    {
+      "path": "docs/RELEASE_GATE.md",
+      "mode": "100644",
+      "sha": "6a67693b4cdc84f1698f6452ab47697de9d019d1"
     },
     {
       "path": "docs/RELIABILITY_BETA_2.md",
@@ -895,6 +905,11 @@
       "sha": "d07e1a01e264c1f0d26b22bd3eee2072bf8eac9b"
     },
     {
+      "path": "lib/durable-refresh-proof.ts",
+      "mode": "100644",
+      "sha": "0415196c88e7990990c18d17341e7b267d64c799"
+    },
+    {
       "path": "lib/economics/annual-base.ts",
       "mode": "100644",
       "sha": "24246eeb024773076532efdf8b077b2d09067114"
@@ -997,7 +1012,7 @@
     {
       "path": "lib/macro-core/app/api/data/route.ts",
       "mode": "100644",
-      "sha": "88ce06ce45b9058072e61e5293face5235ed1c69"
+      "sha": "a3fc32f3cdf2478bd3bd5768fc1704b5b7e2328f"
     },
     {
       "path": "lib/macro-core/app/api/health/route.ts",
@@ -1117,7 +1132,7 @@
     {
       "path": "lib/macro-core/db/refresh.ts",
       "mode": "100644",
-      "sha": "f6681e383d64bc77a3d4327b3648251d755bfc0e"
+      "sha": "ecfe2eb688ddf2fa8417a3090c409de6b513ac22"
     },
     {
       "path": "lib/macro-core/db/runtime.ts",
@@ -1232,7 +1247,7 @@
     {
       "path": "lib/macro-core/lib/series-quality.mjs",
       "mode": "100644",
-      "sha": "5a49488cc8c9958f01709b12575a815ef3e5ab88"
+      "sha": "db6502e08bd0732734516cbb6c1d0eabb8b3c4f3"
     },
     {
       "path": "lib/macro-core/lib/site-config.ts",
@@ -1272,7 +1287,7 @@
     {
       "path": "lib/native-macro-job.ts",
       "mode": "100644",
-      "sha": "4084db01a3a8de0ae0b8572e8b87413c57926627"
+      "sha": "d39b7961049d044a090969495354039e431ec80a"
     },
     {
       "path": "lib/operations.ts",
@@ -1307,7 +1322,7 @@
     {
       "path": "lib/public-freshness.ts",
       "mode": "100644",
-      "sha": "e333ead457d61496c392d9c38676ffcb3a6587e7"
+      "sha": "21106f879f447642de706b6d34b653a42e9eb45c"
     },
     {
       "path": "lib/public-release.ts",
@@ -1317,7 +1332,7 @@
     {
       "path": "lib/public-reliability.ts",
       "mode": "100644",
-      "sha": "381e946949116884fbf31de94009e2e470bf73cb"
+      "sha": "6e0e01496975207fc234332083bf1d84efea8493"
     },
     {
       "path": "lib/public-series.ts",
@@ -1377,7 +1392,7 @@
     {
       "path": "lib/shared-source.ts",
       "mode": "100644",
-      "sha": "572703b22ee16e936ac421d5606611cda82d285a"
+      "sha": "929f479708c4e5ff974210636f9252c133f6ccb0"
     },
     {
       "path": "lib/signal-method-display.ts",
@@ -1402,7 +1417,7 @@
     {
       "path": "package.json",
       "mode": "100644",
-      "sha": "571eef3c6b9044dcb934007c9596f85374cce39d"
+      "sha": "ecf8abfbe9268973825e0e5cb2712d8b7eb69b9b"
     },
     {
       "path": "pnpm-lock.yaml",
@@ -3270,6 +3285,11 @@
       "sha": "cec560dd938037951f78d602778748169d4d8bd5"
     },
     {
+      "path": "scripts/release-check.mjs",
+      "mode": "100644",
+      "sha": "e53c1b6b372164303a665cb69e9347363f7ab2d6"
+    },
+    {
       "path": "scripts/render-brand-proof.mjs",
       "mode": "100644",
       "sha": "b3d3a11e9280609dfd5b20f92867ddbd49e19125"
@@ -3430,6 +3450,11 @@
       "sha": "c8fc43ae2d083fd251bc091495a92ada40729592"
     },
     {
+      "path": "tests/compared-fallback.test.mjs",
+      "mode": "100644",
+      "sha": "95234c5c20ce7aefc7867c3bc183fed991e57a44"
+    },
+    {
       "path": "tests/comparison-day.test.mjs",
       "mode": "100644",
       "sha": "2348d6a1e4855a8ff70a6f30414936f5fb38b675"
@@ -3527,7 +3552,7 @@
     {
       "path": "tests/macro-migration.test.mjs",
       "mode": "100644",
-      "sha": "0d22d7f3c3bce1e03275d201ea7efe876c1b9a3f"
+      "sha": "0fc7a03f8d4739e2a2d36ea9c26f4955909604a2"
     },
     {
       "path": "tests/monitor-recovery.test.mjs",
@@ -3537,7 +3562,7 @@
     {
       "path": "tests/native-macro-job.test.mjs",
       "mode": "100644",
-      "sha": "3e6df74e11cdd367f85c5d2d9f7940ff5e811661"
+      "sha": "cfa744f4e529ebcf0e79ca35ea985e6114796b75"
     },
     {
       "path": "tests/operations.test.mjs",
@@ -3562,7 +3587,7 @@
     {
       "path": "tests/public-freshness.test.mjs",
       "mode": "100644",
-      "sha": "0239b8f21725f8cde49adf0bf2ec0f9e0cdbaea2"
+      "sha": "594b2a39e420b96591f95dc11608f5673ef89369"
     },
     {
       "path": "tests/public-monitor-ui.test.mjs",
@@ -3577,7 +3602,7 @@
     {
       "path": "tests/public-reliability.test.mjs",
       "mode": "100644",
-      "sha": "b3bec3ada698e8bed32dcc4802fef40969d69511"
+      "sha": "8af047e4b70ce5f322780997cd97e5315b80e133"
     },
     {
       "path": "tests/radar-public-archive.test.mjs",
@@ -3598,6 +3623,11 @@
       "path": "tests/recovery-policy.test.mjs",
       "mode": "100644",
       "sha": "ea2da99776b5c81c4fce7e55337aa77c1304e873"
+    },
+    {
+      "path": "tests/release-check.test.mjs",
+      "mode": "100644",
+      "sha": "fdda4e9c350c51ba29ac4e7830f1013dca741f5a"
     },
     {
       "path": "tests/reliability-v66.test.mjs",
@@ -3637,7 +3667,7 @@
     {
       "path": "tests/shared-source.test.mjs",
       "mode": "100644",
-      "sha": "03be1f59f62fa13f7cf990aa371fcb5f13a948c7"
+      "sha": "3258db98fc007fe5418951f3d2cbbc948b9c7138"
     },
     {
       "path": "tests/signal-search.test.mjs",

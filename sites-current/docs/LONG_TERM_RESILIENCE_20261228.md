@@ -1,0 +1,19 @@
+# Long-term resilience · 28 December 2026
+
+Baseline: v79 (Site source 49cfd933f18a43d5970131b3879e65ed56c2bb93). Five perspectives: reliability, source quality, independent QA, usability and release integration. This is a risk review, not evidence that each latent defect occurred in production.
+
+| Risk | Durable control | Verification boundary |
+| --- | --- | --- |
+| Calendar, public banner and owner check disagree on successful outcomes | Shared strict UTC/Madrid proof validator, bounded D1 readback and matching saved edition. Failed recovery does not erase the earlier proven close. | Synthetic malformed, future, foreign-mode, cross-window and missing-reference rows; no fabricated dates. |
+| Old edition receives a new freshness clock without exact evidence | Native GET uses the same validated exact-edition check for model expiry and source verification. | Existing persisted edition retained; no collection. |
+| Equivalent replacement accepted without enough shared observations | Require recent comparison status matched (at least five aligned points, value tolerance and fresh candidate) before replacing VIX/SP500/BAA. Other distinct metrics are unchanged. | Offline source fixtures; no live provider call, no promise that a provider will recover. |
+| Native outage silently calls predecessor ABCM | Retire live predecessor fallback. Read only retained validated archive or validated local fallback, preserve provenance and pinned content hashes. | Cold-cache and archive tests; native derived hash index still materialized on reads for chart/radar continuity. Migration to publisher is a separate task, not claimed here. |
+| Deadline and observation coverage misunderstood | Explicit read-error state, deadline missed vs open window, evidence timestamp and links. | Bilingual render fixtures; no physical mobile claim. |
+| Regressions recur between releases | Repeatable npm release:check with full test/type/lint/build and independent fixture and SQLite verification in the same checkout. | Local gate is not live-run proof. Store exact version and results; require postdeploy readback, followed by ordinary 05:00 closure. |
+
+## Operating limits
+
+- The recorded 21/28 windows (18 timely, three consecutive) and seven gaps as of 28 December are durable evidence, not proof why the scheduler did or did not run. 26–28 December have normal recorded scheduler runs; 25 December shows outer no_update records without an attributable native failure. The schedule, slots, existing cooldown, alternate host policy, rights gates and funding/cost are unchanged. Do not start a duplicate automation or replay a missing past observation to make the count green.
+- S&P 500 and VIX can be DEGRADED while using an exact-metric backup; this is not automatically a failure to obtain an observation. Baa, S&P, VIX and raw BTC history remain outside public redistribution. Native health's bitcoin row is durable BTC-USD spot with a 15-minute SLO, not a measure of BTC history. Public CoinLore reference, native history and native spot are different clocks. A stale daily spot quote is not cause to retry the macro collector.
+- Future milestones: distinguish per-domain source outcomes and independently confirm fresh daily BTC history during an ordinary closure; typed access/rate-limit result for alternate Cboe hosts; migrate derived chart IDs to verified publication with continuity tests, and strengthen the original writer's legacy dailyCompletedAt gate only under isolated replay and lease tests. Do not change or bypass a working scheduler from this review alone.
+- Recheck native evidence and public readiness once after the next normal close. If an actual failure is new, correlate scheduled slot with native attempt and exact persisted edition; absence alone is UNKNOWN. No independent scheduler identity or provider truth follows from an HTTP 200.

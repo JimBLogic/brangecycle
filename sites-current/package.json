@@ -13,7 +13,8 @@
     "lint": "eslint app components lib db content vendor/abcm/model.ts vendor/abcm/source-policy.ts",
     "db:generate": "drizzle-kit generate",
     "test": "node --import ./tests/loader.mjs --test --test-reporter=tap tests/*.test.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "release:check": "node scripts/release-check.mjs"
   },
   "dependencies": {
     "drizzle-orm": "0.45.2",
