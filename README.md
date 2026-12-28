@@ -20,6 +20,9 @@ The authoritative deployed application is mirrored in [sites-current](sites-curr
 - [2008–2009 ALFRED vintage pilot](research/ALFRED_VINTAGE_PILOT_20261228.md): four dates, four coverage variants and 16 independently matching research outcomes; up to 81% using explicit derived equivalents. No raw vendor data stored or imported.
 - [Producer-native source resilience and rights roadmap](research/PRODUCER_NATIVE_MIGRATION_20261228.md): map all sixteen public series, note DDP retirement, migration gates and prospective historical validation. No source or licensing policy is changed by this research.
 
+- [Synthetic labour rounding review](research/LABOUR_ROUNDING_REVIEW_20261228.md): exhaustive arithmetic counterexample and versioned remediation proposal, no production formula change.
+- [Archive rights separation](research/ARCHIVE_RIGHTS_REVIEW_NOTE_20261228.md): cross-project publication-policy difference requires review, not a basis for silent archive changes.
+
 ### Release record
 
 | Sites version | Source commit | Scope |
