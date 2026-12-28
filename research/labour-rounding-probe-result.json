@@ -1,0 +1,113 @@
+{
+  "compositeBoundaryExample": {
+    "coveragePct": 87,
+    "legacyNumerator": 4045,
+    "exactNumerator": 4053,
+    "legacyComposite": 46,
+    "exactComposite": 47
+  },
+  "scope": "synthetic mathematical reasoning only; no live data/model change or probability inference",
+  "cases": [
+    {
+      "rangeTenths": [
+        0,
+        100
+      ],
+      "combinations": 10201,
+      "different": 461,
+      "under": 461,
+      "over": 0,
+      "maxAbsolute": 1,
+      "example": {
+        "syntheticCurrentTenths": 0,
+        "syntheticPriorTenths": 11,
+        "legacy": 7,
+        "exact": 8
+      }
+    },
+    {
+      "rangeTenths": [
+        0,
+        250
+      ],
+      "combinations": 63001,
+      "different": 1618,
+      "under": 1618,
+      "over": 0,
+      "maxAbsolute": 1,
+      "example": {
+        "syntheticCurrentTenths": 0,
+        "syntheticPriorTenths": 11,
+        "legacy": 7,
+        "exact": 8
+      }
+    },
+    {
+      "rangeTenths": [
+        0,
+        1000
+      ],
+      "combinations": 1002001,
+      "different": 7634,
+      "under": 7634,
+      "over": 0,
+      "maxAbsolute": 1,
+      "example": {
+        "syntheticCurrentTenths": 0,
+        "syntheticPriorTenths": 11,
+        "legacy": 7,
+        "exact": 8
+      }
+    }
+  ],
+  "aggregateResidues": [
+    {
+      "denominator": 70,
+      "weight": 8,
+      "upwardCrossingResidues": 8,
+      "downwardCrossingResidues": 8,
+      "residueClasses": 70,
+      "maxUnroundedPointChange": 0.11428571428571428
+    },
+    {
+      "denominator": 71,
+      "weight": 8,
+      "upwardCrossingResidues": 8,
+      "downwardCrossingResidues": 8,
+      "residueClasses": 71,
+      "maxUnroundedPointChange": 0.11267605633802817
+    },
+    {
+      "denominator": 72,
+      "weight": 8,
+      "upwardCrossingResidues": 8,
+      "downwardCrossingResidues": 8,
+      "residueClasses": 72,
+      "maxUnroundedPointChange": 0.1111111111111111
+    },
+    {
+      "denominator": 81,
+      "weight": 8,
+      "upwardCrossingResidues": 8,
+      "downwardCrossingResidues": 8,
+      "residueClasses": 81,
+      "maxUnroundedPointChange": 0.09876543209876543
+    },
+    {
+      "denominator": 87,
+      "weight": 8,
+      "upwardCrossingResidues": 8,
+      "downwardCrossingResidues": 8,
+      "residueClasses": 87,
+      "maxUnroundedPointChange": 0.09195402298850575
+    },
+    {
+      "denominator": 100,
+      "weight": 8,
+      "upwardCrossingResidues": 8,
+      "downwardCrossingResidues": 8,
+      "residueClasses": 100,
+      "maxUnroundedPointChange": 0.08
+    }
+  ]
+}
