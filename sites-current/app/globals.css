@@ -92,3 +92,29 @@
 .validation-study :is(th,td) {padding:.7rem .25rem;text-align:end;white-space:normal}
 .validation-study th:first-child {text-align:start;width:45%}
 .validation-study summary {cursor:pointer;padding-block:.9rem;font-weight:650}
+
+/* Read-only reliability evidence: compact 7-day rows with words, not only colour. */
+.reliability-calendar .reliability-totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin-block:1rem}
+.reliability-totals>div{border:1px solid currentColor;border-radius:.65rem;padding:.65rem;display:grid;gap:.3rem;min-width:0}
+.reliability-totals strong{font-size:clamp(1.25rem,4vw,2.1rem);line-height:1}
+.reliability-totals span{font-size:.875rem;overflow-wrap:anywhere}
+.reliability-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));list-style:none;padding:0;gap:.4rem;margin-block:1rem}
+.reliability-grid li{border:1px solid currentColor;border-inline-start:4px solid currentColor;min-width:0;border-radius:.4rem;padding:.45rem;display:grid;gap:.25rem;overflow-wrap:anywhere}
+.reliability-grid li[data-window-state="published"],.reliability-grid li[data-window-state="unchanged"]{border-inline-start-color:#24a267}
+.reliability-grid li[data-window-state="incomplete"]{border-inline-start-color:#d98933}
+.reliability-grid li[data-window-state="pending"]{border-style:dashed}
+.reliability-grid time{font-weight:700}
+.reliability-grid span,.reliability-grid small{font-size:.875rem}
+@media(min-width:480px){.reliability-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:880px){.reliability-grid{grid-template-columns:repeat(7,minmax(0,1fr))}}
+
+/* The calendar is a data dashboard, not a narrow prose column. */
+.reading.reliability-calendar{max-width:min(100%,68rem)}
+.reliability-calendar>p{max-width:85ch}
+.reliability-calendar .reliability-grid li{margin:0;min-height:5.25rem;border-color:var(--border);border-inline-start-width:4px;background:var(--surface)}
+.reliability-calendar .reliability-grid li[data-window-state="published"]{border-inline-start-color:var(--positive)}
+.reliability-calendar .reliability-grid li[data-window-state="unchanged"]{border-inline-start-color:var(--link)}
+.reliability-calendar .reliability-grid li[data-window-state="incomplete"]{border-inline-start-color:var(--warning)}
+.reliability-calendar .reliability-totals>div{border-color:var(--border);background:var(--surface)}
+.period-components{margin-block:.75rem}
+@media(min-width:880px){.reliability-calendar .reliability-grid li{min-height:5.5rem;padding:.7rem}}

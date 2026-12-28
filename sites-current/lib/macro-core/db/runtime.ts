@@ -6,7 +6,7 @@ import { validTimestamp } from "../lib/timestamp.mjs";
 type D1Statement = {
   bind(...values: unknown[]): D1Statement;
   run(): Promise<unknown>;
-  all<T = Record<string, unknown>>(): Promise<{ results: T[] }>;
+  all<T = Record<string, unknown>>(): Promise<{ results: T[]; success?:boolean }>;
   first<T = Record<string, unknown>>(): Promise<T | null>;
 };
 

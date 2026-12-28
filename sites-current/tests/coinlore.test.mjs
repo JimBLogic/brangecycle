@@ -96,3 +96,31 @@ test('a fresh public BTC price persists even without a new macro snapshot',async
  assert.equal(db.db.prepare('SELECT count(*) AS n FROM bitcoin_quotes').get().n,2);
  assert.equal(await readBitcoinReference(now+37*3600000),null);
 });
+
+test('independent verified quote survives a failed compatibility read and vice versa',async t=>{
+ const db=new LocalD1();testEnv.DB=db;globalThis.__brangeTestEnv=testEnv;
+ t.after(()=>{db.close();delete testEnv.DB;delete globalThis.__brangeTestEnv;});
+ const {readBitcoinReference,saveBitcoinReference}=await import('../lib/bitcoin-reference.ts');
+ await saveBitcoinReference(good,now);
+ db.db.prepare("INSERT INTO macro_snapshots VALUES('legacy',?,'daily','mixed','{}',?,'{}',?)").run(new Date(now).toISOString(),JSON.stringify({coinlore:good}),new Date(now).toISOString());
+ testEnv.DB={prepare(sql){if(sql.includes('macro_snapshots'))throw Error('legacy read failed');return db.prepare(sql);}};
+ assert.deepEqual(await readBitcoinReference(now),good);
+ testEnv.DB={prepare(sql){if(sql.includes('bitcoin_quotes'))throw Error('current read failed');return db.prepare(sql);}};
+ assert.deepEqual(await readBitcoinReference(now),good);
+});
+test('public reference API exposes only attributed saved quote; legacy spot stays withheld',async t=>{
+ const db=new LocalD1();testEnv.DB=db;globalThis.__brangeTestEnv=testEnv;
+ t.after(()=>{db.close();delete testEnv.DB;delete globalThis.__brangeTestEnv;});
+ const {readBitcoinReference,saveBitcoinReference}=await import('../lib/bitcoin-reference.ts');
+ const {GET}=await import('../app/api/bitcoin-reference/route.ts');
+ const {GET:legacy}=await import('../app/api/bitcoin/route.ts');
+ t.mock.method(Date,'now',()=>now);
+ const request=new Request('https://example.test/api/bitcoin-reference');
+ assert.equal((await GET(request)).status,503);
+ await saveBitcoinReference({...good,secret:'never publish'},now);
+ const r=await GET(request),data=await r.json();
+ assert.equal(r.status,200);assert.equal(r.headers.get('cache-control'),'no-store');
+ assert.deepEqual(data,{schema:'brange-bitcoin-reference-v1',scope:'saved-public-reference-not-live',...good});
+ assert.equal((await legacy()).status,503);
+ assert.deepEqual(await readBitcoinReference(now),good);
+});

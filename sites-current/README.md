@@ -1,56 +1,54 @@
-# BrangeCycle · private release candidate
+# BrangeCycle
 
-Bitcoin & macro cycles through an Austrian lens.
+**Bitcoin & macro cycles through an Austrian lens.**
 
 Understand the cycle. Question the narrative.
 
-Independent Sites product. ABCM is a read-only reference pinned to `30476a06626f7b55cde7163d774ce6d25d42a988`. No ABCM database, identity, secrets or deployment is reused. The authoritative specification is in `docs/SPECIFICATION.md`.
+[Public beta (ES)](https://brangecycle.jimblogic.chatgpt.site/es/) · [English](https://brangecycle.jimblogic.chatgpt.site/en/) · [Data status](https://brangecycle.jimblogic.chatgpt.site/es/estado-datos) · [Method](https://brangecycle.jimblogic.chatgpt.site/es/metodo)
 
-## Architecture
+Independent educational research, not a financial recommendation or a calibrated recession probability. The public beta retains the audited ten-signal weights and 70% coverage floor. It recomputes inputs from a server-side allowlist: restricted S&P 500, VIX, Baa spread and historical BTC series are not redistributed. The separately saved CoinLore quote is a reference, not a replacement for BTC history.
 
-Vinext/React SSR + a separately provisioned Sites D1 binding `DB`. `lib/economics` handles registry, validation, adapters and deterministic changes. `vendor/abcm` preserves the audited ten-signal arithmetic and MIT notices. `db/store.ts` implements immutable snapshots, checks, vintages, leases, drafts and read operations. Browsers read stored results; GET and SSR never ingest upstream data.
+## Start here
 
-Six main routes under both `/es/` and `/en/`: Overview, Cycle, Signals, Bitcoin, Briefs and Learn. Radar preferences are local, optional and bounded. Learning contains two tracks, twelve modules and forty-eight bilingual questions. No analytics, wallet, purchase or subscription integration is added.
+| Question | View |
+| --- | --- |
+| What changed, and when? | [Overview](https://brangecycle.jimblogic.chatgpt.site/es/) — compare dated editions, see the baseline actually used. |
+| Why does the index have that value? | [Cycle](https://brangecycle.jimblogic.chatgpt.site/es/ciclo) — signal contributions, coverage and methodology. |
+| Are the sources and daily checks reliable? | [Data status](https://brangecycle.jimblogic.chatgpt.site/es/estado-datos#reliability) — daily windows and observation coverage separately. |
+| How can I inspect the data? | [Signals](https://brangecycle.jimblogic.chatgpt.site/es/senales) and [Macro monitor](https://brangecycle.jimblogic.chatgpt.site/es/monitor-macro). |
+| How can I learn and reproduce? | [Learn](https://brangecycle.jimblogic.chatgpt.site/es/aprender), [Method](https://brangecycle.jimblogic.chatgpt.site/es/metodo), [current review](docs/RELIABILITY_REVIEW_20261228.md). |
+
+## Data and architecture
+
+- Vinext/React SSR with a BrangeCycle-specific Sites D1 binding (DB). The native macro collector is authoritative. ABCM is a versioned historical/transition reference, not the current job's database.
+- Immutable native economic editions are distinct from daily attempts, source verification times and Bitcoin reference quotes. No new edition is needed for an unchanged successful check.
+- Public visitors read persisted observations; the legacy transition reader may consult ABCM's saved read-only API when native data is unavailable, and cache derived edition references. Normal native readback does not initiate provider collection.
+- Owner-only fixed-shape job interfaces use persisted lease and retry controls. Public visitors cannot trigger collection. Scheduled execution and proof of observed completion are separate matters.
+- The publication variant is `brange-public-beta-4`; private-model results must not be used as if they were public results. Historic snapshots are projections at their original cutoff, not current readings.
 
 ## Reproduce checks
 
-Use Node 24 and the committed pnpm lockfile. Install through the Sites dependency helper or the workspace pnpm installer. Then run:
+Use Node 24 and the committed pnpm lockfile. Install through the Sites dependency helper or `npm run install:ci`, then:
 
-```
+```sh
 npm run typecheck
 npm run lint
 npm test
 npm run build
 ```
 
-`npm test` uses an isolated SQLite adapter and the recorded independent provider sample in `evidence/source-sample.json`. Synthetic edge cases are confined to tests and are never imported into hosted D1. `node --import ./tests/loader.mjs scripts/collect-source-sample.mjs` records a fresh sample directly from providers. It does not read ABCM production APIs or D1.
+Tests use isolated SQLite, captured samples and synthetic edge cases. They do not update hosted D1. For active rules see [public beta](docs/PUBLIC_BETA.md), [data-state definitions](docs/DATA_STATUS_EXPLAINED.md), [latest evidence contract](docs/RELIABILITY_REVIEW_20261228.md). Earlier release documents and `release-manifest.json` are historical evidence of the private release candidate, not present-day operational status.
 
-Migrations are generated through `npm run db:generate`; committed SQL and metadata are immutable. Sites applies hosted migrations on private deployment. No schema changes occur in GET handlers.
+## Public read interfaces
 
-## Read interfaces
+- `/api/health`: native availability, edition and source-verification timestamps.
+- `/api/reliability`: last 28 Madrid 05:00 windows; verified published/unchanged, incomplete, unrecorded and pending.
+- `/api/macro/data`: permission-filtered native observations and public model.
+- `/api/data`: lightweight permission-filtered edition metadata.
+- `/api/signals/:slug`: bounded public histories, responsive charts and original source links.
+- `/api/bitcoin-reference`: separately saved, attributed CoinLore reference; no live feed. The legacy spot endpoints remain withheld.
+- `/api/reading`: date-selected comparisons; no invented edition on missing days.
+- `/api/compare`, `/api/snapshots/:id`, `/api/changes`: explicit archive/comparison paths.
+- `/rss/es`, `/rss/en`: editorial feeds, not automatic publication of every change.
 
-* `/api/data`: lightweight edition, coverage and completed-check metadata; history excluded.
-* `/api/signals/:slug`: bounded JSON history, date filters, offset/limit and ETag. CSV is disabled for SPX, VIX and Baa pending rights clearance.
-* `/api/bitcoin`: last durable venue quote and separately computed age.
-* `/api/changes`: typed, paginated events with optional verified snapshot baseline.
-* `/api/health`: separate DB, observations, model, job and provider status, always `no-store`.
-* `/rss/es`, `/rss/en`: reviewed articles only; valid empty feeds until editorial approval exists.
-
-## Protected unattended operations
-
-`POST /api/jobs/check` accepts only `{mode:"daily"}` or `{mode:"bitcoin"}`. `/mcp` exposes read/check tools to Sites automation. Both writers require the runtime setting `PRIVATE_JOBS_ENABLED=true` and the owner-private Sites access boundary. No arbitrary URL or input data can be passed by callers. Disable this setting and redesign write authorization before any future audience expansion.
-
-Daily keys resolve Europe/Madrid with DST. Main checks run after noon; recovery slots skip a recent successful check. D1 holds expiring leases and increasing fencing tokens. Atomic guarded batches prevent competing publishers. Repeated checks without changed content preserve the prior edition hash and commit time.
-
-## Release limits
-
-See `docs/RELEASE_ASSESSMENT.md` and `docs/RUNBOOK.md`. Passing backend tests does not establish visual QA, physical-device accessibility, field CWV, uptime or commercial dataset rights. The Site must remain owner-private.
-
-
-## Current private candidate
-
-BrangeCycle `0.1.0-rc.6` adds original Alpine/orbital/globe brand art, native vector logos, bilingual social cards, filtered change history, shared read metadata and compressed-ETag/job-input regression fixes. `docs/RELEASE_ASSESSMENT.md` and `evidence/v7/hosted-smoke.json` hold the current results: 48 backend tests and 28 hosted HTTP groups pass. `docs/BRAND_ASSETS.md` lists actual image files and exact generation prompts. Browser, scheduling, full end-to-end latency and public-launch gates remain open. The GitHub destination is owner-controlled and private; review occurs on a draft release branch.
-
-Private GitHub handoff: [draft PR #1](https://github.com/JimBLogic/brangecycle/pull/1). The 255-file initial import is verified in `evidence/github-import.json`; no implementation has been merged into main.
-
-Brand/theme v3 corrects the joined coin + rangeCycle wordmark, both logo backgrounds and browser theme preference. Validation: 55 backend/render/theme tests, 35 asset checks and 40 source-color contrast checks pass. See `docs/BRAND_ASSETS.md`.
+The private GitHub repository mirrors Sites under `sites-current/`. Copy changes deliberately and confirm blob hashes; keep historical evidence and previous code intact. The published Site and its data runtime are independent of GitHub. See [source reconciliation](docs/GITHUB_SITES_RECONCILIATION.md).

@@ -35,6 +35,17 @@ export function referencePeriodEnd(key, date, now = Date.now()) {
 }
 
 export function observationAgeDays(key, date, now = Date.now()) {
+  // Unlike completed-period M2/CPI/output, the CFSEC survey is released
+  // during its reference month (e.g. Dec 2026 on Dec 22 at FRED). For a
+  // validated stored survey observation, use its month label as the
+  // conservative age anchor; do not require the calendar month to finish or
+  // invent a release timestamp. Still reject future or invalid date labels.
+  if (key === 'manufacturingSurvey') {
+    if (!validDate(date, now)) return null;
+    const [year,month,day] = date.split('-').map(Number);
+    if (day !== 1 && day !== new Date(Date.UTC(year,month,0)).getUTCDate()) return null;
+    return (now-Date.parse(date))/86_400_000;
+  }
   const periodEnd = referencePeriodEnd(key, date, now);
   return periodEnd === null ? null : Math.max(0, (now - Date.parse(periodEnd)) / 86_400_000);
 }

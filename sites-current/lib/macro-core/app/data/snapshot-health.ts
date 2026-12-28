@@ -14,8 +14,15 @@ const backups:Record<string,string> = {
   industrialProduction:'DBnomics / FED G17 IP.B50001.S',capacityUtilization:'DBnomics / FED G17 CAPUTL.B50001.S',
   sp500:'Cboe SPX daily close, validated overlap',vix:'Cboe VIX daily close, validated overlap',
 };
-export function snapshotHealth(snapshot:Snapshot|null, now=Date.now()) {
-  const editionOld = !snapshot || now-Date.parse(snapshot.requestedAt)>36*60*60_000;
+export function snapshotHealth(snapshot:Snapshot|null, now=Date.now(), verification?:{checkedAt:string;editionAt:string}|null) {
+  const saved=Date.parse(snapshot?.requestedAt??'');
+  const checked=Date.parse(verification?.checkedAt??'');
+  // A verified, unchanged attempt can refresh the source-check clock of
+  // this exact durable edition. It cannot change per-series observation age
+  // or make a last-known-good source successful.
+  const verified=!!snapshot&&verification?.editionAt===snapshot.requestedAt&&Number.isFinite(checked)&&checked>=saved&&checked<=now;
+  const freshnessClock=verified?checked:saved;
+  const editionOld=!Number.isFinite(freshnessClock)||freshnessClock>now||now-freshnessClock>36*60*60_000;
   const indicators=Object.entries(FRED_SERIES).map(([key,id])=>{
     const row=snapshot?.metrics.freshness?.find(item=>item.key===key);
     const point=snapshot?.metrics.series?.[key]?.at(-1);
@@ -33,7 +40,7 @@ export function snapshotHealth(snapshot:Snapshot|null, now=Date.now()) {
       last_valid_value:point?.value??null,observation_date:point?.date??null,
       reference_period_end:point?referencePeriodEnd(key,point.date,now):null,
       freshness:{state:!point?'UNAVAILABLE':stale?'STALE':'FRESH',age_days:age==null?null:Math.round(age*10)/10,max_age_days:maxAge,
-        age_basis:QUARTERLY_FRED_KEYS.includes(key)?'quarter_period_end':MONTHLY_FRED_KEYS.includes(key)?'month_period_end':'observation_date'},
+        age_basis:key==='manufacturingSurvey'?'survey_month_label':QUARTERLY_FRED_KEYS.includes(key)?'quarter_period_end':MONTHLY_FRED_KEYS.includes(key)?'month_period_end':'observation_date'},
       failure_reason:reason??(!point?(monthlyGold?'No validated monthly gold observation':'No validated observation'):stale?'Observation or edition exceeds freshness policy':monthlyGold?WORLD_BANK_GOLD.explanation:backup?'Primary unavailable; exact metric backup selected':null),
       fallback:{configured:backups[key]??'No verified equivalent provider; durable last-known-good only',active:retained?'last-known-good':backup?source:null},
       unit:key==='federalDebt'?'USD millions':key==='gold'?(monthlyGold?WORLD_BANK_GOLD.unit:'USD per troy ounce, daily LBMA AM fixing'):null};

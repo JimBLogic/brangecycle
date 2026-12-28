@@ -1,3 +1,4 @@
+import {readVerifiedEditionCheck} from '@/lib/public-reliability';
 import { readRefreshEvidence } from "../../../db/refresh";
 import { EXECUTION_POLICY } from "@/lib/macro-core/lib/execution-policy.mjs";
 import { snapshotHealth } from "../../data/snapshot-health";
@@ -19,7 +20,8 @@ export async function GET() {
     database = "unavailable";
   }
   const snapshot = await readLatestMacroSnapshot().catch(() => null);
-  const data = snapshotHealth(snapshot);
+  const verification=snapshot?await readVerifiedEditionCheck(snapshot.requestedAt):null;
+  const data = snapshotHealth(snapshot,Date.now(),verification);
   const status = database === "ready" ? data.status : "UNAVAILABLE";
   return Response.json({
     execution: EXECUTION_POLICY,

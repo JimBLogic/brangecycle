@@ -2,12 +2,14 @@
 import {useSyncExternalStore} from 'react';
 import {link} from '../lib/routes';
 import {parseCompositionQuery} from '../lib/index-compositions';
+import {parseReadingComparison,readingComparisonQuery,READING_LOCATION_EVENT} from '../lib/reading-comparison-location';
 import type {Locale} from '../lib/economics/types';
 
 export const COMPOSITION_LOCATION_EVENT='brange:composition-location';
 const shared:Record<string,readonly string[]> = {
  home:['#home-coverage-title','#changes','#daily-brief-title','#index-reading-title','#cycle-reading'],
  macro:['#dashboard'],
+ status:['#reliability','#todas-las-series','#how-it-works','#glossary'],
  cycle:['#composiciones-1000','#simulador-indice','#ejercicios-indice','#lecturas-austriacas','#market-reading','#robustez-edicion','#robustez-edicion-summary',
  '#austriaco-money','#austriaco-monetaryStance','#austriaco-creditRisk','#austriaco-termStructure','#austriaco-production','#austriaco-labour','#austriaco-consumerPrices','#austriaco-resourcesFx','#austriaco-debtBurden','#austriaco-fiscalImpulse','#austriaco-robustness'],
 };
@@ -16,6 +18,7 @@ export function translatedAnchor(page:string,hash:string){
 }
 export function translatedSuffix(page:string,search:string,hash:string){
  const anchor=translatedAnchor(page,hash);
+ if(page==='home')return readingComparisonQuery(parseReadingComparison(search))+anchor;
  if(page!=='cycle'||!anchor)return anchor;
  const state=parseCompositionQuery(search);
  if(!state)return anchor;
@@ -24,7 +27,7 @@ export function translatedSuffix(page:string,search:string,hash:string){
  return '?'+params+anchor;
 }
 const subscribe=(notify:()=>void)=>{
- const events=['hashchange','popstate',COMPOSITION_LOCATION_EVENT];
+ const events=['hashchange','popstate',COMPOSITION_LOCATION_EVENT,READING_LOCATION_EVENT];
  for(const event of events)window.addEventListener(event,notify);
  return ()=>{for(const event of events)window.removeEventListener(event,notify);};
 };

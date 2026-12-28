@@ -15,7 +15,7 @@ const point = (p:Point) => ({date:p.date,value:p.value});
 function safeSeries(series:Record<string,Point[]>) {
   return Object.fromEntries(Object.entries(restrict(series)).map(([k,rows])=>[k,rows.map(point)]));
 }
-function calculate(series:Record<string,Point[]>,withhold:boolean, asOf:number) {
+export function calculatePublicModel(series:Record<string,Point[]>,withhold:boolean, asOf:number) {
   const inputs=Object.fromEntries([...APPROVED].map(key=>[key,series[key]??[]]));
   // The model expects empty arrays for unavailable inputs.
   Object.assign(inputs,{creditSpread:[],sp500:[],vix:[],bitcoin:[]});
@@ -56,7 +56,7 @@ export function publicHistoricalEdition(e:Edition|null):Edition|null {
 }
 function projectEdition(e:Edition|null,asOf:number):Edition|null {
   if(!e)return null;
-  const series=safeSeries(e.series),{model}=calculate(series,e.status==='WITHHELD',asOf);
+  const series=safeSeries(e.series),{model}=calculatePublicModel(series,e.status==='WITHHELD',asOf);
   return {id:e.id,schemaVersion:e.schemaVersion,modelVersion:PUBLIC_MODEL,
     sourcePolicyVersion:PUBLIC_MODEL,checkedAt:e.checkedAt,committedAt:e.committedAt,
     effectiveAsOf:Object.values(series).map(s=>s.at(-1)?.date??'').sort().at(-1)??'',
@@ -65,7 +65,7 @@ function projectEdition(e:Edition|null,asOf:number):Edition|null {
     sourceChecks:[],events:publicEvents(e.events),previousSnapshotId:e.previousSnapshotId};
 }
 export function publicMacro(d:Data) {
-  const series=safeSeries(d.series),{model,changes}=calculate(series,d.provenance.modelStatus==='withheld',Date.now());
+  const series=safeSeries(d.series),{model,changes}=calculatePublicModel(series,d.provenance.modelStatus==='withheld',Date.now());
   const publicHealth=(d.health?.indicators??[]).filter(row=>publicSeries(row.indicator));
   const available=publicHealth.length ? publicHealth.filter(row=>row.status==='HEALTHY').length
     : d.freshness.filter(row=>publicSeries(row.key)&&row.status==='live'&&!row.error).length;
