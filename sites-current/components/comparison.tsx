@@ -6,6 +6,7 @@ import type {DailyReading} from '../lib/daily-reading';
 import type {Locale} from '../lib/economics/types';
 import {editionDay,priorDay,validDay} from '../lib/compare-day';
 import {dateText,num,say} from '../lib/routes';
+import {COMPONENTS,pick} from '../lib/market-interpretation';
 
 const choices={previous:['Edición anterior','Previous edition'],day:['1 día','1 day'],week:['1 semana','1 week'],month:['1 mes','1 month'],custom:['Elegir fecha','Pick date']} as const;
 type Choice=keyof typeof choices;
@@ -52,8 +53,14 @@ export function Comparison({locale:l,reading}:{locale:Locale;reading:DailyReadin
    <span>{say(l,'Índice','Score')} <b>{result.previousScore} → {result.currentScore}</b></span>
    <strong>{result.currentScore>result.previousScore?'+':''}{result.currentScore-result.previousScore} pt</strong>
    <small>{say(l,'Cobertura','Coverage')} {result.previousWeight==null?'—':num(l,100*result.previousWeight)} % → {result.currentWeight==null?'—':num(l,100*result.currentWeight)} %</small>
-   {result.previousWeight!==result.currentWeight&&<small>{say(l,'Ha cambiado el peso disponible. Parte de la diferencia puede deberse a la cobertura.','Available weight changed. Coverage can explain part of the difference.')}</small>}
+   {(result.previousWeight!==result.currentWeight||result.components?.some(c=>(c.before===null)!==(c.after===null)))&&<small>{say(l,'Ha cambiado el peso disponible. Parte de la diferencia puede deberse a la cobertura.','Available weight changed. Coverage can explain part of the difference.')}</small>}
   </div>}
+  {result?.components&&<details className="period-components">
+   <summary>{say(l,'Ver qué señales cambiaron','See which signals changed')}</summary>
+   <p>{say(l,'La referencia se reconstruye con las observaciones guardadas y el método público actual en su fecha original. No es una copia del índice privado. El peso nominal no cambia; una señal ausente no equivale a cero.','The baseline is reconstructed from stored observations under today’s public method at its original date, not copied from the private score. Nominal weights are unchanged; a missing signal is not zero.')}</p>
+   <div className="table-wrap"><table><thead><tr>{[say(l,'Señal','Signal'),say(l,'Peso','Weight'),say(l,'Antes','Before'),say(l,'Después','After'),say(l,'Cambio','Change')].map(t=><th key={t} scope="col">{t}</th>)}</tr></thead>
+    <tbody>{result.components.map(c=><tr key={c.key}><th scope="row">{pick(COMPONENTS[c.key].name,l)}</th><td>{num(l,c.weight*100)} %</td><td>{c.before??'—'}</td><td>{c.after??'—'}</td><td>{c.before===null||c.after===null?'—':(c.after>c.before?'+':'')+(c.after-c.before)}</td></tr>)}</tbody></table></div>
+  </details>}
  </div>:null;
  return <DailyReadingPanel locale={l} reading={result??reading} advanced={advanced} controls={controls} pending={!result}/>;
 }

@@ -12,7 +12,7 @@ export function ReferencePrice({locale:l,quote}:{locale:Locale;quote:BitcoinRefe
     {quote?<div><strong>{money('EUR',quote.eur)}</strong><br/><strong>{money('USD',quote.usd)}</strong>
       <p>{say(l,'Sincronización de la fuente','Source sync')} · <time dateTime={quote.syncedAt}>{dateText(l,quote.syncedAt,true)}</time> (Madrid)</p>
       <p>{say(l,'Última comprobación de esta cotización','Last check of this quote')} · <time dateTime={quote.checkedAt}>{dateText(l,quote.checkedAt,true)}</time> (Madrid)</p>
-      <small>{say(l,'Referencia guardada, sin actualización en tiempo real.','Saved reference, not a live quote.')}</small></div>
+      <small>{say(l,'Referencia guardada, sin actualización en tiempo real.','Saved reference, not a live quote.')} · <a href="/api/bitcoin-reference">{say(l,'Ver JSON','View JSON')}</a></small></div>
       :<p>{say(l,'Sin referencia verificada en las últimas 36 horas.','No verified reference in the last 36 hours.')}</p>}
   </section>;
 }

@@ -3,6 +3,7 @@ import {dateText,say} from '../lib/routes';
 
 export type FreshnessView = {
   lastCheckedAt: string | null;
+  lastVerifiedAt?: string | null;
   lastAttemptAt: string | null;
   checkedToday: boolean;
   state: 'checked' | 'partial' | 'checking' | 'overdue' | 'unverified';
@@ -25,7 +26,8 @@ export function FreshnessStatus({locale:l,check,editionAt,compact=false}:{
   const valid = (value:string|null|undefined) =>
     typeof value==='string' && Number.isFinite(Date.parse(value)) ? value : null;
   const checkedAt=valid(check.lastCheckedAt), attemptAt=valid(check.lastAttemptAt), savedAt=valid(editionAt);
-  const state=check.state==='checked'&&!checkedAt?'unverified':check.state;
+  const verifiedAt=check.lastVerifiedAt===undefined?checkedAt:valid(check.lastVerifiedAt);
+  const state=check.state==='checked'&&!verifiedAt?'unverified':check.state;
   const lastDifferentAttempt=attemptAt&&(!checkedAt||Date.parse(attemptAt)>Date.parse(checkedAt))
     && state!=='checked';
   const label=say(l,'Comprobación automática de las fuentes','Automatic source checks');
@@ -33,11 +35,12 @@ export function FreshnessStatus({locale:l,check,editionAt,compact=false}:{
   return <aside id={compact?'snapshot-status':undefined} className={compact?'snapshot-status freshness-status':'reading freshness-status'} data-freshness-state={state} aria-label={label}>
     <strong>{say(l,copy[state][0],copy[state][1])}</strong>
     <p>{say(l,'Última comprobación de fuentes','Last source check')}: {checkedAt?stamp(checkedAt):say(l,'sin hora verificada','no verified time')}
+      {verifiedAt&&verifiedAt!==checkedAt&&<> · {say(l,'Última verificación con edición guardada','Last verification with stored edition')}: {stamp(verifiedAt)}</>}
       {lastDifferentAttempt&&<> · {say(l,'Último intento','Last attempt')}: {stamp(attemptAt)}</>}
       {savedAt&&<> · {say(l,'Edición guardada','Saved edition')}: {stamp(savedAt)}</>}
       {(checkedAt||lastDifferentAttempt||savedAt)&&<> ({say(l,'hora de Menorca','Menorca time')})</>}
     </p>
-    <p className="freshness-window" data-window={check.checkedToday&&state!=='unverified'?'verified':'not-verified'}>{check.checkedToday&&state!=='unverified'
+    <p className="freshness-window" data-window={check.checkedToday&&verifiedAt&&state!=='unverified'?'verified':'not-verified'}>{check.checkedToday&&verifiedAt&&state!=='unverified'
       ?say(l,'Ventana diaria (desde las 05:00): comprobación completada.','Daily window (since 05:00): check completed.')
       :say(l,'Ventana diaria (desde las 05:00): aún sin cierre verificado.','Daily window (since 05:00): no verified completion yet.')}
     </p>

@@ -40,6 +40,7 @@ export function DailyReadingPanel({locale:l,reading:r,advanced=false,controls,pe
  return <section id="changes" className="daily-brief" aria-labelledby="daily-brief-title" data-brief-state={r.state}>
   <header className="daily-brief-head"><div><p className="eyebrow">{say(l,advanced?'BRANGECYCLE · EVIDENCIA':'BRANGECYCLE · EN 60 SEGUNDOS',advanced?'BRANGECYCLE · EVIDENCE':'BRANGECYCLE · IN 60 SECONDS')}</p><h2 id="daily-brief-title" tabIndex={-1}>{say(l,'Lo que cambió','What changed')}</h2></div>
   {r.at&&<p className="daily-brief-date">{say(l,'Edición guardada','Saved edition')} <time dateTime={r.at}>{dateText(l,r.at,true)}</time> · {say(l,'hora de Madrid','Madrid time')}</p>}</header>
+  {r.verification?.outcome==='unchanged'&&r.verification.checkedAt!==r.at&&<p className="daily-brief-date" data-verified-unchanged="true">{say(l,'Última comprobación sin cambios','Latest check unchanged')}: <time dateTime={r.verification.checkedAt}>{dateText(l,r.verification.checkedAt,true)}</time>. {say(l,'La comparación utiliza la edición anterior guardada, no un movimiento nuevo de hoy.','The comparison uses the previously saved edition, not a new move today.')}</p>}
   {controls}
   {!pending&&<>
   {!controls&&r.baselineAt&&<p className="daily-brief-date daily-brief-baseline">{say(l,'Comparada con la edición del','Compared with the edition from')} <time dateTime={r.baselineAt}>{dateText(l,r.baselineAt,true)}</time> · {say(l,'hora de Madrid','Madrid time')}</p>}

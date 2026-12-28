@@ -52,3 +52,9 @@ test('today’s 05:00 window is distinct from a recent previous-window check',()
   assert.match(render(locale,{...row,lastCheckedAt:'bad'}),/data-window="not-verified"/);
  }
 });
+
+test('latest query and previous durable verification show distinct dates after an incomplete attempt',()=>{
+ const html=render('en',{lastCheckedAt:attempted,lastVerifiedAt:checked,lastAttemptAt:attempted,checkedToday:true,state:'partial'});
+ assert.match(html,/Last verification with stored edition/);
+ assert.ok(html.includes(checked)&&html.includes(attempted));
+});

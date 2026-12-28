@@ -31,3 +31,16 @@ test('a fabricated zero-request completion is excluded from verified D1 history'
 test('recent successful checks never restore scores backed by observations aged out independently',()=>{const e=structuredClone(sample.edition);for(const o of Object.values(e.observations)){o.observationDate='2020-01-01';o.freshnessStatus='CURRENT';}for(const [key,points] of Object.entries(e.series)){e.series[key]=points.map((p,i)=>({...p,date:new Date(Date.UTC(2010,0,i+1)).toISOString().slice(0,10)}));}const at=new Date().toISOString();const view=serveCurrent(e,checks(at),{status:'COMPLETED',completed_at:at,upstream_requests:12});assert.equal(view.status,'WITHHELD');});
 
 test('an old automation inspection is UNKNOWN, without inventing an active trigger',async()=>{const {db,store}=await seed(),data=await getOperations(store,0,Date.parse('2026-10-26T12:00:00Z'));assert.equal(data.automation.state,'UNKNOWN');assert.equal(data.automation.enabled,false);for(const locale of ['es','en']){const h=renderToStaticMarkup(React.createElement(DataStatus,{locale,data}));assert.ok(h.includes(locale==='es'?'Estado de programación por verificar':'Scheduler state needs verification'));}db.close();});
+
+test('historical annual comparison never selects observations after the daily anniversary',()=>{
+ const points=[{date:'2025-02-20',value:100},{date:'2025-02-28',value:200},{date:'2026-02-23',value:110}];
+ const c=historicalComparison(points,'daily');
+ assert.equal(c.annual.before.date,'2025-02-20');assert.ok(Math.abs(c.annual.percent-10)<1e-9);
+ assert.equal(historicalComparison([points[1],points[2]],'daily').annual,null);
+});
+test('historical annual comparison does not silently select conflicting monthly vintages',()=>{
+ const c=historicalComparison([{date:'2025-01-01',value:100},{date:'2025-01-31',value:200},{date:'2026-01-01',value:110}],'monthly');
+ assert.equal(c.annual.before.date,'2025-01-01');
+ const ambiguous=historicalComparison([{date:'2025-01-01',value:100},{date:'2025-01-31',value:200},{date:'2026-01-15',value:110}],'monthly');
+ assert.equal(ambiguous.annual,null);
+});

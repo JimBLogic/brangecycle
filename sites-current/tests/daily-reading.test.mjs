@@ -36,3 +36,13 @@ test('quiet observations are not presented as news, and revisions are not new ma
  const r=dailyReading(revised,a,now);
  assert.equal(r.lead.revision,true);assert.equal(r.opposition,null);
 });
+
+test('a later unchanged verification renews the check clock without inventing a new edition date',()=>{
+ const later=now+72*3600000,verification={checkedAt:new Date(later-60000).toISOString(),editionAt:b.at,outcome:'unchanged'};
+ const result=dailyReading(b,a,later,verification);
+ assert.equal(result.state,'changed');assert.equal(result.at,b.at);assert.equal(result.baselineAt,a.at);
+ assert.deepEqual(result.verification,verification);
+ assert.equal(dailyReading(b,a,later,{...verification,editionAt:a.at}).state,'stale');
+ assert.equal(dailyReading(b,a,later,{...verification,checkedAt:new Date(later+1).toISOString()}).state,'stale');
+ assert.equal(dailyReading({...b,index:null},a,later,verification).state,'partial');
+});

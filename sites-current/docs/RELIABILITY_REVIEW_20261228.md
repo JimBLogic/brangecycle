@@ -1,0 +1,43 @@
+# BrangeCycle: reliability and temporal integrity review · 28 December 2026
+
+## Verified baseline
+
+- Sites v76 source `098f887aca5a66a88e9b8945eedefcb7f8af25cf`, GitHub main `50caad0ad9f6281c6fb6925f0ebd1f1acfd252f9` (PR #15).
+- Before changes, 282/282 tests passed. Public `/api/health` returned a saved native edition and recorded source check at 2026-12-28 04:02:40.411 UTC (05:02 Menorca). Private owner readback recorded a successful daily publication with sufficient coverage.
+- Public and private variants must remain separate; no formulas, weights, provider requests, rights policies, collection schedules, database migrations, or archived observations are changed by this review.
+
+## Findings and changes
+
+| Finding | Before | Now |
+| --- | --- | --- |
+| Daily reliability | One current status; no bounded longitudinal proof UI | Calendar and JSON of 28 consecutive Madrid 05:00 windows, including exact 06:00 target. |
+| Daily completion | Successful label could renew the clock even without a retained snapshot reference | Verify timestamp ordering and matching durable snapshot before counting the close. |
+| Unchanged check | An immutable edition could appear stale solely because its date was old | Bind the latest valid unchanged check to that exact edition; distinguish verification date from comparison dates. |
+| Annual baseline | Display picked the last observation in the target month, unlike the audited period matcher | Reuse the same annual-base function; no future near-anniversary daily observation, no ambiguous monthly vintage. |
+| Historic public score | Previous score used saved private component scores | Recalculate from permitted raw observations at the historic cutoff. Compare individual component values, including missing inputs and coverage changes. |
+| Bitcoin reference | A failed secondary read could hide a valid saved quote; old spot endpoint was intentionally withheld | Independent readback remains valid if legacy fallback fails. A dedicated attributed read-only reference API exposes the same public fields displayed in the Bitcoin page; legacy spot endpoints remain withheld. |
+| Repository onboarding | README still described the October private candidate and old scheduler assumptions | Current public beta routes, source separation and verification limits. |
+
+## Reliability contract
+
+`GET /api/reliability` and the date-status page read only `macro_refresh_attempts` joined by timestamp to a durable `macro_snapshots` reference. This does not independently verify every provider response, snapshot payload, scheduler identity or timing of external data publication.
+
+- Count at most one close per window. Published and unchanged are equally valid, provided mode is daily/recovery, the check and finish are ordered within the attempt's Madrid window, and the saved edition timestamp is not later than the check. Published must refer to the check's exact timestamp.
+- If any valid publication exists, the window is labelled published; otherwise a valid unchanged check is labelled unchanged. Earliest valid finish before 06:00 defines on-time. Later retries never inflate the close count. Separate attempt counts preserve incompleteness.
+- Current window with no recorded attempt is pending; past missing windows are unverified, not zero news. A failed/incomplete attempt does not erase the existing edition. Cross-window records are counted as attempts, not certified as closures.
+- A present-day current pending window does not erase a preceding consecutive streak. Results are derived at request time from stored evidence, with dates exposed in UTC and localized only for display.
+- Single bounded indexed read, no writes. More than 2,048 attempts or a DB/read failure returns unavailable, never a false all-missing calendar. Public projection excludes raw provider errors, internal IDs and restricted market data.
+- The daily reading may use a recent unchanged check only when its saved reference matches the current immutable edition exactly. No historical observations, dates, scores or publications are manufactured.
+
+## Verification scope
+
+Separate baseline run, regression tests with SQLite and synthetic edge cases, Madrid DST, duplicate retries, malformed/out-of-order and missing-reference rows, calendar ES/EN and temporal comparisons. Live deployment and readback results must be recorded separately after publication. A normal next closure remains the only evidence that the existing scheduled job still runs on the new version.
+
+## Historical comparison contract
+
+Only the nearest older stored edition (strictly before the requested boundary) is inspected. Its public score is reconstructed from approved series using the same model and original cutoff, not the private stored scores. Raw dates and values must be finite, ordered, within bounds, and not later than the edition. Ambiguous or invalid input withholds the comparison; missing coverage never means zero. Display all ten nominal weights and before/after component scores; a missing component has no arithmetic change. This is a comparable reconstruction, not a statement about what the public UI displayed at the time. The new reference API is read-only and returns only the same attributed USD/EUR values and source/check timestamps already shown on the website. It never requests a provider or exposes private historical BTC quotes.
+
+## Candidate verification before deployment
+
+- 299/299 automated tests, TypeScript and ESLint passed (282 baseline tests plus 17 additional tests). No new provider collection; no schema migration.
+- Verified v76 public macro data before deployment: 51/100, 87%, 16,241 observations; current edition 04:02:40.411 UTC. Dates chosen for live regression comparison: Dec 27 (51, 87%, quiet), Dec 21 (44, 73%, changed), Nov 28 (no compatible baseline). Historical score reconstruction can legitimately differ from the old copy of saved component scores; it must explain the difference, not silently rewrite history.
