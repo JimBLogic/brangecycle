@@ -1,0 +1,13 @@
+{
+  "scope": "RETROSPECTIVE_SERIALIZED_VALUES_NOT_PROVIDER_PRECISION",
+  "reportSha256": "2d80be470ec8c689b894785f5729009b56fd485ab45400cdfe323c8a0db89650",
+  "rows": 323,
+  "legacyScored": 131,
+  "correctedLabour": 56,
+  "correctedComposite": 0,
+  "missing": 1,
+  "other": 0,
+  "pairedChanges": 8,
+  "pairedAbsent": 35,
+  "pairedThresholdCrossings": 0
+}

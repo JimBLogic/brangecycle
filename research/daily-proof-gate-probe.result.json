@@ -1,0 +1,130 @@
+{
+  "passed": 15,
+  "results": [
+    {
+      "name": "good published",
+      "old": true,
+      "candidate": true,
+      "oldDailyCompletedAt": "2026-12-28T04:02:41.000Z",
+      "candidateDailyCompletedAt": "2026-12-28T04:02:41.000Z",
+      "reads": 11,
+      "writes": 0
+    },
+    {
+      "name": "unbacked publication",
+      "old": true,
+      "candidate": false,
+      "oldDailyCompletedAt": "2026-12-28T04:02:41.000Z",
+      "candidateDailyCompletedAt": null,
+      "reads": 11,
+      "writes": 0
+    },
+    {
+      "name": "noncanonical finish",
+      "old": true,
+      "candidate": false,
+      "oldDailyCompletedAt": "2026-12-28T04:02:41Z",
+      "candidateDailyCompletedAt": null,
+      "reads": 11,
+      "writes": 0
+    },
+    {
+      "name": "cross Madrid boundary",
+      "old": true,
+      "candidate": false,
+      "oldDailyCompletedAt": "2026-12-28T04:02:41.000Z",
+      "candidateDailyCompletedAt": null,
+      "reads": 11,
+      "writes": 0
+    },
+    {
+      "name": "checked before start",
+      "old": true,
+      "candidate": false,
+      "oldDailyCompletedAt": "2026-12-28T04:02:41.000Z",
+      "candidateDailyCompletedAt": null,
+      "reads": 11,
+      "writes": 0
+    },
+    {
+      "name": "publication edition different from check",
+      "old": true,
+      "candidate": false,
+      "oldDailyCompletedAt": "2026-12-28T04:02:41.000Z",
+      "candidateDailyCompletedAt": null,
+      "reads": 11,
+      "writes": 0
+    },
+    {
+      "name": "valid unchanged old edition",
+      "old": true,
+      "candidate": true,
+      "oldDailyCompletedAt": "2026-12-28T04:02:41.000Z",
+      "candidateDailyCompletedAt": "2026-12-28T04:02:41.000Z",
+      "reads": 11,
+      "writes": 0
+    },
+    {
+      "name": "manual successful only",
+      "old": false,
+      "candidate": false,
+      "oldDailyCompletedAt": null,
+      "candidateDailyCompletedAt": null,
+      "reads": 11,
+      "writes": 0
+    },
+    {
+      "name": "future finish",
+      "old": false,
+      "candidate": false,
+      "oldDailyCompletedAt": "2026-12-28T11:00:00.000Z",
+      "candidateDailyCompletedAt": null,
+      "reads": 11,
+      "writes": 0
+    },
+    {
+      "name": "good then invalid future row",
+      "old": false,
+      "candidate": true,
+      "oldDailyCompletedAt": "2026-12-28T11:00:00.000Z",
+      "candidateDailyCompletedAt": "2026-12-28T04:02:41.000Z",
+      "reads": 11,
+      "writes": 0
+    },
+    {
+      "name": "good then failed recovery",
+      "old": true,
+      "candidate": true,
+      "oldDailyCompletedAt": "2026-12-28T04:02:41.000Z",
+      "candidateDailyCompletedAt": "2026-12-28T04:02:41.000Z",
+      "reads": 11,
+      "writes": 0
+    },
+    {
+      "name": "overflow 33 candidates",
+      "old": true,
+      "candidate": false,
+      "oldDailyCompletedAt": "2026-12-28T04:02:41.000Z",
+      "candidateDailyCompletedAt": null,
+      "reads": 11,
+      "writes": 0
+    },
+    {
+      "name": "valid daily but wrong current edition",
+      "old": true,
+      "candidate": true,
+      "oldDailyCompletedAt": "2026-12-28T04:02:41.000Z",
+      "candidateDailyCompletedAt": "2026-12-28T04:02:41.000Z",
+      "reads": 11,
+      "writes": 0
+    },
+    {
+      "name": "DST 23h",
+      "passed": true
+    },
+    {
+      "name": "DST 25h",
+      "passed": true
+    }
+  ]
+}

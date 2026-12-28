@@ -1,0 +1,13 @@
+{
+  "status": "PASS_RESEARCH_ONLY",
+  "pointPairs": 1002001,
+  "discrepancies": 7634,
+  "under": 7634,
+  "over": 0,
+  "maskCount": 1024,
+  "thresholdCount": 124,
+  "boundaryMasks": 10,
+  "residueChecks": 87,
+  "upwardCrossing": 8,
+  "invalidInputsRejected": 20
+}
