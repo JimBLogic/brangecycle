@@ -1,0 +1,231 @@
+{
+  "status": "PASS_ONE_OFF_VINTAGE_RESEARCH",
+  "retrievedDate": "2026-12-28",
+  "scope": "one-off personal educational economic analysis, not a software-development corpus or data import",
+  "sourceAttribution": "ALFRED, Federal Reserve Bank of St. Louis, original producers Board of Governors, BLS, Treasury Fiscal Service, BEA",
+  "observationsRequestedFrom": "2006-01-01",
+  "observationsRequestedThrough": "2009-06-30",
+  "vintageResolution": "calendar day as archived by ALFRED, no intraday publication guarantee",
+  "rawSourceFilesStoredInRepository": false,
+  "publicSiteChangedByPilot": false,
+  "modelVersion": "brange-public-beta-4",
+  "economicCutoff": "completed periods only; vintage-specific column, no newer values; same-vintage annual bases",
+  "sources": {
+    "M2SL": {
+      "source": "https://alfred.stlouisfed.org/series?seid=M2SL",
+      "downloadPage": "https://alfred.stlouisfed.org/series/downloaddata?seid=M2SL",
+      "zipSha256AtCapture": "961a645c91bd1ca517d4abac3049a273bf78f342be4d1e6ff94f72663a749083",
+      "csvMemberSha256": "7866a4d37424fbe1f51af86f3736bb7b288b89f6464faee4221a560301a5c314",
+      "nonMissingCounts": {
+        "2008-08-31": 31,
+        "2008-09-30": 32,
+        "2008-12-31": 35,
+        "2009-06-30": 41
+      }
+    },
+    "FEDFUNDS": {
+      "source": "https://alfred.stlouisfed.org/series?seid=FEDFUNDS",
+      "downloadPage": "https://alfred.stlouisfed.org/series/downloaddata?seid=FEDFUNDS",
+      "zipSha256AtCapture": "1e254dbb7f2e6135344fed2cc4cde49fb6d38a57907f6a5aeb0a1c7bc9f8c1af",
+      "csvMemberSha256": "5f6bebbcd1354b53e2a646e5300c9eb8d437d3e1e36e9c52b687daf0e3b9e626",
+      "nonMissingCounts": {
+        "2008-08-31": 31,
+        "2008-09-30": 32,
+        "2008-12-31": 35,
+        "2009-06-30": 41
+      }
+    },
+    "CPIAUCSL": {
+      "source": "https://alfred.stlouisfed.org/series?seid=CPIAUCSL",
+      "downloadPage": "https://alfred.stlouisfed.org/series/downloaddata?seid=CPIAUCSL",
+      "zipSha256AtCapture": "289ef2ddda0920bd2d865e3de392f445b65246ac3ccb4677b352d47ab8a26d9e",
+      "csvMemberSha256": "99c864ba6b924437fd812d171945770703cf63b356cb30d9a36a4487d8f86a5f",
+      "nonMissingCounts": {
+        "2008-08-31": 31,
+        "2008-09-30": 32,
+        "2008-12-31": 35,
+        "2009-06-30": 41
+      }
+    },
+    "UNRATE": {
+      "source": "https://alfred.stlouisfed.org/series?seid=UNRATE",
+      "downloadPage": "https://alfred.stlouisfed.org/series/downloaddata?seid=UNRATE",
+      "zipSha256AtCapture": "482ca068be3aeeccddb28152125dc9129ccc2c6f03c8b6670c9cdd7aac21ed2c",
+      "csvMemberSha256": "c6a52ddc1d5060e7ca0583fb7d0a7e6dd63140172134fe85324637ba33990aa1",
+      "nonMissingCounts": {
+        "2008-08-31": 31,
+        "2008-09-30": 32,
+        "2008-12-31": 35,
+        "2009-06-30": 41
+      }
+    },
+    "INDPRO": {
+      "source": "https://alfred.stlouisfed.org/series?seid=INDPRO",
+      "downloadPage": "https://alfred.stlouisfed.org/series/downloaddata?seid=INDPRO",
+      "zipSha256AtCapture": "256bf5c2c58e5bc5cd853b7189a97fb030d194ab071471f82f4354b2847bc76f",
+      "csvMemberSha256": "b82c56155cdbb370182bbcc28b4ee3e4a0cc1ad7acb58312a8fcc55ab3580e00",
+      "nonMissingCounts": {
+        "2008-08-31": 31,
+        "2008-09-30": 32,
+        "2008-12-31": 35,
+        "2009-06-30": 41
+      }
+    },
+    "TCU": {
+      "source": "https://alfred.stlouisfed.org/series?seid=TCU",
+      "downloadPage": "https://alfred.stlouisfed.org/series/downloaddata?seid=TCU",
+      "zipSha256AtCapture": "c72a6fdb15407b7f74240a247530585d522e89f092bc8d811560d5b2e60e8a04",
+      "csvMemberSha256": "71f169c8ca11c978252b4452267de9795dc80116e69367c320ce0baf1fe3325b",
+      "nonMissingCounts": {
+        "2008-08-31": 31,
+        "2008-09-30": 32,
+        "2008-12-31": 35,
+        "2009-06-30": 41
+      }
+    },
+    "GFDEBTN": {
+      "source": "https://alfred.stlouisfed.org/series?seid=GFDEBTN",
+      "downloadPage": "https://alfred.stlouisfed.org/series/downloaddata?seid=GFDEBTN",
+      "zipSha256AtCapture": "2b1ae7771f9f0d7372d72f9e6bc3c53040fcf2a8f5c722da821259224ca89a3b",
+      "csvMemberSha256": "00d57a77d58c13edf8c261dcccfd52bba589088bd302ab0ad83ace2631e461c6",
+      "nonMissingCounts": {
+        "2008-08-31": 9,
+        "2008-09-30": 10,
+        "2008-12-31": 11,
+        "2009-06-30": 13
+      }
+    },
+    "DGS10": {
+      "source": "https://alfred.stlouisfed.org/series?seid=DGS10",
+      "downloadPage": "https://alfred.stlouisfed.org/series/downloaddata?seid=DGS10",
+      "zipSha256AtCapture": "20f39920b8a3cfcb62dd0c96c8f9529e8533d0f966de97a5c453faa251f170fd",
+      "csvMemberSha256": "14f804059c59fa26111a2b483d625f99a6fcd9fde270e72339a8c604a18fbae8",
+      "nonMissingCounts": {
+        "2008-08-31": 667,
+        "2008-09-30": 688,
+        "2008-12-31": 750,
+        "2009-06-30": 874
+      }
+    },
+    "DGS2": {
+      "source": "https://alfred.stlouisfed.org/series?seid=DGS2",
+      "downloadPage": "https://alfred.stlouisfed.org/series/downloaddata?seid=DGS2",
+      "zipSha256AtCapture": "1d8911986d3a18c8760078f9c8cb4e676df9b1ce852322e842e3e773f5a59bf1",
+      "csvMemberSha256": "607e588095e65f544f71799a95a6271c6efe99f97622e23f8eb2bdaedf671076",
+      "nonMissingCounts": {
+        "2008-08-31": 667,
+        "2008-09-30": 688,
+        "2008-12-31": 750,
+        "2009-06-30": 874
+      }
+    },
+    "GDP": {
+      "source": "https://alfred.stlouisfed.org/series?seid=GDP",
+      "downloadPage": "https://alfred.stlouisfed.org/series/downloaddata?seid=GDP",
+      "zipSha256AtCapture": "89b228b8202955bd500bd62684c59c51e7fef2aafbe0e75ffaa34dfb4eb1f375",
+      "csvMemberSha256": "780ad277fe58eb3315aeaffcd92ed5d9de1427159cfd0e10edd44638859d5880",
+      "nonMissingCounts": {
+        "2008-08-31": 10,
+        "2008-09-30": 10,
+        "2008-12-31": 11,
+        "2009-06-30": 13
+      }
+    }
+  },
+  "vintages": [
+    {
+      "date": "2008-08-31",
+      "strict": {
+        "score": null,
+        "coveragePct": 62
+      },
+      "curveOnly": {
+        "score": 68,
+        "coveragePct": 72
+      },
+      "debtOnly": {
+        "score": 69,
+        "coveragePct": 71
+      },
+      "both": {
+        "score": 65,
+        "coveragePct": 81
+      },
+      "nonMissingVintageEntriesAcrossTenSources": 1539
+    },
+    {
+      "date": "2008-09-30",
+      "strict": {
+        "score": null,
+        "coveragePct": 62
+      },
+      "curveOnly": {
+        "score": 70,
+        "coveragePct": 72
+      },
+      "debtOnly": {
+        "score": 70,
+        "coveragePct": 71
+      },
+      "both": {
+        "score": 66,
+        "coveragePct": 81
+      },
+      "nonMissingVintageEntriesAcrossTenSources": 1588
+    },
+    {
+      "date": "2008-12-31",
+      "strict": {
+        "score": null,
+        "coveragePct": 62
+      },
+      "curveOnly": {
+        "score": 74,
+        "coveragePct": 72
+      },
+      "debtOnly": {
+        "score": 75,
+        "coveragePct": 71
+      },
+      "both": {
+        "score": 70,
+        "coveragePct": 81
+      },
+      "nonMissingVintageEntriesAcrossTenSources": 1732
+    },
+    {
+      "date": "2009-06-30",
+      "strict": {
+        "score": null,
+        "coveragePct": 62
+      },
+      "curveOnly": {
+        "score": 71,
+        "coveragePct": 72
+      },
+      "debtOnly": {
+        "score": 72,
+        "coveragePct": 71
+      },
+      "both": {
+        "score": 67,
+        "coveragePct": 81
+      },
+      "nonMissingVintageEntriesAcrossTenSources": 2020
+    }
+  ],
+  "independentChecks": {
+    "zipMetadataAndHeaders": 10,
+    "scenarioComparisons": 16,
+    "signalComparisons": 160,
+    "differenceCountAgainstExistingModel": 0,
+    "futurePeriodsUsed": 0
+  },
+  "limitations": [
+    "coverage variants differ; never compare as identical score series",
+    "derived yield curve and debt-to-GDP are explicit experimental proxies, not contemporary published IDs",
+    "creditRisk and resourcesFx are absent in 81% variant",
+    "historical archive vintages do not establish intraday release or predictive validity",
+    "hashes describe captured files; archive ZIP/README timestamps can change on re-download"
+  ]
+}

@@ -15,6 +15,11 @@ The authoritative deployed application is mirrored in [sites-current](sites-curr
 - [v81 full offline release gate](sites-current/evidence/history-lab/release-gate.json): 335/335 Site tests, eight independent public-score tests, all 323 monthly outcomes, deterministic report regeneration, clean typecheck/lint/build and synthetic unchanged-state readback. [Browser evidence](sites-current/evidence/history-lab/browser-qa.json): desktop 1363 CSS px and local 320/390/768 CSS px embedded viewports; ES/EN, light/dark, CSV and direct comparison.
 - [Live v81 checks](verification/live-v81-checks.json): 16 HTTP 200, one intended restricted 503; raw series, derived values and public model/coverage equal the preceding edition (51/100, 87%, 16,241 observations). Next ordinary daily check remains pending.
 
+### Separate research (not deployed)
+
+- [2008–2009 ALFRED vintage pilot](research/ALFRED_VINTAGE_PILOT_20261228.md): four dates, four coverage variants and 16 independently matching research outcomes; up to 81% using explicit derived equivalents. No raw vendor data stored or imported.
+- [Producer-native source resilience and rights roadmap](research/PRODUCER_NATIVE_MIGRATION_20261228.md): map all sixteen public series, note DDP retirement, migration gates and prospective historical validation. No source or licensing policy is changed by this research.
+
 ### Release record
 
 | Sites version | Source commit | Scope |
