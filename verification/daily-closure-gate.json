@@ -1,0 +1,68 @@
+{
+  "schema": "brangecycle-release-gate-v1",
+  "scope": "FULL_OFFLINE_GATE",
+  "node": "v24.24.0",
+  "platform": "linux",
+  "packageSha256": "85ac03802d06c8d30718dea6094f846f90b7fa6cf7c21e1acc391a31bdeede21",
+  "lockfileSha256": "384176348f5f913b36dd8d9940bcaba85afa17ea4f846fbc08b08fab5483cf04",
+  "historicalReportSha256": "2d80be470ec8c689b894785f5729009b56fd485ab45400cdfe323c8a0db89650",
+  "historicalFixtureSha256": "7a510a1dae9601b0e06e4b81b42b82baa2c91ef66f3e84127c608016e2137d55",
+  "fixtureSha256": "a4fb0729048d86bc9e72bf54e409efdaf8269750087d9f93ec9ebfa0eb25c6af",
+  "independentFilesSha256": {
+    "test_verify_public_score.py": "19461c0789f8d3c49608913948fc1cf4a61cd6e476894f14250a91343ed477c3",
+    "test-unchanged-native-readback.mjs": "51ce5e17f81237cb274a2aa9888d0efa3f9ed5b842ab86961ea4808542f2a58d",
+    "verify-public-score.py": "a050a7ca5d363f81ae5ffecbc544eceede1d10f7d0b39ae3529ec0ac091b8793"
+  },
+  "limitations": "Local checks only; no provider collection, deployment, scheduled-run proof, live data validation or mirror parity assertion.",
+  "status": "PASS_FULL_OFFLINE_GATE",
+  "results": [
+    {
+      "name": "test",
+      "status": "PASS",
+      "elapsedMs": 29974,
+      "exitCode": 0
+    },
+    {
+      "name": "typecheck",
+      "status": "PASS",
+      "elapsedMs": 9542,
+      "exitCode": 0
+    },
+    {
+      "name": "lint",
+      "status": "PASS",
+      "elapsedMs": 57402,
+      "exitCode": 0
+    },
+    {
+      "name": "history:check",
+      "status": "PASS",
+      "elapsedMs": 43538,
+      "exitCode": 0
+    },
+    {
+      "name": "build",
+      "status": "PASS",
+      "elapsedMs": 11500,
+      "exitCode": 0
+    },
+    {
+      "name": "independent-historical-arithmetic",
+      "status": "PASS",
+      "elapsedMs": 26939,
+      "exitCode": 0
+    },
+    {
+      "name": "independent-public-arithmetic",
+      "status": "PASS",
+      "elapsedMs": 2956,
+      "exitCode": 0
+    },
+    {
+      "name": "synthetic-unchanged-native-readback",
+      "status": "PASS",
+      "elapsedMs": 2451,
+      "exitCode": 0
+    }
+  ]
+}

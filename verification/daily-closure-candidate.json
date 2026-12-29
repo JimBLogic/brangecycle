@@ -1,0 +1,45 @@
+{
+  "state": "offline candidate",
+  "baseGitHub": "d221fbbfff3cd2cd493dca58cf938f0a2c5e76c1",
+  "baseSites": "3b9b30af9830162ae7b8f78132a4d52a5e0a7a95",
+  "baseVersion": 81,
+  "baseFiles": 771,
+  "changes": {
+    "lib/macro-core/app/api/data/route.ts": {
+      "before": "a3fc32f3cdf2478bd3bd5768fc1704b5b7e2328f",
+      "after": "fde96de62a2b3845a069c5cacbe996a18c07510e"
+    },
+    "lib/macro-core/brange-scheduled.ts": {
+      "before": "0583cf3b430647a474e24ff82726b44853297ca9",
+      "after": "7ad6fc3413e9d0bb819d940ece6297b7e36f247b"
+    },
+    "lib/macro-core/db/refresh.ts": {
+      "before": "ecfe2eb688ddf2fa8417a3090c409de6b513ac22",
+      "after": "6ecccbe0c8ac85bccb16a3cf97ba78227f18db69"
+    },
+    "lib/native-macro-job.ts": {
+      "before": "d39b7961049d044a090969495354039e431ec80a",
+      "after": "69a2ffca4141fd132df84f2e9612b57a9fcc64a5"
+    },
+    "tests/closure-adversarial.test.mjs": {
+      "before": null,
+      "after": "9f9d7c1ead7fcabb35e783ca9af99a6eef091eed"
+    },
+    "tests/daily-closure-route.test.mjs": {
+      "before": null,
+      "after": "efc1bf1b81d013b75c2bd733750a971d81ae36aa"
+    },
+    "tests/lease-durable-v81.test.mjs": {
+      "before": null,
+      "after": "84d978ca015981fe8b6ebb60312c95030e004f07"
+    },
+    "tests/native-macro-job.test.mjs": {
+      "before": "cfa744f4e529ebcf0e79ca35ea985e6114796b75",
+      "after": "ce3b3198d19c2f294aafa8e2cf24e37fcba94a03"
+    },
+    "tests/recovery-policy.test.mjs": {
+      "before": "ea2da99776b5c81c4fce7e55337aa77c1304e873",
+      "after": "889fc96f23a43e19def9c63ada6bbcab9247abe1"
+    }
+  }
+}

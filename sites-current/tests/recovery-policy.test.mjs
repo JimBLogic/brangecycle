@@ -49,14 +49,15 @@ test('a same-coverage recovery can restore the index but never discard a previou
 
 test('native recovery and reporting both require the saved score for a full-coverage edition',async()=>{
  const {recoverPartialEdition}=await import('../lib/macro-core/app/api/data/route.ts');
- const stamp='2026-12-05T04:01:00Z';
+ const stamp='2026-12-05T04:01:00.000Z';
+ const proof={id:'daily',mode:'daily',outcome:'published',started_at:stamp,finished_at:stamp,provider_checked_at:stamp,snapshot_at:stamp,snapshot_exists:1};
  const req=new Request('https://fixture.invalid/api/macro/data',{method:'POST'});
  const provenance={modelStatus:'complete',availableWeight:1};
  const snapshot={requestedAt:stamp,provenance,metrics:{series:Object.fromEntries(Array.from({length:20},(_,i)=>['series'+i,[{}]]))}};
  let score=null,lastRecoveryAt=null,editionAt=stamp,now=Date.parse('2026-12-05T05:30:00Z'),calls=0;
  const deps={
   now:()=>now,
-  readRefreshEvidence:async()=>({lastAttempt:{outcome:'published',provider_checked_at:stamp,snapshot_at:stamp},dailyCompletedAt:stamp,lastRecoveryAt}),
+  readRefreshEvidence:async()=>({lastAttempt:proof,latestValidDaily:proof,dailyCompletedAt:stamp,lastRecoveryAt}),
   readLatestMacroSnapshot:async()=>snapshot,
   readPersistedEdition:async request=>{assert.equal(request.method,'GET');return Response.json({requestedAt:editionAt,provenance,derived:{scores:{composite:score}}});},
   collectWithLease:async(request,recovery)=>{assert.equal(request,req);assert.equal(recovery,true);calls++;return Response.json({ok:true});}

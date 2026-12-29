@@ -6,7 +6,7 @@ import {collectReference} from "../../data/coinlore";
 import {annualBitcoinFlow, bitcoinHeight} from "@/lib/bitcoin-issuance";
 import { aggregateSignals, hasDisinflation } from "@/lib/economics/index-math";
 import {env} from "cloudflare:workers";
-import { claimRefresh, completedDaily, finishRefresh, readRefreshEvidence } from "../../../db/refresh";
+import { claimRefresh, completedDaily, latestAttemptVerified, finishRefresh, readRefreshEvidence } from "../../../db/refresh";
 import { editionContent } from "@/lib/macro-core/lib/edition-content.mjs";
 import { madridRefreshWindow, nextMadridRefreshWindow } from "@/lib/macro-core/lib/daily-refresh.mjs";
 import { parseFredDownload } from "@/lib/macro-core/lib/fred-download.mjs";
@@ -750,24 +750,22 @@ function storedModelInputExpired(
 export async function readPersistedEdition(request: Request) {
   const manual = request.method === "POST";
   const daily = request.headers.get("X-ABCM-Update-Mode") === "daily";
-  const updateEvidence = await readRefreshEvidence().catch(() => null);
-  // Fast path: every visitor receives the latest durable edition immediately.
-  // Normal reads serve the main edition aligned to 05:00 Europe/Madrid; an explicit
-  // visitor refresh is allowed after 15 minutes. The persisted edition remains
-  // available when upstream providers are slow or unavailable.
+  const now=Date.now();
+  const updateEvidence = await readRefreshEvidence(now).catch(() => null);
+  const dayClosed=completedDaily(updateEvidence,now);
+  if(manual && daily && (!updateEvidence || updateEvidence.dailyEvidenceUnavailable))
+    return refreshFailure('persistence_unconfirmed');
   try {
     const persisted = await readLatestMacroSnapshot();
     const persistedAt = persisted?.requestedAt ? Date.parse(persisted.requestedAt) : Number.NaN;
     const minimumAgeMs = 15 * 60_000;
-    const madridWindow = dailyMadridWindow();
-    const currentMainEdition = Number.isFinite(persistedAt) && persistedAt >= madridWindow.currentBoundary.getTime();
-    // A normal page load must never wait for the upstream refresh pipeline.
-    // Serve the last verified edition immediately even after its daily window
-    // elapsed; the client then starts one gated POST in the background.
-    // Regenerate pre-repair editions once; otherwise their empty quarterly
-    // history survives a deployment until the next daily/manual refresh.
+    const madridWindow = dailyMadridWindow(new Date(now));
+    const currentEditionVerified=!!persisted&&completedDaily(updateEvidence,now,persisted.requestedAt);
+    // Keep the 15 minute guard independent of calendar closure. A manual
+    // snapshot alone must never postpone the ordinary deadline to tomorrow.
+    const recent=persistedAt>=madridWindow.currentBoundary.getTime()&&now-persistedAt<minimumAgeMs;
     const currentSourcePolicy = persisted?.provenance?.sourcePolicyVersion === SOURCE_POLICY_VERSION;
-    if (persisted && currentSourcePolicy && (!manual || (daily && (currentMainEdition || completedDaily(updateEvidence))) || (currentMainEdition && Date.now() - persistedAt < minimumAgeMs))) {
+    if (persisted && currentSourcePolicy && (!manual || (daily && dayClosed) || recent)) {
       const metrics = persisted.metrics as {
         latest?: Record<string, Point | null>;
         series?: Record<string, Point[]>;
@@ -791,7 +789,8 @@ export async function readPersistedEdition(request: Request) {
         Number.isFinite(storedBitcoin.blockHeight) || Number.isFinite(storedBitcoin.feeFast) || Number.isFinite(storedBitcoin.feeHour),
         Number.isFinite(storedBitcoin.supply) || Number.isFinite(storedBitcoin.hashRate) || Number.isFinite(storedBitcoin.difficulty),
       );
-      const verifiedEditionCheck=await readVerifiedEditionCheck(persisted.requestedAt);
+      const verifiedEditionCheck=updateEvidence&&!updateEvidence.dailyEvidenceUnavailable
+        ?await readVerifiedEditionCheck(persisted.requestedAt,now):null;
       const health = snapshotHealth(persisted,Date.now(),verifiedEditionCheck);
       const storedFreshness = (metrics.freshness ?? []).map((item) => {
         const audited = health.indicators.find(row => row.indicator === item.key);
@@ -809,17 +808,17 @@ export async function readPersistedEdition(request: Request) {
       const storedModelWithheld = storedModelExpired || !hasNativeTenSignals || modelInputExpired;
       const generatedAt = persisted.requestedAt;
       const nextManualAt = new Date(Math.max(persistedAt + 15 * 60_000, Date.parse(updateEvidence?.nextAllowedAt ?? "") || 0)).toISOString();
-      const nextDailyAt = (currentMainEdition || completedDaily(updateEvidence) ? madridWindow.nextBoundary : madridWindow.currentBoundary).toISOString();
+      const nextDailyAt = (dayClosed ? madridWindow.nextBoundary : madridWindow.currentBoundary).toISOString();
       return Response.json({
         schemaVersion: DATA_SCHEMA_VERSION,
         engineVersion: ENGINE_VERSION,
         contextModelVersion: CONTEXT_MODEL_VERSION,
         siteRelease: SITE_RELEASE,
         appVersion: APP_VERSION,
-        updateEvidence: updateEvidence?{...updateEvidence,lastValidProviderQueryAt:verifiedEditionCheck?.checkedAt??null}:null,
+        updateEvidence: updateEvidence?{...updateEvidence,dayClosed,currentEditionVerified,lastValidProviderQueryAt:verifiedEditionCheck?.checkedAt??null}:null,
         requestedAt: generatedAt,
         observedAt: generatedAt,
-        refreshMode: manual ? "manual-cooldown" : currentMainEdition ? "daily-edition" : "stale-while-refresh",
+        refreshMode: manual ? "manual-cooldown" : currentEditionVerified ? "daily-edition" : "stale-while-refresh",
         cache: {
           generatedAt,
           validUntil: nextManualAt,
@@ -848,7 +847,7 @@ export async function readPersistedEdition(request: Request) {
         provenance: {
           ...persisted.provenance,
           bitcoinNetwork: storedBitcoinNetwork,
-          mode: currentMainEdition ? "daily-persisted" : "stale-persisted",
+          mode: currentEditionVerified ? "daily-persisted" : "stale-persisted",
           modelStatus: storedModelWithheld ? "withheld" : persisted.provenance.modelStatus,
           ...(storedModelWithheld ? {
             modelReady: false,
@@ -862,7 +861,7 @@ export async function readPersistedEdition(request: Request) {
       }, {
         headers: {
           "Cache-Control": "no-store",
-          "X-ABCM-Refresh": manual ? "manual-cooldown" : currentMainEdition ? "daily-edition" : "stale-while-refresh",
+          "X-ABCM-Refresh": manual ? "manual-cooldown" : currentEditionVerified ? "daily-edition" : "stale-while-refresh",
           "X-ABCM-Next-Manual-Refresh": nextManualAt,
           "X-ABCM-Next-Daily-Edition": nextDailyAt,
           "X-Content-Type-Options": "nosniff",
@@ -870,9 +869,10 @@ export async function readPersistedEdition(request: Request) {
       });
     }
   } catch {
-    // The live pipeline remains available when persistence is temporarily down.
+    if(manual && daily)return refreshFailure('persistence_unconfirmed');
   }
-
+  // An unreadable edition must not turn a closed day into a fresh collection.
+  if(manual && daily && dayClosed)return refreshFailure('persistence_unconfirmed');
   return null;
 }
 
@@ -1228,8 +1228,17 @@ async function collectWithLease(request:Request, recovery=false):Promise<Respons
       body.requestedAt ?? null,checkedAt,successful ? null : body.errorCode ?? "internal_error",
       Math.max(successful?900_000:60_000,retryMs,cooling-Date.now()));
     owner=null;
-    const updateEvidence=await readRefreshEvidence();
+    const finishedAt=Date.now();
+    const updateEvidence=await readRefreshEvidence(finishedAt);
     const headers=new Headers(response.headers);headers.set("Cache-Control","no-store");
+    // Generation and unchanged readback both precede finishRefresh. Only the
+    // post-lease evidence may advance the deadline in the returned response.
+    if(body.cache && typeof body.cache==="object"){
+      const window=dailyMadridWindow(new Date(finishedAt));
+      const nextDailyAt=(completedDaily(updateEvidence,finishedAt)?window.nextBoundary:window.currentBoundary).toISOString();
+      body.cache={...body.cache,nextDailyAt};
+      headers.set("X-ABCM-Next-Daily-Edition",nextDailyAt);
+    }
     return Response.json({...body,updateEvidence},{status:response.status,headers});
   } catch {
     if(owner) await finishRefresh(owner,"failed",null,null,"internal_error",60_000).catch(()=>undefined);
@@ -1267,19 +1276,17 @@ type RecoveryReadback = {
   provenance?:{modelStatus?:string;availableWeight?:number};
   derived?:{scores?:{composite?:number|null}};
 };
-const recoveryDependencies = {now:Date.now,readRefreshEvidence,readLatestMacroSnapshot,readPersistedEdition,collectWithLease};
+const recoveryDependencies = {now:()=>Date.now(),readRefreshEvidence,readLatestMacroSnapshot,readPersistedEdition,collectWithLease};
 
 // Called only by the authenticated BrangeCycle maintenance tool, never a request header.
 export async function recoverPartialEdition(request:Request,deps=recoveryDependencies):Promise<Response> {
   const now=deps.now();
   if(!isRecoveryWindow(now,env.MACRO_COMMISSION_AT_UTC))return Response.json({errorCode:"recovery_outside_window"},{status:409});
-  const ev=await deps.readRefreshEvidence();
-  const prior=ev.lastAttempt as {snapshot_at?:string;provider_checked_at?:string;outcome?:string}|null;
+  const ev=await deps.readRefreshEvidence(now);
   const snapshot=await deps.readLatestMacroSnapshot();
-  if(!completedDaily(ev,now)||!snapshot||prior?.snapshot_at!==snapshot.requestedAt||!prior?.provider_checked_at||
-     !["published","unchanged"].includes(prior.outcome??""))
+  if(!snapshot||!latestAttemptVerified(ev,now,snapshot.requestedAt))
     return Response.json({errorCode:"recovery_not_needed"},{status:409});
-  if(ev.lastRecoveryAt&&Date.parse(ev.lastRecoveryAt)>=madridRefreshWindow(now))
+  if(ev.futureRecovery||(ev.lastRecoveryAt&&Date.parse(ev.lastRecoveryAt)>=madridRefreshWindow(now)))
     return Response.json({errorCode:"recovery_already_attempted"},{status:409});
   if(snapshot.provenance.modelStatus==="complete"&&Object.values(snapshot.metrics.series).filter(p=>Array.isArray(p)&&p.length).length>=20){
     const readback=await deps.readPersistedEdition(new Request(request.url));

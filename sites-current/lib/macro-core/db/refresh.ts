@@ -9,22 +9,26 @@ export async function readRefreshEvidence(now=Date.now()) {
   const latest = await db.prepare(`SELECT a.id,a.started_at,a.finished_at,a.outcome,a.mode,a.snapshot_at,a.provider_checked_at,a.error_code,
   CASE WHEN EXISTS (SELECT 1 FROM macro_snapshots s WHERE s.requested_at=a.snapshot_at) THEN 1 ELSE 0 END AS snapshot_exists
   FROM macro_refresh_attempts a ORDER BY a.started_at DESC,a.id DESC LIMIT 1`).first();
-  const candidates=await db.prepare(`SELECT a.started_at,a.finished_at,a.outcome,a.mode,a.snapshot_at,a.provider_checked_at,
+  const candidates=await db.prepare(`SELECT a.id,a.started_at,a.finished_at,a.outcome,a.mode,a.snapshot_at,a.provider_checked_at,
   CASE WHEN EXISTS (SELECT 1 FROM macro_snapshots s WHERE s.requested_at=a.snapshot_at) THEN 1 ELSE 0 END AS snapshot_exists
   FROM macro_refresh_attempts a WHERE a.mode IN ('daily','recovery') AND a.outcome IN ('published','unchanged')
   AND a.started_at>=? AND a.started_at<=? ORDER BY a.finished_at DESC,a.id DESC LIMIT 33`)
   .bind(new Date(madridRefreshWindow(now)).toISOString(),new Date(now).toISOString())
-  .all<{started_at:string;finished_at:string;outcome:string;mode:string;snapshot_at:string;provider_checked_at:string;snapshot_exists:number}>();
-  const latestValidDaily=candidates.success===true&&Array.isArray(candidates.results)&&candidates.results.length<=32
-   ?candidates.results.find(row=>verifyDurableRefresh(row,now)!==null)??null:null;
-  const checked = await db.prepare(`SELECT MAX(provider_checked_at) AS at FROM macro_refresh_attempts WHERE outcome IN ('published','unchanged')`).first<{at:string|null}>();
-  const daily = await db.prepare(`SELECT MAX(finished_at) AS at FROM macro_refresh_attempts
-    WHERE mode IN ('daily','recovery') AND outcome IN ('published','unchanged')`).first<{at:string|null}>();
-  const recovery = await db.prepare("SELECT MAX(started_at) AS at FROM macro_refresh_attempts WHERE mode = 'recovery'").first<{at:string|null}>();
+  .all<{id:string;started_at:string;finished_at:string;outcome:string;mode:string;snapshot_at:string;provider_checked_at:string;snapshot_exists:number}>();
+  // An incomplete search cannot establish an open window either.
+  const dailyEvidenceUnavailable=candidates.success!==true||!Array.isArray(candidates.results)||candidates.results.length>32;
+  const latestValidDaily=dailyEvidenceUnavailable?null:
+    candidates.results.find(row=>verifyDurableRefresh(row,now)!==null)??null;
+  // An anomalous future recovery is not an ordinary attempt for today.
+  // Keep the conservative recovery lock aligned with claimRefresh below.
+  const recovery = await db.prepare(`SELECT MAX(CASE WHEN started_at<=? THEN started_at END) AS at,
+    MAX(started_at) AS latest FROM macro_refresh_attempts WHERE mode='recovery'`)
+    .bind(new Date(now).toISOString()).first<{at:string|null;latest:string|null}>();
+  const futureRecovery=!!recovery?.latest&&recovery.latest>new Date(now).toISOString();
   const control = await db.prepare(`SELECT owner, expires_at, next_allowed_at FROM macro_refresh_control WHERE id = 'shared'`).first<{owner:string|null;expires_at:string;next_allowed_at:string}>();
-  return {lastAttempt:latest, latestValidDaily, lastValidProviderQueryAt:checked?.at ?? null,
-    dailyCompletedAt:daily?.at ?? null,lastRecoveryAt:recovery?.at??null,
-    active: Boolean(control?.owner && Date.parse(control.expires_at) > Date.now()),
+  return {lastAttempt:latest, latestValidDaily, dailyEvidenceUnavailable, lastValidProviderQueryAt:latestValidDaily?.provider_checked_at ?? null,
+    dailyCompletedAt:latestValidDaily?.finished_at ?? null,lastRecoveryAt:recovery?.at??null,futureRecovery,
+    active: Boolean(control?.owner && Date.parse(control.expires_at) > now),
     leaseExpiresAt:control?.owner ? control.expires_at : null, nextAllowedAt:control?.next_allowed_at ?? null};
 }
 export async function claimRefresh(mode:string, now=Date.now()) {
@@ -60,7 +64,20 @@ export async function finishRefresh(owner:string, outcome:string, snapshotAt:str
     .bind(stamp,new Date(now+cooldownMs).toISOString(),owner).run() as {success?:boolean;meta?:{changes?:number}};
   if(released?.success !== true || released.meta?.changes !== 1) throw new Error('persistence_unconfirmed');
 }
-export function completedDaily(evidence:Awaited<ReturnType<typeof readRefreshEvidence>>|null, now=Date.now()) {
-  const at=Date.parse(evidence?.dailyCompletedAt ?? '');
-  return Number.isFinite(at) && at >= madridRefreshWindow(now) && at <= now;
+type Evidence=Awaited<ReturnType<typeof readRefreshEvidence>>;
+export function completedDaily(evidence:Evidence|null, now=Date.now(), editionAt?:string) {
+  if(!evidence||evidence.dailyEvidenceUnavailable)return false;
+  const row=evidence.latestValidDaily;
+  const proof=verifyDurableRefresh(row,now);
+  return !!proof && proof.start>=madridRefreshWindow(now) &&
+    (editionAt===undefined || row?.snapshot_at===editionAt);
+}
+
+// Recovery is stricter than deduplication. Never borrow another attempt's proof.
+export function latestAttemptVerified(evidence:Evidence, now:number, editionAt:string) {
+  const latest=evidence.lastAttempt;
+  const row=evidence.latestValidDaily;
+  if(!latest||!row||!row.id||!completedDaily(evidence,now,editionAt)||!verifyDurableRefresh(latest,now))return false;
+  return (['id','mode','outcome','started_at','finished_at','snapshot_at','provider_checked_at'] as const)
+    .every(key=>latest[key]===row[key]);
 }
