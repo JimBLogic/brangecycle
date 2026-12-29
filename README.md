@@ -1,9 +1,15 @@
 # BrangeCycle
 Private development repository for JimBLogic’s Bitcoin and macro-cycle research product. [Public beta (ES)](https://brangecycle.jimblogic.chatgpt.site/es/) · [English](https://brangecycle.jimblogic.chatgpt.site/en/).
 
-## Sites v81
+## Sites v82
 
-The authoritative deployed application is mirrored in [sites-current](sites-current/); [the source sync manifest](sites-current/SOURCE_SYNC_MANIFEST.json) enumerates 771 files by Git blob hash. This repository remains private. The prior versions are retained in Git and Sites. No GitHub Actions ingestion or deployment has been enabled.
+[Release evidence / Evidencia de publicación](verification/release-v82.json)
+
+**ES** · El cierre diario de Madrid y la verificación de la edición visible se comprueban por separado. Tras desplegar v82, la lectura del 29 de diciembre conservó un único intento y la edición de las 05:01:31 CET. Faltan la siguiente ventana natural y la revisión visual de la candidata. Para revertir, vuelve a desplegar la versión guardada v81 sin modificar D1.
+
+**EN** · Madrid daily closure and verification of the displayed edition are separate checks. After v82 went live, the 29 December readback retained one attempt and the 05:01:31 CET edition. The next natural window and visual review remain pending. To roll back, redeploy saved v81 and leave D1 intact.
+
+The authoritative deployed application is mirrored in [sites-current](sites-current/); [the source sync manifest](sites-current/SOURCE_SYNC_MANIFEST.json) enumerates 774 files by Git blob hash. This repository remains private. The prior versions are retained in Git and Sites. No GitHub Actions ingestion or deployment has been enabled.
 
 - [Reliability calendar](https://brangecycle.jimblogic.chatgpt.site/es/estado-datos#reliability): 21/28 durable closes, 18 before 06:00, consecutive streak 3; missing windows explicitly marked.
 - [Historical weekly comparison](https://brangecycle.jimblogic.chatgpt.site/es/?compare=week#daily-brief-title): same-method reconstruction of Dec 21 = 50/100 at 87%, Dec 28 = 51/100 at 87%; exact change +1.08046 points. Switch language or use back/forward without losing the comparison.
@@ -36,6 +42,7 @@ The authoritative deployed application is mirrored in [sites-current](sites-curr
 | 79 | `49cfd933f18a43d5970131b3879e65ed56c2bb93` | CFSEC survey freshness and unchanged-edition health correction |
 | 80 | `0fdc12372019949e16a8318394770c64418c5b42` | Durable verification parity, strict fallback equivalence, archived predecessor independence and repeatable release gate |
 | 81 | `3b9b30af9830162ae7b8f78132a4d52a5e0a7a95` | Retrospective historical lab, independent arithmetic and release drift gate; no live index changes |
+| 82 | `8ffe4d0979b98426bdddd9216357e650bfa09386` | Separate daily closure and current edition verification. No change to providers, history or schedule. |
 
 ### v80 resilience and release gate
 

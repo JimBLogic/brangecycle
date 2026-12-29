@@ -9,13 +9,15 @@ const root=fileURLToPath(new URL('../sites-current/',import.meta.url));
 const read=url=>JSON.parse(readFileSync(url,'utf8'));
 const manifest=read(resolve(root,'SOURCE_SYNC_MANIFEST.json'));
 const overlay=read(new URL('./daily-closure-candidate.json',import.meta.url));
-assert.equal(manifest.sitesCommit,overlay.baseSites);
-assert.equal(manifest.sitesVersion,overlay.baseVersion);
+const release=read(new URL('./release-v82.json',import.meta.url));
+assert.equal(manifest.sitesCommit,release.sitesCommit);
+assert.equal(manifest.sitesVersion,release.sitesVersion);
 const files=new Map(manifest.files.map(f=>[f.path,f.sha]));
-assert.equal(files.size,overlay.baseFiles);
-for(const [path,{before,after}] of Object.entries(overlay.changes)){
- assert.equal(files.get(path)??null,before,path);
- files.set(path,after);
+assert.equal(manifest.files.length,files.size,'Duplicate mirror entry');
+const added=Object.values(overlay.changes).filter(change=>change.before===null).length;
+assert.equal(files.size,overlay.baseFiles+added);
+for(const [path,{after}] of Object.entries(overlay.changes)){
+ assert.equal(files.get(path),after,path);
 }
 const tracked=execFileSync('git',['ls-files','-z'],{cwd:root,encoding:'utf8'}).split('\0')
  .filter(path=>path&&path!=='SOURCE_SYNC_MANIFEST.json');

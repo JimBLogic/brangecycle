@@ -1,0 +1,47 @@
+{
+  "sitesVersion": 82,
+  "sitesCommit": "8ffe4d0979b98426bdddd9216357e650bfa09386",
+  "candidate": "5c0f344de93fe5a0f6a90ab553fc2d692789e3aa",
+  "rollbackVersion": 81,
+  "rollbackCommit": "3b9b30af9830162ae7b8f78132a4d52a5e0a7a95",
+  "rollbackTree": "1a6ef128bf5fa708a8fe8126e5812b29de60eadc",
+  "rollbackRehearsal": "reverse patch in isolated Git index",
+  "mirroredBlobsAndModes": 774,
+  "historicalMonths": 323,
+  "historicalReportSha256": "2d80be470ec8c689b894785f5729009b56fd485ab45400cdfe323c8a0db89650",
+  "node": "24.22.3",
+  "testsPassed": 363,
+  "releaseStagesPassed": 8,
+  "browserQA": "Pending. Managed preview relay timed out.",
+  "naturalWindow": "Pending. No manual collection.",
+  "postDeploy": {
+    "status": "succeeded",
+    "publicGet200": [
+      "es/",
+      "en/",
+      "api/health",
+      "api/reliability"
+    ],
+    "nativeReadback": {
+      "dayClosed": true,
+      "currentEditionVerified": true,
+      "editionAt": "2026-12-29T04:01:31.912Z"
+    },
+    "verified": 22,
+    "onTime": 19,
+    "windows": 28,
+    "existingClose": {
+      "date": "2026-12-29",
+      "from": "2026-12-29T04:00:00.000Z",
+      "until": "2026-12-30T04:00:00.000Z",
+      "state": "published",
+      "attempts": 1,
+      "verifiedAttempts": 1,
+      "unverifiedAttempts": 0,
+      "onTime": true,
+      "firstCompletedAt": "2026-12-29T04:01:33.325Z",
+      "latestCheckedAt": "2026-12-29T04:01:31.912Z",
+      "latestEditionAt": "2026-12-29T04:01:31.912Z"
+    }
+  }
+}
