@@ -1,10 +1,10 @@
 import {env} from "cloudflare:workers";
 import {POST as collect,readPersistedEdition,recoverPartialEdition} from './macro-core/app/api/data/route';
-import {readRefreshEvidence} from './macro-core/db/refresh';
+import {completedDaily,latestAttemptVerified,readRefreshEvidence} from './macro-core/db/refresh';
 import {madridRefreshWindow} from './macro-core/lib/daily-refresh.mjs';
 import {hasUsableIndex,isRecoveryWindow} from './macro-core/lib/recovery-policy.mjs';
 import {readLatestMacroSnapshot} from './macro-core/db/runtime';
-import {verifyDurableRefresh,type RefreshProofRow} from './durable-refresh-proof';
+import type {RefreshProofRow} from './durable-refresh-proof';
 
 const ENDPOINT='https://brangecycle.jimblogic.chatgpt.site/api/macro/data';
 type Attempt=RefreshProofRow & {id?:string;outcome?:string;mode?:string;snapshot_at?:string;provider_checked_at?:string;finished_at?:string;error_code?:string};
@@ -14,22 +14,21 @@ const readEdition=async():Promise<Edition|null>=>{
  return response?.ok?await response.json() as Edition:null;
 };
 export { isMacroOwner } from './operator-access';
-const dependencies={collect,recover:recoverPartialEdition,readEdition,readRefreshEvidence,readLatestMacroSnapshot,now:Date.now};
+const dependencies={collect,recover:recoverPartialEdition,readEdition,readRefreshEvidence,readLatestMacroSnapshot,now:()=>Date.now()};
 export async function inspectNativeMacro(deps=dependencies){
  const now=deps.now();
  const [evidence,snapshot,edition]=await Promise.all([deps.readRefreshEvidence(now),deps.readLatestMacroSnapshot(),deps.readEdition()]);
  const attempt=evidence.lastAttempt as Attempt|null;
- const stored=!!snapshot&&!!edition&&snapshot.requestedAt===edition.requestedAt;
- const proof=verifyDurableRefresh(attempt,now);
- const persisted=stored&&attempt?.snapshot_at===edition.requestedAt&&!!proof;
+ const stored=!!snapshot&&!!edition&&!!edition.requestedAt&&snapshot.requestedAt===edition.requestedAt;
  const boundary=madridRefreshWindow(now);
  const recoveryAt=Date.parse(evidence.lastRecoveryAt??'');
- const recoveryUsed=Number.isFinite(recoveryAt)&&recoveryAt>=boundary;
- const lastValidDaily=evidence.latestValidDaily;
- const priorProof=verifyDurableRefresh(lastValidDaily,now);
- const priorConfirmed=stored&&lastValidDaily?.snapshot_at===edition.requestedAt&&!!priorProof&&priorProof.start>=boundary;
- // A failed 06:00 recovery cannot erase the separately verified 05:00 check.
- const checkedToday=!!(persisted&&proof&&proof.start>=boundary)||!!priorConfirmed;
+ const recoveryUsed=Number.isFinite(recoveryAt)&&recoveryAt>=boundary&&recoveryAt<=now;
+ const futureRecovery=evidence.futureRecovery===true||recoveryAt>now;
+ const dayClosed=completedDaily(evidence,now);
+ const currentEditionVerified=stored&&completedDaily(evidence,now,snapshot.requestedAt);
+ const persisted=currentEditionVerified&&latestAttemptVerified(evidence,now,snapshot.requestedAt);
+ const checkedToday=currentEditionVerified;
+ const dailyEvidenceUnavailable=evidence.dailyEvidenceUnavailable===true;
  const modelStatus=stored?edition.provenance?.modelStatus??'withheld':'withheld';
  const availableWeight=stored?edition.provenance?.availableWeight??null:null;
  const series=stored?Object.values(edition.series??{}).filter(v=>Array.isArray(v)&&v.length>0).length:0;
@@ -37,17 +36,21 @@ export async function inspectNativeMacro(deps=dependencies){
  const coverageSufficient=stored&&hasUsableIndex(edition.provenance,edition.derived?.scores?.composite);
  const retryAt=evidence.nextAllowedAt??null;
  const cooling=retryAt!==null&&(!Number.isFinite(Date.parse(retryAt))||Date.parse(retryAt)>now);
- const recoveryEligible=checkedToday&&!!persisted&&!recoveryUsed&&!evidence.active&&!cooling&&isRecoveryWindow(now,env.MACRO_COMMISSION_AT_UTC)&&(modelStatus!=='complete'||series<20||!coverageSufficient);
+ const recoveryEligible=checkedToday&&!!persisted&&!recoveryUsed&&!futureRecovery&&!evidence.active&&!cooling&&isRecoveryWindow(now,env.MACRO_COMMISSION_AT_UTC)&&(modelStatus!=='complete'||series<20||!coverageSufficient);
  const seriesStatus=(stored?edition.health?.indicators??[]:[]).filter(row=>/^[a-zA-Z0-9_]{1,48}$/.test(row.indicator)).map(row=>({key:row.indicator,status:['HEALTHY','DEGRADED','STALE','UNAVAILABLE'].includes(row.status)?row.status:'UNKNOWN'}));
  return {
   verified:!!persisted,attemptId:attempt?.id??null,outcome:attempt?.outcome??null,mode:attempt?.mode??null,
-  providerCheckedAt:persisted?attempt?.provider_checked_at??null:priorConfirmed?(lastValidDaily?.provider_checked_at??null):null,editionAt:stored?edition.requestedAt:null,
-  checkedToday,recoveryEligible,recoveryUsed,coverageSufficient,retryAt,cooling,active:evidence.active,
+  providerCheckedAt:currentEditionVerified?evidence.latestValidDaily?.provider_checked_at??null:null,
+  editionAt:stored?edition.requestedAt:null,
+  dayClosed,currentEditionVerified,dailyEvidenceUnavailable,checkedToday,recoveryEligible,recoveryUsed,futureRecovery,coverageSufficient,retryAt,cooling,active:evidence.active,
   errorCode:attempt?.error_code??null,modelStatus,availableWeight,series,seriesStatus
  };
 }
 export async function checkNativeMacro(deps=dependencies){
  const before=await inspectNativeMacro(deps);
+ // A manual successor cannot reopen a proven day or inherit its verification.
+ if(before.dailyEvidenceUnavailable||(before.dayClosed&&!before.currentEditionVerified))
+  return {...before,status:'UNVERIFIED'};
  const recover=before.recoveryEligible;
  if(before.checkedToday&&!recover&&(!isRecoveryWindow(deps.now(),env.MACRO_COMMISSION_AT_UTC)||before.recoveryUsed||before.modelStatus==='complete'&&before.series>=20))return {...before,status:'ALREADY_VERIFIED'};
  if(before.active||before.cooling)return {...before,status:'WAITING'};

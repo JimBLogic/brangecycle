@@ -18,7 +18,7 @@ function fake(persist=true,changed=true){
  const stamp=new Date().toISOString();
  const deps={
   now:()=>Date.now(),
-  readRefreshEvidence:async()=>({lastAttempt:attempt,dailyCompletedAt:attempt?.finished_at??null}),
+  readRefreshEvidence:async()=>({lastAttempt:attempt,latestValidDaily:attempt,dailyCompletedAt:attempt?.finished_at??null}),
   readLatestMacroSnapshot:async()=>edition,
   readEdition:async()=>edition,
   collect:async(request)=>{
@@ -44,7 +44,7 @@ test('partial recovery runs once in the Madrid recovery hour and respects cooldo
  const now=Date.parse('2026-12-05T05:30:00.000Z'),stamp='2026-12-05T04:01:00.000Z',replacement='2026-12-05T05:30:00.000Z';
  let check=stamp,attempt={...proofFields(stamp),id:'daily'},recoveryAt=null,calls=0,wait=true;
  const getEdition=async()=>({requestedAt:check,provenance:{modelStatus:'withheld',availableWeight:0},series:{vix:[{}]}});
- const deps={now:()=>now,readRefreshEvidence:async()=>({lastAttempt:attempt,dailyCompletedAt:stamp,lastRecoveryAt:recoveryAt,nextAllowedAt:wait?'2026-12-05T05:40:00Z':null}),
+ const deps={now:()=>now,readRefreshEvidence:async()=>({lastAttempt:attempt,latestValidDaily:attempt,dailyCompletedAt:stamp,lastRecoveryAt:recoveryAt,nextAllowedAt:wait?'2026-12-05T05:40:00Z':null}),
   readLatestMacroSnapshot:getEdition,readEdition:getEdition,collect:()=>assert.fail('daily call after publication'),
   recover:async()=>{calls++;check=replacement;recoveryAt=replacement;attempt={...proofFields(check),id:'recovery',mode:'recovery'};return Response.json({requestedAt:check,providerCheckedAt:check,refreshResult:'published'});}
  };
@@ -60,7 +60,7 @@ test('persisted provenance is not enough for index readiness: the returned score
   const expected=typeof score==='number'&&Number.isFinite(score)&&score>=0&&score<=100;
   const edition={requestedAt:stamp,provenance:{modelStatus:'complete',availableWeight:1},
    series:Object.fromEntries(Array.from({length:20},(_,i)=>['series'+i,[{}]])),derived:{scores:{composite:score}}};
-  const deps={now:()=>now,readRefreshEvidence:async()=>({lastAttempt:attempt,dailyCompletedAt:stamp}),
+  const deps={now:()=>now,readRefreshEvidence:async()=>({lastAttempt:attempt,latestValidDaily:attempt,dailyCompletedAt:stamp}),
    readLatestMacroSnapshot:async()=>edition,readEdition:async()=>edition};
   const result=await inspectNativeMacro(deps);
   assert.equal(result.verified,true,'database readback remains distinct from index readiness');
@@ -91,7 +91,7 @@ test('native status rejects malformed clocks, non-daily attempts and mismatched 
  const edition={requestedAt:stamp,provenance:{modelStatus:'complete',availableWeight:1},derived:{scores:{composite:52}}};
  const good={...proofFields(stamp),id:'daily',started_at:'2026-12-28T04:00:40.000Z',finished_at:'2026-12-28T04:02:41.000Z'};
  const cases=[{mode:'manual'},{started_at:undefined},{started_at:'2026-12-28T03:59:59.000Z',finished_at:'2026-12-28T04:02:41.000Z'},{provider_checked_at:'2026-12-28T04:00:00.000Z'},{finished_at:'2026-12-28T11:00:00.000Z'},{finished_at:'2026-12-28T04:02:40Z'},{snapshot_exists:0},{snapshot_at:'2026-12-27T04:02:40.411Z'},{outcome:'failed'}];
- const check=lastAttempt=>inspectNativeMacro({now:()=>now,readRefreshEvidence:async()=>({lastAttempt,dailyCompletedAt:stamp}),readLatestMacroSnapshot:async()=>edition,readEdition:async()=>edition});
+ const check=lastAttempt=>inspectNativeMacro({now:()=>now,readRefreshEvidence:async()=>({lastAttempt,latestValidDaily:lastAttempt,dailyCompletedAt:stamp}),readLatestMacroSnapshot:async()=>edition,readEdition:async()=>edition});
  for(const c of cases){const r=await check({...good,...c});assert.equal(r.verified,false,JSON.stringify(c));assert.equal(r.checkedToday,false,JSON.stringify(c));}
  assert.equal((await check(good)).checkedToday,true);
 });

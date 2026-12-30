@@ -1,7 +1,7 @@
 {
   "sourceProject": "appgprj_6ace4c9cb44881918b979e11d440c586",
-  "sitesVersion": 81,
-  "sitesCommit": "3b9b30af9830162ae7b8f78132a4d52a5e0a7a95",
+  "sitesVersion": 82,
+  "sitesCommit": "8ffe4d0979b98426bdddd9216357e650bfa09386",
   "pathPrefix": "sites-current/",
   "files": [
     {
@@ -1067,7 +1067,7 @@
     {
       "path": "lib/macro-core/app/api/data/route.ts",
       "mode": "100644",
-      "sha": "a3fc32f3cdf2478bd3bd5768fc1704b5b7e2328f"
+      "sha": "fde96de62a2b3845a069c5cacbe996a18c07510e"
     },
     {
       "path": "lib/macro-core/app/api/health/route.ts",
@@ -1182,12 +1182,12 @@
     {
       "path": "lib/macro-core/brange-scheduled.ts",
       "mode": "100644",
-      "sha": "0583cf3b430647a474e24ff82726b44853297ca9"
+      "sha": "7ad6fc3413e9d0bb819d940ece6297b7e36f247b"
     },
     {
       "path": "lib/macro-core/db/refresh.ts",
       "mode": "100644",
-      "sha": "ecfe2eb688ddf2fa8417a3090c409de6b513ac22"
+      "sha": "6ecccbe0c8ac85bccb16a3cf97ba78227f18db69"
     },
     {
       "path": "lib/macro-core/db/runtime.ts",
@@ -1342,7 +1342,7 @@
     {
       "path": "lib/native-macro-job.ts",
       "mode": "100644",
-      "sha": "d39b7961049d044a090969495354039e431ec80a"
+      "sha": "69a2ffca4141fd132df84f2e9612b57a9fcc64a5"
     },
     {
       "path": "lib/operations.ts",
@@ -3510,6 +3510,11 @@
       "sha": "562a10ccc1c0fa6e1c7b8b68968e8c56d325368f"
     },
     {
+      "path": "tests/closure-adversarial.test.mjs",
+      "mode": "100644",
+      "sha": "9f9d7c1ead7fcabb35e783ca9af99a6eef091eed"
+    },
+    {
       "path": "tests/coinlore.test.mjs",
       "mode": "100644",
       "sha": "e0eb0f62499fe55c8c240ff447b159d6e68a2a66"
@@ -3553,6 +3558,11 @@
       "path": "tests/d1-adapter.mjs",
       "mode": "100644",
       "sha": "f3270b09b9672d7bfea9527933267e8001ecddee"
+    },
+    {
+      "path": "tests/daily-closure-route.test.mjs",
+      "mode": "100644",
+      "sha": "efc1bf1b81d013b75c2bd733750a971d81ae36aa"
     },
     {
       "path": "tests/daily-reading.test.mjs",
@@ -3625,6 +3635,11 @@
       "sha": "697982969a6112c89a706d3f8ffcc516348c1d1e"
     },
     {
+      "path": "tests/lease-durable-v81.test.mjs",
+      "mode": "100644",
+      "sha": "84d978ca015981fe8b6ebb60312c95030e004f07"
+    },
+    {
       "path": "tests/loader.mjs",
       "mode": "100644",
       "sha": "d594cffbd699ca9a5983bc764bb6138243cbae9e"
@@ -3642,7 +3657,7 @@
     {
       "path": "tests/native-macro-job.test.mjs",
       "mode": "100644",
-      "sha": "cfa744f4e529ebcf0e79ca35ea985e6114796b75"
+      "sha": "ce3b3198d19c2f294aafa8e2cf24e37fcba94a03"
     },
     {
       "path": "tests/operations.test.mjs",
@@ -3702,7 +3717,7 @@
     {
       "path": "tests/recovery-policy.test.mjs",
       "mode": "100644",
-      "sha": "ea2da99776b5c81c4fce7e55337aa77c1304e873"
+      "sha": "889fc96f23a43e19def9c63ada6bbcab9247abe1"
     },
     {
       "path": "tests/release-check.test.mjs",
