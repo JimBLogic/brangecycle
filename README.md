@@ -1,7 +1,15 @@
 # BrangeCycle
 Private development repository for JimBLogic’s Bitcoin and macro-cycle research product. [Public beta (ES)](https://brange.jimblogic.chatgpt.site/es/) · [English](https://brange.jimblogic.chatgpt.site/en/).
 
-## Sites v82
+## Sites v83 · Privacy and beta metadata
+
+[Release and verification record](verification/release-v83-2026-12-30.json) · [Privacy (ES)](https://brange.jimblogic.chatgpt.site/es/privacidad) · [Privacy (EN)](https://brange.jimblogic.chatgpt.site/en/privacy)
+
+**ES** · 30 de diciembre: política bilingüe corregida (analítica automática del alojamiento y cookie de seguridad observada de Cloudflare). Metadatos de beta educativa y etiquetas de idioma comprobados; se mantiene el bloqueo de indexación mientras se revisan los derechos de redistribución. 372/372 tests, ocho etapas del control offline, histórico de 323 meses idéntico. Cuatro interfaces de datos idénticas y calendario sin cambios salvo la hora de consulta. No se ha forzado ninguna ingesta; próximo cierre natural bajo v83 pendiente. Rollback: v82 sin modificar D1.
+
+**EN** · 30 December: corrected bilingual policy (automatic hosting analytics and the observed Cloudflare security cookie). Educational beta metadata and language alternates checked; indexing remains blocked pending redistribution rights review. 372/372 tests, all eight offline gates, and 323 historical months unchanged. Four data interfaces identical and reliability calendar unchanged except its read timestamp. No forced ingestion; first natural close under v83 pending. Rollback: v82 without changing D1.
+
+## Sites v82 (historical release)
 
 [Release record · 29 Dec](verification/release-v82.json) · [First natural close · 30 Dec 2026](verification/observation-v82-2026-12-30.json) · [Public snapshot](https://brange.jimblogic.chatgpt.site/api/snapshots/bc-c0226c08acad3ca7f54dcf6b)
 
@@ -13,7 +21,7 @@ Se comprobaron portada y calendario en español e inglés, temas claro y oscuro,
 
 Checks covered both home and calendar pages in Spanish and English, light and dark themes, keyboard controls and five Chromium viewport sizes. Physical devices remain untested. Keep the repository private and review [source rights](research/PRODUCER_NATIVE_MIGRATION_20261228.md) before redistribution. To roll back, restore saved v81 without changing D1.
 
-The authoritative deployed application is mirrored in [sites-current](sites-current/); [the source sync manifest](sites-current/SOURCE_SYNC_MANIFEST.json) enumerates 774 files by Git blob hash. This repository remains private. The prior versions are retained in Git and Sites. No GitHub Actions ingestion or deployment has been enabled.
+The authoritative deployed application is mirrored in [sites-current](sites-current/); [the source sync manifest](sites-current/SOURCE_SYNC_MANIFEST.json) enumerates 777 files by Git blob hash (v83). This repository remains private. The prior versions are retained in Git and Sites. No GitHub Actions ingestion or deployment has been enabled.
 
 - [Reliability calendar](https://brange.jimblogic.chatgpt.site/es/estado-datos#reliability): on 30 December, 23/28 verified windows, 20 before 06:00, 5 consecutive and 5 missing records.
 - [Historical weekly comparison](https://brange.jimblogic.chatgpt.site/es/?compare=week#daily-brief-title): same-method reconstruction of Dec 21 = 50/100 at 87%, Dec 28 = 51/100 at 87%; exact change +1.08046 points. Switch language or use back/forward without losing the comparison.
@@ -47,6 +55,7 @@ The authoritative deployed application is mirrored in [sites-current](sites-curr
 | 80 | `0fdc12372019949e16a8318394770c64418c5b42` | Durable verification parity, strict fallback equivalence, archived predecessor independence and repeatable release gate |
 | 81 | `3b9b30af9830162ae7b8f78132a4d52a5e0a7a95` | Retrospective historical lab, independent arithmetic and release drift gate; no live index changes |
 | 82 | `8ffe4d0979b98426bdddd9216357e650bfa09386` | Separate daily closure and current edition verification. No change to providers, history or schedule. |
+| 83 | `9b0c81737d73d2c5414aea04a3523a39a8e8c413` | Bilingual privacy disclosure and beta metadata; no changes to data, model, schedule or indexing policy. |
 
 ### v80 resilience and release gate
 
