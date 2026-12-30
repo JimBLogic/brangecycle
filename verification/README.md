@@ -31,3 +31,28 @@ node --import ./tests/loader.mjs ../verification/test-unchanged-native-readback.
 ## Long-term repeatability
 
 Run `npm run release:check` from `sites-current/` in the full mirror. See [the release gate contract](../sites-current/docs/RELEASE_GATE.md). Its full offline result includes this independent test suite and the synthetic SQLite readback. The original dated fixture and recorded reports remain immutable. The independent audit now also rejects non-numeric and out-of-domain observations, invalid date labels, duplicate JSON members, duplicate/unsorted series and non-finite constants, and recognizes a valid regional manufacturing survey within its reference month without treating incomplete M2 or CPI as fresh. Eight independent test cases pass; this is expanded validation of the same beta-4 method, not a recalculation of historical market observations. The release gate does not include live smoke checks or independently prove a scheduled closure.
+
+## Historical visual asset navigation / Navegación de recursos visuales históricos
+
+[Original v3 visual-assets record](../sites-current/docs/BRAND_ASSETS.md) / [Registro original de recursos visuales v3](../sites-current/docs/BRAND_ASSETS.md).
+
+The historical record includes links that were only usable in its original authoring environment. The following repository-relative replacements resolve without changing the saved Sites source mirror or the assets themselves. They refer to v3, not necessarily the live site's current identity.
+
+El registro histórico incluye enlaces que solo funcionaban en su entorno de creación original. Las siguientes rutas relativas al repositorio funcionan sin modificar la réplica de código fuente de Sites ni los recursos. Se refieren a v3, no necesariamente a la identidad actual del sitio publicado.
+
+| Asset / Recurso | Repository path / Ruta en el repositorio |
+| --- | --- |
+| Dark logo / Logotipo oscuro | [logo-dark-v3.svg](../sites-current/public/logo-dark-v3.svg) |
+| Light logo / Logotipo claro | [logo-light-v3.svg](../sites-current/public/logo-light-v3.svg) |
+| Monochrome logo / Logotipo monocromo | [logo-mono-v3.svg](../sites-current/public/logo-mono-v3.svg) |
+| Monogram / Monograma | [monogram-v3.svg](../sites-current/public/monogram-v3.svg) |
+| Favicon | [favicon-v3.svg](../sites-current/public/favicon-v3.svg) |
+| English sharing card / Tarjeta en inglés | [og-en-v3.png](../sites-current/public/og-en-v3.png) |
+| Spanish sharing card / Tarjeta en español | [og-es-v3.png](../sites-current/public/og-es-v3.png) |
+| Original image prompts / Indicaciones originales de imágenes | [image-prompts.json](../sites-current/assets/image-prompts.json) |
+| Illustration hashes / Hashes de ilustraciones | [manifest.json](../sites-current/assets/manifest.json) |
+| Vector identity hashes / Hashes de identidad vectorial | [brand-identity-v3.json](../sites-current/assets/brand-identity-v3.json) |
+
+The v3 asset-check report referenced in the original document has no exact counterpart in the checked repository tree. It remains unresolved; no substitute evidence is asserted. / El informe de comprobación de recursos v3 al que alude el documento original no tiene un equivalente exacto en el árbol del repositorio comprobado. Sigue sin resolverse y no se presenta ninguna evidencia sustitutiva.
+
+Repository paths checked / Rutas comprobadas: `3f671462301fe9c015fc6dc912aacbdeb7a2416d`.
