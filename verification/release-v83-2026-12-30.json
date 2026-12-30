@@ -1,0 +1,130 @@
+{
+  "date": "2026-12-30",
+  "version": 83,
+  "source": "9b0c81737d73d2c5414aea04a3523a39a8e8c413",
+  "deployment": "appgdep_6b34ce4198508191b76a1b79e47e58d7",
+  "scope": "Privacy disclosure and semantic beta metadata only",
+  "sourceParity": {
+    "commonBlobsAndModes": 777,
+    "unchangedOutsideMirror": {
+      "evidence": 205,
+      "assets": 54,
+      "exports": 2
+    },
+    "changedSourceFiles": [
+      "app/[locale]/[[...path]]/page.tsx",
+      "app/layout.tsx",
+      "components/pages.tsx",
+      "lib/beta-metadata.ts",
+      "tests/beta-metadata.test.mjs",
+      "tests/privacy-disclosure.test.mjs"
+    ]
+  },
+  "siteTests": {
+    "passed": 372,
+    "failed": 0,
+    "added": 9
+  },
+  "gate": {
+    "schema": "brangecycle-release-gate-v1",
+    "scope": "FULL_OFFLINE_GATE",
+    "node": "v24.24.0",
+    "platform": "linux",
+    "packageSha256": "85ac03802d06c8d30718dea6094f846f90b7fa6cf7c21e1acc391a31bdeede21",
+    "lockfileSha256": "384176348f5f913b36dd8d9940bcaba85afa17ea4f846fbc08b08fab5483cf04",
+    "historicalReportSha256": "2d80be470ec8c689b894785f5729009b56fd485ab45400cdfe323c8a0db89650",
+    "historicalFixtureSha256": "7a510a1dae9601b0e06e4b81b42b82baa2c91ef66f3e84127c608016e2137d55",
+    "fixtureSha256": "a4fb0729048d86bc9e72bf54e409efdaf8269750087d9f93ec9ebfa0eb25c6af",
+    "independentFilesSha256": {
+      "test_verify_public_score.py": "19461c0789f8d3c49608913948fc1cf4a61cd6e476894f14250a91343ed477c3",
+      "test-unchanged-native-readback.mjs": "51ce5e17f81237cb274a2aa9888d0efa3f9ed5b842ab86961ea4808542f2a58d",
+      "verify-public-score.py": "a050a7ca5d363f81ae5ffecbc544eceede1d10f7d0b39ae3529ec0ac091b8793"
+    },
+    "limitations": "Local checks only; no provider collection, deployment, scheduled-run proof, live data validation or mirror parity assertion.",
+    "status": "PASS_FULL_OFFLINE_GATE",
+    "results": [
+      {
+        "name": "test",
+        "status": "PASS",
+        "elapsedMs": 21326,
+        "exitCode": 0
+      },
+      {
+        "name": "typecheck",
+        "status": "PASS",
+        "elapsedMs": 11274,
+        "exitCode": 0
+      },
+      {
+        "name": "lint",
+        "status": "PASS",
+        "elapsedMs": 27722,
+        "exitCode": 0
+      },
+      {
+        "name": "history:check",
+        "status": "PASS",
+        "elapsedMs": 24580,
+        "exitCode": 0
+      },
+      {
+        "name": "build",
+        "status": "PASS",
+        "elapsedMs": 8018,
+        "exitCode": 0
+      },
+      {
+        "name": "independent-historical-arithmetic",
+        "status": "PASS",
+        "elapsedMs": 14297,
+        "exitCode": 0
+      },
+      {
+        "name": "independent-public-arithmetic",
+        "status": "PASS",
+        "elapsedMs": 1135,
+        "exitCode": 0
+      },
+      {
+        "name": "synthetic-unchanged-native-readback",
+        "status": "PASS",
+        "elapsedMs": 1118,
+        "exitCode": 0
+      }
+    ]
+  },
+  "history": {
+    "months": 323,
+    "scoredMonths": 131,
+    "withheldMonths": 192,
+    "signalEntries": 3230,
+    "evidenceDateValueChecks": 5491,
+    "decimalCompositeDifferences": 0,
+    "existingLabourHalfTieDifferences": 56
+  },
+  "live": {
+    "status": "PASS",
+    "routes": [
+      "/es/",
+      "/en/",
+      "/es/privacidad",
+      "/en/privacy",
+      "/es/laboratorio-historico",
+      "/en/historical-lab",
+      "/robots.txt",
+      "/sitemap.xml"
+    ],
+    "byteIdenticalBeforeAfter": {
+      "/api/data": "2b27479ba6e1e6d6dd0b09ba4bcc79980e91d065a5f1b2e4d14650d13fbb2c17",
+      "/api/health": "e98bab435c16aa889e0d81d7cef9cfdd9b2d2341210217137b2442ce265cf6f0",
+      "/api/macro/data": "82048a7405bc98fbdebb79d1ac2d620af794c756b86455507cc82a4d3a7203cf",
+      "/api/snapshots/bc-c0226c08acad3ca7f54dcf6b": "be801079150bcd577a0941b2431688f024c6f57e2fdee695425aec7b34d93404"
+    },
+    "reliabilityComparison": "Only asOf changed; all other fields identical.",
+    "publicModel": "51/100 at 87% coverage, existing Dec 30 edition; no new edition",
+    "indexing": "noindex,nofollow preserved; robots deny-all; empty sitemap; branded alias redirects to final Sites hostname",
+    "privacy": "ES/EN disclosure of automatic Sites aggregate statistics and observed __cf_bm; no cookie values retained"
+  },
+  "limitations": "No new browser/device matrix or legal compliance certification; no natural closure observed under v83 yet. No source collection, scheduling, visibility or D1 changes. Keep repository private pending redistribution rights review.",
+  "rollback": "Saved v82; restore without modifying D1."
+}
