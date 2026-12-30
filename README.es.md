@@ -1,6 +1,8 @@
 # BrangeCycle
 Repositorio público de desarrollo del proyecto de investigación sobre Bitcoin y los ciclos macroeconómicos de JimBLogic. [English](README.md) · [Beta pública (ES)](https://brange.jimblogic.chatgpt.site/es/) · [Inglés](https://brange.jimblogic.chatgpt.site/en/).
 
+[Fuentes y atribución a terceros](THIRD_PARTY_NOTICES.md#español) · [Plan de revisión de derechos y fuentes de datos](research/PRODUCER_NATIVE_MIGRATION_20261228.md).
+
 ## Sites v83 · Privacidad y metadatos de la beta
 
 [Registro de publicación y verificación](verification/release-v83-2026-12-30.json) · [Privacidad (ES)](https://brange.jimblogic.chatgpt.site/es/privacidad) · [Privacidad (EN)](https://brange.jimblogic.chatgpt.site/en/privacy)
