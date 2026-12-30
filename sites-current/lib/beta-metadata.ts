@@ -1,0 +1,8 @@
+import type {Metadata} from 'next';
+import {BY_SLUG,ORIGIN} from './economics/registry';
+import type {Locale} from './economics/types';
+import {semantic,link,LABELS,say} from './routes';
+
+export type Params={locale:string;path?:string[]};
+export function selected(p:Params){if(!['es','en'].includes(p.locale))return null;const locale=p.locale as Locale,route=semantic(locale,p.path??[]);if(!route)return null;if(route.tail&&(route.key==='signals'?!BY_SLUG[route.tail]:route.key==='learn'?!['austrian','bitcoin','macro','macro-bitcoin','macro-austrian'].includes(route.tail):true))return null;return {locale,...route};}
+export function betaMetadata(params:Params):Metadata{const s=selected(params);if(!s)return {title:'Not found',robots:{index:false}};const {locale:l,key,tail}=s;const other=l==='es'?'en':'es';const title=key==='signals'&&tail?BY_SLUG[tail].name[l]:LABELS[key][l];const canonical=ORIGIN+link(l,key,tail);const ogImage=ORIGIN+`/og-${l}-v4.png`;return {title,description:say(l,'Beta pública de investigación educativa sobre Bitcoin y ciclos macroeconómicos desde una perspectiva austríaca.','Public beta of educational research on Bitcoin and macroeconomic cycles through an Austrian lens.'),alternates:{canonical,languages:{es:ORIGIN+link('es',key,tail),en:ORIGIN+link('en',key,tail),'x-default':ORIGIN+link('es',key,tail)}},openGraph:{title:`${title} · BrangeCycle`,description:say(l,'Investigación educativa · beta pública.','Educational research · public beta.'),url:canonical,locale:l==='es'?'es_ES':'en_GB',alternateLocale:other==='es'?'es_ES':'en_GB',images:[{url:ogImage,width:1200,height:630,alt:'BrangeCycle'}]},twitter:{card:'summary_large_image',title:`${title} · BrangeCycle`,images:[ogImage]},robots:{index:false,follow:false}};}
