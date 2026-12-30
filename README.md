@@ -1,6 +1,8 @@
 # BrangeCycle
 Public development repository for JimBLogic’s Bitcoin and macro-cycle research product. [Español](README.es.md) · [Public beta (ES)](https://brange.jimblogic.chatgpt.site/es/) · [English](https://brange.jimblogic.chatgpt.site/en/).
 
+[Source and third-party attribution](THIRD_PARTY_NOTICES.md) · [Data rights and source roadmap](research/PRODUCER_NATIVE_MIGRATION_20261228.md).
+
 ## Sites v83 · Privacy and beta metadata
 
 [Release and verification record](verification/release-v83-2026-12-30.json) · [Privacy (ES)](https://brange.jimblogic.chatgpt.site/es/privacidad) · [Privacy (EN)](https://brange.jimblogic.chatgpt.site/en/privacy)
