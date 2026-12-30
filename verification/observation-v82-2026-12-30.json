@@ -1,0 +1,136 @@
+{
+  "date": "2026-12-30",
+  "version": 82,
+  "source": "8ffe4d0979b98426bdddd9216357e650bfa09386",
+  "readAt": "2026-12-30T06:34:44.611Z",
+  "automation": {
+    "zone": "Europe/Madrid",
+    "observationScheduled": "06:15",
+    "observationStarted": "06:16:30",
+    "observationCompleted": "06:17:37",
+    "briefingScheduled": "06:20",
+    "briefingCompleted": "06:26:22",
+    "basis": "Recorded run history and the morning report. The ledger establishes the close independently of the trigger identity."
+  },
+  "window": {
+    "date": "2026-12-30",
+    "from": "2026-12-30T04:00:00.000Z",
+    "until": "2026-12-31T04:00:00.000Z",
+    "state": "published",
+    "attempts": 1,
+    "verifiedAttempts": 1,
+    "unverifiedAttempts": 0,
+    "onTime": true,
+    "firstCompletedAt": "2026-12-30T04:01:56.519Z",
+    "latestCheckedAt": "2026-12-30T04:01:56.086Z",
+    "latestEditionAt": "2026-12-30T04:01:56.086Z"
+  },
+  "attemptStarted": "2026-12-30T04:01:38.453Z",
+  "nextDailyAt": "2026-12-31T04:00:00.000Z",
+  "native": {
+    "mode": "daily",
+    "verified": true,
+    "outcome": "published",
+    "providerCheckedAt": "2026-12-30T04:01:56.086Z",
+    "editionAt": "2026-12-30T04:01:56.086Z",
+    "dayClosed": true,
+    "currentEditionVerified": true,
+    "recoveryUsed": false,
+    "coverageSufficient": true,
+    "modelStatus": "complete",
+    "availableWeight": 1,
+    "series": 20
+  },
+  "nativeExceptions": [
+    {
+      "key": "sp500",
+      "status": "DEGRADED"
+    },
+    {
+      "key": "vix",
+      "status": "DEGRADED"
+    },
+    {
+      "key": "bitcoin",
+      "status": "STALE"
+    }
+  ],
+  "public": {
+    "variant": "brange-public-beta-4",
+    "status": "AVAILABLE",
+    "series": 16,
+    "score": 51,
+    "availableWeight": 0.87,
+    "statusModel": "provisional",
+    "snapshotPath": "/api/snapshots/bc-c0226c08acad3ca7f54dcf6b",
+    "snapshotMatchesEdition": true,
+    "excludedSeries": [
+      "bitcoin",
+      "creditSpread",
+      "sp500",
+      "vix"
+    ],
+    "gold": {
+      "providerSeriesId": "WorldBankGoldMonthly",
+      "sourceUrl": "https://www.worldbank.org/en/research/commodity-markets",
+      "periodStart": "2026-11-01",
+      "periodEnd": "2026-11-30",
+      "checkedAt": "2026-12-30T04:01:56.086Z",
+      "freshnessStatus": "CURRENT"
+    },
+    "scope": "Matched stored monthly observation across public views. No independent live price or provider check."
+  },
+  "last28": {
+    "verified": 23,
+    "onTime": 20,
+    "noRecord": 5,
+    "streak": 5,
+    "incomplete": 0,
+    "pending": 0
+  },
+  "sourceParity": {
+    "commonBlobsAndModes": 774,
+    "unchangedOutsideMirror": {
+      "evidence": 205,
+      "assets": 54,
+      "exports": 2
+    },
+    "mirrorOnly": "SOURCE_SYNC_MANIFEST.json"
+  },
+  "browser": {
+    "engine": "Chromium 156.0.8078.79",
+    "viewportCSS": [
+      "320x640",
+      "390x844",
+      "844x390",
+      "768x1024",
+      "1440x900"
+    ],
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "routes": [
+      "/en/",
+      "/en/data-status#reliability",
+      "/es/",
+      "/es/estado-datos#reliability"
+    ],
+    "noDocumentOverflow": 40,
+    "interactions": [
+      "keyboard notice dismissal",
+      "theme toggle",
+      "open and close evidence table",
+      "verify 28 windows and the latest 1/1 entry"
+    ],
+    "limits": "Headless browser. No physical devices, Safari or WCAG certification."
+  },
+  "readInterfaces": [
+    "/api/health",
+    "/api/reliability",
+    "/api/data",
+    "/api/macro/data",
+    "/api/snapshots/:id"
+  ],
+  "rollback": "Saved v81 without changing D1. See release-v82.json."
+}
