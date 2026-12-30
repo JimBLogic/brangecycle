@@ -1,7 +1,7 @@
 {
   "sourceProject": "appgprj_6ace4c9cb44881918b979e11d440c586",
-  "sitesVersion": 82,
-  "sitesCommit": "8ffe4d0979b98426bdddd9216357e650bfa09386",
+  "sitesVersion": 83,
+  "sitesCommit": "9b0c81737d73d2c5414aea04a3523a39a8e8c413",
   "pathPrefix": "sites-current/",
   "files": [
     {
@@ -32,7 +32,7 @@
     {
       "path": "app/[locale]/[[...path]]/page.tsx",
       "mode": "100644",
-      "sha": "d9b6bd95424b3047a81ddd0e0d49a5a21eaa1ddd"
+      "sha": "8dfd0566389f0c6f7536cdfe926921a53786978c"
     },
     {
       "path": "app/api/bitcoin-reference/route.ts",
@@ -137,7 +137,7 @@
     {
       "path": "app/layout.tsx",
       "mode": "100644",
-      "sha": "9705b8b2c19ddc3a68f35576c136aa0a67ccf75b"
+      "sha": "6250611b48975e79d568b6b1ba18d7a6d9948efa"
     },
     {
       "path": "app/mcp/route.ts",
@@ -417,7 +417,7 @@
     {
       "path": "components/pages.tsx",
       "mode": "100644",
-      "sha": "99b4b3f4d75dd53e1a9bd5ec05bb14db00ef55ff"
+      "sha": "ec419b85933e3c9fb319fa44afe0483a01b0cf86"
     },
     {
       "path": "components/predictive-validation.tsx",
@@ -868,6 +868,11 @@
       "path": "lib/austrian-sources.ts",
       "mode": "100644",
       "sha": "c3c2abba7bde7c660b3026bf94f6f73b25b26885"
+    },
+    {
+      "path": "lib/beta-metadata.ts",
+      "mode": "100644",
+      "sha": "2979bafa9756bb6bfaa4b193387cf63b6a534c5e"
     },
     {
       "path": "lib/bitcoin-issuance.ts",
@@ -3470,6 +3475,11 @@
       "sha": "779acf4e32935307ce360c9096a23d6ee9c6bea6"
     },
     {
+      "path": "tests/beta-metadata.test.mjs",
+      "mode": "100644",
+      "sha": "18a9f801209f8f8805acef290d9e431f0d10deca"
+    },
+    {
       "path": "tests/bitcoin-history-source.test.mjs",
       "mode": "100644",
       "sha": "acf642ed4de587433ad3144bfc0f726a69bce526"
@@ -3673,6 +3683,11 @@
       "path": "tests/predictive-validation.test.mjs",
       "mode": "100644",
       "sha": "c61c14fbc60db670685e597ac29f5dc0a53172d5"
+    },
+    {
+      "path": "tests/privacy-disclosure.test.mjs",
+      "mode": "100644",
+      "sha": "badb95c866afc84b6b54d6da13381171610816cb"
     },
     {
       "path": "tests/production-refresh.test.mjs",
