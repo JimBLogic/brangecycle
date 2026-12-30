@@ -1,0 +1,66 @@
+# BrangeCycle
+Repositorio público de desarrollo del proyecto de investigación sobre Bitcoin y los ciclos macroeconómicos de JimBLogic. [English](README.md) · [Beta pública (ES)](https://brange.jimblogic.chatgpt.site/es/) · [Inglés](https://brange.jimblogic.chatgpt.site/en/).
+
+## Sites v83 · Privacidad y metadatos de la beta
+
+[Registro de publicación y verificación](verification/release-v83-2026-12-30.json) · [Privacidad (ES)](https://brange.jimblogic.chatgpt.site/es/privacidad) · [Privacidad (EN)](https://brange.jimblogic.chatgpt.site/en/privacy)
+
+30 de diciembre: política bilingüe corregida (analítica automática del alojamiento y cookie de seguridad observada de Cloudflare). Metadatos de beta educativa y etiquetas de idioma comprobados; se mantiene el bloqueo de indexación mientras se revisan los derechos de redistribución. 372/372 pruebas, las ocho etapas del control sin conexión y el histórico de 323 meses permanecen sin cambios. Cuatro interfaces de datos idénticas y calendario sin cambios salvo la hora de consulta. No se ha forzado ninguna ingesta; primer cierre natural bajo v83 pendiente. Reversión: v82 sin modificar D1.
+
+## Sites v82 (publicación histórica)
+
+[Registro de publicación · 29 dic](verification/release-v82.json) · [Primer cierre natural · 30 dic 2026](verification/observation-v82-2026-12-30.json) · [Instantánea pública](https://brange.jimblogic.chatgpt.site/api/snapshots/bc-c0226c08acad3ca7f54dcf6b)
+
+El 30 de diciembre la edición se guardó a las 05:01:56 de Madrid en un intento, sin recuperación. El estado nativo, el registro y la edición pública coinciden en la hora. El índice público provisional muestra 51/100 con un 87 % de cobertura. El dato de oro corresponde a la media de noviembre del Banco Mundial. La comprobación de diciembre no lo convierte en precio diario. El calendario verifica resultados guardados, sin atribuirlos a un disparador concreto.
+
+Se comprobaron portada y calendario en español e inglés, temas claro y oscuro, teclado y cinco tamaños en Chromium. Quedan fuera los dispositivos físicos. El registro original de v82 aconsejaba mantener el repositorio privado; actualmente es público, pero es necesario revisar los [derechos de cada fuente](research/PRODUCER_NATIVE_MIGRATION_20261228.md) antes de redistribuir. Para volver atrás, restaura la versión guardada v81 sin modificar D1.
+
+La aplicación desplegada de referencia se refleja en [sites-current](sites-current/); el [manifiesto de sincronización de código fuente](sites-current/SOURCE_SYNC_MANIFEST.json) enumera 777 archivos mediante hashes de objetos Git (v83). Que el repositorio sea público no otorga derechos de redistribución de datos; se mantienen el bloqueo de indexación de la beta y las restricciones de publicación. Las versiones anteriores se conservan en Git y Sites. No se ha habilitado la ingesta ni el despliegue mediante GitHub Actions.
+
+- [Calendario de fiabilidad](https://brange.jimblogic.chatgpt.site/es/estado-datos#reliability): el 30 de diciembre, 23/28 ventanas verificadas, 20 antes de las 06:00, 5 consecutivas y 5 registros ausentes.
+- [Comparación semanal histórica](https://brange.jimblogic.chatgpt.site/es/?compare=week#daily-brief-title): reconstrucción con el mismo método del 21 de diciembre = 50/100 al 87 %, y del 28 de diciembre = 51/100 al 87 %; variación exacta de +1,08046 puntos. Cambia de idioma o utiliza atrás/adelante sin perder la comparación.
+- [Reproducción aritmética independiente](verification/README.md): 16/16 resultados del índice coincidentes, 8/8 pruebas independientes en Python y conjunto de prueba de datos públicos almacenado.
+- [Revisión de fuentes](sites-current/docs/RELIABILITY_REVIEW_20261228.md) y [carencias operativas](verification/operational-gaps-2026-12-28.md). La [referencia pública de Bitcoin](https://brange.jimblogic.chatgpt.site/es/bitcoin) es distinta de los datos históricos de BTC cuya publicación está restringida.
+
+- [Laboratorio histórico (ES)](https://brange.jimblogic.chatgpt.site/es/laboratorio-historico) · [EN](https://brange.jimblogic.chatgpt.site/en/historical-lab): 323 cortes mensuales retrospectivos, 131 puntuables y 192 retenidos. Nueve archivos de ABCM y las observaciones nativas suman 60.154. Sin dependencia de ABCM en tiempo de ejecución ni cambios en las ediciones reales o el modelo activo.
+- [Metodología del laboratorio histórico, procedencia de datos y límites](sites-current/docs/HISTORICAL_LAB_20261228.md). El [verificador independiente](sites-current/scripts/verify-historical-lab.py) comprobó las 3.230 entradas de señales y los 5.491 pares fecha/valor; los índices compuestos con aritmética decimal exacta coinciden. Se mantienen documentadas 56 diferencias históricas de un punto por el redondeo laboral. La presentación de INDPRO distingue ahora las bases de referencia.
+- [Control completo de publicación sin conexión de v81](sites-current/evidence/history-lab/release-gate.json): 335/335 pruebas de Sites, ocho pruebas independientes del índice público, los 323 resultados mensuales, regeneración determinista de informes, comprobación de tipos, análisis estático y compilación correctos, y relectura sintética sin cambios de estado. [Evidencia de navegador](sites-current/evidence/history-lab/browser-qa.json): escritorio de 1363 píxeles CSS y ventanas integradas locales de 320/390/768 píxeles CSS; ES/EN, claro/oscuro, CSV y comparación directa.
+- [Comprobaciones en producción de v81](verification/live-v81-checks.json): 16 HTTP 200 y un 503 restringido previsto; las series originales, los valores derivados, el modelo público y su cobertura coinciden con la edición anterior (51/100, 87 %, 16.241 observaciones). La siguiente comprobación diaria ordinaria estaba pendiente.
+
+### Investigación separada (no desplegada)
+
+- [Piloto de versiones históricas ALFRED 2008–2009](research/ALFRED_VINTAGE_PILOT_20261228.md): cuatro fechas, cuatro variantes de cobertura y 16 resultados de investigación coincidentes de forma independiente; hasta el 81 % utilizando equivalentes derivados explícitos. No se almacenaron ni importaron datos en bruto del proveedor.
+- [Plan de resiliencia y derechos de fuentes de productores originales](research/PRODUCER_NATIVE_MIGRATION_20261228.md): inventaría las dieciséis series públicas, señala la retirada de DDP, los controles de migración y la validación histórica prevista. Esta investigación no modifica ninguna fuente ni política de licencias.
+
+- [Revisión sintética del redondeo laboral](research/LABOUR_ROUNDING_REVIEW_20261228.md): contraejemplo aritmético exhaustivo y propuesta de solución versionada, sin cambios en la fórmula de producción.
+- [Separación de los derechos del archivo](research/ARCHIVE_RIGHTS_REVIEW_NOTE_20261228.md): la diferencia entre las políticas de publicación de ambos proyectos requiere revisión y no justifica modificar el archivo silenciosamente.
+
+### Registro de publicaciones
+
+| Versión de Sites | Commit de origen | Alcance |
+|---|---|---|
+| 73 | `a81be5f6c858f764220eacc827c2af685a973d17` | Referencia independiente de Bitcoin |
+| 74 | `2ae38a768613530c87eecc8c83f1197be5784449` | Paneles de lectura bilingües y desglose del índice |
+| 75 | `d43851b00a91d1e0738d919413e64af58d9fcadc` | Comparación de ediciones según la fecha de Madrid y navegación móvil |
+| 76 | `098f887aca5a66a88e9b8945eedefcb7f8af25cf` | Ventana de verificación diaria y catálogo |
+| 77 | `787f33e6631cf1599eb3c2aa83dbc2677fc561fe` | Fiabilidad durante 28 días y reconstrucción histórica pública |
+| 78 | `d492e0162ed6fa757845c27c677c27d096b07def` | URL persistente de comparación, atribución ponderada y calendario refinado |
+| 79 | `49cfd933f18a43d5970131b3879e65ed56c2bb93` | Actualidad de la encuesta CFSEC y corrección de salud de una edición sin cambios |
+| 80 | `0fdc12372019949e16a8318394770c64418c5b42` | Paridad de verificación persistente, equivalencia estricta de fuentes alternativas, independencia del archivo previo y control reproducible de publicación |
+| 81 | `3b9b30af9830162ae7b8f78132a4d52a5e0a7a95` | Laboratorio histórico retrospectivo, aritmética independiente y control de desviaciones en la publicación; sin cambios en el índice activo |
+| 82 | `8ffe4d0979b98426bdddd9216357e650bfa09386` | Separación entre cierre diario y verificación de la edición actual. Sin cambios en proveedores, histórico ni programación. |
+| 83 | `9b0c81737d73d2c5414aea04a3523a39a8e8c413` | Información bilingüe de privacidad y metadatos de la beta; sin cambios en datos, modelo, programación ni política de indexación. |
+
+### v80: resiliencia y control de publicación
+
+- [Mesa redonda y controles persistentes](sites-current/docs/LONG_TERM_RESILIENCE_20261228.md): validación común de pruebas para el calendario público, el banner y el estado del propietario; actualidad de la edición exacta; solapamiento estricto para fuentes de mercado alternativas equivalentes; sin dependencia de ABCM ante una interrupción nativa. Se mantienen los identificadores de gráficos derivados y el archivo histórico.
+- [Control reproducible de publicación](sites-current/docs/RELEASE_GATE.md): `cd sites-current && npm run release:check` con dependencias bloqueadas. **322/322 pruebas + 8/8 comprobaciones aritméticas independientes**, comprobación de tipos, análisis estático, compilación de producción y relectura sintética sin cambios en SQLite (0 llamadas a proveedores, 0 escrituras). [Registro del control](verification/release-gate-v80-2026-12-28.json).
+- [Relectura en producción de v80](verification/live-v80-checks.json): 20 HTTP 200 y un 503 previsto para el precio restringido; las 16.241 observaciones y los resultados coinciden con v79, índice público 51/100 al 87 %, 21/28 ventanas verificadas. Se mantiene verificado el cierre nativo del propietario a las 05:02:40 de Madrid. Sin nuevas ingestas ni cambios de programación. El primer cierre real en v80 estaba pendiente.
+
+### Verificación de v79, 28 de diciembre de 2026
+
+306/306 pruebas del código fuente, TypeScript, análisis estático y compilación del Worker superados. 20 rutas públicas devolvieron HTTP 200; el antiguo precio restringido devolvió el 503 de indisponibilidad previsto. En un escritorio de 1363 píxeles se verificaron ambos idiomas, claro/oscuro, ausencia de desbordamiento del documento, calendario y evidencia subyacente; comparación relativa y personalizada, enlaces directos, navegación atrás/adelante y conservación del idioma. No se verificaron dispositivos físicos ni anchos de navegador móvil en esta fase. La carga útil pública de v78 coincidía byte por byte con v76. v79 corrigió la salud contextual sin modificar ninguna observación original ni puntuación: coinciden las 16.241 observaciones y los 16 resultados, 51/100 al 87 %, y el SHA-256 canónico de series coincide con `b804a11f1520df281c02a95f65711a3067d5dea05e6e65dd4039ddb556dc53ef`. La salud pública muestra ahora 16/16 series disponibles en lugar de 15/16; la [encuesta oficial CFSEC de FRED](https://fred.stlouisfed.org/series/CFSBCACTIVITYMFG) confirma que el dato de diciembre se publicó el 22 de diciembre. Las cuatro series restringidas del catálogo siguen excluidas. No se inició una nueva ingesta.
+
+Reproduce desde `sites-current/` con Node 24, archivo de bloqueo de pnpm y `npm run typecheck`, `npm run lint`, `npm test`, `npm run build`. El [README del código fuente de Sites](sites-current/README.md) explica los límites de los datos. El [control de calidad final de v79 en producción](verification/live-v79-checks.json), el [control de interfaz de v78](verification/live-v78-checks.json) y la [aritmética independiente de v79](verification/arithmetic-v79-2026-12-28.json) constituyen evidencias separadas conservadas solo en el repositorio.
+
+Exclusivamente para la publicación histórica de v79, los objetivos de reversión eran v79, v78, v77 o v76, sin reiniciar los datos guardados. Se conservan las copias anteriores a la importación y de v73. La primera comprobación posterior a la publicación estaba pendiente cuando se redactó este registro de v79. El estado nativo privado notificaba S&P/VIX degradados y una cotización al contado de Bitcoin persistente desactualizada (SLO de 15 minutos); el BTC histórico es una métrica distinta y queda por verificar su recuperación. Las restricciones de redistribución no cambian.
