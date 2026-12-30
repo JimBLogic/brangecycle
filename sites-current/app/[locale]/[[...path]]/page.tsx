@@ -11,11 +11,11 @@ import {StatusStrip} from '../../../components/status';
 import {ScopeGuide} from '../../../components/scope-guide';
 import {SharedSourceNotice} from '../../../components/shared-source-notice';
 import type {Metadata} from 'next';
+import {betaMetadata,selected,type Params} from '../../../lib/beta-metadata';
 import {notFound} from 'next/navigation';
 import {getStore} from '../../../lib/server';
-import {BY_SLUG,ORIGIN} from '../../../lib/economics/registry';
 import type {Locale,Edition,ChangeEvent} from '../../../lib/economics/types';
-import {semantic,link,LABELS,say} from '../../../lib/routes';
+import {link,LABELS,say} from '../../../lib/routes';
 import {Shell} from '../../../components/shell';
 import {Overview,CyclePage,SignalsPage,BitcoinPage,BriefsPage,LearnPage,TrustPage,PageIntro} from '../../../components/pages';
 import {publicHistoricalEdition,publicEdition,publicEvents,publicMacro} from '../../../lib/public-release';
@@ -39,9 +39,7 @@ import {normalizeHistoricalSelection} from '../../../lib/historical-lab-selectio
 import type {HistoricalLabReport} from '../../../lib/historical-lab';
 export const dynamic='force-dynamic';
 const requestClock=()=>Date.now();
-type Params={locale:string;path?:string[]};
-function selected(p:Params){if(!['es','en'].includes(p.locale))return null;const locale=p.locale as Locale,route=semantic(locale,p.path??[]);if(!route)return null;if(route.tail&&(route.key==='signals'?!BY_SLUG[route.tail]:route.key==='learn'?!['austrian','bitcoin','macro','macro-bitcoin','macro-austrian'].includes(route.tail):true))return null;return {locale,...route};}
-export async function generateMetadata({params}:{params:Promise<Params>}):Promise<Metadata>{const s=selected(await params);if(!s)return {title:'Not found',robots:{index:false}};const {locale:l,key,tail}=s;const other=l==='es'?'en':'es';const title=key==='signals'&&tail?BY_SLUG[tail].name[l]:LABELS[key][l];const canonical=ORIGIN+link(l,key,tail);const ogImage=ORIGIN+`/og-${l}-v4.png`;return {title,description:say(l,'Bitcoin y ciclos macroeconómicos desde una perspectiva austríaca. Datos, fechas y fuentes verificables.','Bitcoin & macro cycles through an Austrian lens. Verifiable observations, dates and sources.'),alternates:{canonical,languages:{es:ORIGIN+link('es',key,tail),en:ORIGIN+link('en',key,tail),'x-default':ORIGIN+link('es',key,tail)}},openGraph:{title:`${title} · BrangeCycle`,description:say(l,'Comprende el ciclo. Cuestiona el relato.','Understand the cycle. Question the narrative.'),url:canonical,locale:l==='es'?'es_ES':'en_GB',alternateLocale:other==='es'?'es_ES':'en_GB',images:[{url:ogImage,width:1200,height:630,alt:'BrangeCycle'}]},twitter:{card:'summary_large_image',title:`${title} · BrangeCycle`,images:[ogImage]},robots:{index:false,follow:false}};}
+export async function generateMetadata({params}:{params:Promise<Params>}):Promise<Metadata>{return betaMetadata(await params);}
 export default async function Page({params,searchParams}:{params:Promise<Params>;searchParams?:Promise<Record<string,string|string[]|undefined>>}){const s=selected(await params);if(!s)notFound();const {locale,key,tail}=s;
  if(key==='history'){
   const {default:raw}=await import('../../../lib/historical-lab-report.json');
