@@ -28,7 +28,7 @@ The dated records below describe each release's observed results and outstanding
 
 ### Sites v86 · Missing evidence is not a request to collect again
 
-[Release and verification record](verification/release-v86-2026-12-31.json) · [Data status](https://brange.jimblogic.chatgpt.site/en/data-status)
+[Release and verification record](verification/release-v86-2026-12-31.json) · [Post-release stability and desktop checks](verification/post-release-v86-readback-2026-12-31.json) · [Data status](https://brange.jimblogic.chatgpt.site/en/data-status)
 
 31 December, during the same reliability review: synthetic tests reproduced three remaining strict-JSON failures in v85 and a separate recovery risk. The independent Python verifier accepted a boolean where an arithmetic field expected the number 1, and accepted duplicate keys. A separate exact-edition proof read could fail while the daily closure remained independently recorded; v85 could then mistake unavailable verification for a partial model and authorize a recovery. No real recovery job was launched for the reproduction. [Portable v85 recovery diagnostic](verification/v85-recovery-proof-fault-probe.json) · [Historical adversarial audit](verification/v85-extended-historical-adversarial-audit.json).
 
@@ -42,6 +42,8 @@ The dated records below describe each release's observed results and outstanding
 The daily-closure count describes durable successful checks, not automatic eligibility of the exact edition displayed. v86 requires matching exact proof readback before authorizing a recovery and rejects ambiguous or non-finite JSON and boolean numeric aliases before arithmetic comparisons. The full separate regeneration check still compares the report byte for byte; the standalone verifier does not certify every metadata field. No data-source, formula, historical fixture, database schema, dependency lock, collection schedule or publication-policy change.
 
 Both independent locked workspaces passed all nine offline stages: 411/411 Node tests, 21 Python test methods covering 46 subprocess executions (44 rejected, two valid) and eight independent arithmetic checks. The four new recovery tests use LocalD1 and stub counters; no provider was contacted. The historical report remains byte-identical.
+
+Later, on the same saved edition, the public readback still passed after the cache interval and six real Chrome desktop journeys agreed at 51/100 and 87%. All four restricted series returned HTTP 404 and anonymous owner export returned HTTP 403. The initial browser timeout remains recorded; this later verification is separate. Mobile has not been tested.
 
 The [v85 transition-cache diagnostic](verification/cache-transition-probe-v85.json) is still open; a separate round is required to address it. First natural closure under v86 remains pending. Rollback: restore v85 without resetting stored data.
 
