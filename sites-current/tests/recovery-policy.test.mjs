@@ -59,7 +59,7 @@ test('native recovery and reporting both require the saved score for a full-cove
   now:()=>now,
   readRefreshEvidence:async()=>({lastAttempt:proof,latestValidDaily:proof,dailyCompletedAt:stamp,lastRecoveryAt}),
   readLatestMacroSnapshot:async()=>snapshot,
-  readPersistedEdition:async request=>{assert.equal(request.method,'GET');return Response.json({requestedAt:editionAt,provenance,derived:{scores:{composite:score}}});},
+  readPersistedEdition:async request=>{assert.equal(request.method,'GET');return Response.json({requestedAt:editionAt,provenance,updateEvidence:{currentEditionVerified:true,lastValidProviderQueryAt:stamp,latestValidDaily:proof},derived:{scores:{composite:score}}});},
   collectWithLease:async(request,recovery)=>{assert.equal(request,req);assert.equal(recovery,true);calls++;return Response.json({ok:true});}
  };
  const call=()=>recoverPartialEdition(req,deps);

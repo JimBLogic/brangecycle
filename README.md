@@ -26,6 +26,25 @@ BrangeCycle is an educational research project, not a financial recommendation o
 
 The dated records below describe each release's observed results and outstanding checks at the time, not necessarily today's status.
 
+### Sites v86 · Missing evidence is not a request to collect again
+
+[Release and verification record](verification/release-v86-2026-12-31.json) · [Data status](https://brange.jimblogic.chatgpt.site/en/data-status)
+
+31 December, during the same reliability review: synthetic tests reproduced three remaining strict-JSON failures in v85 and a separate recovery risk. The independent Python verifier accepted a boolean where an arithmetic field expected the number 1, and accepted duplicate keys. A separate exact-edition proof read could fail while the daily closure remained independently recorded; v85 could then mistake unavailable verification for a partial model and authorize a recovery. No real recovery job was launched for the reproduction. [Portable v85 recovery diagnostic](verification/v85-recovery-proof-fault-probe.json) · [Historical adversarial audit](verification/v85-extended-historical-adversarial-audit.json).
+
+| Evidence | Public reading | Recovery policy |
+|---|---|---|
+| Verified exact current edition; complete and sufficient model | Score and measured coverage | Not needed |
+| Verified current-window proof; genuinely incomplete model | Measured coverage, composite only where eligible | One eligible recovery subject to existing policy |
+| Prior valid proof for the same edition within 36 hours; today's window pending | Eligible score retained with dates | Ordinary scheduled check, no extra recovery |
+| Recorded closure but exact proof unreadable, invalid or mismatched | Withhold score if current proof is unavailable; observations retained | UNVERIFIED; do not consume the recovery |
+
+The daily-closure count describes durable successful checks, not automatic eligibility of the exact edition displayed. v86 requires matching exact proof readback before authorizing a recovery and rejects ambiguous or non-finite JSON and boolean numeric aliases before arithmetic comparisons. The full separate regeneration check still compares the report byte for byte; the standalone verifier does not certify every metadata field. No data-source, formula, historical fixture, database schema, dependency lock, collection schedule or publication-policy change.
+
+Both independent locked workspaces passed all nine offline stages: 411/411 Node tests, 21 Python test methods covering 46 subprocess executions (44 rejected, two valid) and eight independent arithmetic checks. The four new recovery tests use LocalD1 and stub counters; no provider was contacted. The historical report remains byte-identical.
+
+The [v85 transition-cache diagnostic](verification/cache-transition-probe-v85.json) is still open; a separate round is required to address it. First natural closure under v86 remains pending. Rollback: restore v85 without resetting stored data.
+
 ### Sites v85 · Verify the edition before displaying the score
 
 [Release and verification record](verification/release-v85-2026-12-31.json) · [Overview](https://brange.jimblogic.chatgpt.site/en/) · [Data status](https://brange.jimblogic.chatgpt.site/en/data-status)
@@ -64,7 +83,7 @@ On 30 December the edition was saved at 05:01:56 Madrid time in one attempt with
 
 Checks covered both home and calendar pages in Spanish and English, light and dark themes, keyboard controls and five Chromium viewport sizes. Physical devices remain untested. The original v82 record advised keeping the repository private; it is now publicly visible, but review [source rights](research/PRODUCER_NATIVE_MIGRATION_20261228.md) before redistribution. To roll back, restore saved v81 without changing D1.
 
-The authoritative deployed application is mirrored in [sites-current](sites-current/); [the source sync manifest](sites-current/SOURCE_SYNC_MANIFEST.json) now enumerates 780 files by Git blob hash (v85; v84 had 778). Public repository visibility does not grant data redistribution rights; the beta’s indexing block and publication restrictions remain in effect. The prior versions are retained in Git and Sites. No GitHub Actions ingestion or deployment has been enabled.
+The authoritative deployed application is mirrored in [sites-current](sites-current/); [the source sync manifest](sites-current/SOURCE_SYNC_MANIFEST.json) now enumerates 781 files by Git blob hash (v86; v85 had 780). Public repository visibility does not grant data redistribution rights; the beta’s indexing block and publication restrictions remain in effect. The prior versions are retained in Git and Sites. No GitHub Actions ingestion or deployment has been enabled.
 
 - [Reliability calendar](https://brange.jimblogic.chatgpt.site/es/estado-datos#reliability): on 30 December, 23/28 verified windows, 20 before 06:00, 5 consecutive and 5 missing records.
 - [Historical weekly comparison](https://brange.jimblogic.chatgpt.site/es/?compare=week#daily-brief-title): same-method reconstruction of Dec 21 = 50/100 at 87%, Dec 28 = 51/100 at 87%; exact change +1.08046 points. Switch language or use back/forward without losing the comparison.
@@ -101,6 +120,7 @@ The authoritative deployed application is mirrored in [sites-current](sites-curr
 | 83 | `9b0c81737d73d2c5414aea04a3523a39a8e8c413` | Bilingual privacy disclosure and beta metadata; no changes to data, model, schedule or indexing policy. |
 | 84 | `6ae164c3992dd28aebd2140eb501b5ab10ebd994` | Bilingual data clarity and withheld-state interpretation; no formula, data or schedule changes. |
 | 85 | `ce67886831fcd19f3aa10be7161587b744b11df7` | Exact-edition proof and fail-closed historical verification, with measured partial coverage preserved. |
+| 86 | `5d80e1ac8c37b8b983ffd7b9ac463fec0823bd7a` | Exact-proof recovery isolation and strict JSON arithmetic validation. |
 
 ### v80 resilience and release gate
 

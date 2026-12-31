@@ -139,5 +139,60 @@ class HistoricalVerifierTests(unittest.TestCase):
         self.verify_rejection('Non-finite or non-numeric observation')
 
 
+    def test_bool_signal_is_not_integer_score(self):
+        row = next(r for r in self.report['rows'] if r['date'] == '2009-07-31')
+        self.assertEqual(row['signalScores']['consumerPrices'], 1)
+        row['signalScores']['consumerPrices'] = True
+        self.write_report()
+        self.verify_rejection('Invalid score type or range: 2009-07-31')
+
+    def test_decimal_lexeme_is_not_integer_score(self):
+        row = next(r for r in self.report['rows'] if r['date'] == '2009-07-31')
+        row['signalScores']['consumerPrices'] = 1.0
+        self.write_report()
+        self.verify_rejection('Invalid score type or range: 2009-07-31')
+
+    def test_bool_observation_is_not_number(self):
+        row = next(r for r in self.report['rows'] if r['date'] == '2003-11-30')
+        self.assertEqual(row['lastObservationValues']['fedFunds'], 1)
+        row['lastObservationValues']['fedFunds'] = True
+        self.write_report()
+        self.verify_rejection('Invalid observation value type: 2003-11-30')
+
+    def test_bool_count_is_not_integer_count(self):
+        self.report['seriesCoverage']['m2']['archiveCount'] = False
+        self.write_report()
+        self.verify_rejection('Invalid series coverage count type: m2')
+
+    def test_report_duplicate_key(self):
+        original = (self.root / REPORT).read_bytes()
+        (self.root / REPORT).write_bytes(b'{"mode":"invalid",'+original[1:])
+        self.verify_rejection('Duplicate JSON key: mode')
+
+    def test_native_duplicate_key_with_recomputed_digest(self):
+        original = gzip.decompress((self.root / NATIVE).read_bytes())
+        raw = b'{"editionVariant":"invalid",'+original[1:]
+        (self.root / NATIVE).write_bytes(gzip.compress(raw, mtime=0))
+        self.report['integrity']['nativeFixtureSha256'] = hashlib.sha256(raw).hexdigest()
+        self.write_report()
+        self.verify_rejection('Duplicate JSON key: editionVariant')
+
+    def test_manifest_duplicate_key_with_recomputed_digest(self):
+        original = (self.root / MANIFEST).read_bytes()
+        raw = b'{"edition":"invalid",'+original[1:]
+        (self.root / MANIFEST).write_bytes(raw)
+        self.report['integrity']['archiveManifestSha256'] = hashlib.sha256(raw).hexdigest()
+        self.write_report()
+        self.verify_rejection('Duplicate JSON key: edition')
+
+    def test_invalid_json_numeric_constants(self):
+        for value, label in ((float('nan'), 'NaN'), (float('inf'), 'Infinity'),
+                             (float('-inf'), '-Infinity')):
+            with self.subTest(constant=label):
+                self.report['rows'][0]['coverage'] = value
+                self.write_report()
+                self.verify_rejection(f'Invalid JSON numeric constant: {label}')
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

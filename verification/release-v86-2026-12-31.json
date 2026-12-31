@@ -1,0 +1,571 @@
+{
+  "schema": "brangecycle-release-verification-v1",
+  "date": "2026-12-31",
+  "version": 86,
+  "source": "5d80e1ac8c37b8b983ffd7b9ac463fec0823bd7a",
+  "previousSource": "ce67886831fcd19f3aa10be7161587b744b11df7",
+  "deployment": "appgdep_6b36041059b481918350923d3c06c33c",
+  "publishedAt": "2026-12-31T07:28:25.498912Z",
+  "scope": "Second independent P0 iteration in same 40-minute review: reject ambiguous or non-finite numeric JSON and booleans in checked arithmetic fields; distinguish failed exact proof read from genuine partial model when deciding recovery. No provider, model, source policy, dependency lock, data, schema or schedule changes. The recovery guard changes eligibility in the specific failed-proof state.",
+  "v85Reproductions": {
+    "historicalAudit": "v85-extended-historical-adversarial-audit.json",
+    "recoveryDiagnostic": "v85-recovery-proof-fault-probe.json",
+    "recoveryTestScript": "v85-recovery-proof-fault-probe.mjs",
+    "postReleaseReadback": "post-release-v85-readback-2026-12-31.json",
+    "historicalGaps": [
+      "bool signal numeric alias",
+      "bool observation numeric alias",
+      "duplicate object key"
+    ],
+    "historicalAuditCases": 19,
+    "historicalAuditExecutions": 38,
+    "historicalMetadataScope": "Four unsupported metadata/schema invariants were not independently checked; actual complete history regeneration rejected a virtual modelStatus alteration. No full-schema claim for standalone arithmetic.",
+    "recoveryProbe": {
+      "fixtures": [
+        "complete",
+        "partial"
+      ],
+      "operatorRecoveryStubCallsEach": 1,
+      "directRecoveryStubCallsEach": 1,
+      "liveProviderFetches": 0,
+      "result": "PASS_REPRODUCED_PRE_FIX_RECOVERY_DECISION",
+      "productSuccess": false
+    }
+  },
+  "v86Fixes": {
+    "recovery": [
+      "shared exact proof predicate validates durable identity, canonical timestamps, edition match, outcome, and independently confirmed attempt fields",
+      "both operator and direct recovery block when proof read is unavailable or mismatched; no recovery consumed",
+      "ordinary new-window daily acquisition and genuine partial recovery with valid exact proof are allowed"
+    ],
+    "historical": [
+      "single strict loader rejects duplicate object keys and non-finite constants",
+      "finite numeric fields cannot be bool; integers mandatory for checked counts and scores",
+      "original eight arithmetic functions AST unchanged; historical report/fixtures unchanged"
+    ]
+  },
+  "sourceParity": {
+    "commonBlobsAndModes": 781,
+    "previousCommonBlobsAndModes": 780,
+    "unchangedOutsideMirror": {
+      "evidence": 205,
+      "assets": 54,
+      "exports": 2
+    },
+    "changedSourceFiles": [
+      "README.md",
+      "docs/RELEASE_GATE.md",
+      "lib/durable-refresh-proof.ts",
+      "lib/macro-core/app/api/data/route.ts",
+      "lib/native-macro-job.ts",
+      "scripts/test-verify-historical-lab.py",
+      "scripts/verify-historical-lab.py",
+      "tests/closure-adversarial.test.mjs",
+      "tests/daily-closure-route.test.mjs",
+      "tests/native-macro-job.test.mjs",
+      "tests/recovery-policy.test.mjs",
+      "tests/recovery-proof-isolation.test.mjs"
+    ],
+    "newTests": [
+      "tests/recovery-proof-isolation.test.mjs"
+    ],
+    "verification": "Git source commit vs mirror candidate: exact 781 blobs/modes. Final main readback follows merge."
+  },
+  "siteTests": {
+    "node": 411,
+    "passed": 411,
+    "failed": 0,
+    "newRecoveryIsolationTests": 4,
+    "historicalAdversarialMethods": 21,
+    "historicalCases": 23,
+    "historicalAdversarialSubprocesses": 46,
+    "negativeCasesRejected": 44,
+    "validOutputsEqual": 2,
+    "independentPublicArithmeticTests": 8,
+    "fullGateStages": 9,
+    "recoveryPractical": "Four new LocalD1 isolation tests; no provider fetch, no tracked D1 write, zero operator/direct stubs on proof fault; valid partial recovery permitted in stub tests."
+  },
+  "gate": {
+    "schema": "brangecycle-release-gate-v1",
+    "scope": "FULL_OFFLINE_GATE",
+    "node": "v24.24.0",
+    "platform": "linux",
+    "packageSha256": "85ac03802d06c8d30718dea6094f846f90b7fa6cf7c21e1acc391a31bdeede21",
+    "lockfileSha256": "384176348f5f913b36dd8d9940bcaba85afa17ea4f846fbc08b08fab5483cf04",
+    "historicalReportSha256": "2d80be470ec8c689b894785f5729009b56fd485ab45400cdfe323c8a0db89650",
+    "historicalFixtureSha256": "7a510a1dae9601b0e06e4b81b42b82baa2c91ef66f3e84127c608016e2137d55",
+    "historicalVerifierSha256": "a9f965dcbd6ddcd78a5f207cc4b62606b3d3d069938cc57f1d087ff0ae589555",
+    "historicalVerifierTestsSha256": "8c1b76df796860b134aff3819a1c6b582208091588a233e797985588f0851066",
+    "fixtureSha256": "a4fb0729048d86bc9e72bf54e409efdaf8269750087d9f93ec9ebfa0eb25c6af",
+    "independentFilesSha256": {
+      "test_verify_public_score.py": "19461c0789f8d3c49608913948fc1cf4a61cd6e476894f14250a91343ed477c3",
+      "test-unchanged-native-readback.mjs": "51ce5e17f81237cb274a2aa9888d0efa3f9ed5b842ab86961ea4808542f2a58d",
+      "verify-public-score.py": "a050a7ca5d363f81ae5ffecbc544eceede1d10f7d0b39ae3529ec0ac091b8793"
+    },
+    "limitations": "Local checks only; no provider collection, deployment, scheduled-run proof, live data validation or mirror parity assertion.",
+    "status": "PASS_FULL_OFFLINE_GATE",
+    "results": [
+      {
+        "name": "test",
+        "status": "PASS",
+        "elapsedMs": 16023,
+        "exitCode": 0
+      },
+      {
+        "name": "typecheck",
+        "status": "PASS",
+        "elapsedMs": 2003,
+        "exitCode": 0
+      },
+      {
+        "name": "lint",
+        "status": "PASS",
+        "elapsedMs": 22868,
+        "exitCode": 0
+      },
+      {
+        "name": "history:check",
+        "status": "PASS",
+        "elapsedMs": 20325,
+        "exitCode": 0
+      },
+      {
+        "name": "build",
+        "status": "PASS",
+        "elapsedMs": 5436,
+        "exitCode": 0
+      },
+      {
+        "name": "independent-historical-arithmetic",
+        "status": "PASS",
+        "elapsedMs": 13685,
+        "exitCode": 0
+      },
+      {
+        "name": "historical-verifier-adversarial",
+        "status": "PASS",
+        "elapsedMs": 67788,
+        "exitCode": 0
+      },
+      {
+        "name": "independent-public-arithmetic",
+        "status": "PASS",
+        "elapsedMs": 956,
+        "exitCode": 0
+      },
+      {
+        "name": "synthetic-unchanged-native-readback",
+        "status": "PASS",
+        "elapsedMs": 941,
+        "exitCode": 0
+      }
+    ]
+  },
+  "publicMirrorGate": {
+    "schema": "brangecycle-release-gate-v1",
+    "scope": "FULL_OFFLINE_GATE",
+    "node": "v24.24.0",
+    "platform": "linux",
+    "packageSha256": "85ac03802d06c8d30718dea6094f846f90b7fa6cf7c21e1acc391a31bdeede21",
+    "lockfileSha256": "384176348f5f913b36dd8d9940bcaba85afa17ea4f846fbc08b08fab5483cf04",
+    "historicalReportSha256": "2d80be470ec8c689b894785f5729009b56fd485ab45400cdfe323c8a0db89650",
+    "historicalFixtureSha256": "7a510a1dae9601b0e06e4b81b42b82baa2c91ef66f3e84127c608016e2137d55",
+    "historicalVerifierSha256": "a9f965dcbd6ddcd78a5f207cc4b62606b3d3d069938cc57f1d087ff0ae589555",
+    "historicalVerifierTestsSha256": "8c1b76df796860b134aff3819a1c6b582208091588a233e797985588f0851066",
+    "fixtureSha256": "a4fb0729048d86bc9e72bf54e409efdaf8269750087d9f93ec9ebfa0eb25c6af",
+    "independentFilesSha256": {
+      "test_verify_public_score.py": "19461c0789f8d3c49608913948fc1cf4a61cd6e476894f14250a91343ed477c3",
+      "test-unchanged-native-readback.mjs": "51ce5e17f81237cb274a2aa9888d0efa3f9ed5b842ab86961ea4808542f2a58d",
+      "verify-public-score.py": "a050a7ca5d363f81ae5ffecbc544eceede1d10f7d0b39ae3529ec0ac091b8793"
+    },
+    "limitations": "Local checks only; no provider collection, deployment, scheduled-run proof, live data validation or mirror parity assertion.",
+    "status": "PASS_FULL_OFFLINE_GATE",
+    "results": [
+      {
+        "name": "test",
+        "status": "PASS",
+        "elapsedMs": 23333,
+        "exitCode": 0
+      },
+      {
+        "name": "typecheck",
+        "status": "PASS",
+        "elapsedMs": 8850,
+        "exitCode": 0
+      },
+      {
+        "name": "lint",
+        "status": "PASS",
+        "elapsedMs": 23638,
+        "exitCode": 0
+      },
+      {
+        "name": "history:check",
+        "status": "PASS",
+        "elapsedMs": 21751,
+        "exitCode": 0
+      },
+      {
+        "name": "build",
+        "status": "PASS",
+        "elapsedMs": 5545,
+        "exitCode": 0
+      },
+      {
+        "name": "independent-historical-arithmetic",
+        "status": "PASS",
+        "elapsedMs": 19876,
+        "exitCode": 0
+      },
+      {
+        "name": "historical-verifier-adversarial",
+        "status": "PASS",
+        "elapsedMs": 70412,
+        "exitCode": 0
+      },
+      {
+        "name": "independent-public-arithmetic",
+        "status": "PASS",
+        "elapsedMs": 915,
+        "exitCode": 0
+      },
+      {
+        "name": "synthetic-unchanged-native-readback",
+        "status": "PASS",
+        "elapsedMs": 780,
+        "exitCode": 0
+      }
+    ]
+  },
+  "gateHistory": {
+    "firstAttempt": {
+      "status": "FAIL",
+      "nodePassed": 409,
+      "nodeFailed": 2,
+      "cause": "Old mocked readback lacked exact current-proof metadata; manual-before-daily and failed recovery retained-proof assertions failed as intended. Only the fixture was updated; runtime predicate was not relaxed.",
+      "siteLogSha256": "26868c67f08feff6e011d7f863b1b0eb291955b2678df382cf87dec6ad83e9d1",
+      "mirrorLogSha256": "17831326a550d276811a4c4791b17e4387d9002ee2c1b565cd3d05ef27773b64"
+    },
+    "secondSiteAttempt": {
+      "status": "FAIL",
+      "nodePassed": 411,
+      "lintExitCode": 137,
+      "cause": "Lint process killed during parallel run; no source change, final run serialized heavy stages. No inferred proof of specific kill cause.",
+      "logSha256": "fc80b88e86f6b702aec43226336b39979564d7582d71713cc96d98b57e2a7bf0"
+    },
+    "finalSiteLogSha256": "29a63cb1aa3fae394887ce36a5c7563dacbf1e80adba70b312160236bbb2a05b",
+    "finalMirrorLogSha256": "e2037b7eabd0c9a40495f0e64bca38480530e13afee4fcf6916a15d6948bfb32"
+  },
+  "dependencyInstallation": {
+    "site": "Same official pinned dependency tree independently prepared for v85; lock unchanged",
+    "publicMirror": "Independent physical pinned pnpm 11.25.0 installation from v85 reused with exact unchanged lockfile; no symlink to Site",
+    "changedLockfile": false
+  },
+  "historicalVerification": {
+    "months": 323,
+    "scoredMonths": 131,
+    "withheldMonths": 192,
+    "signalChecks": 3230,
+    "evidenceDateValueChecks": 5491,
+    "decimalExactCompositeDifferences": 0,
+    "decimalSignalHalfTieDifferences": {
+      "labour": 56
+    },
+    "reportSha256": "2d80be470ec8c689b894785f5729009b56fd485ab45400cdfe323c8a0db89650",
+    "fixtureSha256": "7a510a1dae9601b0e06e4b81b42b82baa2c91ef66f3e84127c608016e2137d55",
+    "unchangedFromV85": true
+  },
+  "naturalClosureBeforeRelease": {
+    "occurredAt": "2026-12-31T04:07:11.202Z",
+    "madrid": "2026-12-31 05:07:11 CET",
+    "edition": "bc-0493770d7a8e653eed5112a9",
+    "score": 51,
+    "weightPercent": 87,
+    "observations": 16260,
+    "verifiedDailyWindows": 24,
+    "calendarWindowDays": 28,
+    "timelyWindows": 21,
+    "consecutiveVerifiedDays": 6,
+    "attribution": "Natural v83 closure occurred before v84/v85/v86; first natural close under v86 not verified."
+  },
+  "liveDataReadback": {
+    "checkedAt": "2026-12-31T07:28:51.478378+00:00",
+    "results": {
+      "data": {
+        "route": "/api/data",
+        "status": 200,
+        "expectedStatus": 200,
+        "sha256": "0c593c1958d21fc645f56342e5bf8032ce732608d5176dfd61324685f2f4202a",
+        "baseline_sha256": "0c593c1958d21fc645f56342e5bf8032ce732608d5176dfd61324685f2f4202a",
+        "byteIdentical": true,
+        "onlyAsOfMayDiffer": false,
+        "pass": true
+      },
+      "health": {
+        "route": "/api/health",
+        "status": 200,
+        "expectedStatus": 200,
+        "sha256": "ede2b7fd99a0301b3aef1043899efbdf599bf7e72d0e40e23f673c8c5312eb55",
+        "baseline_sha256": "ede2b7fd99a0301b3aef1043899efbdf599bf7e72d0e40e23f673c8c5312eb55",
+        "byteIdentical": true,
+        "onlyAsOfMayDiffer": false,
+        "pass": true
+      },
+      "macro_data": {
+        "route": "/api/macro/data",
+        "status": 200,
+        "expectedStatus": 200,
+        "sha256": "49917520ec5fb2bd7c4a5c4de6a0ba817b228c0ec6b7c7a657b1cb2bf6ca0a9c",
+        "baseline_sha256": "49917520ec5fb2bd7c4a5c4de6a0ba817b228c0ec6b7c7a657b1cb2bf6ca0a9c",
+        "byteIdentical": true,
+        "onlyAsOfMayDiffer": false,
+        "pass": true
+      },
+      "reliability": {
+        "route": "/api/reliability",
+        "status": 200,
+        "expectedStatus": 200,
+        "sha256": "48067900d2a754577d9ea98edc6085011b52a6281ef16870e9288d6791a19529",
+        "baseline_sha256": "80722c9338eedef87bb7151b02f0cfcddb51b1442cd7f94418a20819f6b0618b",
+        "byteIdentical": false,
+        "onlyAsOfMayDiffer": true,
+        "pass": true
+      },
+      "bitcoin-reference": {
+        "route": "/api/bitcoin-reference",
+        "status": 200,
+        "expectedStatus": 200,
+        "sha256": "bc1872c757fec2a7461e84230eaf10552a8c85602d78ca6c2257b1fb8d7e7401",
+        "baseline_sha256": "bc1872c757fec2a7461e84230eaf10552a8c85602d78ca6c2257b1fb8d7e7401",
+        "byteIdentical": true,
+        "onlyAsOfMayDiffer": false,
+        "pass": true
+      },
+      "snapshot": {
+        "route": "/api/snapshots/bc-0493770d7a8e653eed5112a9",
+        "status": 200,
+        "expectedStatus": 200,
+        "sha256": "23d6e34a9933ce1aa647bddf7b2a5abc2189e2251199cd010136c05b06c71486",
+        "baseline_sha256": "23d6e34a9933ce1aa647bddf7b2a5abc2189e2251199cd010136c05b06c71486",
+        "byteIdentical": true,
+        "onlyAsOfMayDiffer": false,
+        "pass": true
+      },
+      "reading": {
+        "route": "/api/reading?at=2026-12-31T04%3A07%3A11.202Z&previous=1",
+        "status": 200,
+        "expectedStatus": 200,
+        "sha256": "ef7b7f8c4a3d71c064d141e99312c09cdfa470a5e7c1ac950544331984704f7e",
+        "baseline_sha256": "ef7b7f8c4a3d71c064d141e99312c09cdfa470a5e7c1ac950544331984704f7e",
+        "byteIdentical": true,
+        "onlyAsOfMayDiffer": false,
+        "pass": true
+      },
+      "compare_yesterday": {
+        "route": "/api/compare?before=bc-c0226c08acad3ca7f54dcf6b&after=bc-0493770d7a8e653eed5112a9",
+        "status": 200,
+        "expectedStatus": 200,
+        "sha256": "78e62381eb85a370413510293023c00384b2db1d87b9b3825a137328adde7a14",
+        "baseline_sha256": "78e62381eb85a370413510293023c00384b2db1d87b9b3825a137328adde7a14",
+        "byteIdentical": true,
+        "onlyAsOfMayDiffer": false,
+        "pass": true
+      },
+      "signal_m2": {
+        "route": "/api/signals/m2?limit=5",
+        "status": 200,
+        "expectedStatus": 200,
+        "sha256": "b4349a3aa9075127f5370a8cad59519c5dcb5621c8c7deedf7dd07e3fd1713d1",
+        "baseline_sha256": "b4349a3aa9075127f5370a8cad59519c5dcb5621c8c7deedf7dd07e3fd1713d1",
+        "byteIdentical": true,
+        "onlyAsOfMayDiffer": false,
+        "pass": true
+      },
+      "signal_restricted": {
+        "route": "/api/signals/bitcoin?limit=1",
+        "status": 404,
+        "expectedStatus": 404,
+        "sha256": "5c5763be8eec3357942b8fc29143e3f82b4a78d2276ca6cc5367b09a2387da65",
+        "baseline_sha256": "5c5763be8eec3357942b8fc29143e3f82b4a78d2276ca6cc5367b09a2387da65",
+        "byteIdentical": true,
+        "onlyAsOfMayDiffer": false,
+        "pass": true
+      }
+    },
+    "status": "PASS"
+  },
+  "publicRoutes": {
+    "checkedAt": "2026-12-31T07:28:51.478378+00:00",
+    "routes": {
+      "/en/": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/en",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {
+          "Public maximum": true,
+          "Not a probability of recession.": true,
+          "9 of 10 signals": true
+        },
+        "pass": true
+      },
+      "/es/": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/es",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {
+          "Máximo público": true,
+          "No es una probabilidad de recesión.": true,
+          "9 de 10 señales": true
+        },
+        "pass": true
+      },
+      "/en/cycle": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/en/cycle",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {},
+        "pass": true
+      },
+      "/es/ciclo": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/es/ciclo",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {},
+        "pass": true
+      },
+      "/en/data-status": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/en/data-status",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {
+          "Observation period": true,
+          "Retained valid observation": true,
+          "Not published in the beta": true,
+          "Frequency": true
+        },
+        "pass": true
+      },
+      "/es/estado-datos": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/es/estado-datos",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {
+          "Periodo observado": true,
+          "Dato válido conservado": true,
+          "No publicada en la beta": true,
+          "Frecuencia": true
+        },
+        "pass": true
+      },
+      "/en/method": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/en/method",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {
+          "last valid source check": true
+        },
+        "pass": true
+      },
+      "/es/metodo": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/es/metodo",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {
+          "última comprobación válida de las fuentes": true
+        },
+        "pass": true
+      },
+      "/en/macro-monitor": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/en/macro-monitor",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {
+          "CURRENT PUBLIC MACRO SERIES": true
+        },
+        "pass": true
+      },
+      "/es/monitor-macro": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/es/monitor-macro",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {
+          "SERIES MACRO PÚBLICAS AL DÍA": true
+        },
+        "pass": true
+      },
+      "/en/historical-lab": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/en/historical-lab",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {},
+        "pass": true
+      },
+      "/es/laboratorio-historico": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/es/laboratorio-historico",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {},
+        "pass": true
+      },
+      "/en/privacy": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/en/privacy",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {},
+        "pass": true
+      },
+      "/es/privacidad": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/es/privacidad",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {},
+        "pass": true
+      }
+    },
+    "status": "PASS"
+  },
+  "browserQA": {
+    "checkedAt": "2026-12-31T07:29:16.722034+00:00",
+    "release": "v86",
+    "publishedSource": "5d80e1ac8c37b8b983ffd7b9ac463fec0823bd7a",
+    "scope": "Public read-only cloud Chrome desktop planned; no site was rendered",
+    "planned": 6,
+    "passed": 0,
+    "failed": 0,
+    "notTested": 6,
+    "status": "NOT_TESTED_BROWSER_PROTOCOL",
+    "observedErrors": [
+      "Page.navigate timed out",
+      "Fresh tab remained about:blank",
+      "Page.getFrameTree timed out when binding fresh tab"
+    ],
+    "mobile320": "NOT_TESTED: local browser executable absent and official installation previously blocked",
+    "directProductionWrites": 0,
+    "note": "No site denial established. Previous v85 desktop observations must not be attributed to v86."
+  },
+  "privacyAndRights": "Restricted series expected 404; 14 EN/ES public SSR routes preserve noindex; no change to publication policy, no new data or private evidence published.",
+  "rollback": "Restore v85 from saved Site version; do not reset D1.",
+  "limits": [
+    "V86 natural closure pending; no new provider collection triggered.",
+    "Strict standalone verifier covers checked arithmetic fields, not every metadata or schema invariant; full regeneration is separate.",
+    "Existing origin cache transition lag of up to 300 seconds remains; browser max-age 30 seconds inferred, not measured.",
+    "Concurrency between proof preflight and lease claim remains a separate pre-existing audit candidate; not claimed solved.",
+    "Scheduler VERIFIED terminology refers to independently matched daily closure; exact readback model eligibility separately represented.",
+    "Mobile not tested due unavailable local headless browser and supported cloud viewport limits.",
+    "Synthetic fixture and stubs are not production proof; no external provider fetches or hosted DB mutations invoked by tests."
+  ]
+}

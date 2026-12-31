@@ -1,7 +1,7 @@
 {
   "sourceProject": "appgprj_6ace4c9cb44881918b979e11d440c586",
-  "sitesVersion": 85,
-  "sitesCommit": "ce67886831fcd19f3aa10be7161587b744b11df7",
+  "sitesVersion": 86,
+  "sitesCommit": "5d80e1ac8c37b8b983ffd7b9ac463fec0823bd7a",
   "pathPrefix": "sites-current/",
   "files": [
     {
@@ -27,7 +27,7 @@
     {
       "path": "README.md",
       "mode": "100644",
-      "sha": "116c829a4eaac99270bc8a8a4f169f9678edf64e"
+      "sha": "d5af9a350e9074e8394a83f7751ce8975d43cd4b"
     },
     {
       "path": "app/[locale]/[[...path]]/page.tsx",
@@ -692,7 +692,7 @@
     {
       "path": "docs/RELEASE_GATE.md",
       "mode": "100644",
-      "sha": "20aa0cd1c210beed0ba1680bca4510618487c326"
+      "sha": "06f26382bef8d4bb19699a4cb15038f93c122e95"
     },
     {
       "path": "docs/RELIABILITY_BETA_2.md",
@@ -947,7 +947,7 @@
     {
       "path": "lib/durable-refresh-proof.ts",
       "mode": "100644",
-      "sha": "4933150f2ddf3d639252c685e42e1df49c41809b"
+      "sha": "3f6a57b4742fe139fd900c118b9b03e14e94f56b"
     },
     {
       "path": "lib/economics/annual-base.ts",
@@ -1072,7 +1072,7 @@
     {
       "path": "lib/macro-core/app/api/data/route.ts",
       "mode": "100644",
-      "sha": "a69aac5ce4d82e98ed75f72d260f1123efe16337"
+      "sha": "e0a6e68f17c3f8e98015654c32381dd7cc013731"
     },
     {
       "path": "lib/macro-core/app/api/health/route.ts",
@@ -1347,7 +1347,7 @@
     {
       "path": "lib/native-macro-job.ts",
       "mode": "100644",
-      "sha": "69a2ffca4141fd132df84f2e9612b57a9fcc64a5"
+      "sha": "1235a7d0d98a176f875a10cd83659d648461c086"
     },
     {
       "path": "lib/operations.ts",
@@ -3387,7 +3387,7 @@
     {
       "path": "scripts/test-verify-historical-lab.py",
       "mode": "100644",
-      "sha": "e1227f629211349cc7c66038a11326d121ce5704"
+      "sha": "8e51c0c352bf0bfeed99c6a2043fcc755ca3d971"
     },
     {
       "path": "scripts/validate-index.mjs",
@@ -3402,7 +3402,7 @@
     {
       "path": "scripts/verify-historical-lab.py",
       "mode": "100644",
-      "sha": "3abaf2a1fedb08bbdba4a065f5088cb650a3010f"
+      "sha": "60ce1c32f1e0629d949d359dc307d3de0742a87e"
     },
     {
       "path": "styles/bitcoin-tools.css",
@@ -3527,7 +3527,7 @@
     {
       "path": "tests/closure-adversarial.test.mjs",
       "mode": "100644",
-      "sha": "9f9d7c1ead7fcabb35e783ca9af99a6eef091eed"
+      "sha": "ad4f04f053dad7fb4b17e19bf8301f28bd07dc7e"
     },
     {
       "path": "tests/coinlore.test.mjs",
@@ -3577,7 +3577,7 @@
     {
       "path": "tests/daily-closure-route.test.mjs",
       "mode": "100644",
-      "sha": "efc1bf1b81d013b75c2bd733750a971d81ae36aa"
+      "sha": "fc43303a2bf1c3935c1b674eca3f4ac318a09def"
     },
     {
       "path": "tests/daily-reading.test.mjs",
@@ -3682,7 +3682,7 @@
     {
       "path": "tests/native-macro-job.test.mjs",
       "mode": "100644",
-      "sha": "ce3b3198d19c2f294aafa8e2cf24e37fcba94a03"
+      "sha": "831434680579f521bca6a1048065736297372a6e"
     },
     {
       "path": "tests/operations.test.mjs",
@@ -3747,7 +3747,12 @@
     {
       "path": "tests/recovery-policy.test.mjs",
       "mode": "100644",
-      "sha": "889fc96f23a43e19def9c63ada6bbcab9247abe1"
+      "sha": "5ca5441b5af9b68e13b199964f348e6f87ab1be6"
+    },
+    {
+      "path": "tests/recovery-proof-isolation.test.mjs",
+      "mode": "100644",
+      "sha": "403351602f38aff7a4a28ee9d962f533b159dec9"
     },
     {
       "path": "tests/release-check.test.mjs",

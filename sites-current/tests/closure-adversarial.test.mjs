@@ -22,8 +22,15 @@ function scenario({latest=daily,proof=daily,current=latest?.snapshot_at,readback
   now:()=>Date.parse(at('05:15')),
   readRefreshEvidence:async()=>evidence,
   readLatestMacroSnapshot:async()=>current?{requestedAt:current}:null,
-  readEdition:async()=>readback?{requestedAt:readback,provenance:{modelStatus:'provisional',availableWeight:.87},
-   derived:{scores:{composite:51}},series:{m2:[{}]}}:null,
+  readEdition:async()=>{
+   if(!readback)return null;
+   // Match the native response: a current proof is bound to the exact
+   // readback edition, even when the most recent attempt has failed.
+   const exact=!evidence.dailyEvidenceUnavailable&&evidence.latestValidDaily?.snapshot_at===readback;
+   return {requestedAt:readback,provenance:{modelStatus:'provisional',availableWeight:.87},
+    updateEvidence:{currentEditionVerified:exact,lastValidProviderQueryAt:exact?evidence.latestValidDaily.provider_checked_at:null,
+     latestValidDaily:evidence.latestValidDaily},derived:{scores:{composite:51}},series:{m2:[{}]}};
+  },
   collect:async()=>assert.fail('unexpected daily collection'),
   recover:async()=>assert.fail('unexpected partial recovery'),
  };

@@ -189,7 +189,7 @@ test('future recovery does not consume an ordinary slot or weaken the recovery l
  assert.equal(before.futureRecovery,true);assert.equal(before.recoveryUsed,false);
  assert.equal(before.dayClosed,false);assert.equal(before.recoveryEligible,false);
  const deps={now:Date.now,readRefreshEvidence,readLatestMacroSnapshot,
-  readEdition:async()=>({requestedAt:old}),recover:never,collect:async()=>{
+  readEdition:async()=>await (await readPersistedEdition(request())).json(),recover:never,collect:async()=>{
    attempt({edition:old,outcome:'unchanged'});
    return Response.json({requestedAt:old,providerCheckedAt:daily,refreshResult:'unchanged'});
   }};

@@ -22,3 +22,21 @@ export function verifyDurableRefresh(row:RefreshProofRow|null|undefined,now:numb
   start===null||finish===null||checked===null||edition===null||checked<start||finish<checked||finish>now||finish>=nextMadridRefreshWindow(madridRefreshWindow(start))||edition>checked||(row.outcome==='published'&&edition!==checked))return null;
  return {start,finish,checked,edition,outcome:row.outcome as RefreshOutcome};
 }
+
+export type EditionProofReadback={
+ requestedAt?:string;
+ updateEvidence?:{lastValidProviderQueryAt?:string|null;currentEditionVerified?:boolean;latestValidDaily?:RefreshProofRow&{id?:unknown}}|null;
+ provenance?:{modelWithheldReason?:string};
+};
+// Recovery needs agreement between two independent reads, not merely a
+// successful label or a previously stored score. The current daily proof may
+// remain valid after another failed attempt, but cannot certify other data.
+export function hasExactEditionProofReadback(readback:EditionProofReadback|null|undefined,editionAt:string,expected:RefreshProofRow&{id?:unknown}|null|undefined,now:number) {
+ const evidence=readback?.updateEvidence,proof=evidence?.latestValidDaily;
+ if(!readback||readback.requestedAt!==editionAt||readback.provenance?.modelWithheldReason==='edition-unverified'||
+  evidence?.currentEditionVerified!==true||!expected?.id||!proof||!verifyDurableRefresh(expected,now)||!verifyDurableRefresh(proof,now)||
+  expected.snapshot_at!==editionAt||evidence.lastValidProviderQueryAt!==expected.provider_checked_at||
+  currentEditionCheckState(evidence.lastValidProviderQueryAt,now,editionAt)!=='current')return false;
+ return (['id','mode','outcome','started_at','finished_at','snapshot_at','provider_checked_at'] as const)
+   .every(key=>proof[key]===expected[key]);
+}

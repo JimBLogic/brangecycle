@@ -1,0 +1,414 @@
+{
+  "schema": "brange-extra-history-audit-v1",
+  "sourceCommit": "ce67886831fcd19f3aa10be7161587b744b11df7",
+  "verifierSha256": "e8e42a45d103eabd5b5dd0746c928416d6e839506d75a0076d7739e30eef3804",
+  "reportSha256": "2d80be470ec8c689b894785f5729009b56fd485ab45400cdfe323c8a0db89650",
+  "fixtureSha256": "7a510a1dae9601b0e06e4b81b42b82baa2c91ef66f3e84127c608016e2137d55",
+  "network": false,
+  "originalMutated": false,
+  "cases": [
+    {
+      "case": "reject_top_level_null",
+      "scope": "Expected reject: not a report object",
+      "mutatedReportSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "modes": [
+        {
+          "optimized": false,
+          "exitCode": 1,
+          "passMarker": false,
+          "elapsedSeconds": 0.098,
+          "reason": "TypeError: 'NoneType' object is not subscriptable"
+        },
+        {
+          "optimized": true,
+          "exitCode": 1,
+          "passMarker": false,
+          "elapsedSeconds": 0.155,
+          "reason": "TypeError: 'NoneType' object is not subscriptable"
+        }
+      ]
+    },
+    {
+      "case": "reject_top_level_string",
+      "scope": "Expected reject: not a report object",
+      "mutatedReportSha256": "85da8434c70bf817c2ac9335166317668a0ec40e2b135919aa200edbd2e9d23a",
+      "modes": [
+        {
+          "optimized": false,
+          "exitCode": 1,
+          "passMarker": false,
+          "elapsedSeconds": 0.085,
+          "reason": "TypeError: string indices must be integers, not 'str'"
+        },
+        {
+          "optimized": true,
+          "exitCode": 1,
+          "passMarker": false,
+          "elapsedSeconds": 0.167,
+          "reason": "TypeError: string indices must be integers, not 'str'"
+        }
+      ]
+    },
+    {
+      "case": "reject_top_level_array",
+      "scope": "Expected reject: not a report object",
+      "mutatedReportSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "modes": [
+        {
+          "optimized": false,
+          "exitCode": 1,
+          "passMarker": false,
+          "elapsedSeconds": 0.079,
+          "reason": "TypeError: list indices must be integers or slices, not str"
+        },
+        {
+          "optimized": true,
+          "exitCode": 1,
+          "passMarker": false,
+          "elapsedSeconds": 0.116,
+          "reason": "TypeError: list indices must be integers or slices, not str"
+        }
+      ]
+    },
+    {
+      "case": "reject_missing_integrity",
+      "scope": "Expected reject: integrity missing",
+      "mutatedReportSha256": "517a4eee064c8ec56f8afa4f05cf389efbfbdd9b485de349b97e142c01077a00",
+      "modes": [
+        {
+          "optimized": false,
+          "exitCode": 1,
+          "passMarker": false,
+          "elapsedSeconds": 0.043,
+          "reason": "KeyError: 'integrity'"
+        },
+        {
+          "optimized": true,
+          "exitCode": 1,
+          "passMarker": false,
+          "elapsedSeconds": 0.119,
+          "reason": "KeyError: 'integrity'"
+        }
+      ]
+    },
+    {
+      "case": "reject_wrong_model_version",
+      "scope": "Expected reject: explicit model version invariant",
+      "mutatedReportSha256": "6914cc326176db5692f8ed39f33b8a9a7dddc852d116d993b484302a3f88096d",
+      "modes": [
+        {
+          "optimized": false,
+          "exitCode": 1,
+          "passMarker": false,
+          "elapsedSeconds": 0.048,
+          "reason": "ValueError: Unexpected model version"
+        },
+        {
+          "optimized": true,
+          "exitCode": 1,
+          "passMarker": false,
+          "elapsedSeconds": 0.12,
+          "reason": "ValueError: Unexpected model version"
+        }
+      ]
+    },
+    {
+      "case": "reject_missing_signal_map",
+      "scope": "Expected reject: score map missing",
+      "mutatedReportSha256": "8a7fd60e3bea9ab5fd5b930f16aeffbbba67cb808d42058a2c19d46d234e0c0c",
+      "modes": [
+        {
+          "optimized": false,
+          "exitCode": 1,
+          "passMarker": false,
+          "elapsedSeconds": 0.186,
+          "reason": "KeyError: 'signalScores'"
+        },
+        {
+          "optimized": true,
+          "exitCode": 1,
+          "passMarker": false,
+          "elapsedSeconds": 0.263,
+          "reason": "KeyError: 'signalScores'"
+        }
+      ]
+    },
+    {
+      "case": "reject_invalid_calendar_date",
+      "scope": "Expected reject: invalid date",
+      "mutatedReportSha256": "91a20d5b912692d28beadf8c7aec2924a4fbdd193ae1d43013d4ab47eee66103",
+      "modes": [
+        {
+          "optimized": false,
+          "exitCode": 1,
+          "passMarker": false,
+          "elapsedSeconds": 0.206,
+          "reason": "ValueError: day is out of range for month"
+        },
+        {
+          "optimized": true,
+          "exitCode": 1,
+          "passMarker": false,
+          "elapsedSeconds": 0.218,
+          "reason": "ValueError: day is out of range for month"
+        }
+      ]
+    },
+    {
+      "case": "reject_negative_series_count",
+      "scope": "Expected reject: verified source count",
+      "mutatedReportSha256": "a0b4dda980f66599d918c0482f23d612a5f241e3cd7c497bef4d07328f4b31e5",
+      "modes": [
+        {
+          "optimized": false,
+          "exitCode": 1,
+          "passMarker": false,
+          "elapsedSeconds": 0.1,
+          "reason": "ValueError: Series coverage count mismatch: m2"
+        },
+        {
+          "optimized": true,
+          "exitCode": 1,
+          "passMarker": false,
+          "elapsedSeconds": 0.222,
+          "reason": "ValueError: Series coverage count mismatch: m2"
+        }
+      ]
+    },
+    {
+      "case": "reject_negative_score",
+      "scope": "Expected reject: arithmetic mismatch",
+      "mutatedReportSha256": "88e7062af2ecaea5320c827db643ef361b31d299e70c5b8da308f6986fefdf93",
+      "modes": [
+        {
+          "optimized": false,
+          "exitCode": 1,
+          "passMarker": false,
+          "elapsedSeconds": 0.138,
+          "reason": "ValueError: Score, coverage or signal mismatch: 2000-01-31"
+        },
+        {
+          "optimized": true,
+          "exitCode": 1,
+          "passMarker": false,
+          "elapsedSeconds": 0.222,
+          "reason": "ValueError: Score, coverage or signal mismatch: 2000-01-31"
+        }
+      ]
+    },
+    {
+      "case": "reject_coverage_above_one",
+      "scope": "Expected reject: arithmetic mismatch",
+      "mutatedReportSha256": "f264521a52fdbb58e6bc912a354808e992977fec0e14e3d35bed417b62ab20c6",
+      "modes": [
+        {
+          "optimized": false,
+          "exitCode": 1,
+          "passMarker": false,
+          "elapsedSeconds": 0.211,
+          "reason": "ValueError: Score, coverage or signal mismatch: 2000-01-31"
+        },
+        {
+          "optimized": true,
+          "exitCode": 1,
+          "passMarker": false,
+          "elapsedSeconds": 0.24,
+          "reason": "ValueError: Score, coverage or signal mismatch: 2000-01-31"
+        }
+      ]
+    },
+    {
+      "case": "reject_nan_coverage",
+      "scope": "Expected reject: nonfinite report number",
+      "mutatedReportSha256": "b65a3a3efbde32c8244c0ae5ef2a36d3579024a3748776d5e907261c3f553c28",
+      "modes": [
+        {
+          "optimized": false,
+          "exitCode": 1,
+          "passMarker": false,
+          "elapsedSeconds": 0.202,
+          "reason": "ValueError: Score, coverage or signal mismatch: 2000-01-31"
+        },
+        {
+          "optimized": true,
+          "exitCode": 1,
+          "passMarker": false,
+          "elapsedSeconds": 0.215,
+          "reason": "ValueError: Score, coverage or signal mismatch: 2000-01-31"
+        }
+      ]
+    },
+    {
+      "case": "reject_inf_value",
+      "scope": "Expected reject: nonfinite observation number",
+      "mutatedReportSha256": "864bf37e3d05b830e4c43d412431f555df2c23bf7629384051d93595bfe64a14",
+      "modes": [
+        {
+          "optimized": false,
+          "exitCode": 1,
+          "passMarker": false,
+          "elapsedSeconds": 0.137,
+          "reason": "ValueError: Observation evidence mismatch: 2000-01-31, fedFunds"
+        },
+        {
+          "optimized": true,
+          "exitCode": 1,
+          "passMarker": false,
+          "elapsedSeconds": 0.224,
+          "reason": "ValueError: Observation evidence mismatch: 2000-01-31, fedFunds"
+        }
+      ]
+    },
+    {
+      "case": "bool_signal_numeric_alias",
+      "scope": "Potential genuine arithmetic field type bypass: Python bool equals int 1",
+      "mutatedReportSha256": "4971e254973298938b741a255b2e1f0390e4411be41f3cae965fabc9b75e21d6",
+      "modes": [
+        {
+          "optimized": false,
+          "exitCode": 0,
+          "passMarker": true,
+          "elapsedSeconds": 13.057,
+          "reason": null
+        },
+        {
+          "optimized": true,
+          "exitCode": 0,
+          "passMarker": true,
+          "elapsedSeconds": 13.429,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "case": "bool_observation_numeric_alias",
+      "scope": "Potential genuine observation field type bypass: Python bool equals Decimal 1",
+      "mutatedReportSha256": "50945a90c26ab048145305c7f77a9867d1b688de82f0f30fa405880e1c814761",
+      "modes": [
+        {
+          "optimized": false,
+          "exitCode": 0,
+          "passMarker": true,
+          "elapsedSeconds": 12.787,
+          "reason": null
+        },
+        {
+          "optimized": true,
+          "exitCode": 0,
+          "passMarker": true,
+          "elapsedSeconds": 13.239,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "case": "duplicate_top_level_mode",
+      "scope": "Strict JSON ambiguity, not current contract: duplicate mode rejected or last wins",
+      "mutatedReportSha256": "0ebd42e6e44b93501a8d53b98e11c8f7c2f3862325eecb6d55765b2f221f3a00",
+      "modes": [
+        {
+          "optimized": false,
+          "exitCode": 0,
+          "passMarker": true,
+          "elapsedSeconds": 12.977,
+          "reason": null
+        },
+        {
+          "optimized": true,
+          "exitCode": 0,
+          "passMarker": true,
+          "elapsedSeconds": 13.422,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "case": "wrong_model_status",
+      "scope": "Unsupported metadata invariant: modelStatus is not independently checked",
+      "mutatedReportSha256": "dcbb1027090b986262b8f69e0e5c384f8d979f5703f9ca8617cae8d59be4b5ba",
+      "modes": [
+        {
+          "optimized": false,
+          "exitCode": 0,
+          "passMarker": true,
+          "elapsedSeconds": 13.494,
+          "reason": null
+        },
+        {
+          "optimized": true,
+          "exitCode": 0,
+          "passMarker": true,
+          "elapsedSeconds": 13.697,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "case": "negative_input_count",
+      "scope": "Unsupported metadata invariant: modelInputsAvailable is not independently checked",
+      "mutatedReportSha256": "290f5f9b5101a32ace2e7158fd374db31b22fb273b9cd0c2ca20103d5a5903b2",
+      "modes": [
+        {
+          "optimized": false,
+          "exitCode": 0,
+          "passMarker": true,
+          "elapsedSeconds": 13.12,
+          "reason": null
+        },
+        {
+          "optimized": true,
+          "exitCode": 0,
+          "passMarker": true,
+          "elapsedSeconds": 13.206,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "case": "wrong_series_first_date",
+      "scope": "Unsupported metadata invariant: seriesCoverage.first is not independently checked",
+      "mutatedReportSha256": "dae547b439ad78dabd3efa9ec99c505dc35d91f649fc2e6f02cad324b3d40438",
+      "modes": [
+        {
+          "optimized": false,
+          "exitCode": 0,
+          "passMarker": true,
+          "elapsedSeconds": 13.064,
+          "reason": null
+        },
+        {
+          "optimized": true,
+          "exitCode": 0,
+          "passMarker": true,
+          "elapsedSeconds": 13.669,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "case": "unknown_schema_extension",
+      "scope": "Unsupported schema extension: no schema field in report contract",
+      "mutatedReportSha256": "85441a0a8084dc1e8c12ca9e7100876b7abecc7a80973babf5dc5ae003bc5c57",
+      "modes": [
+        {
+          "optimized": false,
+          "exitCode": 0,
+          "passMarker": true,
+          "elapsedSeconds": 13.284,
+          "reason": null
+        },
+        {
+          "optimized": true,
+          "exitCode": 0,
+          "passMarker": true,
+          "elapsedSeconds": 13.766,
+          "reason": null
+        }
+      ]
+    }
+  ],
+  "note": "Disposable copies only. No raw observation arrays or mutated reports retained. PASS from arithmetic verifier is not proof of schema completeness; history:check separately requires byte-for-byte regeneration.",
+  "elapsedSeconds": 190.061,
+  "runCount": 38,
+  "completedCases": 19
+}

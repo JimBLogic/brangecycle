@@ -1,4 +1,4 @@
-import {currentEditionCheckState} from '@/lib/durable-refresh-proof';
+import {currentEditionCheckState,hasExactEditionProofReadback,type EditionProofReadback} from '@/lib/durable-refresh-proof';
 import {readVerifiedEditionCheck} from '@/lib/public-reliability';
 import {hasSignalScores} from '../../../../economics/index-math';
 import {annualBase} from '../../../../economics/annual-base';
@@ -1275,9 +1275,8 @@ export async function POST(request: Request) {
 }
 
 
-type RecoveryReadback = {
-  requestedAt?:string;
-  provenance?:{modelStatus?:string;availableWeight?:number};
+type RecoveryReadback = EditionProofReadback & {
+  provenance?:{modelStatus?:string;availableWeight?:number;modelWithheldReason?:string};
   derived?:{scores?:{composite?:number|null}};
 };
 const recoveryDependencies = {now:()=>Date.now(),readRefreshEvidence,readLatestMacroSnapshot,readPersistedEdition,collectWithLease};
@@ -1292,11 +1291,14 @@ export async function recoverPartialEdition(request:Request,deps=recoveryDepende
     return Response.json({errorCode:"recovery_not_needed"},{status:409});
   if(ev.futureRecovery||(ev.lastRecoveryAt&&Date.parse(ev.lastRecoveryAt)>=madridRefreshWindow(now)))
     return Response.json({errorCode:"recovery_already_attempted"},{status:409});
+  // An unavailable exact-check readback must not be interpreted as a partial
+  // model and consume the one permitted recovery. Require it for every model,
+  // including already-partial snapshots, before contacting providers.
+  const readback=await deps.readPersistedEdition(new Request(request.url)).catch(()=>null);
+  const edition=readback?.ok?await readback.json().catch(()=>null) as RecoveryReadback|null:null;
+  if(!edition||!hasExactEditionProofReadback(edition,snapshot.requestedAt,ev.latestValidDaily,now))
+    return Response.json({errorCode:"persistence_unconfirmed"},{status:503});
   if(snapshot.provenance.modelStatus==="complete"&&Object.values(snapshot.metrics.series).filter(p=>Array.isArray(p)&&p.length).length>=20){
-    const readback=await deps.readPersistedEdition(new Request(request.url));
-    const edition=readback?.ok?await readback.json() as RecoveryReadback:null;
-    if(!edition||edition.requestedAt!==snapshot.requestedAt)
-      return Response.json({errorCode:"persistence_unconfirmed"},{status:503});
     if(hasUsableIndex(edition.provenance,edition.derived?.scores?.composite))
       return Response.json({errorCode:"recovery_not_needed"},{status:409});
   }
