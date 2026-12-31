@@ -3,13 +3,44 @@ Public development repository for JimBLogic’s Bitcoin and macro-cycle research
 
 [Source and third-party attribution](THIRD_PARTY_NOTICES.md) · [Data rights and source roadmap](research/PRODUCER_NATIVE_MIGRATION_20261228.md).
 
-## Sites v83 · Privacy and beta metadata
+## Start here
+
+BrangeCycle is an educational research project, not a financial recommendation or a calibrated recession probability. You can read the dashboard without knowing how its model is built.
+
+![Dated public beta example: index 51/100, eligible nominal weight 87%, 16/20 public catalogue series and 24/28 verified daily windows (21 timely).](verification/visuals/four-readings-en.svg)
+
+*Four independent measurements, dated 31 December 2026. [Verification record](verification/release-v84-2026-12-31.json).*
+
+| Your question | What to look for |
+|---|---|
+| What does the index mean? | The [cycle](https://brange.jimblogic.chatgpt.site/en/cycle) combines up to ten weighted macroeconomic signals into a 0–100 score. It summarises the model's reading, not the probability of a recession or a trading instruction. |
+| How much evidence goes into it? | Coverage is the share of the model's nominal weights for eligible signals, not accuracy or a count of observations. The public beta can reach at most **87%** because the 13%-weight credit-risk signal is withheld. The coverage floor is **70%**; below it, no composite is calculated. Missing inputs are not zero. Check the [signal breakdown](https://brange.jimblogic.chatgpt.site/en/cycle). |
+| How recent is the evidence? | The economic observation period, latest source verification and saved edition are distinct. A successful unchanged check can verify the same edition without replacing it. A monthly average remains monthly, even if checked today. See [data status and the reliability calendar](https://brange.jimblogic.chatgpt.site/en/data-status#reliability). |
+| Why are some figures absent? | The [public data policy](sites-current/docs/PUBLIC_BETA.md) withholds S&P 500, VIX, Baa spread and historical BTC series pending rights review. The separately saved [Bitcoin reference](https://brange.jimblogic.chatgpt.site/en/bitcoin) is not a substitute for historical BTC data. Missing historical composites are not zero. |
+
+**Explore:** [Overview](https://brange.jimblogic.chatgpt.site/en/) · [Historical laboratory](https://brange.jimblogic.chatgpt.site/en/historical-lab) · [Learn](https://brange.jimblogic.chatgpt.site/en/learn).
+
+**Advanced:** [Methodology](https://brange.jimblogic.chatgpt.site/en/method) · [Evidence and independent arithmetic](verification/README.md) · [Reliability contract](sites-current/docs/RELIABILITY_REVIEW_20261228.md) · [Historical reconstruction limits](sites-current/docs/HISTORICAL_LAB_20261228.md) · [Reproduce the checks](sites-current/README.md#reproduce-checks).
+
+## Release and verification history
+
+The dated records below describe each release's observed results and outstanding checks at the time, not necessarily today's status.
+
+### Sites v84 · Read the evidence, not just the score
+
+[Release and verification record](verification/release-v84-2026-12-31.json) · [Overview](https://brange.jimblogic.chatgpt.site/en/) · [Data status](https://brange.jimblogic.chatgpt.site/en/data-status)
+
+31 December: the public score, nominal weight, visible series and recorded daily checks are explained separately in both languages. Held or unverifiable scores no longer imply zero measured coverage; the public policy cap is explicit, restricted values remain excluded, and observation period, source check and saved edition are distinct. The same-day natural v83 close preceded this release: 51/100, 87% weight, 9/10 eligible signals, 12/14 model inputs and 24/28 verified daily windows (21 timely). No new provider collection was requested.
+
+The full offline release gate passed in both the Sites checkout and public mirror (394 tests, eight stages). Eight live responses, including the immutable snapshot and comparison paths, remained byte-identical; the calendar differed only by its read timestamp, and the restricted series still returned its intentional HTTP 404. See the attached verification record for exact routes and hashes. All 778 allowlisted source files match the deployed commit; 261 source files excluded from the public mirror remain unchanged. No model formulas, database schema, data publication policy, historical fixtures, dependencies or schedules changed. Rollback: restore v83 without resetting stored data.
+
+### Sites v83 · Privacy and beta metadata
 
 [Release and verification record](verification/release-v83-2026-12-30.json) · [Privacy (ES)](https://brange.jimblogic.chatgpt.site/es/privacidad) · [Privacy (EN)](https://brange.jimblogic.chatgpt.site/en/privacy)
 
 30 December: corrected bilingual policy (automatic hosting analytics and the observed Cloudflare security cookie). Educational beta metadata and language alternates checked; indexing remains blocked pending redistribution rights review. 372/372 tests, all eight offline gates, and 323 historical months unchanged. Four data interfaces identical and reliability calendar unchanged except its read timestamp. No forced ingestion; first natural close under v83 pending. Rollback: v82 without changing D1.
 
-## Sites v82 (historical release)
+### Sites v82 (historical release)
 
 [Release record · 29 Dec](verification/release-v82.json) · [First natural close · 30 Dec 2026](verification/observation-v82-2026-12-30.json) · [Public snapshot](https://brange.jimblogic.chatgpt.site/api/snapshots/bc-c0226c08acad3ca7f54dcf6b)
 
@@ -17,7 +48,7 @@ On 30 December the edition was saved at 05:01:56 Madrid time in one attempt with
 
 Checks covered both home and calendar pages in Spanish and English, light and dark themes, keyboard controls and five Chromium viewport sizes. Physical devices remain untested. The original v82 record advised keeping the repository private; it is now publicly visible, but review [source rights](research/PRODUCER_NATIVE_MIGRATION_20261228.md) before redistribution. To roll back, restore saved v81 without changing D1.
 
-The authoritative deployed application is mirrored in [sites-current](sites-current/); [the source sync manifest](sites-current/SOURCE_SYNC_MANIFEST.json) enumerates 777 files by Git blob hash (v83). Public repository visibility does not grant data redistribution rights; the beta’s indexing block and publication restrictions remain in effect. The prior versions are retained in Git and Sites. No GitHub Actions ingestion or deployment has been enabled.
+The authoritative deployed application is mirrored in [sites-current](sites-current/); [the source sync manifest](sites-current/SOURCE_SYNC_MANIFEST.json) now enumerates 778 files by Git blob hash (v84; v83 had 777). Public repository visibility does not grant data redistribution rights; the beta’s indexing block and publication restrictions remain in effect. The prior versions are retained in Git and Sites. No GitHub Actions ingestion or deployment has been enabled.
 
 - [Reliability calendar](https://brange.jimblogic.chatgpt.site/es/estado-datos#reliability): on 30 December, 23/28 verified windows, 20 before 06:00, 5 consecutive and 5 missing records.
 - [Historical weekly comparison](https://brange.jimblogic.chatgpt.site/es/?compare=week#daily-brief-title): same-method reconstruction of Dec 21 = 50/100 at 87%, Dec 28 = 51/100 at 87%; exact change +1.08046 points. Switch language or use back/forward without losing the comparison.
@@ -52,6 +83,7 @@ The authoritative deployed application is mirrored in [sites-current](sites-curr
 | 81 | `3b9b30af9830162ae7b8f78132a4d52a5e0a7a95` | Retrospective historical lab, independent arithmetic and release drift gate; no live index changes |
 | 82 | `8ffe4d0979b98426bdddd9216357e650bfa09386` | Separate daily closure and current edition verification. No change to providers, history or schedule. |
 | 83 | `9b0c81737d73d2c5414aea04a3523a39a8e8c413` | Bilingual privacy disclosure and beta metadata; no changes to data, model, schedule or indexing policy. |
+| 84 | `6ae164c3992dd28aebd2140eb501b5ab10ebd994` | Bilingual data clarity and withheld-state interpretation; no formula, data or schedule changes. |
 
 ### v80 resilience and release gate
 

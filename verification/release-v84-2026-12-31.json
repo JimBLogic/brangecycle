@@ -1,0 +1,556 @@
+{
+  "schema": "brangecycle-release-verification-v1",
+  "date": "2026-12-31",
+  "version": 84,
+  "source": "6ae164c3992dd28aebd2140eb501b5ab10ebd994",
+  "previousSource": "9b0c81737d73d2c5414aea04a3523a39a8e8c413",
+  "deployment": "appgdep_6b35f2ea23bc81918fe004e4d608478b",
+  "publishedAt": "2026-12-31T06:15:16.016556Z",
+  "scope": "Bilingual UI and education: public max, withheld presentation, distinct clocks, catalog frequency and rights restriction; original model/data/API/collector/hosting/schedules preserved.",
+  "sourceParity": {
+    "commonBlobsAndModes": 778,
+    "unchangedOutsideMirror": {
+      "evidence": 205,
+      "assets": 54,
+      "exports": 2
+    },
+    "changedSourceFiles": [
+      "README.md",
+      "components/freshness-status.tsx",
+      "components/home-hero.tsx",
+      "components/pages.tsx",
+      "components/research-desk.tsx",
+      "components/research-pair-lab.tsx",
+      "components/series-availability.tsx",
+      "components/status.tsx",
+      "lib/macro-core/app/monitor.tsx",
+      "styles/home-hero.css",
+      "tests/data-clarity-render.test.mjs"
+    ],
+    "newTestFile": "tests/data-clarity-render.test.mjs"
+  },
+  "siteTests": {
+    "passed": 394,
+    "failed": 0,
+    "added": 22,
+    "targetedFinal": 52
+  },
+  "gate": {
+    "schema": "brangecycle-release-gate-v1",
+    "scope": "FULL_OFFLINE_GATE",
+    "node": "v24.24.0",
+    "platform": "linux",
+    "packageSha256": "85ac03802d06c8d30718dea6094f846f90b7fa6cf7c21e1acc391a31bdeede21",
+    "lockfileSha256": "384176348f5f913b36dd8d9940bcaba85afa17ea4f846fbc08b08fab5483cf04",
+    "historicalReportSha256": "2d80be470ec8c689b894785f5729009b56fd485ab45400cdfe323c8a0db89650",
+    "historicalFixtureSha256": "7a510a1dae9601b0e06e4b81b42b82baa2c91ef66f3e84127c608016e2137d55",
+    "fixtureSha256": "a4fb0729048d86bc9e72bf54e409efdaf8269750087d9f93ec9ebfa0eb25c6af",
+    "independentFilesSha256": {
+      "test_verify_public_score.py": "19461c0789f8d3c49608913948fc1cf4a61cd6e476894f14250a91343ed477c3",
+      "test-unchanged-native-readback.mjs": "51ce5e17f81237cb274a2aa9888d0efa3f9ed5b842ab86961ea4808542f2a58d",
+      "verify-public-score.py": "a050a7ca5d363f81ae5ffecbc544eceede1d10f7d0b39ae3529ec0ac091b8793"
+    },
+    "limitations": "Local checks only; no provider collection, deployment, scheduled-run proof, live data validation or mirror parity assertion.",
+    "status": "PASS_FULL_OFFLINE_GATE",
+    "results": [
+      {
+        "name": "test",
+        "status": "PASS",
+        "elapsedMs": 13837,
+        "exitCode": 0
+      },
+      {
+        "name": "typecheck",
+        "status": "PASS",
+        "elapsedMs": 8167,
+        "exitCode": 0
+      },
+      {
+        "name": "lint",
+        "status": "PASS",
+        "elapsedMs": 20343,
+        "exitCode": 0
+      },
+      {
+        "name": "history:check",
+        "status": "PASS",
+        "elapsedMs": 18619,
+        "exitCode": 0
+      },
+      {
+        "name": "build",
+        "status": "PASS",
+        "elapsedMs": 5183,
+        "exitCode": 0
+      },
+      {
+        "name": "independent-historical-arithmetic",
+        "status": "PASS",
+        "elapsedMs": 12892,
+        "exitCode": 0
+      },
+      {
+        "name": "independent-public-arithmetic",
+        "status": "PASS",
+        "elapsedMs": 944,
+        "exitCode": 0
+      },
+      {
+        "name": "synthetic-unchanged-native-readback",
+        "status": "PASS",
+        "elapsedMs": 753,
+        "exitCode": 0
+      }
+    ]
+  },
+  "publicMirrorGate": {
+    "schema": "brangecycle-release-gate-v1",
+    "scope": "FULL_OFFLINE_GATE",
+    "node": "v24.24.0",
+    "platform": "linux",
+    "packageSha256": "85ac03802d06c8d30718dea6094f846f90b7fa6cf7c21e1acc391a31bdeede21",
+    "lockfileSha256": "384176348f5f913b36dd8d9940bcaba85afa17ea4f846fbc08b08fab5483cf04",
+    "historicalReportSha256": "2d80be470ec8c689b894785f5729009b56fd485ab45400cdfe323c8a0db89650",
+    "historicalFixtureSha256": "7a510a1dae9601b0e06e4b81b42b82baa2c91ef66f3e84127c608016e2137d55",
+    "fixtureSha256": "a4fb0729048d86bc9e72bf54e409efdaf8269750087d9f93ec9ebfa0eb25c6af",
+    "independentFilesSha256": {
+      "test_verify_public_score.py": "19461c0789f8d3c49608913948fc1cf4a61cd6e476894f14250a91343ed477c3",
+      "test-unchanged-native-readback.mjs": "51ce5e17f81237cb274a2aa9888d0efa3f9ed5b842ab86961ea4808542f2a58d",
+      "verify-public-score.py": "a050a7ca5d363f81ae5ffecbc544eceede1d10f7d0b39ae3529ec0ac091b8793"
+    },
+    "limitations": "Local checks only; no provider collection, deployment, scheduled-run proof, live data validation or mirror parity assertion.",
+    "status": "PASS_FULL_OFFLINE_GATE",
+    "results": [
+      {
+        "name": "test",
+        "status": "PASS",
+        "elapsedMs": 13824,
+        "exitCode": 0
+      },
+      {
+        "name": "typecheck",
+        "status": "PASS",
+        "elapsedMs": 8388,
+        "exitCode": 0
+      },
+      {
+        "name": "lint",
+        "status": "PASS",
+        "elapsedMs": 22895,
+        "exitCode": 0
+      },
+      {
+        "name": "history:check",
+        "status": "PASS",
+        "elapsedMs": 20919,
+        "exitCode": 0
+      },
+      {
+        "name": "build",
+        "status": "PASS",
+        "elapsedMs": 5587,
+        "exitCode": 0
+      },
+      {
+        "name": "independent-historical-arithmetic",
+        "status": "PASS",
+        "elapsedMs": 14117,
+        "exitCode": 0
+      },
+      {
+        "name": "independent-public-arithmetic",
+        "status": "PASS",
+        "elapsedMs": 966,
+        "exitCode": 0
+      },
+      {
+        "name": "synthetic-unchanged-native-readback",
+        "status": "PASS",
+        "elapsedMs": 893,
+        "exitCode": 0
+      }
+    ]
+  },
+  "historicalVerification": {
+    "monthlyCutoffs": 323,
+    "scored": 131,
+    "withheld": 192,
+    "signalChecks": 3230,
+    "dateValueChecks": 5491,
+    "unchanged": true
+  },
+  "naturalV83ClosureBeforeRelease": {
+    "editionId": "bc-0493770d7a8e653eed5112a9",
+    "editionAt": "2026-12-31T04:07:11.202Z",
+    "score": 51,
+    "usableWeight": 0.87,
+    "eligibleSignals": 9,
+    "totalSignals": 10,
+    "modelInputsAvailable": 12,
+    "modelInputsTotal": 14,
+    "visibleCatalogSeries": 16,
+    "catalogSeries": 20,
+    "observations": 16260,
+    "windowsVerified": 24,
+    "windowsOnTime": 21,
+    "consecutiveVerified": 6,
+    "noRecord": 4,
+    "note": "Natural scheduled closure preceded v84 deployment; first natural v84 closure not yet observed. No provider collection requested in this work."
+  },
+  "liveDataReadback": {
+    "checkedAt": "2026-12-31T06:15:29.367757+00:00",
+    "results": {
+      "data": {
+        "status": 200,
+        "sha256": "0c593c1958d21fc645f56342e5bf8032ce732608d5176dfd61324685f2f4202a",
+        "expectedStatus": 200,
+        "baseline_sha256": "0c593c1958d21fc645f56342e5bf8032ce732608d5176dfd61324685f2f4202a",
+        "byteIdentical": true,
+        "pass": true
+      },
+      "health": {
+        "status": 200,
+        "sha256": "ede2b7fd99a0301b3aef1043899efbdf599bf7e72d0e40e23f673c8c5312eb55",
+        "expectedStatus": 200,
+        "baseline_sha256": "ede2b7fd99a0301b3aef1043899efbdf599bf7e72d0e40e23f673c8c5312eb55",
+        "byteIdentical": true,
+        "pass": true
+      },
+      "macro_data": {
+        "status": 200,
+        "sha256": "49917520ec5fb2bd7c4a5c4de6a0ba817b228c0ec6b7c7a657b1cb2bf6ca0a9c",
+        "expectedStatus": 200,
+        "baseline_sha256": "49917520ec5fb2bd7c4a5c4de6a0ba817b228c0ec6b7c7a657b1cb2bf6ca0a9c",
+        "byteIdentical": true,
+        "pass": true
+      },
+      "reliability": {
+        "status": 200,
+        "sha256": "246ba5ef95583f4950bdc72dc91bb05c18f45f398868f8ac2bbedc90c4e8140a",
+        "expectedStatus": 200,
+        "baseline_sha256": "341cddb9af851b4a1f431ec5d7e30963c2538b2d90bfc55899b3c5f73f4770b8",
+        "byteIdentical": false,
+        "onlyAsOfMayDiffer": true,
+        "pass": true
+      },
+      "bitcoin-reference": {
+        "status": 200,
+        "sha256": "bc1872c757fec2a7461e84230eaf10552a8c85602d78ca6c2257b1fb8d7e7401",
+        "expectedStatus": 200,
+        "baseline_sha256": "bc1872c757fec2a7461e84230eaf10552a8c85602d78ca6c2257b1fb8d7e7401",
+        "byteIdentical": true,
+        "pass": true
+      },
+      "snapshot": {
+        "status": 200,
+        "sha256": "23d6e34a9933ce1aa647bddf7b2a5abc2189e2251199cd010136c05b06c71486",
+        "expectedStatus": 200,
+        "baseline_sha256": "23d6e34a9933ce1aa647bddf7b2a5abc2189e2251199cd010136c05b06c71486",
+        "byteIdentical": true,
+        "pass": true
+      },
+      "reading": {
+        "status": 200,
+        "sha256": "ef7b7f8c4a3d71c064d141e99312c09cdfa470a5e7c1ac950544331984704f7e",
+        "expectedStatus": 200,
+        "baseline_sha256": "ef7b7f8c4a3d71c064d141e99312c09cdfa470a5e7c1ac950544331984704f7e",
+        "byteIdentical": true,
+        "pass": true
+      },
+      "compare_yesterday": {
+        "status": 200,
+        "sha256": "78e62381eb85a370413510293023c00384b2db1d87b9b3825a137328adde7a14",
+        "expectedStatus": 200,
+        "baseline_sha256": "78e62381eb85a370413510293023c00384b2db1d87b9b3825a137328adde7a14",
+        "byteIdentical": true,
+        "pass": true
+      },
+      "signal_m2": {
+        "status": 200,
+        "sha256": "b4349a3aa9075127f5370a8cad59519c5dcb5621c8c7deedf7dd07e3fd1713d1",
+        "expectedStatus": 200,
+        "baseline_sha256": "b4349a3aa9075127f5370a8cad59519c5dcb5621c8c7deedf7dd07e3fd1713d1",
+        "byteIdentical": true,
+        "pass": true
+      },
+      "signal_restricted": {
+        "status": 404,
+        "sha256": "5c5763be8eec3357942b8fc29143e3f82b4a78d2276ca6cc5367b09a2387da65",
+        "expectedStatus": 404,
+        "pass": true
+      }
+    },
+    "status": "PASS"
+  },
+  "publicRoutes": {
+    "checkedAt": "2026-12-31T06:17:00.129702+00:00",
+    "status": "PASS",
+    "routes": {
+      "es/": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/es",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {
+          "Máximo público": true,
+          "No es una probabilidad de recesión.": true,
+          "9 de 10 señales": true
+        },
+        "pass": true
+      },
+      "en/": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/en",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {
+          "Public maximum": true,
+          "Not a probability of recession.": true,
+          "9 of 10 signals": true
+        },
+        "pass": true
+      },
+      "es/ciclo": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/es/ciclo",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {},
+        "pass": true
+      },
+      "en/cycle": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/en/cycle",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {},
+        "pass": true
+      },
+      "es/estado-datos": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/es/estado-datos",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {
+          "Periodo observado": true,
+          "Dato válido conservado": true,
+          "No publicada en la beta": true,
+          "Frecuencia": true
+        },
+        "pass": true
+      },
+      "en/data-status": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/en/data-status",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {
+          "Observation period": true,
+          "Retained valid observation": true,
+          "Not published in the beta": true,
+          "Frequency": true
+        },
+        "pass": true
+      },
+      "es/metodo": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/es/metodo",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {
+          "última comprobación válida de las fuentes": true
+        },
+        "pass": true
+      },
+      "en/method": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/en/method",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {
+          "last valid source check": true
+        },
+        "pass": true
+      },
+      "es/monitor-macro": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/es/monitor-macro",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {
+          "SERIES MACRO PÚBLICAS AL DÍA": true
+        },
+        "pass": true
+      },
+      "en/macro-monitor": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/en/macro-monitor",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {
+          "CURRENT PUBLIC MACRO SERIES": true
+        },
+        "pass": true
+      },
+      "es/laboratorio-historico": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/es/laboratorio-historico",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {},
+        "pass": true
+      },
+      "en/historical-lab": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/en/historical-lab",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {},
+        "pass": true
+      },
+      "es/senales": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/es/senales",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {},
+        "pass": true
+      },
+      "en/signals": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/en/signals",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {},
+        "pass": true
+      },
+      "es/bitcoin": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/es/bitcoin",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {},
+        "pass": true
+      },
+      "en/bitcoin": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/en/bitcoin",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {},
+        "pass": true
+      },
+      "es/aprender": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/es/aprender",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {},
+        "pass": true
+      },
+      "en/learn": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/en/learn",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {},
+        "pass": true
+      },
+      "es/fuentes": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/es/fuentes",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {},
+        "pass": true
+      },
+      "en/sources": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/en/sources",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {},
+        "pass": true
+      },
+      "es/privacidad": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/es/privacidad",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {},
+        "pass": true
+      },
+      "en/privacy": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/en/privacy",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {},
+        "pass": true
+      },
+      "es/legal": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/es/legal",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {},
+        "pass": true
+      },
+      "en/legal": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/en/legal",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {},
+        "pass": true
+      },
+      "es alias": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/es",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {},
+        "pass": true
+      },
+      "en alias": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/en",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {},
+        "pass": true
+      }
+    }
+  },
+  "browserQA": {
+    "status": "PASS_DESKTOP",
+    "localeRoutes": 10,
+    "geometryChecks": 16,
+    "viewportCSSpx": 1348,
+    "noDocumentHorizontalOverflow": true,
+    "bothThemes": true,
+    "bothReadingModes": true,
+    "keyboardScoreFocusCombinations": 4,
+    "restrictedCorrelationSelections": [
+      "EN historical BTC",
+      "ES Baa spread"
+    ],
+    "dataStatusClocksAndFrequency": true,
+    "macroAndMethodInterpretation": true,
+    "mobileViewportVerified": false,
+    "physicalDevicesVerified": false,
+    "notes": "Real browser desktop; mobile and physical devices were not independently tested. Separate SVG diagram render at 320px is not a mobile website test."
+  },
+  "rootDocumentationVisuals": {
+    "en": "verification/visuals/four-readings-en.svg",
+    "es": "verification/visuals/four-readings-es.svg",
+    "sha256": {
+      "en": "a832fbc6c932585eb32e85d92758863098d2b839714ff23894c31f2247232f61",
+      "es": "db028b6acd49ed65a624193ce8f95ffe72b97b9a0822afb2fc08d94c3e525568"
+    },
+    "rasterWidthPxChecked": 320,
+    "scope": "Dated educational example, not a live feed."
+  },
+  "privacyAndRights": "Both aliases and all 26 public routes preserve noindex; restricted series returns HTTP 404. No new data or private evidence published.",
+  "rollback": "Redeploy saved v83 without D1 reset or schema changes."
+}

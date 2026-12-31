@@ -54,4 +54,4 @@ Tests use isolated SQLite, captured samples and synthetic edge cases. They do no
 - `/api/compare`, `/api/snapshots/:id`, `/api/changes`: explicit archive/comparison paths.
 - `/rss/es`, `/rss/en`: editorial feeds, not automatic publication of every change.
 
-The private GitHub repository mirrors Sites under `sites-current/`. Copy changes deliberately and confirm blob hashes; keep historical evidence and previous code intact. The published Site and its data runtime are independent of GitHub. See [source reconciliation](docs/GITHUB_SITES_RECONCILIATION.md).
+The public GitHub development repository mirrors Sites under `sites-current/`. Repository visibility does not grant data redistribution rights. Copy changes deliberately and confirm blob hashes; keep historical evidence and previous code intact. The published Site and its data runtime are independent of GitHub. See [source reconciliation](docs/GITHUB_SITES_RECONCILIATION.md).

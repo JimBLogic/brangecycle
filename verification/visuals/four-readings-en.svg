@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="748" viewBox="0 0 480 748" xml:lang="en" role="img" aria-labelledby="title description">
+  <title id="title">Four separate readings</title>
+  <desc id="description">Dated public beta example. Four separate measures: experimental index 51 of 100; nominal model coverage 87 percent, with 70 percent minimum and 87 percent maximum under the current public policy; 16 of 20 catalogue series visible with four redistribution exclusions; 24 of 28 daily closure windows verified, 21 before 06:00 Madrid.</desc>
+  <rect x="1" y="1" width="478" height="746" rx="18" fill="#f3f5f6" stroke="#a2afb8" stroke-width="2"/>
+  <rect x="20" y="18" width="440" height="104" rx="12" fill="#182d3b"/>
+  <text x="40" y="52" font-family="system-ui, Arial, sans-serif" font-size="17" font-weight="700" fill="#ffbe82">BRANGECYCLE</text>
+  <text x="40" y="84" font-family="system-ui, Arial, sans-serif" font-size="27" font-weight="700" fill="#ffffff">Four separate readings</text>
+  <text x="40" y="108" font-family="system-ui, Arial, sans-serif" font-size="17" font-weight="500" fill="#e3edf3">31 Dec 2026 · 05:07 Madrid</text>
+  <rect x="20" y="134" width="440" height="134" rx="12" fill="#ffffff" stroke="#bac5cb"/>
+  <rect x="20" y="146" width="5" height="110" rx="2.5" fill="#9b4c18"/>
+  <text x="40" y="161" font-family="system-ui, Arial, sans-serif" font-size="20" font-weight="700" fill="#182d3b">Experimental index</text>
+  <text x="40" y="200" font-family="system-ui, Arial, sans-serif" font-size="34" font-weight="750" fill="#853c12">51/100</text>
+  <text x="40" y="228" font-family="system-ui, Arial, sans-serif" font-size="18" font-weight="600" fill="#182d3b">Not a recession probability.</text>
+  <text x="40" y="251" font-family="system-ui, Arial, sans-serif" font-size="18" font-weight="400" fill="#344d5c">Weighted macro model reading.</text>
+  <rect x="20" y="280" width="440" height="134" rx="12" fill="#ffffff" stroke="#bac5cb"/>
+  <rect x="20" y="292" width="5" height="110" rx="2.5" fill="#9b4c18"/>
+  <text x="40" y="307" font-family="system-ui, Arial, sans-serif" font-size="20" font-weight="700" fill="#182d3b">Eligible model weight</text>
+  <text x="40" y="346" font-family="system-ui, Arial, sans-serif" font-size="34" font-weight="750" fill="#853c12">87%</text>
+  <text x="40" y="374" font-family="system-ui, Arial, sans-serif" font-size="18" font-weight="600" fill="#182d3b">Minimum 70% · Policy max. 87%</text>
+  <text x="40" y="397" font-family="system-ui, Arial, sans-serif" font-size="18" font-weight="400" fill="#344d5c">Weight, not accuracy.</text>
+  <rect x="20" y="426" width="440" height="134" rx="12" fill="#ffffff" stroke="#bac5cb"/>
+  <rect x="20" y="438" width="5" height="110" rx="2.5" fill="#9b4c18"/>
+  <text x="40" y="453" font-family="system-ui, Arial, sans-serif" font-size="20" font-weight="700" fill="#182d3b">Public catalogue series</text>
+  <text x="40" y="492" font-family="system-ui, Arial, sans-serif" font-size="34" font-weight="750" fill="#853c12">16/20</text>
+  <text x="40" y="520" font-family="system-ui, Arial, sans-serif" font-size="18" font-weight="600" fill="#182d3b">4 excluded for redistribution.</text>
+  <text x="40" y="543" font-family="system-ui, Arial, sans-serif" font-size="18" font-weight="400" fill="#344d5c">Not the number of model signals.</text>
+  <rect x="20" y="572" width="440" height="134" rx="12" fill="#ffffff" stroke="#bac5cb"/>
+  <rect x="20" y="584" width="5" height="110" rx="2.5" fill="#9b4c18"/>
+  <text x="40" y="599" font-family="system-ui, Arial, sans-serif" font-size="20" font-weight="700" fill="#182d3b">Daily windows verified</text>
+  <text x="40" y="638" font-family="system-ui, Arial, sans-serif" font-size="34" font-weight="750" fill="#853c12">24/28</text>
+  <text x="40" y="666" font-family="system-ui, Arial, sans-serif" font-size="18" font-weight="600" fill="#182d3b">21 before 06:00 Madrid.</text>
+  <text x="40" y="689" font-family="system-ui, Arial, sans-serif" font-size="18" font-weight="400" fill="#344d5c">4 windows without verified closure.</text>
+</svg>

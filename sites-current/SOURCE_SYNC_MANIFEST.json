@@ -1,7 +1,7 @@
 {
   "sourceProject": "appgprj_6ace4c9cb44881918b979e11d440c586",
-  "sitesVersion": 83,
-  "sitesCommit": "9b0c81737d73d2c5414aea04a3523a39a8e8c413",
+  "sitesVersion": 84,
+  "sitesCommit": "6ae164c3992dd28aebd2140eb501b5ab10ebd994",
   "pathPrefix": "sites-current/",
   "files": [
     {
@@ -27,7 +27,7 @@
     {
       "path": "README.md",
       "mode": "100644",
-      "sha": "8e6280e1248ab3b911d4e334c5b7fbaf1aaaf30f"
+      "sha": "f4dc6f1940d381540ec919323c9dfa6e0868200e"
     },
     {
       "path": "app/[locale]/[[...path]]/page.tsx",
@@ -362,7 +362,7 @@
     {
       "path": "components/freshness-status.tsx",
       "mode": "100644",
-      "sha": "baaba74b98d05a63d252a93c92f67342f406d193"
+      "sha": "0ce09f85a2ae8dbe71b87a9d23c79e497b049003"
     },
     {
       "path": "components/historical-comparison.tsx",
@@ -377,7 +377,7 @@
     {
       "path": "components/home-hero.tsx",
       "mode": "100644",
-      "sha": "5ede2638943516ee3e533adf7bdf939522177e27"
+      "sha": "0728feca1ac239ed5afab35cd87355932168603c"
     },
     {
       "path": "components/index-reading.tsx",
@@ -417,7 +417,7 @@
     {
       "path": "components/pages.tsx",
       "mode": "100644",
-      "sha": "ec419b85933e3c9fb319fa44afe0483a01b0cf86"
+      "sha": "05697382eb127a5fe83a6c17a275cb5d46d9938d"
     },
     {
       "path": "components/predictive-validation.tsx",
@@ -447,7 +447,7 @@
     {
       "path": "components/research-desk.tsx",
       "mode": "100644",
-      "sha": "6950d165fabbc9a80cbd01e8760251d0d6af14ba"
+      "sha": "40fc015414904968f775999d052944e53fd09280"
     },
     {
       "path": "components/research-navigation.tsx",
@@ -457,7 +457,7 @@
     {
       "path": "components/research-pair-lab.tsx",
       "mode": "100644",
-      "sha": "21136b98b8025e743747ffcc65c5ea47fee3c5ee"
+      "sha": "3fb1104ce7f713f249434c041a26739913717b3b"
     },
     {
       "path": "components/research-paths.tsx",
@@ -482,7 +482,7 @@
     {
       "path": "components/series-availability.tsx",
       "mode": "100644",
-      "sha": "6d408d83df9aed5a8fc29b60d90c04d6c47d57af"
+      "sha": "90ace5462a900c94ba9dfb5c4591dfb7f551dbff"
     },
     {
       "path": "components/shared-source-notice.tsx",
@@ -517,7 +517,7 @@
     {
       "path": "components/status.tsx",
       "mode": "100644",
-      "sha": "393050c746b14e8f788fa6fde28d9c2cd0edf8fc"
+      "sha": "ae3e08b19c03ed214a034176bdfa31ff9795c86a"
     },
     {
       "path": "components/use-chart-history.ts",
@@ -1172,7 +1172,7 @@
     {
       "path": "lib/macro-core/app/monitor.tsx",
       "mode": "100644",
-      "sha": "730b0dda9f8636003d2e2e3f30336f228ed1c1b3"
+      "sha": "d29eff1698289929525113392fd2c0953e3eb49f"
     },
     {
       "path": "lib/macro-core/app/privacidad/ClearLocalPreferencesButton.tsx",
@@ -3432,7 +3432,7 @@
     {
       "path": "styles/home-hero.css",
       "mode": "100644",
-      "sha": "384da385519be27a6d6efff4605bc54539e379e1"
+      "sha": "8261dbc6a1f989efa08dd4ce83ea19875ee95442"
     },
     {
       "path": "styles/index-reading.css",
@@ -3578,6 +3578,11 @@
       "path": "tests/daily-reading.test.mjs",
       "mode": "100644",
       "sha": "1770b94538d050f1d47a3edf4d6b0622359412ef"
+    },
+    {
+      "path": "tests/data-clarity-render.test.mjs",
+      "mode": "100644",
+      "sha": "70b8edf557661ac8d42f49dad80db8a531c9d6d5"
     },
     {
       "path": "tests/economics.test.mjs",

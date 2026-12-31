@@ -45,7 +45,10 @@ export function FreshnessStatus({locale:l,check,editionAt,compact=false}:{
       ?say(l,'Ventana diaria (desde las 05:00): comprobación completada.','Daily window (since 05:00): check completed.')
       :say(l,'Ventana diaria (desde las 05:00): aún sin cierre verificado.','Daily window (since 05:00): no verified completion yet.')}
     </p>
-    <p>{say(l,'El registro acredita comprobaciones guardadas, no la identidad del disparador. Cada dato sigue el calendario de su fuente.','The log proves recorded checks, not the identity of the trigger. Each observation follows its source’s release calendar.')}</p>
+    {check.checkedToday&&verifiedAt&&(state==='partial'||state==='checking')&&<p>{say(l,'La ventana diaria ya tiene una comprobación verificada; el estado del último intento se informa por separado.','The daily window already has a verified check; the latest attempt has its own status.')}</p>}
+    <p className="freshness-explanation" data-freshness-clocks><strong>{say(l,'Periodo observado','Observation period')}</strong>: {say(l,'mes, trimestre o día al que corresponde cada dato.','the month, quarter or day each observation describes.')} <strong>{say(l,'Comprobación de fuentes','Source check')}</strong>: {say(l,'cuándo se consultaron las fuentes.','when the sources were queried.')} <strong>{say(l,'Edición guardada','Saved edition')}</strong>: {say(l,'cuándo se guardó esa versión de los datos.','when that version of the data was saved.')}</p>
+    <p>{say(l,'Una comprobación puede confirmar los mismos datos sin crear una edición nueva. Cada dato sigue el calendario de su fuente.','A check can confirm the same data without creating a new edition. Each observation follows its source’s release calendar.')}</p>
+    <p>{say(l,'El registro acredita comprobaciones guardadas, no la identidad del disparador.','The log proves recorded checks, not the identity of the trigger.')}</p>
     <a href={`/${l}/${l==='es'?'estado-datos':'data-status'}#reliability`}>{say(l,'Ver calendario de fiabilidad','View reliability calendar')}</a>
   </aside>;
 }
