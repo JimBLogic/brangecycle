@@ -1,0 +1,90 @@
+{
+  "schema": "brangecycle-v85-recovery-proof-fault-diagnostic-v1",
+  "source_commit": "3c495cfa58cf6001ee5541ad5c8b6c47ba42c5c0",
+  "result": "PASS_REPRODUCED_PRE_FIX_RECOVERY_DECISION",
+  "product_success": false,
+  "description": "A successful diagnostic means the pre-fix unsafe election to invoke a recovery stub was reproduced. It is not proof of safe behavior or production incident.",
+  "run": {
+    "node": "v24.24.0",
+    "test_file": "verification/v85-recovery-proof-fault-probe.mjs",
+    "script_sha256": "01ed3acf29455debae0a92cccce1e42f9d7dd6a66e1e2b2b0153a1152293c1bf",
+    "fixture": "sites-current/tests/fixtures/abcm-shared-1.5.json",
+    "command": "cd sites-current && node --import ./tests/loader.mjs --test --test-reporter=spec ../verification/v85-recovery-proof-fault-probe.mjs",
+    "prerequisites": "Disposable checkout of exact source commit; pinned dependencies installed. Local run used a read-only dependency link with matching lockfile hash. No builds or installation performed.",
+    "database": "LocalD1, SQLite :memory:",
+    "tests": 2,
+    "passed": 2,
+    "failed": 0,
+    "actual_provider_fetches": 0,
+    "live_jobs": 0
+  },
+  "source_sha256": {
+    "sites-current/tests/fixtures/abcm-shared-1.5.json": "9007e7e3d5e5402bc955406456df1ea0e402fa56f6ba211f026219f3abbbe807",
+    "sites-current/tests/d1-adapter.mjs": "7345330f26353c4df7c5a1c02ca6f031fa747b8b7f07de2fff5068579300a5d5",
+    "sites-current/tests/loader.mjs": "712c6f0003db527f7ea3dea15c25ed8681174353941f8f6d898d97ad0dcc0763",
+    "sites-current/vendor/abcm/model.ts": "006eff152e011cd3a308bd0021ada0cf3a7174a78c44e3bc1873446bb04708bd",
+    "sites-current/lib/native-macro-job.ts": "bf641bc765b2c61504346b104f92a0e3f2b0122bc98f491840239e4ff0e5f2af",
+    "sites-current/lib/macro-core/app/api/data/route.ts": "88360cf2411210b3aae93db508908f00d425dca086642ffeddb2b26665ea8c40",
+    "sites-current/lib/durable-refresh-proof.ts": "814609f22cdf11ee43d8aefe2477ec3d20bd4d9900595b6373d06cd79f041502",
+    "sites-current/lib/public-reliability.ts": "2cdae6f83546e81f9327a065b294382c1443049d6a204eaa13589f97b5352798",
+    "sites-current/pnpm-lock.yaml": "384176348f5f913b36dd8d9940bcaba85afa17ea4f846fbc08b08fab5483cf04"
+  },
+  "fault": "Throw only when the exact snapshot provider-proof read is queried (SQL WHERE a.snapshot_at=?). Independently valid current-window proof and stored edition remain readable.",
+  "fixture_variations": {
+    "partial": "Unchanged public source-availability fixture. Recovery was already eligible before the fault; it should stop when independent proof readback fails.",
+    "complete": "Synthetic oil/dollar points at 2026-07-26 and 2026-10-26 and debt-to-GDP point at 2026-07-01, using existing fixture values to achieve 20 series and complete native model. No real data claimed."
+  },
+  "observed": [
+    {
+      "fixture": "complete",
+      "modelBefore": "complete",
+      "usableBefore": true,
+      "recoveryEligibleBefore": false,
+      "readbackReason": "edition-unverified",
+      "dayClosed": true,
+      "currentEditionVerified": true,
+      "recoveryEligibleAfterFault": true,
+      "modelAfterFault": "withheld",
+      "operatorStatus": "UNVERIFIED",
+      "directResponseStatus": 200,
+      "stubCalls": {
+        "recoveryCalls": 1,
+        "dailyCalls": 0,
+        "directCalls": 1
+      },
+      "providerCalls": 0
+    },
+    {
+      "fixture": "partial",
+      "modelBefore": "provisional",
+      "usableBefore": true,
+      "recoveryEligibleBefore": true,
+      "readbackReason": "edition-unverified",
+      "dayClosed": true,
+      "currentEditionVerified": true,
+      "recoveryEligibleAfterFault": true,
+      "modelAfterFault": "withheld",
+      "operatorStatus": "UNVERIFIED",
+      "directResponseStatus": 200,
+      "stubCalls": {
+        "recoveryCalls": 1,
+        "dailyCalls": 0,
+        "directCalls": 1
+      },
+      "providerCalls": 0
+    }
+  ],
+  "expected_after_fix": {
+    "operator_recovery_stub_calls": 0,
+    "direct_recovery_stub_calls": 0,
+    "ordinary_daily_calls_for_already_closed_day": 0,
+    "provider_fetches": 0,
+    "note": "v86 regression tests separately validate fail-closed readback and legitimate partial recovery."
+  },
+  "scope_limits": [
+    "Local decision-path fault injection only; no real providers, credentials, production requests, persistence or jobs.",
+    "The complete fixture was artificially completed to isolate this fault; it is not economic data.",
+    "Calls were stub counters; the direct and operator paths were exercised independently without claiming a real recovery lease.",
+    "The partial model was already recovery-eligible with valid evidence; the defect is failure to withhold recovery after independent evidence loss."
+  ]
+}

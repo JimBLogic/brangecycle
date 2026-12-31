@@ -26,6 +26,25 @@ BrangeCycle es un proyecto de investigación educativa, no una recomendación fi
 
 Los registros fechados que siguen describen los resultados observados y las comprobaciones pendientes en el momento de cada publicación, no necesariamente el estado de hoy.
 
+### Sites v86 · La ausencia de evidencia no autoriza volver a recopilar datos
+
+[Registro de publicación y verificación](verification/release-v86-2026-12-31.json) · [Estado de datos](https://brange.jimblogic.chatgpt.site/es/estado-datos)
+
+31 de diciembre, durante la misma revisión de fiabilidad: las pruebas sintéticas reprodujeron tres fallos restantes de validación JSON estricta en v85 y un riesgo independiente en la recuperación. El verificador independiente en Python admitía un booleano donde un campo aritmético esperaba el número 1, y aceptaba claves duplicadas. La lectura separada de la prueba de una edición exacta podía fallar aunque constara el cierre diario; v85 podía confundir la falta de verificación con un modelo parcial y autorizar una recuperación. No se lanzó ninguna recuperación real para reproducirlo. [Diagnóstico reproducible de recuperación en v85](verification/v85-recovery-proof-fault-probe.json) · [Auditoría adversarial histórica](verification/v85-extended-historical-adversarial-audit.json).
+
+| Evidencia | Lectura pública | Política de recuperación |
+|---|---|---|
+| Edición exacta verificada; modelo completo y suficiente | Índice y cobertura medida | No necesaria |
+| Prueba verificada de la ventana vigente; modelo realmente incompleto | Cobertura medida, índice solo si es apto | Una recuperación elegible según la política existente |
+| Prueba anterior válida de la misma edición dentro de 36 horas; ventana de hoy pendiente | Se conserva el índice elegible con sus fechas | Comprobación programada habitual, sin recuperación extra |
+| Cierre registrado pero prueba exacta ilegible, inválida o no coincidente | Índice retenido si falta prueba actual; observaciones conservadas | UNVERIFIED; no consumir la recuperación |
+
+El recuento de cierres diarios representa comprobaciones satisfactorias persistidas, no la elegibilidad automática de la edición exacta mostrada. v86 exige una lectura de prueba exacta coincidente antes de autorizar una recuperación y rechaza JSON ambiguo o no finito y booleanos en campos numéricos antes de comparar los cálculos. La regeneración completa, independiente, sigue comparando el informe byte a byte; el verificador aislado no certifica todos los campos de metadatos. No se modifican fuentes, fórmulas, datos históricos de prueba, esquema de base de datos, dependencias fijadas, horario de recogida ni política de publicación.
+
+Los dos entornos independientes con dependencias fijadas superaron las nueve etapas sin conexión: 411/411 pruebas de Node, 21 métodos de prueba en Python con 46 ejecuciones (44 rechazos y dos válidas) y ocho comprobaciones aritméticas independientes. Las cuatro nuevas pruebas de recuperación usan LocalD1 y contadores simulados; no contactaron con proveedores. El informe histórico permanece idéntico byte a byte.
+
+El [diagnóstico de transición de caché de v85](verification/cache-transition-probe-v85.json) sigue pendiente de solución en una ronda separada. Primer cierre natural con v86 pendiente. Reversión: restaurar v85 sin reiniciar los datos guardados.
+
 ### Sites v85 · Verificar la edición antes de mostrar el índice
 
 [Registro de publicación y verificación](verification/release-v85-2026-12-31.json) · [Portada](https://brange.jimblogic.chatgpt.site/es/) · [Estado de datos](https://brange.jimblogic.chatgpt.site/es/estado-datos)
@@ -64,7 +83,7 @@ El 30 de diciembre la edición se guardó a las 05:01:56 de Madrid en un intento
 
 Se comprobaron portada y calendario en español e inglés, temas claro y oscuro, teclado y cinco tamaños en Chromium. Quedan fuera los dispositivos físicos. El registro original de v82 aconsejaba mantener el repositorio privado; actualmente es público, pero es necesario revisar los [derechos de cada fuente](research/PRODUCER_NATIVE_MIGRATION_20261228.md) antes de redistribuir. Para volver atrás, restaura la versión guardada v81 sin modificar D1.
 
-La aplicación desplegada de referencia se refleja en [sites-current](sites-current/); el [manifiesto de sincronización de código fuente](sites-current/SOURCE_SYNC_MANIFEST.json) enumera ahora 780 archivos mediante hashes de objetos Git (v85; v84 tenía 778). Que el repositorio sea público no otorga derechos de redistribución de datos; se mantienen el bloqueo de indexación de la beta y las restricciones de publicación. Las versiones anteriores se conservan en Git y Sites. No se ha habilitado la ingesta ni el despliegue mediante GitHub Actions.
+La aplicación desplegada de referencia se refleja en [sites-current](sites-current/); el [manifiesto de sincronización de código fuente](sites-current/SOURCE_SYNC_MANIFEST.json) enumera ahora 781 archivos mediante hashes de objetos Git (v86; v85 tenía 780). Que el repositorio sea público no otorga derechos de redistribución de datos; se mantienen el bloqueo de indexación de la beta y las restricciones de publicación. Las versiones anteriores se conservan en Git y Sites. No se ha habilitado la ingesta ni el despliegue mediante GitHub Actions.
 
 - [Calendario de fiabilidad](https://brange.jimblogic.chatgpt.site/es/estado-datos#reliability): el 30 de diciembre, 23/28 ventanas verificadas, 20 antes de las 06:00, 5 consecutivas y 5 registros ausentes.
 - [Comparación semanal histórica](https://brange.jimblogic.chatgpt.site/es/?compare=week#daily-brief-title): reconstrucción con el mismo método del 21 de diciembre = 50/100 al 87 %, y del 28 de diciembre = 51/100 al 87 %; variación exacta de +1,08046 puntos. Cambia de idioma o utiliza atrás/adelante sin perder la comparación.
@@ -101,6 +120,7 @@ La aplicación desplegada de referencia se refleja en [sites-current](sites-curr
 | 83 | `9b0c81737d73d2c5414aea04a3523a39a8e8c413` | Información bilingüe de privacidad y metadatos de la beta; sin cambios en datos, modelo, programación ni política de indexación. |
 | 84 | `6ae164c3992dd28aebd2140eb501b5ab10ebd994` | Claridad de datos e interpretación de estados retenidos en ambos idiomas; sin cambios de fórmulas, datos ni horarios. |
 | 85 | `ce67886831fcd19f3aa10be7161587b744b11df7` | Prueba de la edición exacta y verificación histórica estricta, conservando la cobertura parcial medida. |
+| 86 | `5d80e1ac8c37b8b983ffd7b9ac463fec0823bd7a` | Aislamiento de recuperación ante fallo de prueba exacta y validación aritmética JSON estricta. |
 
 ### v80: resiliencia y control de publicación
 

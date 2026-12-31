@@ -41,7 +41,7 @@ python3 scripts/test-verify-historical-lab.py
 npm run build
 ```
 
-The historical verifier regression suite executes 13 cases in both ordinary and optimized Python (26 subprocess runs) using temporary copies, without altering recorded data. See the [complete nine-stage release gate](docs/RELEASE_GATE.md) for reproduction and scope. Tests use isolated SQLite, captured samples and synthetic edge cases. They do not update hosted D1. [Historical lab protocol and limits](docs/HISTORICAL_LAB_20261228.md). For active rules see [public beta](docs/PUBLIC_BETA.md), [data-state definitions](docs/DATA_STATUS_EXPLAINED.md), [latest evidence contract](docs/RELIABILITY_REVIEW_20261228.md). Earlier release documents and `release-manifest.json` are historical evidence of the private release candidate, not present-day operational status.
+The historical verifier regression suite executes 21 test methods covering 23 cases in both ordinary and optimized Python (46 subprocess runs) using temporary copies, without altering recorded data. See the [complete nine-stage release gate](docs/RELEASE_GATE.md) for reproduction and scope. Tests use isolated SQLite, captured samples and synthetic edge cases. They do not update hosted D1. [Historical lab protocol and limits](docs/HISTORICAL_LAB_20261228.md). For active rules see [public beta](docs/PUBLIC_BETA.md), [data-state definitions](docs/DATA_STATUS_EXPLAINED.md), [latest evidence contract](docs/RELIABILITY_REVIEW_20261228.md). Earlier release documents and `release-manifest.json` are historical evidence of the private release candidate, not present-day operational status.
 
 ## Public read interfaces
 
