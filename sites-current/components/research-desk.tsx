@@ -1,5 +1,6 @@
 import {HomeCoveragePanel} from './home-hero';
 import {homeCoverage} from '../lib/home-coverage';
+import {publicSeries} from '../lib/public-series';
 import {IndexReading} from './index-reading';
 import {BY_KEY, WEIGHTS, MODEL_VERSION} from '../lib/economics/registry';
 import type {Edition,Locale} from '../lib/economics/types';
@@ -32,7 +33,7 @@ const board=['bitcoin','m2','creditSpread','yieldCurve','fedFunds','cpi','indust
 export function ResearchDesk({locale:l,edition:e,historical}:{locale:Locale;edition:Edition|null;historical?:Edition|null}){
  const i=l==='es'?0:1, cutoff=e?.checkedAt.slice(0,10)??'', trace=e?interpretationTrace(e):null, breakdown=contributionAnalysis(e);
  const months:Partial<Record<LabKey,MonthlyPoint[]>>={};
- if(e)for(const k of LAB_SERIES)months[k]=monthlyMeans(e.series[k]??[],cutoff,BY_KEY[k].frequency==='daily'?'daily':'monthly');
+ if(e)for(const k of LAB_SERIES)if(publicSeries(k))months[k]=monthlyMeans(e.series[k]??[],cutoff,BY_KEY[k].frequency==='daily'?'daily':'monthly');
  return <div className="research-desk">
   <header className="lab-hero">
    <div><span className="eyebrow">{say(l,'BRANGECYCLE · MODO AVANZADO','BRANGECYCLE · ADVANCED MODE')}</span><h2 id="research-desk-title" tabIndex={-1}>{say(l,'Mesa de investigación','Research desk')}</h2><p>{say(l,'Comprueba qué mueve el índice, compara series y pon explicaciones rivales a prueba.','Audit what drives the score, compare series and put competing explanations to the test.')}</p><SwitchReading locale={l} mode="simple"/></div>
@@ -61,7 +62,7 @@ export function ResearchDesk({locale:l,edition:e,historical}:{locale:Locale;edit
   </section>
   <section id="observaciones" className="lab-section" aria-labelledby="board-title"><header><h2 id="board-title">{say(l,'Últimas observaciones de la edición','Latest observations in the edition')}</h2><p>{say(l,'No son cotizaciones en directo. Cada fila mantiene su fecha, unidad, proveedor y estado.','These are not live prices. Each row retains its own date, unit, provider and status.')}</p></header>
     <div tabIndex={0} role="region" aria-label={say(l,'Observaciones de la edición','Edition observations')} className="table-wrap">
-      <table><thead><tr>{[say(l,'Serie','Series'),say(l,'Observación','Observation'),say(l,'Fecha','Date'),say(l,'Estado','Status'),say(l,'Fuente','Source')].map(col=><th key={col} scope="col">{col}</th>)}</tr></thead><tbody>{board.map(k=>{const s=BY_KEY[k], o=e?.observations[k];return <tr key={k}><th scope="row"><a href={link(l,'signals',s.slug)}>{s.name[l]}</a></th><td>{o?.value==null?'—':`${num(l,o.value,3)} ${unitText(l,s.unit)}`}</td><td>{o?.value==null?'—':dateText(l,o?.observationDate)}</td><td>{stateText(l,o?.freshnessStatus??'UNAVAILABLE')}</td><td><a href={o?.sourceUrl||s.sourceUrl} target="_blank" rel="noopener noreferrer">{o?.providerId||s.producer}</a></td></tr>;})}</tbody></table>
+      <table><thead><tr>{[say(l,'Serie','Series'),say(l,'Observación','Observation'),say(l,'Fecha','Date'),say(l,'Estado','Status'),say(l,'Fuente','Source')].map(col=><th key={col} scope="col">{col}</th>)}</tr></thead><tbody>{board.map(k=>{const s=BY_KEY[k], published=publicSeries(k), o=published?e?.observations[k]:undefined;return <tr key={k} data-observation-visibility={published?'public':'restricted'}><th scope="row"><a href={link(l,'signals',s.slug)}>{s.name[l]}</a></th><td>{o?.value==null?'—':`${num(l,o.value,3)} ${unitText(l,s.unit)}`}</td><td>{o?.value==null?'—':dateText(l,o?.observationDate)}</td><td>{published?stateText(l,o?.freshnessStatus??'UNAVAILABLE'):say(l,'No publicada en la beta','Not published in the beta')}</td><td><a href={o?.sourceUrl||s.sourceUrl} target="_blank" rel="noopener noreferrer">{o?.providerId||s.producer}</a></td></tr>;})}</tbody></table>
     </div>
     <p className="lab-source-links"><a href={link(l,'macro')}>{say(l,'Abrir el monitor completo','Open the full monitor')}</a><a href={link(l,'learn')+'#biblioteca'}>{say(l,'Consultar la biblioteca','Browse the library')}</a></p>
   </section>

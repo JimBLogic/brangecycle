@@ -1071,6 +1071,20 @@ export default function Monitor({ initialData, locale, indexReading, freshnessSt
   const availableWeightPercent = Math.round(Math.max(0, Math.min(1, data.provenance.availableWeight ?? readyWeight)) * 100);
   const modelInputsAvailable = data.provenance.modelInputsAvailable ?? 0;
   const modelInputsTotal = data.provenance.modelInputsTotal ?? 14;
+  // Public expiry or failed verification can deliberately suppress all model
+  // weights. A zero in that withheld projection is not measured data coverage.
+  const coverageNotVerifiable = !modelAvailable && (!Number.isFinite(availableWeightPercent) || availableWeightPercent === 0);
+  const insufficientWeight = !modelAvailable && !coverageNotVerifiable && availableWeightPercent < 70;
+  const coverageUnknownLabel = lang === "es" ? "Cobertura utilizable no verificable" : "Usable coverage not verifiable";
+  const withheldExplanation = coverageNotVerifiable
+    ? (lang === "es" ? "No hay una puntuación actual verificable. Los datos de las fuentes pueden seguir disponibles." : "There is no verifiable current score. Source observations may still be available.")
+    : insufficientWeight
+      ? (lang === "es" ? "La cobertura ponderada no alcanza el umbral de publicación; no se sustituye la ausencia por cero." : "Weighted coverage does not reach the publication threshold; missing inputs are not replaced with zero.")
+      : (lang === "es" ? "No se puede verificar el índice actual con la evidencia disponible." : "The current score cannot be verified with the available evidence.");
+  const withheldWeightLabel = coverageNotVerifiable ? coverageUnknownLabel : `${availableWeightPercent}%${insufficientWeight ? " < 70%" : ""} · ${lang === "es" ? "RETENIDO" : "WITHHELD"}`;
+  const modelInputLabel = coverageNotVerifiable ? (lang === "es" ? "Entradas utilizables no verificadas" : "Usable inputs not verified") : `${modelInputsAvailable}/${modelInputsTotal} ${lang === "es" ? "ENTRADAS" : "INPUTS"}`;
+  const modelSignalLabel = coverageNotVerifiable ? coverageUnknownLabel : `${readySignalCount}/10 ${lang === "es" ? "señales puntuadas" : "scored signals"} · ${availableWeightPercent}% ${lang === "es" ? "del peso original" : "of original weight"}`;
+  const macroSeriesLabel = lang === "es" ? (publicBeta ? "SERIES MACRO PÚBLICAS AL DÍA" : "SERIES MACRO AL DÍA") : (publicBeta ? "CURRENT PUBLIC MACRO SERIES" : "CURRENT MACRO SERIES");
   const gold = latestValue(data, "gold");
   const rawFederalDebt = latestValue(data, "federalDebt");
   const debt = latestValue(data, "treasuryDebt") ?? (rawFederalDebt == null ? null : rawFederalDebt / 1000);
@@ -1233,7 +1247,7 @@ export default function Monitor({ initialData, locale, indexReading, freshnessSt
   const portableOutputState = data.provenance.mode === "fallback" ? "offline" : "ok";
   const regimeStatus = modelAvailable
     ? cycle.title.toUpperCase()
-    : (lang === "es" ? "SIN COBERTURA" : "NO COVERAGE");
+    : (lang === "es" ? "ÍNDICE RETENIDO" : "SCORE WITHHELD");
 
   function revealTarget(id: string) {
     const target = document.getElementById(id);
@@ -1616,12 +1630,12 @@ export default function Monitor({ initialData, locale, indexReading, freshnessSt
     {
       key: "composite", label: lang === "es" ? "PRESIÓN COMPUESTA" : "COMPOSITE PRESSURE",
       value: modelAvailable ? `${data.derived.scores.composite}/100` : "—",
-      state: engineCoverageState, status: `${engineCoverageLabel} · ${readySignalCount}/10 ${lang === "es" ? "SEÑALES" : "SIGNALS"}`,
+      state: engineCoverageState, status: coverageNotVerifiable ? engineCoverageLabel : `${engineCoverageLabel} · ${readySignalCount}/10 ${lang === "es" ? "SEÑALES" : "SIGNALS"}`,
       fact: modelAvailable
         ? (lang === "es" ? `Media ponderada de ${readySignalCount}/10 señales verificadas, con ${availableWeightPercent}% del peso base disponible. La redistribución provisional queda documentada en la metodología.` : `Weighted average of ${readySignalCount}/10 verified signals, with ${availableWeightPercent}% of base weight available. Provisional redistribution is documented in the methodology.`)
-        : (lang === "es" ? "La cobertura ponderada no alcanza el umbral de publicación; no se sustituye la ausencia por cero." : "Weighted coverage does not reach the publication threshold; missing inputs are not replaced with zero."),
+        : withheldExplanation,
       interpretation: lang === "es" ? "Mide presión cíclica modelizada, no probabilidad de caída, riesgo de cartera ni señal operativa." : "It measures modeled cycle pressure, not crash probability, portfolio risk or a trading signal.",
-      watch: lang === "es" ? "Comprobar qué señal falta y si el resultado cambia cuando la cobertura vuelve a ser completa." : "Check which signal is missing and whether the result changes when coverage becomes complete.",
+      watch: lang === "es" ? "Comprobar la evidencia disponible, qué señal queda fuera y si cambia la lectura al disponer de mayor cobertura utilizable." : "Check the available evidence, which signal is excluded and whether the reading changes with greater usable coverage.",
     },
   ];
 
@@ -1651,18 +1665,18 @@ export default function Monitor({ initialData, locale, indexReading, freshnessSt
         <div className="hero-grid">
           <div className="monitor-hero-intro">
             <h1>{t.title}</h1><p className="hero-thesis">{t.subtitle}</p>
-            <p className="lede">{modelAvailable ? regime.body : (lang === "es" ? "Aún no hay datos suficientes para resumir el ciclo. Puedes explorar las series disponibles y sus fechas." : "There is not enough data to summarize the cycle yet. You can explore available series and their dates.")}</p>
+            <p className="lede">{modelAvailable ? regime.body : (lang === "es" ? "No hay una lectura actual verificable del ciclo. Puedes explorar las series disponibles y sus fechas." : "There is no verifiable current reading of the cycle. You can explore available series and their dates.")}</p>
             <p className="reading-boundary">{lang === "es" ? "Lectura del modelo sobre EE. UU. · Las señales pueden discrepar. No es una predicción." : "Model reading for the US · Signals may disagree. This is not a forecast."}</p>
           </div>
           <article className="regime-card">
             <div className="card-top"><span>{lang === "es" ? "BANDA DEL ÍNDICE" : "INDEX SCORE BAND"}</span><span className="status">{regimeStatus}</span></div>
             <div className="score-row">
               <button className="score-ring" type="button" onClick={openCycleMethodology} style={{"--risk": `${modelAvailable ? cycleScore * 3.6 : 0}deg`} as React.CSSProperties} aria-label={lang === "es" ? "Abrir la metodología del índice" : "Open index methodology"} aria-describedby="regime-summary"><strong>{modelAvailable ? cycleScore : "—"}</strong></button>
-              <div><span>{t.risk}</span><b>{(lang === "es" ? "Cobertura" : "Coverage")}: {data.provenance.modelInputsAvailable ?? 0}/{data.provenance.modelInputsTotal ?? 14} {lang === "es" ? "ENTRADAS" : "INPUTS"}</b></div>
+              <div><span>{t.risk}</span><b>{(lang === "es" ? "Cobertura" : "Coverage")}: {modelInputLabel}</b></div>
             </div>
-            <p className="index-boundary">{lang === "es" ? "Escala experimental 0–100. No es una probabilidad de recesión. La cobertura indica datos disponibles, no certeza." : "Experimental 0–100 scale. Not a recession probability. Coverage describes available data, not certainty."}</p>
+            <p className="index-boundary">{lang === "es" ? "Escala experimental 0–100. No es una probabilidad de recesión. La cobertura indica el peso utilizable del modelo, no certeza." : "Experimental 0–100 scale. Not a recession probability. Coverage describes usable model weight, not certainty."}</p>
             <div className="reading-help-row"><Term locale={lang} topic="coverage"/></div>
-            <p className="coverage-scope">{readySignalCount}/10 {lang === "es" ? "señales puntuadas" : "scored signals"} · {availableWeightPercent}% {lang === "es" ? "del peso original" : "of original weight"}</p>
+            <p className="coverage-scope" data-monitor-coverage={coverageNotVerifiable ? "unverified" : "measured"}>{modelSignalLabel}</p>
             <p className="classification-scope">{lang === "es" ? "La banda resume la intensidad del índice; el patrón de los pilares describe su combinación y puede diferir." : "The band summarizes index intensity; the pillar pattern describes its composition and can differ."}</p>
             <div className="score-adaptive" id="regime-summary">
               <span>{modelAvailable ? `${cycle.range} · ${cycle.title}${modelProvisional ? " · PROVISIONAL" : ""}` : (lang === "es" ? "MODELO NO CALCULADO" : "MODEL NOT CALCULATED")}</span>
@@ -1670,13 +1684,14 @@ export default function Monitor({ initialData, locale, indexReading, freshnessSt
                 ? modelProvisional
                   ? (lang === "es" ? `${cycle.body} Lectura reponderada con las señales disponibles; la ausencia no se convierte en cero ni en señal neutral.` : `${cycle.body} Reweighted from available signals; missing data is not converted into zero or a neutral signal.`)
                   : cycle.body
-                : (lang === "es" ? "No hay cobertura suficiente para una lectura responsable. Los paneles con datos verificados siguen disponibles y los huecos quedan identificados." : "Coverage is too low for a responsible reading. Panels with verified data remain available and gaps are identified.")}</p>
+                : withheldExplanation}</p>
               <div className="method-cta-row">
                 <button type="button" onClick={openCycleMethodology}>{lang === "es" ? "Ver cálculo, pesos y fuentes" : "See calculation, weights & sources"} ↓</button>
 
               </div>
             </div>
-            <small>{t.updated}: {snapshotDate ? madridDisplay(data.requestedAt,lang) : "—"} · {data.provenance.fredAvailable ?? 0}/{data.provenance.fredTotal ?? 0} {lang === "es" ? "SERIES MACRO AL DÍA" : "CURRENT MACRO SERIES"}</small>
+            <small>{t.updated}: {snapshotDate ? madridDisplay(data.requestedAt,lang) : "—"} · {data.provenance.fredAvailable ?? 0}/{data.provenance.fredTotal ?? 0} {macroSeriesLabel}</small>
+            {publicBeta && <p className="coverage-scope">{lang === "es" ? "El recuento de series públicas no equivale al peso del índice." : "The public series count is not index weight."}</p>}
           </article>
           <div className="monitor-hero-operations">
             <a className="beginner-link" href={`/${lang}/${lang === "es" ? "aprender" : "learn"}/macro?lang=${lang}#read-monitor`}>{lang === "es" ? "¿Primera vez? Aprende a leer el monitor en 5 minutos →" : "First visit? Learn to read the monitor in 5 minutes →"}</a>
@@ -1880,7 +1895,7 @@ export default function Monitor({ initialData, locale, indexReading, freshnessSt
                 ? (lang === "es"
                   ? `${regime.body} La mayor presión está en ${strongest.label.toLowerCase()} (${strongest.score}/100) y la menor en ${weakest.label.toLowerCase()} (${weakest.score}/100).`
                   : `${regime.body} Highest pressure sits in ${strongest.label.toLowerCase()} (${strongest.score}/100), lowest in ${weakest.label.toLowerCase()} (${weakest.score}/100).`)
-                : (lang === "es" ? "No existe cobertura suficiente para resumir el régimen. Revisa las fuentes y la fecha de la edición." : "Coverage is insufficient to summarize the regime. Check sources and the edition date.")}</p>
+                : (lang === "es" ? "No hay una lectura actual verificable del régimen. Revisa las fuentes y la comprobación de la edición." : "There is no verifiable current regime reading. Check sources and the edition verification.")}</p>
             </div>
             <div className="return-actions"><button type="button" onClick={saveVisitBaseline} disabled={loading || !modelAvailable}>{lang === "es" ? "Guardar referencia local" : "Save local baseline"}</button><a href={`/${lang}/${lang === "es" ? "aprender" : "learn"}/macro?lang=${lang}`}>{lang === "es" ? "Comprender la lectura" : "Understand the reading"} →</a></div>
           </article>
@@ -2020,7 +2035,7 @@ export default function Monitor({ initialData, locale, indexReading, freshnessSt
           </div>
           <div className={`engine-badge ${engineCoverageState}`} role="status" aria-live="polite">
             <span>{lang === "es" ? "COBERTURA DEL MOTOR" : "ENGINE COVERAGE"}</span>
-            <b>{readySignalCount}/{scoreComponents.length} {lang === "es" ? "SEÑALES" : "SIGNALS"} · {engineCoverageLabel}</b>
+            <b>{coverageNotVerifiable ? coverageUnknownLabel : `${readySignalCount}/${scoreComponents.length} ${lang === "es" ? "SEÑALES" : "SIGNALS"} · ${engineCoverageLabel}`}</b>
             <small>{lang === "es" ? "PESO MÍNIMO PARA PUBLICAR · 70 %" : "MINIMUM WEIGHT FOR PUBLICATION · 70%"}</small>
           </div>
         </div>
@@ -2030,7 +2045,7 @@ export default function Monitor({ initialData, locale, indexReading, freshnessSt
             const weightLabel = `${format(item.weight * 100, 0)}%`;
             const accessibleState = item.ready
               ? (lang === "es" ? `Puntuación ${item.score} sobre 100. ${signalReading.range}.` : `Score ${item.score} out of 100. ${signalReading.range}.`)
-              : (lang === "es" ? `Sin cobertura. Requiere ${item.inputs}.` : `No coverage. Requires ${item.inputs}.`);
+              : (publicBeta && item.key === "creditRisk" ? (lang === "es" ? "Excluida de la beta pública." : "Excluded from the public beta.") : coverageNotVerifiable ? (lang === "es" ? "Puntuación actual no verificable." : "Current score not verifiable.") : (lang === "es" ? `Sin cobertura. Requiere ${item.inputs}.` : `No coverage. Requires ${item.inputs}.`));
             return <button
               type="button"
               key={item.key}
@@ -2043,7 +2058,7 @@ export default function Monitor({ initialData, locale, indexReading, freshnessSt
             >
               <div className="score-card-head"><span>{item.label}</span><b>{item.ready ? item.score : "—"}</b></div>
               <div className="score-card-meta">
-                <span className={`score-card-state ${item.ready ? "ready" : "unavailable"}`}>{item.ready ? signalReading.range : publicBeta && item.key === "creditRisk" ? (lang === "es" ? "FUERA DE LA BETA" : "OUTSIDE BETA") : (lang === "es" ? "SIN COBERTURA" : "NO COVERAGE")}</span>
+                <span className={`score-card-state ${item.ready ? "ready" : "unavailable"}`}>{item.ready ? signalReading.range : publicBeta && item.key === "creditRisk" ? (lang === "es" ? "FUERA DE LA BETA" : "OUTSIDE BETA") : coverageNotVerifiable ? (lang === "es" ? "SIN PUNTUACIÓN VERIFICABLE" : "NO VERIFIABLE SCORE") : (lang === "es" ? "SIN COBERTURA" : "NO COVERAGE")}</span>
                 <span>{weightLabel} {lang === "es" ? "PESO BASE" : "BASE WEIGHT"}</span>
               </div>
               <div className="engine-bar" aria-hidden="true"><i style={{ width: `${item.ready ? item.score : 0}%` }} /></div>
@@ -2061,7 +2076,9 @@ export default function Monitor({ initialData, locale, indexReading, freshnessSt
                 ? modelProvisional
                   ? (lang === "es" ? `Estimación provisional: ${readySignalCount}/10 señales verificadas suman el ${availableWeightPercent}% del peso base. Solo esas señales se normalizan al 100%; ninguna ausencia recibe valor cero.` : `Provisional estimate: ${readySignalCount}/10 verified signals provide ${availableWeightPercent}% of base weight. Only those signals are normalized to 100%; no missing value is assigned zero.`)
                   : cycle.body
-                : (lang === "es" ? `El cálculo se retiene: ${readySignalCount}/10 señales verificadas suman el ${availableWeightPercent}% del peso base y se exige al menos un 70%. Las señales disponibles siguen siendo auditables.` : `The calculation is withheld: ${readySignalCount}/10 verified signals provide ${availableWeightPercent}% of base weight, below the required 70%. Available signals remain auditable.`)}</p>
+                : (coverageNotVerifiable ? `${coverageUnknownLabel}. ${withheldExplanation}` : insufficientWeight
+                  ? (lang === "es" ? `El cálculo se retiene: ${readySignalCount}/10 señales verificadas suman el ${availableWeightPercent}% del peso base y se exige al menos un 70%. Las señales disponibles siguen siendo auditables.` : `The calculation is withheld: ${readySignalCount}/10 verified signals provide ${availableWeightPercent}% of base weight, below the required 70%. Available signals remain auditable.`)
+                  : withheldExplanation)}</p>
             </div>
             <div className="method-aside">
               <div className={`method-status ${engineCoverageState}`} role="status">
@@ -2070,8 +2087,8 @@ export default function Monitor({ initialData, locale, indexReading, freshnessSt
                   ? (lang === "es" ? "100% · COMPLETO" : "100% · COMPLETE")
                   : engineCoverageState === "provisional"
                     ? `${availableWeightPercent}% · ${lang === "es" ? "PROVISIONAL" : "PROVISIONAL"}`
-                    : `${availableWeightPercent}% < 70% · ${lang === "es" ? "RETENIDO" : "WITHHELD"}`}</strong>
-                <small>{readySignalCount}/10 {lang === "es" ? "señales" : "signals"} · {modelInputsAvailable}/{modelInputsTotal} {lang === "es" ? "entradas" : "inputs"}</small>
+                    : withheldWeightLabel}</strong>
+                <small>{coverageNotVerifiable ? modelInputLabel : `${readySignalCount}/10 ${lang === "es" ? "señales" : "signals"} · ${modelInputsAvailable}/${modelInputsTotal} ${lang === "es" ? "entradas" : "inputs"}`}</small>
               </div>
               <div className="method-warning">
                 <b>{lang === "es" ? "QUÉ NO ES" : "WHAT IT IS NOT"}</b>
@@ -2084,7 +2101,7 @@ export default function Monitor({ initialData, locale, indexReading, freshnessSt
               const appliedWeight = modelAvailable && modelProvisional && item.ready ? item.effectiveWeight : item.weight;
               const included = modelAvailable && item.ready;
               const componentState = !item.ready
-                ? (lang === "es" ? "SIN COBERTURA" : "NO COVERAGE")
+                ? (publicBeta && item.key === "creditRisk" ? (lang === "es" ? "FUERA DE LA BETA" : "OUTSIDE BETA") : coverageNotVerifiable ? (lang === "es" ? "SIN PUNTUACIÓN VERIFICABLE" : "NO VERIFIABLE SCORE") : (lang === "es" ? "SIN COBERTURA" : "NO COVERAGE"))
                 : included
                   ? (lang === "es" ? "INCLUIDA" : "INCLUDED")
                   : (lang === "es" ? "VERIFICADA · ÍNDICE RETENIDO" : "VERIFIED · INDEX WITHHELD");
@@ -2099,7 +2116,7 @@ export default function Monitor({ initialData, locale, indexReading, freshnessSt
           </div>
           <div className={`formula-total ${engineCoverageState}`} role="status" aria-label={lang === "es" ? "Resultado del índice compuesto" : "Composite index result"}>
             <div><span>{lang === "es" ? "RESULTADO COMPUESTO" : "COMPOSITE RESULT"}</span><code>{!modelAvailable
-              ? (lang === "es" ? `IDC retenido · ${availableWeightPercent}% de peso verificable < 70% requerido` : `CDI withheld · ${availableWeightPercent}% verified weight < 70% required`)
+              ? (lang === "es" ? `IDC retenido · ${withheldWeightLabel}` : `CDI withheld · ${withheldWeightLabel}`)
               : modelProvisional
                 ? (lang === "es" ? "IDC provisional = Σ(señal disponible × peso reponderado)" : "Provisional CDI = Σ(available signal × reweighted share)")
                 : lang === "es"
@@ -2197,7 +2214,7 @@ export default function Monitor({ initialData, locale, indexReading, freshnessSt
             <div className={`transmission-reading ${engineCoverageState}`}>
               <b>{lang === "es" ? "LECTURA CONDICIONAL ACTUAL" : "CURRENT CONDITIONAL READING"}</b>
               <strong>{modelAvailable ? regime.title : (lang === "es" ? "Lectura retenida" : "Reading withheld")}</strong>
-              <p>{modelAvailable ? regime.body : (lang === "es" ? "No se publica un régimen hasta alcanzar la cobertura mínima del modelo; los pilares disponibles siguen visibles." : "No regime is published until the model reaches minimum coverage; available pillars remain visible.")}</p>
+              <p>{modelAvailable ? regime.body : (lang === "es" ? "No se publica un régimen sin una puntuación actual verificable; los pilares disponibles siguen visibles." : "No regime is published without a verifiable current score; available pillars remain visible.")}</p>
               <span className="transmission-confirmation"><b>{lang === "es" ? "CONFIRMACIÓN" : "CONFIRMATION"}</b>{lang === "es" ? "Liquidez, crédito y producción deben coincidir; si divergen, la lectura se retiene." : "Liquidity, credit and production must agree; divergence withholds the reading."}</span>
               <a href="#theory">{lang === "es" ? "Ver el marco de los tres pilares" : "See the three-pillar framework"} ↓</a>
             </div>
@@ -2278,7 +2295,7 @@ export default function Monitor({ initialData, locale, indexReading, freshnessSt
               ? (lang === "es"
                 ? `${regime.body} Lectura basada en ${availableEngineAssessments.length}/${engineAssessments.length} motores con cobertura. Entre ellos, domina ${strongest.label.toLowerCase()} (${strongest.score}/100) y la menor presión aparece en ${weakest.label.toLowerCase()} (${weakest.score}/100); la dispersión es de ${divergence} puntos.`
                 : `${regime.body} Reading based on ${availableEngineAssessments.length}/${engineAssessments.length} engines with coverage. Among them, ${strongest.label.toLowerCase()} dominates (${strongest.score}/100), while the lowest pressure is in ${weakest.label.toLowerCase()} (${weakest.score}/100); dispersion is ${divergence} points.`)
-              : (lang === "es" ? "No existe cobertura suficiente para un diagnóstico compuesto. Las lecturas parciales se mantienen visibles sin rellenar huecos." : "Coverage is insufficient for a composite diagnosis. Partial readings remain visible without filling gaps.")}</p>
+              : (lang === "es" ? "No hay una lectura compuesta actual verificable. Las lecturas parciales se mantienen visibles sin rellenar huecos." : "There is no verifiable current composite reading. Partial readings remain visible without filling gaps.")}</p>
             <div className="assessment-disclaimer"><b>{lang === "es" ? "LECTURA, NO RECOMENDACIÓN" : "READING, NOT A RECOMMENDATION"}</b><span>{lang === "es" ? "Describe condiciones observadas y una interpretación teórica condicionada. No recomienda comprar, vender, mantener ni asignar capital." : "Describes observed conditions and a conditional theoretical interpretation. It does not recommend buying, selling, holding or allocating capital."}</span></div>
             <div className="scenario-grid assessment-grid">
               {engineAssessments.map((assessment) => <button type="button" className={`scenario ${assessment.available ? "active" : "withheld"}`} key={assessment.key} aria-haspopup="dialog" aria-controls="detail-dialog" aria-label={`${lang === "es" ? "Abrir evidencia" : "Open evidence"}: ${assessment.label}, ${assessment.available ? `${assessment.score}/100, ${assessment.range}` : (lang === "es" ? "sin cobertura" : "no coverage")}`} onClick={(event) => showEngine(assessment.key, assessment.score, event.currentTarget)}>
@@ -2299,8 +2316,8 @@ export default function Monitor({ initialData, locale, indexReading, freshnessSt
               <div><span>{lang === "es" ? "SALIDA DE DATOS" : "DATA ENDPOINT"}</span><code>/api/macro/data</code></div>
               <div><span>{lang === "es" ? "EDICIÓN GUARDADA" : "SAVED EDITION"}</span><b>{data.provenance.mode === "fallback" ? "—" : madridDisplay(data.requestedAt,lang)}</b></div>
               {!publicBeta && <div><span>BITCOIN</span><b>{data.bitcoin.priceObservedAt?.slice(0, 19).replace("T", " ") ?? "—"} UTC</b></div>}
-              <div><span>{lang === "es" ? "SERIES MACRO ACTUALES" : "CURRENT MACRO SERIES"}</span><b>{macroAvailable}/{macroTotal}</b></div>
-              <div><span>{lang === "es" ? "MODELO" : "MODEL"}</span><b>{modelStatus.toUpperCase()} · {modelInputsAvailable}/{modelInputsTotal} · {availableWeightPercent}% {lang === "es" ? "PESO" : "WEIGHT"}</b></div>
+              <div><span>{macroSeriesLabel}</span><b>{macroAvailable}/{macroTotal}</b></div>
+              <div><span>{lang === "es" ? "MODELO" : "MODEL"}</span><b>{modelStatus.toUpperCase()} · {coverageNotVerifiable ? coverageUnknownLabel : `${modelInputsAvailable}/${modelInputsTotal} · ${availableWeightPercent}% ${lang === "es" ? "PESO" : "WEIGHT"}`}</b></div>
             </div>
             <div className="freshness-legend" aria-label={lang === "es" ? "Resumen de vigencia de las fuentes" : "Source freshness summary"}>
               <span className="live">{lang === "es" ? "AL DÍA" : "CURRENT"} <b>{freshnessCounts.live}</b></span>

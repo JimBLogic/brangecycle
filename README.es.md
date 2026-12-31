@@ -3,13 +3,44 @@ Repositorio público de desarrollo del proyecto de investigación sobre Bitcoin 
 
 [Fuentes y atribución a terceros](THIRD_PARTY_NOTICES.md#español) · [Plan de revisión de derechos y fuentes de datos](research/PRODUCER_NATIVE_MIGRATION_20261228.md).
 
-## Sites v83 · Privacidad y metadatos de la beta
+## Empieza aquí
+
+BrangeCycle es un proyecto de investigación educativa, no una recomendación financiera ni una probabilidad de recesión calibrada. Puedes consultar el panel sin conocer cómo se construye el modelo.
+
+![Ejemplo fechado de la beta pública: índice 51/100, peso nominal elegible del 87 %, 16/20 series del catálogo públicas y 24/28 ventanas diarias verificadas (21 puntuales).](verification/visuals/four-readings-es.svg)
+
+*Cuatro medidas independientes, a 31 de diciembre de 2026. [Registro de verificación](verification/release-v84-2026-12-31.json).*
+
+| Tu pregunta | En qué fijarte |
+|---|---|
+| ¿Qué significa el índice? | El [ciclo](https://brange.jimblogic.chatgpt.site/es/ciclo) combina hasta diez señales macroeconómicas ponderadas en una puntuación de 0 a 100. Resume la lectura del modelo, no la probabilidad de una recesión ni una instrucción de inversión. |
+| ¿Cuántas evidencias utiliza? | La cobertura representa la proporción de los pesos nominales del modelo correspondiente a las señales aptas para el cálculo, no la precisión ni el número de observaciones. El máximo de la beta pública es el **87 %**, porque la señal de riesgo crediticio, cuyo peso es del 13 %, queda excluida. El mínimo de cobertura es el **70 %**; por debajo no se calcula el índice compuesto. Los datos ausentes no equivalen a cero. Consulta el [desglose de señales](https://brange.jimblogic.chatgpt.site/es/ciclo). |
+| ¿De cuándo son las evidencias? | El período de observación económica, la última comprobación de las fuentes y la edición guardada son conceptos distintos. Una comprobación correcta sin cambios puede verificar la misma edición sin sustituirla. Una media mensual sigue siendo mensual aunque se compruebe hoy. Consulta el [estado de datos y el calendario de fiabilidad](https://brange.jimblogic.chatgpt.site/es/estado-datos#reliability). |
+| ¿Por qué faltan cifras? | La [política de datos públicos](sites-current/docs/PUBLIC_BETA.md) excluye las series del S&P 500, VIX, diferencial Baa e histórico de BTC mientras se revisan sus derechos de redistribución. La [referencia de Bitcoin](https://brange.jimblogic.chatgpt.site/es/bitcoin), guardada por separado, no sustituye al histórico de BTC. Los índices históricos no calculados no equivalen a cero. |
+
+**Explora:** [Portada](https://brange.jimblogic.chatgpt.site/es/) · [Laboratorio histórico](https://brange.jimblogic.chatgpt.site/es/laboratorio-historico) · [Aprende](https://brange.jimblogic.chatgpt.site/es/aprender).
+
+**Avanzado:** [Metodología](https://brange.jimblogic.chatgpt.site/es/metodo) · [Evidencias y aritmética independiente](verification/README.md) · [Criterios de fiabilidad](sites-current/docs/RELIABILITY_REVIEW_20261228.md) · [Límites de la reconstrucción histórica](sites-current/docs/HISTORICAL_LAB_20261228.md) · [Reproducir las comprobaciones](sites-current/README.md#reproduce-checks).
+
+## Historial de publicaciones y verificaciones
+
+Los registros fechados que siguen describen los resultados observados y las comprobaciones pendientes en el momento de cada publicación, no necesariamente el estado de hoy.
+
+### Sites v84 · Leer las evidencias, no solo el índice
+
+[Registro de publicación y verificación](verification/release-v84-2026-12-31.json) · [Portada](https://brange.jimblogic.chatgpt.site/es/) · [Estado de datos](https://brange.jimblogic.chatgpt.site/es/estado-datos)
+
+31 de diciembre: el índice público, el peso nominal, las series visibles y los cierres diarios registrados se explican por separado en ambos idiomas. Una puntuación retenida o no verificable ya no implica una cobertura medida de cero; se explicita el máximo de la política pública, los valores restringidos siguen excluidos y se distingue el periodo observado, la comprobación de la fuente y la edición guardada. El cierre natural del mismo día con v83 precedió a esta publicación: 51/100, 87 % de peso, 9/10 señales aptas, 12/14 entradas del modelo y 24/28 ventanas diarias verificadas (21 puntuales). No se solicitó una nueva ingesta.
+
+El control completo sin conexión pasó tanto en Sites como en el espejo público (394 pruebas, ocho etapas). Ocho respuestas públicas, incluida la instantánea inmutable y las comparaciones, fueron idénticas byte a byte; el calendario solo cambió la hora de consulta y la serie restringida siguió devolviendo su HTTP 404 previsto. El registro recoge las rutas y los hashes exactos. Los 778 archivos del código fuente permitido coinciden con el commit desplegado; los 261 excluidos del espejo público siguen intactos. No se cambiaron fórmulas, esquema de base de datos, política de publicación, datos históricos de prueba, dependencias ni horarios. Reversión: restaurar v83 sin reiniciar los datos guardados.
+
+### Sites v83 · Privacidad y metadatos de la beta
 
 [Registro de publicación y verificación](verification/release-v83-2026-12-30.json) · [Privacidad (ES)](https://brange.jimblogic.chatgpt.site/es/privacidad) · [Privacidad (EN)](https://brange.jimblogic.chatgpt.site/en/privacy)
 
 30 de diciembre: política bilingüe corregida (analítica automática del alojamiento y cookie de seguridad observada de Cloudflare). Metadatos de beta educativa y etiquetas de idioma comprobados; se mantiene el bloqueo de indexación mientras se revisan los derechos de redistribución. 372/372 pruebas, las ocho etapas del control sin conexión y el histórico de 323 meses permanecen sin cambios. Cuatro interfaces de datos idénticas y calendario sin cambios salvo la hora de consulta. No se ha forzado ninguna ingesta; primer cierre natural bajo v83 pendiente. Reversión: v82 sin modificar D1.
 
-## Sites v82 (publicación histórica)
+### Sites v82 (publicación histórica)
 
 [Registro de publicación · 29 dic](verification/release-v82.json) · [Primer cierre natural · 30 dic 2026](verification/observation-v82-2026-12-30.json) · [Instantánea pública](https://brange.jimblogic.chatgpt.site/api/snapshots/bc-c0226c08acad3ca7f54dcf6b)
 
@@ -17,14 +48,14 @@ El 30 de diciembre la edición se guardó a las 05:01:56 de Madrid en un intento
 
 Se comprobaron portada y calendario en español e inglés, temas claro y oscuro, teclado y cinco tamaños en Chromium. Quedan fuera los dispositivos físicos. El registro original de v82 aconsejaba mantener el repositorio privado; actualmente es público, pero es necesario revisar los [derechos de cada fuente](research/PRODUCER_NATIVE_MIGRATION_20261228.md) antes de redistribuir. Para volver atrás, restaura la versión guardada v81 sin modificar D1.
 
-La aplicación desplegada de referencia se refleja en [sites-current](sites-current/); el [manifiesto de sincronización de código fuente](sites-current/SOURCE_SYNC_MANIFEST.json) enumera 777 archivos mediante hashes de objetos Git (v83). Que el repositorio sea público no otorga derechos de redistribución de datos; se mantienen el bloqueo de indexación de la beta y las restricciones de publicación. Las versiones anteriores se conservan en Git y Sites. No se ha habilitado la ingesta ni el despliegue mediante GitHub Actions.
+La aplicación desplegada de referencia se refleja en [sites-current](sites-current/); el [manifiesto de sincronización de código fuente](sites-current/SOURCE_SYNC_MANIFEST.json) enumera ahora 778 archivos mediante hashes de objetos Git (v84; v83 tenía 777). Que el repositorio sea público no otorga derechos de redistribución de datos; se mantienen el bloqueo de indexación de la beta y las restricciones de publicación. Las versiones anteriores se conservan en Git y Sites. No se ha habilitado la ingesta ni el despliegue mediante GitHub Actions.
 
 - [Calendario de fiabilidad](https://brange.jimblogic.chatgpt.site/es/estado-datos#reliability): el 30 de diciembre, 23/28 ventanas verificadas, 20 antes de las 06:00, 5 consecutivas y 5 registros ausentes.
 - [Comparación semanal histórica](https://brange.jimblogic.chatgpt.site/es/?compare=week#daily-brief-title): reconstrucción con el mismo método del 21 de diciembre = 50/100 al 87 %, y del 28 de diciembre = 51/100 al 87 %; variación exacta de +1,08046 puntos. Cambia de idioma o utiliza atrás/adelante sin perder la comparación.
 - [Reproducción aritmética independiente](verification/README.md): 16/16 resultados del índice coincidentes, 8/8 pruebas independientes en Python y conjunto de prueba de datos públicos almacenado.
 - [Revisión de fuentes](sites-current/docs/RELIABILITY_REVIEW_20261228.md) y [carencias operativas](verification/operational-gaps-2026-12-28.md). La [referencia pública de Bitcoin](https://brange.jimblogic.chatgpt.site/es/bitcoin) es distinta de los datos históricos de BTC cuya publicación está restringida.
 
-- [Laboratorio histórico (ES)](https://brange.jimblogic.chatgpt.site/es/laboratorio-historico) · [EN](https://brange.jimblogic.chatgpt.site/en/historical-lab): 323 cortes mensuales retrospectivos, 131 puntuables y 192 retenidos. Nueve archivos de ABCM y las observaciones nativas suman 60.154. Sin dependencia de ABCM en tiempo de ejecución ni cambios en las ediciones reales o el modelo activo.
+- [Laboratorio histórico (ES)](https://brange.jimblogic.chatgpt.site/es/laboratorio-historico) · [EN](https://brange.jimblogic.chatgpt.site/en/historical-lab): 323 cortes mensuales retrospectivos, 131 puntuables y 192 sin puntuación. Nueve archivos de ABCM y las observaciones nativas suman 60.154. Sin dependencia de ABCM en tiempo de ejecución ni cambios en las ediciones reales o el modelo activo.
 - [Metodología del laboratorio histórico, procedencia de datos y límites](sites-current/docs/HISTORICAL_LAB_20261228.md). El [verificador independiente](sites-current/scripts/verify-historical-lab.py) comprobó las 3.230 entradas de señales y los 5.491 pares fecha/valor; los índices compuestos con aritmética decimal exacta coinciden. Se mantienen documentadas 56 diferencias históricas de un punto por el redondeo laboral. La presentación de INDPRO distingue ahora las bases de referencia.
 - [Control completo de publicación sin conexión de v81](sites-current/evidence/history-lab/release-gate.json): 335/335 pruebas de Sites, ocho pruebas independientes del índice público, los 323 resultados mensuales, regeneración determinista de informes, comprobación de tipos, análisis estático y compilación correctos, y relectura sintética sin cambios de estado. [Evidencia de navegador](sites-current/evidence/history-lab/browser-qa.json): escritorio de 1363 píxeles CSS y ventanas integradas locales de 320/390/768 píxeles CSS; ES/EN, claro/oscuro, CSV y comparación directa.
 - [Comprobaciones en producción de v81](verification/live-v81-checks.json): 16 HTTP 200 y un 503 restringido previsto; las series originales, los valores derivados, el modelo público y su cobertura coinciden con la edición anterior (51/100, 87 %, 16.241 observaciones). La siguiente comprobación diaria ordinaria estaba pendiente.
@@ -52,6 +83,7 @@ La aplicación desplegada de referencia se refleja en [sites-current](sites-curr
 | 81 | `3b9b30af9830162ae7b8f78132a4d52a5e0a7a95` | Laboratorio histórico retrospectivo, aritmética independiente y control de desviaciones en la publicación; sin cambios en el índice activo |
 | 82 | `8ffe4d0979b98426bdddd9216357e650bfa09386` | Separación entre cierre diario y verificación de la edición actual. Sin cambios en proveedores, histórico ni programación. |
 | 83 | `9b0c81737d73d2c5414aea04a3523a39a8e8c413` | Información bilingüe de privacidad y metadatos de la beta; sin cambios en datos, modelo, programación ni política de indexación. |
+| 84 | `6ae164c3992dd28aebd2140eb501b5ab10ebd994` | Claridad de datos e interpretación de estados retenidos en ambos idiomas; sin cambios de fórmulas, datos ni horarios. |
 
 ### v80: resiliencia y control de publicación
 
