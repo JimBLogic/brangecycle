@@ -8,6 +8,8 @@ QU={'federalDebt','debtToGdp','realGdpGrowth'}
 ALLOWED=MO|QU|{'treasury10y','treasury2y','yieldCurve','oil','dollar'}
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 sha=lambda b:hashlib.sha256(b).hexdigest()
+def require(condition,reason):
+ if not condition:raise ValueError(reason)
 def load(b):return json.loads(b,parse_int=D,parse_float=D)
 def m_end(x):return x.replace(day=calendar.monthrange(x.year,x.month)[1])
 def p_end(k,x):
@@ -16,36 +18,36 @@ def p_end(k,x):
  return x
 def rows(v):return [(dt.date.fromisoformat(x['date']),x['value']) for x in v]
 def strict_points(v):
- assert all(type(p['value']) is D and p['value'].is_finite() for p in v)
- assert all(a['date']<b['date'] for a,b in zip(v,v[1:]))
- assert all(dt.date.fromisoformat(p['date']).isoformat()==p['date'] for p in v)
+ require(all(type(p['value']) is D and p['value'].is_finite() for p in v),'Non-finite or non-numeric observation')
+ require(all(a['date']<b['date'] for a,b in zip(v,v[1:])),'Unordered or duplicate observation dates')
+ require(all(dt.date.fromisoformat(p['date']).isoformat()==p['date'] for p in v),'Non-canonical observation date')
 def read_inputs(report):
  raw=gzip.decompress((ROOT/'evidence/history-lab/public-edition-20261228.json.gz').read_bytes())
  n=load(raw); mraw=(ROOT/'lib/archive-manifest.json').read_bytes(); m=load(mraw); integ=report['integrity']
- assert sha(raw)==integ['nativeFixtureSha256'] and n['sourceResponseSha256']==integ['nativeResponseSha256']
- assert n['editionVariant']==report['modelVersion']=='brange-public-beta-4'
- assert n['editionAt']==report['nativeEditionAt']=='2026-12-28T04:02:40.411Z'
- assert sha(mraw)==integ['archiveManifestSha256'] and m['edition']==report['archiveEditionAt']=='2026-12-04T07:58:52.946Z'
- assert n['recordedPublicScore']==51 and n['recordedPublicCoverage']==D('.87')
- assert set(n['series'])==ALLOWED and sum(map(len,n['series'].values()))==16241
- assert len(m['series'])==9
+ require(sha(raw)==integ['nativeFixtureSha256'] and n['sourceResponseSha256']==integ['nativeResponseSha256'],'Native fixture digest mismatch')
+ require(n['editionVariant']==report['modelVersion']=='brange-public-beta-4','Unexpected model version')
+ require(n['editionAt']==report['nativeEditionAt']=='2026-12-28T04:02:40.411Z','Native edition mismatch')
+ require(sha(mraw)==integ['archiveManifestSha256'] and m['edition']==report['archiveEditionAt']=='2026-12-04T07:58:52.946Z','Archive manifest digest or edition mismatch')
+ require(n['recordedPublicScore']==51 and n['recordedPublicCoverage']==D('.87'),'Native score or coverage mismatch')
+ require(set(n['series'])==ALLOWED and sum(map(len,n['series'].values()))==16241,'Native series or count mismatch')
+ require(len(m['series'])==9,'Archive series count mismatch')
  old={}
  for k,e in m['series'].items():
-  assert k in ALLOWED and '/' not in e['file'] and '\\' not in e['file']
+  require(k in ALLOWED and '/' not in e['file'] and '\\' not in e['file'],'Disallowed archive key or path')
   b=(ROOT/'public/history'/e['file']).read_bytes(); h=sha(b)
-  assert h==integ['archiveFilesSha256'][k] and e['file'].endswith('-'+h[:16]+'.json')
+  require(h==integ['archiveFilesSha256'][k] and e['file'].endswith('-'+h[:16]+'.json'),f'Archive file digest mismatch: {k}')
   v=load(b);strict_points(v)
-  assert len(v)==e['count'] and v[0]['date']==e['first'] and v[-1]['date']==e['last']
-  assert v[-1]['date']<'2015-01-01'<=n['series'][k][0]['date']
+  require(len(v)==e['count'] and v[0]['date']==e['first'] and v[-1]['date']==e['last'],f'Archive boundaries mismatch: {k}')
+  require(v[-1]['date']<'2015-01-01'<=n['series'][k][0]['date'],f'Archive and native intervals overlap: {k}')
   old[k]=v
- assert set(integ['archiveFilesSha256'])==set(old) and sum(map(len,old.values()))==43913
+ require(set(integ['archiveFilesSha256'])==set(old) and sum(map(len,old.values()))==43913,'Archive digest keys or total count mismatch')
  merged={}
  for k,v in n['series'].items():
   strict_points(v); merged[k]=rows(old.get(k,[])+v)
-  assert all(a[0]<b[0] for a,b in zip(merged[k],merged[k][1:]))
+  require(all(a[0]<b[0] for a,b in zip(merged[k],merged[k][1:])),f'Merged dates unordered: {k}')
   actual=report['seriesCoverage'][k]
-  assert (actual['nativeCount'],actual['archiveCount'],actual['combinedCount'])==(len(v),len(old.get(k,[])),len(merged[k]))
- assert sum(map(len,merged.values()))==60154
+  require((actual['nativeCount'],actual['archiveCount'],actual['combinedCount'])==(len(v),len(old.get(k,[])),len(merged[k])),f'Series coverage count mismatch: {k}')
+ require(sum(map(len,merged.values()))==60154,'Combined observation count mismatch')
  return merged
 def fresh(merged,k,cut):
  upto=[p for p in merged.get(k,[]) if p_end(k,p[0])<=cut]
@@ -100,27 +102,30 @@ def score(merged,cut,decimal=False):
 def main():
  raw=(ROOT/'lib/historical-lab-report.json').read_bytes(); report=json.loads(raw,parse_float=D)
  merged=read_inputs(report)
- assert report['mode']=='retrospective-revised-data' and report['pointInTime'] is False and report['publicationDatesKnown'] is False and report['minimumCoverage']==D('.7')
- assert set(report['seriesCoverage'])==ALLOWED|{'treasuryDebt'} and report['seriesCoverage']['treasuryDebt']['combinedCount']==0
- assert sum(v['archiveCount'] for v in report['seriesCoverage'].values())==43913 and sum(v['nativeCount'] for v in report['seriesCoverage'].values())==16241
- assert len(report['rows'])==323 and report['rows'][0]['date']=='2000-01-31' and report['rows'][-1]['date']=='2026-11-30'
+ require(report['mode']=='retrospective-revised-data' and report['pointInTime'] is False and report['publicationDatesKnown'] is False and report['minimumCoverage']==D('.7'),'Historical report mode or minimum coverage mismatch')
+ require(set(report['seriesCoverage'])==ALLOWED|{'treasuryDebt'} and report['seriesCoverage']['treasuryDebt']['combinedCount']==0,'Historical report series allowlist mismatch')
+ require(sum(v['archiveCount'] for v in report['seriesCoverage'].values())==43913 and sum(v['nativeCount'] for v in report['seriesCoverage'].values())==16241,'Historical report source counts mismatch')
+ require(len(report['rows'])==323 and report['rows'][0]['date']=='2000-01-31' and report['rows'][-1]['date']=='2026-11-30','Historical report row count or endpoints mismatch')
  scored=[];decimal_differences=collections.Counter();last=None
  for row in report['rows']:
-  cut=dt.date.fromisoformat(row['date']);assert cut==m_end(cut)
-  if last:assert cut==m_end(last+dt.timedelta(days=1))
+  cut=dt.date.fromisoformat(row['date'])
+  require(cut==m_end(cut) and cut.isoformat()==row['date'],f'Non-canonical monthly cutoff: {row["date"]}')
+  if last:require(cut==m_end(last+dt.timedelta(days=1)),f'Missing or duplicate month: {cut}')
   last=cut;v,w,s=score(merged,cut);dv,dw,ds=score(merged,cut,decimal=True)
-  assert (row['score'],row['coverage'],row['signalScores'])==(v,D(w)/100,s),row['date']
-  assert (v,w)==(dv,dw),row['date']
+  require((row['score'],row['coverage'],row['signalScores'])==(v,D(w)/100,s),f'Score, coverage or signal mismatch: {cut}')
+  require((v,w)==(dv,dw),f'Decimal composite mismatch: {cut}')
   for k in s:
-   if s[k]!=ds[k]:decimal_differences[k]+=1;assert k=='labour' and abs(s[k]-ds[k])==1
-  assert set(row['missingSignals'])=={k for k,x in s.items() if x is None}
-  assert (row['score'] is None)==(row['regime'] is None)
-  assert set(row['lastObservationDates'])==set(row['lastObservationValues'])==set(report['seriesCoverage'])
+   if s[k]!=ds[k]:
+    decimal_differences[k]+=1
+    require(k=='labour' and abs(s[k]-ds[k])==1,f'Unexpected Decimal rounding difference: {cut}, {k}')
+  require(set(row['missingSignals'])=={k for k,x in s.items() if x is None},f'Missing signal list mismatch: {cut}')
+  require((row['score'] is None)==(row['regime'] is None),f'Score/regime nullability mismatch: {cut}')
+  require(set(row['lastObservationDates'])==set(row['lastObservationValues'])==set(report['seriesCoverage']),f'Observation evidence keys mismatch: {cut}')
   for k,d in row['lastObservationDates'].items():
    upto=[x for x in merged.get(k,[]) if p_end(k,x[0])<=cut];p=upto[-1] if upto else (None,None)
-   assert (d,row['lastObservationValues'][k])==(p[0].isoformat() if p[0] else None,p[1]),(row['date'],k)
+   require((d,row['lastObservationValues'][k])==(p[0].isoformat() if p[0] else None,p[1]),f'Observation evidence mismatch: {cut}, {k}')
   if row['score'] is not None:scored.append(row['date'])
- assert report['firstScoredDate']==scored[0]=='2016-01-31' and report['lastScoredDate']==scored[-1]=='2026-11-30'
- assert len(scored)==131 and decimal_differences=={'labour':56}
+ require(len(scored)==131 and report['firstScoredDate']==scored[0]=='2016-01-31' and report['lastScoredDate']==scored[-1]=='2026-11-30','Scored month count or endpoints mismatch')
+ require(decimal_differences=={'labour':56},'Unexpected Decimal rounding difference count')
  print(json.dumps({'status':'PASS_INDEPENDENT_HISTORICAL_LAB','report_sha256':sha(raw),'checkedMonths':len(report['rows']),'scoredMonths':len(scored),'signalChecks':len(report['rows'])*10,'evidenceDateValueChecks':len(report['rows'])*17,'decimalExactCompositeDifferences':0,'decimalSignalHalfTieDifferences':dict(decimal_differences)},indent=2))
 if __name__=='__main__':main()

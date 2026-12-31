@@ -1,7 +1,7 @@
 {
   "sourceProject": "appgprj_6ace4c9cb44881918b979e11d440c586",
-  "sitesVersion": 84,
-  "sitesCommit": "6ae164c3992dd28aebd2140eb501b5ab10ebd994",
+  "sitesVersion": 85,
+  "sitesCommit": "ce67886831fcd19f3aa10be7161587b744b11df7",
   "pathPrefix": "sites-current/",
   "files": [
     {
@@ -27,12 +27,12 @@
     {
       "path": "README.md",
       "mode": "100644",
-      "sha": "f4dc6f1940d381540ec919323c9dfa6e0868200e"
+      "sha": "116c829a4eaac99270bc8a8a4f169f9678edf64e"
     },
     {
       "path": "app/[locale]/[[...path]]/page.tsx",
       "mode": "100644",
-      "sha": "8dfd0566389f0c6f7536cdfe926921a53786978c"
+      "sha": "43c47a8eab62473fb93ddf48d78e9c80f1fdc8cd"
     },
     {
       "path": "app/api/bitcoin-reference/route.ts",
@@ -57,7 +57,7 @@
     {
       "path": "app/api/data/route.ts",
       "mode": "100644",
-      "sha": "15e95fdaf2cd38658305692c9821d10094e609a8"
+      "sha": "0306bc50593b666df4f12d2afa4c8946de1f6064"
     },
     {
       "path": "app/api/export/route.ts",
@@ -87,7 +87,7 @@
     {
       "path": "app/api/macro/data/route.ts",
       "mode": "100644",
-      "sha": "ee9db4065c8cc7591c2aa513fc0a3721dae6ce4c"
+      "sha": "5464796d68aa6e2e91c216ce20ab5f0206298458"
     },
     {
       "path": "app/api/macro/health/route.ts",
@@ -692,7 +692,7 @@
     {
       "path": "docs/RELEASE_GATE.md",
       "mode": "100644",
-      "sha": "23c3f0cfe096a396fc24aab32822c710b7a61a0c"
+      "sha": "20aa0cd1c210beed0ba1680bca4510618487c326"
     },
     {
       "path": "docs/RELIABILITY_BETA_2.md",
@@ -947,7 +947,7 @@
     {
       "path": "lib/durable-refresh-proof.ts",
       "mode": "100644",
-      "sha": "0415196c88e7990990c18d17341e7b267d64c799"
+      "sha": "4933150f2ddf3d639252c685e42e1df49c41809b"
     },
     {
       "path": "lib/economics/annual-base.ts",
@@ -1072,7 +1072,7 @@
     {
       "path": "lib/macro-core/app/api/data/route.ts",
       "mode": "100644",
-      "sha": "fde96de62a2b3845a069c5cacbe996a18c07510e"
+      "sha": "a69aac5ce4d82e98ed75f72d260f1123efe16337"
     },
     {
       "path": "lib/macro-core/app/api/health/route.ts",
@@ -1172,7 +1172,7 @@
     {
       "path": "lib/macro-core/app/monitor.tsx",
       "mode": "100644",
-      "sha": "d29eff1698289929525113392fd2c0953e3eb49f"
+      "sha": "3047879889ad160abfb176c3654c0afe951fbd2f"
     },
     {
       "path": "lib/macro-core/app/privacidad/ClearLocalPreferencesButton.tsx",
@@ -1387,7 +1387,7 @@
     {
       "path": "lib/public-release.ts",
       "mode": "100644",
-      "sha": "7583251d8cfd63b2452c8ef98811107a1ec6ef42"
+      "sha": "497f0f0cc410a7879d6d6aa2bc9e230506801141"
     },
     {
       "path": "lib/public-reliability.ts",
@@ -1452,7 +1452,7 @@
     {
       "path": "lib/shared-source.ts",
       "mode": "100644",
-      "sha": "929f479708c4e5ff974210636f9252c133f6ccb0"
+      "sha": "de1a13c280e713b883b878733774f2cce8c151fa"
     },
     {
       "path": "lib/signal-method-display.ts",
@@ -3352,7 +3352,7 @@
     {
       "path": "scripts/release-check.mjs",
       "mode": "100644",
-      "sha": "9af377f3ea23eac925c6de7fbc3ef2031fe8bb9a"
+      "sha": "6a1dc353eb2c9efcbd0cea1c9a008912373ae878"
     },
     {
       "path": "scripts/render-brand-proof.mjs",
@@ -3385,6 +3385,11 @@
       "sha": "728416424d5d2f4c9a746d53621668225645356c"
     },
     {
+      "path": "scripts/test-verify-historical-lab.py",
+      "mode": "100644",
+      "sha": "e1227f629211349cc7c66038a11326d121ce5704"
+    },
+    {
       "path": "scripts/validate-index.mjs",
       "mode": "100644",
       "sha": "356d9703d2093385137a3b15f6051efddbbc44de"
@@ -3397,7 +3402,7 @@
     {
       "path": "scripts/verify-historical-lab.py",
       "mode": "100644",
-      "sha": "862aed40e0f5cb0e1024edbbfb14373c9931d591"
+      "sha": "3abaf2a1fedb08bbdba4a065f5088cb650a3010f"
     },
     {
       "path": "styles/bitcoin-tools.css",
@@ -3600,6 +3605,11 @@
       "sha": "65d04ad0c332af13adb9ef3ec96cd87c0faf5acc"
     },
     {
+      "path": "tests/evidence-gate-integration.test.mjs",
+      "mode": "100644",
+      "sha": "3f59ec6e56add9bf9a9a66464d655f3237f783ac"
+    },
+    {
       "path": "tests/fixtures/abcm-shared-1.5.json",
       "mode": "100644",
       "sha": "f215f3186c94b2db3a5ece21b1372dfd934525f6"
@@ -3742,7 +3752,7 @@
     {
       "path": "tests/release-check.test.mjs",
       "mode": "100644",
-      "sha": "b8ec3d11e56131573416f1762f06e6ec81eb7def"
+      "sha": "bce62962f8dbb1ca4ea98c6352c9c0fc086105b0"
     },
     {
       "path": "tests/reliability-v66.test.mjs",

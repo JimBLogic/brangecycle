@@ -1,12 +1,12 @@
 import {env} from "cloudflare:workers";
 import {POST as collect,readPersistedEdition} from "../../../../lib/macro-core/app/api/data/route";
-import {publicMacro} from "../../../../lib/public-release";
+import {publicNativeMacro} from "../../../../lib/public-release";
 import type {Data} from "../../../../lib/macro-core/app/monitor";
 import {errorResponse,readResponse} from "../../../../lib/http";
 export const dynamic = "force-dynamic";
 export async function GET(request:Request){
   const stored=await readPersistedEdition(request);
-  return stored?.ok?readResponse(request,publicMacro(await stored.json() as Data),0):errorResponse("NO_LOCAL_MACRO_EDITION");
+  return stored?.ok?readResponse(request,publicNativeMacro(await stored.json() as Data),0):errorResponse("NO_LOCAL_MACRO_EDITION");
 }
 export async function POST(request:Request){
   // Public deployment: writes stay disabled unless an authenticated owner is explicitly configured.

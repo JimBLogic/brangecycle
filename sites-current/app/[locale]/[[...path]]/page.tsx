@@ -18,7 +18,7 @@ import type {Locale,Edition,ChangeEvent} from '../../../lib/economics/types';
 import {link,LABELS,say} from '../../../lib/routes';
 import {Shell} from '../../../components/shell';
 import {Overview,CyclePage,SignalsPage,BitcoinPage,BriefsPage,LearnPage,TrustPage,PageIntro} from '../../../components/pages';
-import {publicHistoricalEdition,publicEdition,publicEvents,publicMacro} from '../../../lib/public-release';
+import {publicHistoricalEdition,publicEdition,publicEvents,publicNativeMacro} from '../../../lib/public-release';
 import {ReferencePrice} from '../../../components/bitcoin-reference';
 import {BetaEntryNotice} from '../../../components/beta-entry-notice';
 import {ARCHIVE_PAGE_SIZE} from '../../../lib/archive-page';
@@ -64,7 +64,7 @@ export default async function Page({params,searchParams}:{params:Promise<Params>
  const check=key==='home'||key==='macro'||key==='cycle'||key==='status'?await readPublicFreshness():null;
  if(key==='macro'){
   const local=await readPersistedEdition(new Request('https://brange.local/api/macro/data'));
-  const initialData=local?.ok?publicMacro(await local.json() as Data) as unknown as Data:null;
+  const initialData=local?.ok?publicNativeMacro(await local.json() as Data) as unknown as Data:null;
    const catalog=<SeriesAvailability locale={locale} macro={initialData} edition={edition?.committedAt===initialData?.requestedAt?edition:null}/>;
   const reference=<ReferencePrice locale={locale} quote={await readBitcoinReference()}/>;
   return <Shell locale={locale} active={key}><PublicBeta locale={locale}/>{initialData?

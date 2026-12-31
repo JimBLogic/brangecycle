@@ -56,7 +56,7 @@ type Detail = {
 type VisitBaseline = VisitBaselinePreference;
 export type Data = {
   editionVariant?: string;
-  updateEvidence?: {lastAttempt?: {started_at:string;outcome:string}|null;lastValidProviderQueryAt?:string|null;dailyCompletedAt?:string|null;active?:boolean};
+  updateEvidence?: {lastAttempt?: {started_at:string;outcome:string}|null;lastValidProviderQueryAt?:string|null;dailyCompletedAt?:string|null;active?:boolean}|null;
   health?: {status:string; indicators:Array<{indicator:string;source:string;status:string;last_attempt:string|null;last_success:string|null;last_valid_value:number|null;observation_date:string|null;failure_reason:string|null;fallback:{configured:string;active:string|null}}>};
   observedAt: string;
   requestedAt: string;
@@ -89,6 +89,7 @@ export type Data = {
     fred: string; bitcoinPrice: string; bitcoinNetwork: string; bitcoinHistory?: string; federalDebt?: string;
     fredAvailable?: number; fredTotal?: number; modelReady?: boolean;
     modelStatus?: "complete" | "provisional" | "withheld";
+    modelWithheldReason?: string;
     modelInputsAvailable?: number; modelInputsTotal?: number; availableWeight?: number;
     engineReady?: Record<string, boolean>; signalReady?: Record<string, boolean>; mode: string;
   };

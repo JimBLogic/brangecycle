@@ -26,6 +26,22 @@ BrangeCycle es un proyecto de investigación educativa, no una recomendación fi
 
 Los registros fechados que siguen describen los resultados observados y las comprobaciones pendientes en el momento de cada publicación, no necesariamente el estado de hoy.
 
+### Sites v85 · Verificar la edición antes de mostrar el índice
+
+[Registro de publicación y verificación](verification/release-v85-2026-12-31.json) · [Portada](https://brange.jimblogic.chatgpt.site/es/) · [Estado de datos](https://brange.jimblogic.chatgpt.site/es/estado-datos)
+
+31 de diciembre: se corrigieron dos defectos reproducibles de v84. El verificador histórico independiente podía mostrar un PASS falso con un informe vacío cuando la optimización de Python desactivaba las aserciones. Y el endpoint macro actual podía mostrar un índice sin verificar esa edición guardada exacta mientras la portada lo retenía.
+
+| Evidencia de la edición actual | Resultado público |
+|---|---|
+| Comprobación válida de esa edición hace 36 horas o menos | El modelo existente puede publicar el índice si el peso apto alcanza el 70 %. |
+| Comprobación válida pero peso medido inferior al 70 % | Sin índice compuesto; se conserva la cobertura parcial medida. |
+| Prueba ausente, inválida, futura o caducada | Sin índice actual; cobertura no verificable, no un cero medido. |
+
+La misma edición guardada puede conservar una comprobación anterior válida sin acreditar el cierre diario de hoy. Una fecha guardada no basta como prueba. El informe histórico de 323 meses, los datos de entrada, las fórmulas, las restricciones de publicación y los horarios no cambian. El control completo consta de nueve etapas; 407 pruebas de Node, 13 pruebas adversariales en Python (26 ejecuciones), ocho comprobaciones aritméticas independientes y una lectura sintética de edición sin cambios. Aún no se ha demostrado el primer cierre natural con esta versión.
+
+**Limitación pendiente:** la caché preexistente de 300 segundos del servidor y 30 segundos del cliente puede mostrar temporalmente revisiones distintas en portada y monitor macro durante una transición. La coherencia de una misma edición no demuestra sincronización instantánea. Es un diagnóstico separado y reproducible; véase la [prueba de transición de caché](verification/cache-transition-probe-v85.json). No se solicitó ingesta real ni migración de esquema. Reversión: restaurar v84 sin reiniciar los datos guardados.
+
 ### Sites v84 · Leer las evidencias, no solo el índice
 
 [Registro de publicación y verificación](verification/release-v84-2026-12-31.json) · [Portada](https://brange.jimblogic.chatgpt.site/es/) · [Estado de datos](https://brange.jimblogic.chatgpt.site/es/estado-datos)
@@ -48,7 +64,7 @@ El 30 de diciembre la edición se guardó a las 05:01:56 de Madrid en un intento
 
 Se comprobaron portada y calendario en español e inglés, temas claro y oscuro, teclado y cinco tamaños en Chromium. Quedan fuera los dispositivos físicos. El registro original de v82 aconsejaba mantener el repositorio privado; actualmente es público, pero es necesario revisar los [derechos de cada fuente](research/PRODUCER_NATIVE_MIGRATION_20261228.md) antes de redistribuir. Para volver atrás, restaura la versión guardada v81 sin modificar D1.
 
-La aplicación desplegada de referencia se refleja en [sites-current](sites-current/); el [manifiesto de sincronización de código fuente](sites-current/SOURCE_SYNC_MANIFEST.json) enumera ahora 778 archivos mediante hashes de objetos Git (v84; v83 tenía 777). Que el repositorio sea público no otorga derechos de redistribución de datos; se mantienen el bloqueo de indexación de la beta y las restricciones de publicación. Las versiones anteriores se conservan en Git y Sites. No se ha habilitado la ingesta ni el despliegue mediante GitHub Actions.
+La aplicación desplegada de referencia se refleja en [sites-current](sites-current/); el [manifiesto de sincronización de código fuente](sites-current/SOURCE_SYNC_MANIFEST.json) enumera ahora 780 archivos mediante hashes de objetos Git (v85; v84 tenía 778). Que el repositorio sea público no otorga derechos de redistribución de datos; se mantienen el bloqueo de indexación de la beta y las restricciones de publicación. Las versiones anteriores se conservan en Git y Sites. No se ha habilitado la ingesta ni el despliegue mediante GitHub Actions.
 
 - [Calendario de fiabilidad](https://brange.jimblogic.chatgpt.site/es/estado-datos#reliability): el 30 de diciembre, 23/28 ventanas verificadas, 20 antes de las 06:00, 5 consecutivas y 5 registros ausentes.
 - [Comparación semanal histórica](https://brange.jimblogic.chatgpt.site/es/?compare=week#daily-brief-title): reconstrucción con el mismo método del 21 de diciembre = 50/100 al 87 %, y del 28 de diciembre = 51/100 al 87 %; variación exacta de +1,08046 puntos. Cambia de idioma o utiliza atrás/adelante sin perder la comparación.
@@ -84,6 +100,7 @@ La aplicación desplegada de referencia se refleja en [sites-current](sites-curr
 | 82 | `8ffe4d0979b98426bdddd9216357e650bfa09386` | Separación entre cierre diario y verificación de la edición actual. Sin cambios en proveedores, histórico ni programación. |
 | 83 | `9b0c81737d73d2c5414aea04a3523a39a8e8c413` | Información bilingüe de privacidad y metadatos de la beta; sin cambios en datos, modelo, programación ni política de indexación. |
 | 84 | `6ae164c3992dd28aebd2140eb501b5ab10ebd994` | Claridad de datos e interpretación de estados retenidos en ambos idiomas; sin cambios de fórmulas, datos ni horarios. |
+| 85 | `ce67886831fcd19f3aa10be7161587b744b11df7` | Prueba de la edición exacta y verificación histórica estricta, conservando la cobertura parcial medida. |
 
 ### v80: resiliencia y control de publicación
 
