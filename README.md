@@ -26,6 +26,25 @@ BrangeCycle is an educational research project, not a financial recommendation o
 
 The dated records below describe each release's observed results and outstanding checks at the time, not necessarily today's status.
 
+### Sites v88 · The selected comparison must match the address
+
+[Release and verification record](verification/release-v88-2026-12-31.json) · [Navigation contract (EN)](sites-current/docs/COMPARISON_NAVIGATION.md) · [Portable browser fixture](verification/comparison-browser-fixture/README.md).
+
+The v87 English overview could correctly select the previous edition after a rapid Back/Forward, then show the weekly comparison several seconds later while the URL stayed unchanged. [Production reproduction](verification/production-v87-navigation-2026-12-31.json) records the observed mismatch and its unchanged current index (51/100, 87%). The underlying router event order was not captured.
+
+| Prior behavior | v88 |
+|---|---|
+| A stale restored component could display a different historical period. | The URL is the committed selection; stale SSR props and responses cannot render a mismatched baseline. |
+| Previous edition could request a date during loading. | Previous needs no date; the bilingual pending message says Comparing. |
+| Incomplete custom input could pretend to select an uncommitted period. | The last valid period stays selected; the input is a draft until a valid past date is entered. |
+| Back/Forward or page restoration could desynchronize the language link. | Location events reconcile both the controls and language link without a global history patch. |
+
+**Tests:** the same 13 regression tests produced 5 passes/8 failures on v87 and 13/13 on v88. Both full offline release gates passed with 445 Node tests, 21 historical-verifier methods and 8 independent public arithmetic tests each. Real Chromium component fixtures passed 18 interactions and two narrow 320/360 CSS-pixel iframe checks (not a complete Site or physical mobile device). The [reproducible fixture](verification/comparison-browser-fixture/README.md) uses only synthetic responses.
+
+**Production:** 14/14 localized routes and 17/17 HTTP/header/access checks passed; eight healthy data bodies and the restricted 404 were identical before and after deployment; the calendar differed only by its read time. All 18 additional SSR query cases selected the intended period, including malformed/future dates and the unmodified current score. Five completed rapid history sequences in real production Chrome (three EN, two ES) stayed consistent after 6.784–10.759 seconds; one additional Spanish attempt was inconclusive because its intermediate controls were not observed, and was rerun. Six desktop surfaces also passed. This is bounded evidence, not a guarantee of no future races.
+
+The current edition remains pinned, comparisons explicitly revalidate, and no model, stored historical report, provider rights, public access, API contract or collection schedule changed. First natural closure under this release and complete mobile-device QA remain pending. Rollback: restore v87 without resetting data.
+
 ### Sites v87 · A new reading must use its own evidence
 
 [Release and verification record](verification/release-v87-2026-12-31.json) · [Current-edition coherence (EN)](sites-current/docs/CURRENT_EDITION_COHERENCE.md) · [Public overview](https://brange.jimblogic.chatgpt.site/en/)
@@ -115,7 +134,7 @@ On 30 December the edition was saved at 05:01:56 Madrid time in one attempt with
 
 Checks covered both home and calendar pages in Spanish and English, light and dark themes, keyboard controls and five Chromium viewport sizes. Physical devices remain untested. The original v82 record advised keeping the repository private; it is now publicly visible, but review [source rights](research/PRODUCER_NATIVE_MIGRATION_20261228.md) before redistribution. To roll back, restore saved v81 without changing D1.
 
-The authoritative deployed application is mirrored in [sites-current](sites-current/); [the source sync manifest](sites-current/SOURCE_SYNC_MANIFEST.json) now enumerates 787 files by Git blob hash (v87; v86 had 781). Public repository visibility does not grant data redistribution rights; the beta’s indexing block and publication restrictions remain in effect. The prior versions are retained in Git and Sites. No GitHub Actions ingestion or deployment has been enabled.
+The authoritative deployed application is mirrored in [sites-current](sites-current/); [the source sync manifest](sites-current/SOURCE_SYNC_MANIFEST.json) now enumerates 790 files by Git blob hash (v88; v87 had 787). Public repository visibility does not grant data redistribution rights; the beta’s indexing block and publication restrictions remain in effect. The prior versions are retained in Git and Sites. No GitHub Actions ingestion or deployment has been enabled.
 
 - [Reliability calendar](https://brange.jimblogic.chatgpt.site/es/estado-datos#reliability): on 30 December, 23/28 verified windows, 20 before 06:00, 5 consecutive and 5 missing records.
 - [Historical weekly comparison](https://brange.jimblogic.chatgpt.site/es/?compare=week#daily-brief-title): same-method reconstruction of Dec 21 = 50/100 at 87%, Dec 28 = 51/100 at 87%; exact change +1.08046 points. Switch language or use back/forward without losing the comparison.
@@ -154,6 +173,7 @@ The authoritative deployed application is mirrored in [sites-current](sites-curr
 | 85 | `ce67886831fcd19f3aa10be7161587b744b11df7` | Exact-edition proof and fail-closed historical verification, with measured partial coverage preserved. |
 | 86 | `5d80e1ac8c37b8b983ffd7b9ac463fec0823bd7a` | Exact-proof recovery isolation and strict JSON arithmetic validation. |
 | 87 | `7a68e39f9ac8b13d41ff32be769e12b4011207dd` | Authoritative request-scoped edition and proof, immutable adaptation/date memo, no-store current interfaces. |
+| 88 | `5646fa5392e059ecdedea4a8ef7f04829ae10f8b` | URL-authoritative comparison selection, generation-bound responses, explicit custom drafts and bilingual history reconciliation. |
 
 ### v80 resilience and release gate
 

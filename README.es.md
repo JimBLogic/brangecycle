@@ -26,6 +26,25 @@ BrangeCycle es un proyecto de investigación educativa, no una recomendación fi
 
 Los registros fechados que siguen describen los resultados observados y las comprobaciones pendientes en el momento de cada publicación, no necesariamente el estado de hoy.
 
+### Sites v88 · La comparación seleccionada debe coincidir con la dirección
+
+[Registro de publicación y verificación](verification/release-v88-2026-12-31.json) · [Contrato de navegación (ES)](sites-current/docs/COMPARISON_NAVIGATION.es.md) · [Fixture reproducible de navegador](verification/comparison-browser-fixture/README.es.md).
+
+La portada inglesa de v87 podía seleccionar correctamente la edición anterior tras pulsar atrás/adelante rápidamente y, varios segundos después, mostrar la comparación semanal sin que la URL cambiase. La [reproducción en producción](verification/production-v87-navigation-2026-12-31.json) registra la discrepancia observada y el índice actual sin cambios (51/100, 87%). No se capturó el orden interno de los eventos del router.
+
+| Comportamiento anterior | v88 |
+|---|---|
+| Un componente restaurado obsoleto podía mostrar otro periodo histórico. | La URL es la selección confirmada; las props SSR y respuestas antiguas no pueden mostrar una referencia incompatible. |
+| Edición anterior podía pedir una fecha durante la carga. | No requiere fecha; el mensaje bilingüe indica Comparando. |
+| Una entrada personalizada incompleta podía aparentar seleccionar un periodo no confirmado. | El último periodo válido sigue seleccionado; la entrada es un borrador hasta elegir una fecha anterior válida. |
+| Atrás/adelante o restaurar página podía desincronizar el enlace de idioma. | Los eventos de ubicación reconcilian controles y enlace de idioma sin modificar globalmente el historial. |
+
+**Pruebas:** las mismas 13 regresiones dieron 5 éxitos/8 fallos en v87 y 13/13 en v88. Ambos controles completos sin conexión pasaron con 445 pruebas Node, 21 métodos del verificador histórico y 8 comprobaciones aritméticas públicas independientes cada uno. Los fixtures de componentes en Chromium real superaron 18 interacciones y dos anchos de 320/360 píxeles CSS en iframes (no equivalen al Site completo ni a un móvil físico). El [fixture reproducible](verification/comparison-browser-fixture/README.es.md) usa exclusivamente respuestas sintéticas.
+
+**Producción:** 14/14 rutas localizadas y 17/17 controles HTTP, cabeceras y acceso superados; ocho cuerpos de datos correctos y el 404 restringido fueron idénticos antes y después; el calendario solo cambió la hora de consulta. Los 18 casos SSR adicionales de consulta seleccionaron el periodo previsto, incluidas fechas inválidas o futuras, con el índice actual sin cambios. Las cinco secuencias rápidas de historial completadas en Chrome real de producción (tres EN, dos ES) mantuvieron la coherencia tras 6,784–10,759 segundos; un intento adicional en español fue inconcluso porque no se observaron los controles intermedios, y se repitió. Seis superficies de escritorio también pasaron. Es evidencia acotada, no una garantía de ausencia futura de carreras.
+
+La edición actual permanece fijada, las comparaciones revalidan explícitamente y no se modificaron modelo, informe histórico guardado, derechos de proveedores, acceso público, contratos de API ni horario de ingesta. Primer cierre natural con esta versión y comprobación completa en móvil pendientes. Reversión: restaurar v87 sin reiniciar datos.
+
 ### Sites v87 · Cada lectura debe usar su propia evidencia
 
 [Registro de publicación y verificación](verification/release-v87-2026-12-31.json) · [Coherencia de la edición actual (ES)](sites-current/docs/CURRENT_EDITION_COHERENCE.es.md) · [Portada pública](https://brange.jimblogic.chatgpt.site/es/)
@@ -115,7 +134,7 @@ El 30 de diciembre la edición se guardó a las 05:01:56 de Madrid en un intento
 
 Se comprobaron portada y calendario en español e inglés, temas claro y oscuro, teclado y cinco tamaños en Chromium. Quedan fuera los dispositivos físicos. El registro original de v82 aconsejaba mantener el repositorio privado; actualmente es público, pero es necesario revisar los [derechos de cada fuente](research/PRODUCER_NATIVE_MIGRATION_20261228.md) antes de redistribuir. Para volver atrás, restaura la versión guardada v81 sin modificar D1.
 
-La aplicación desplegada de referencia se refleja en [sites-current](sites-current/); el [manifiesto de sincronización de código fuente](sites-current/SOURCE_SYNC_MANIFEST.json) enumera ahora 787 archivos mediante hashes de objetos Git (v87; v86 tenía 781). Que el repositorio sea público no otorga derechos de redistribución de datos; se mantienen el bloqueo de indexación de la beta y las restricciones de publicación. Las versiones anteriores se conservan en Git y Sites. No se ha habilitado la ingesta ni el despliegue mediante GitHub Actions.
+La aplicación desplegada de referencia se refleja en [sites-current](sites-current/); el [manifiesto de sincronización de código fuente](sites-current/SOURCE_SYNC_MANIFEST.json) enumera ahora 790 archivos mediante hashes de objetos Git (v88; v87 tenía 787). Que el repositorio sea público no otorga derechos de redistribución de datos; se mantienen el bloqueo de indexación de la beta y las restricciones de publicación. Las versiones anteriores se conservan en Git y Sites. No se ha habilitado la ingesta ni el despliegue mediante GitHub Actions.
 
 - [Calendario de fiabilidad](https://brange.jimblogic.chatgpt.site/es/estado-datos#reliability): el 30 de diciembre, 23/28 ventanas verificadas, 20 antes de las 06:00, 5 consecutivas y 5 registros ausentes.
 - [Comparación semanal histórica](https://brange.jimblogic.chatgpt.site/es/?compare=week#daily-brief-title): reconstrucción con el mismo método del 21 de diciembre = 50/100 al 87 %, y del 28 de diciembre = 51/100 al 87 %; variación exacta de +1,08046 puntos. Cambia de idioma o utiliza atrás/adelante sin perder la comparación.
@@ -154,6 +173,7 @@ La aplicación desplegada de referencia se refleja en [sites-current](sites-curr
 | 85 | `ce67886831fcd19f3aa10be7161587b744b11df7` | Prueba de la edición exacta y verificación histórica estricta, conservando la cobertura parcial medida. |
 | 86 | `5d80e1ac8c37b8b983ffd7b9ac463fec0823bd7a` | Aislamiento de recuperación ante fallo de prueba exacta y validación aritmética JSON estricta. |
 | 87 | `7a68e39f9ac8b13d41ff32be769e12b4011207dd` | Edición y prueba autoritativas por petición, caché de adaptación/fechas inmutables e interfaces actuales sin almacenamiento. |
+| 88 | `5646fa5392e059ecdedea4a8ef7f04829ae10f8b` | Selección según URL, respuestas vinculadas a la generación, borradores de fecha explícitos y reconciliación bilingüe del historial. |
 
 ### v80: resiliencia y control de publicación
 

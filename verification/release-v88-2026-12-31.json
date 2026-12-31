@@ -1,0 +1,1499 @@
+{
+  "schema": "brangecycle-navigation-verification-v1",
+  "date": "2026-12-31",
+  "baseSource": "7a68e39f9ac8b13d41ff32be769e12b4011207dd",
+  "baseMirror": "9ad4acdf59c80427dc36ebafe4fcbf66cfe57846",
+  "candidateSource": "5646fa5392e059ecdedea4a8ef7f04829ae10f8b",
+  "candidateVersion": 88,
+  "state": "DEPLOYED_VERIFIED_AT_DESTINATION_BOUNDED_BROWSER_CHECKS",
+  "scope": "Comparison navigation and locale-link URL/selection coherence; pinned current evidence; no API, data, model, schedule, dependency, access or rights changes.",
+  "productionBaseline": "production-v87-navigation-2026-12-31.json",
+  "rootCause": "Observed v87 late selection mismatch after rapid back/forward. Stale SSR remount and unobserved external event reproduce deterministically; internal router cause not captured.",
+  "nodeRegression": {
+    "test_file_sha256": "cd3ad3972ebdee9571b5056742d0ab677499b9630dbbc18303bfdc1a309e64b3",
+    "v87": {
+      "pass": 5,
+      "fail": 8,
+      "log_sha256": "4c6f1b723e2bcb0dc11a42ec311eed54245a1745937a1fbd16ab66a6c6f552cd",
+      "testOutcomes": [
+        "✖ remount must reconcile stale SSR comparison props with the current address bar",
+        "✔ matching SSR selection does not refetch or flicker on initial mount",
+        "✔ clicking the same valid committed choice revalidates without another history entry",
+        "✖ previous is a valid pending comparison, not an invalid date prompt",
+        "✔ late response after rapid choices and popstate never replaces latest selection",
+        "✖ custom date draft preserves the committed URL selection and current result until a valid date",
+        "✖ external canonical reading-location event reconciles controls without appending history",
+        "✖ pageshow restores the canonical URL without appending history",
+        "✖ same-semantic SSR prop refresh does not cancel an in-flight valid URL comparison",
+        "✖ baseline-only SSR prop change with same exact proof and current model retains the active request",
+        "✖ new exact proof/model identity at the same URL cannot accept the old in-flight response",
+        "✔ history navigation discards incomplete custom draft and restores the canonical committed choice",
+        "✔ unmount aborts active request and removes every owned listener"
+      ]
+    },
+    "candidateCombined": {
+      "pass": 42,
+      "fail": 0,
+      "log_sha256": "6b21add869438af5f1855b41407d2e4c21e3363a93c73bf248df65617fdbf15d",
+      "testOutcomes": [
+        "✔ same-store transition is immediate: warm -> manual -> exact proof -> failed retry; validators track actual projection",
+        "✔ same-store warm proof expires only after exact 36h boundary",
+        "✔ native snapshot loss bypasses warm state; corrupt newest archive is ignored and retained fallback stays held",
+        "✔ lost D1 binding never serves warmed current data; reappearance is read afresh",
+        "✔ two independent D1 stores never inherit another store’s current verification",
+        "✔ duplicate different bytes at the same timestamp invalidate current proof, while deletion restores the unique edition",
+        "✔ comparison client accepts only the same current proof and projection, while a different baseline is allowed",
+        "✔ remount must reconcile stale SSR comparison props with the current address bar",
+        "✔ matching SSR selection does not refetch or flicker on initial mount",
+        "✔ clicking the same valid committed choice revalidates without another history entry",
+        "✔ previous is a valid pending comparison, not an invalid date prompt",
+        "✔ late response after rapid choices and popstate never replaces latest selection",
+        "✔ custom date draft preserves the committed URL selection and current result until a valid date"
+      ]
+    },
+    "candidateNewTests": {
+      "pass": 13,
+      "fail": 0
+    },
+    "otherFocusedTests": {
+      "pass": 29,
+      "fail": 0
+    },
+    "scope": "Real component handlers through pinned isolated React hook dispatcher and mock browser/fetch; not a browser runner."
+  },
+  "componentBrowser": {
+    "baseline": "component-v87-navigation-2026-12-31.json",
+    "candidate": "component-candidate-navigation-2026-12-31.json",
+    "candidateInteractionsPass": 18,
+    "isolatedNarrowIframesPass": 2,
+    "productionMobile": "NOT_TESTED",
+    "scope": "Real desktop Chrome synthetic comparison fixture; 320/360 CSS pixel iframes, no physical device or complete Site, no real provider requests.",
+    "actualTestBundleSha256": {
+      "v87": "278fd0397e39976518bea55e5f89fc5613d269f3b66cd5a65b5e5ddcbfae6830",
+      "candidate": "c4fef2d7b69b1325129af56922f7c833cb284f5fa5e396551c1adaad087da72b"
+    },
+    "portableBuilder": {
+      "path": "comparison-browser-fixture/README.md",
+      "report": {
+        "schema": "brangecycle-synthetic-comparison-browser-fixture-v1",
+        "scope": "LOCAL_SYNTHETIC_COMPONENT_ONLY",
+        "esbuild": "0.28.1",
+        "sourceHashes": {
+          "components/comparison.tsx": "c4630ea2a5f75c5cccf976c3a4c0a2ba8e57295857140e9ae623d9fa883eb98e",
+          "components/locale-link.tsx": "298eb1630220b7ce3fbc38ade10d55f33597758feddf334a060250391a9dfd3e",
+          "components/daily-reading.tsx": "516557940deb762d4e9687b4521e02d6a2bb893197fbe20cd6a848a501f8e9eb",
+          "lib/reading-comparison-location.ts": "7176d259a67135b6d77cb9c39ef06e4be90dabb8ef0d3dd5d1d63d95f21ec2f3",
+          "styles/concept-guide.css": "a09044fc69b88fdca09f8e3525a40bc88ce1d13e83715428b2c812c0a6dd6d2c",
+          "styles/daily-brief.css": "1f54e50455b18c9d1bf35749749c4de5eed75090f554383986e0f718fbddbcbd"
+        },
+        "bundleSha256": "737edd01ff4c2c863dff42d6553621868081789c54857cc7f21d25c56f3eb0e7",
+        "cssSha256": "de6c08c9aa3a4359cd83aca611ad604aeb38ff6f18497d9166ad3d6b800262f9",
+        "fixtureSha256": "515feeb0f60f62b6baef3ea66e3373dcb6716c168809ae46dc73936638ce6cec",
+        "applicationFetch": "MOCKED; non-comparison fetch denied; native browser navigation remains possible",
+        "production": false
+      },
+      "existingOutputRejected": true,
+      "twoRepeatBuildsSameBytes": true,
+      "note": "Portable builder uses programmatic esbuild; actual tested fixture used equivalent CLI bundle with different bytes. Exact source file hashes match."
+    }
+  },
+  "preDeploymentReadback": {
+    "checkedAt": "2026-12-31T08:33:09.251977+00:00",
+    "results": {
+      "data": {
+        "route": "/api/data",
+        "status": 200,
+        "expectedStatus": 200,
+        "sha256": "0c593c1958d21fc645f56342e5bf8032ce732608d5176dfd61324685f2f4202a",
+        "baseline_sha256": "0c593c1958d21fc645f56342e5bf8032ce732608d5176dfd61324685f2f4202a",
+        "byteIdentical": true,
+        "onlyAsOfMayDiffer": false,
+        "cacheControl": "no-store",
+        "etag": "\"0c593c1958d21fc645f56342e5bf8032ce732608d5176dfd61324685f2f4202a\"",
+        "pass": true
+      },
+      "health": {
+        "route": "/api/health",
+        "status": 200,
+        "expectedStatus": 200,
+        "sha256": "ede2b7fd99a0301b3aef1043899efbdf599bf7e72d0e40e23f673c8c5312eb55",
+        "baseline_sha256": "ede2b7fd99a0301b3aef1043899efbdf599bf7e72d0e40e23f673c8c5312eb55",
+        "byteIdentical": true,
+        "onlyAsOfMayDiffer": false,
+        "cacheControl": "no-store",
+        "etag": null,
+        "pass": true
+      },
+      "macro_data": {
+        "route": "/api/macro/data",
+        "status": 200,
+        "expectedStatus": 200,
+        "sha256": "49917520ec5fb2bd7c4a5c4de6a0ba817b228c0ec6b7c7a657b1cb2bf6ca0a9c",
+        "baseline_sha256": "49917520ec5fb2bd7c4a5c4de6a0ba817b228c0ec6b7c7a657b1cb2bf6ca0a9c",
+        "byteIdentical": true,
+        "onlyAsOfMayDiffer": false,
+        "cacheControl": "no-store",
+        "etag": "\"49917520ec5fb2bd7c4a5c4de6a0ba817b228c0ec6b7c7a657b1cb2bf6ca0a9c\"",
+        "pass": true
+      },
+      "reliability": {
+        "route": "/api/reliability",
+        "status": 200,
+        "expectedStatus": 200,
+        "sha256": "4caf3252e7d9b769c13f71071b8ff572f071af292b56d6f71b6b1f93e79e0eec",
+        "baseline_sha256": "1f30c397fabe6e3ab8c2c9f6af13390c11431a058fec057587499e3222ab0910",
+        "byteIdentical": false,
+        "onlyAsOfMayDiffer": true,
+        "cacheControl": "no-store",
+        "etag": "\"4caf3252e7d9b769c13f71071b8ff572f071af292b56d6f71b6b1f93e79e0eec\"",
+        "pass": true
+      },
+      "bitcoin-reference": {
+        "route": "/api/bitcoin-reference",
+        "status": 200,
+        "expectedStatus": 200,
+        "sha256": "bc1872c757fec2a7461e84230eaf10552a8c85602d78ca6c2257b1fb8d7e7401",
+        "baseline_sha256": "bc1872c757fec2a7461e84230eaf10552a8c85602d78ca6c2257b1fb8d7e7401",
+        "byteIdentical": true,
+        "onlyAsOfMayDiffer": false,
+        "cacheControl": "no-store",
+        "etag": "\"bc1872c757fec2a7461e84230eaf10552a8c85602d78ca6c2257b1fb8d7e7401\"",
+        "pass": true
+      },
+      "snapshot": {
+        "route": "/api/snapshots/bc-0493770d7a8e653eed5112a9",
+        "status": 200,
+        "expectedStatus": 200,
+        "sha256": "23d6e34a9933ce1aa647bddf7b2a5abc2189e2251199cd010136c05b06c71486",
+        "baseline_sha256": "23d6e34a9933ce1aa647bddf7b2a5abc2189e2251199cd010136c05b06c71486",
+        "byteIdentical": true,
+        "onlyAsOfMayDiffer": false,
+        "cacheControl": "private, max-age=3600, must-revalidate",
+        "etag": "\"23d6e34a9933ce1aa647bddf7b2a5abc2189e2251199cd010136c05b06c71486\"",
+        "pass": true
+      },
+      "reading": {
+        "route": "/api/reading?at=2026-12-31T04%3A07%3A11.202Z&previous=1",
+        "status": 200,
+        "expectedStatus": 200,
+        "sha256": "ef7b7f8c4a3d71c064d141e99312c09cdfa470a5e7c1ac950544331984704f7e",
+        "baseline_sha256": "ef7b7f8c4a3d71c064d141e99312c09cdfa470a5e7c1ac950544331984704f7e",
+        "byteIdentical": true,
+        "onlyAsOfMayDiffer": false,
+        "cacheControl": "no-store",
+        "etag": "\"ef7b7f8c4a3d71c064d141e99312c09cdfa470a5e7c1ac950544331984704f7e\"",
+        "pass": true
+      },
+      "compare_yesterday": {
+        "route": "/api/compare?before=bc-c0226c08acad3ca7f54dcf6b&after=bc-0493770d7a8e653eed5112a9",
+        "status": 200,
+        "expectedStatus": 200,
+        "sha256": "78e62381eb85a370413510293023c00384b2db1d87b9b3825a137328adde7a14",
+        "baseline_sha256": "78e62381eb85a370413510293023c00384b2db1d87b9b3825a137328adde7a14",
+        "byteIdentical": true,
+        "onlyAsOfMayDiffer": false,
+        "cacheControl": "private, max-age=30, must-revalidate",
+        "etag": "\"78e62381eb85a370413510293023c00384b2db1d87b9b3825a137328adde7a14\"",
+        "pass": true
+      },
+      "signal_m2": {
+        "route": "/api/signals/m2?limit=5",
+        "status": 200,
+        "expectedStatus": 200,
+        "sha256": "b4349a3aa9075127f5370a8cad59519c5dcb5621c8c7deedf7dd07e3fd1713d1",
+        "baseline_sha256": "b4349a3aa9075127f5370a8cad59519c5dcb5621c8c7deedf7dd07e3fd1713d1",
+        "byteIdentical": true,
+        "onlyAsOfMayDiffer": false,
+        "cacheControl": "no-store",
+        "etag": "\"b4349a3aa9075127f5370a8cad59519c5dcb5621c8c7deedf7dd07e3fd1713d1\"",
+        "pass": true
+      },
+      "signal_restricted": {
+        "route": "/api/signals/bitcoin?limit=1",
+        "status": 404,
+        "expectedStatus": 404,
+        "sha256": "5c5763be8eec3357942b8fc29143e3f82b4a78d2276ca6cc5367b09a2387da65",
+        "baseline_sha256": "5c5763be8eec3357942b8fc29143e3f82b4a78d2276ca6cc5367b09a2387da65",
+        "byteIdentical": true,
+        "onlyAsOfMayDiffer": false,
+        "cacheControl": "no-store",
+        "etag": null,
+        "pass": true
+      }
+    },
+    "routes": {
+      "/en/": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/en",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {
+          "Public maximum": true,
+          "Not a probability of recession.": true,
+          "9 of 10 signals": true
+        },
+        "pass": true
+      },
+      "/es/": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/es",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {
+          "Máximo público": true,
+          "No es una probabilidad de recesión.": true,
+          "9 de 10 señales": true
+        },
+        "pass": true
+      },
+      "/en/cycle": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/en/cycle",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {},
+        "pass": true
+      },
+      "/es/ciclo": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/es/ciclo",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {},
+        "pass": true
+      },
+      "/en/data-status": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/en/data-status",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {
+          "Observation period": true,
+          "Retained valid observation": true,
+          "Not published in the beta": true,
+          "Frequency": true
+        },
+        "pass": true
+      },
+      "/es/estado-datos": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/es/estado-datos",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {
+          "Periodo observado": true,
+          "Dato válido conservado": true,
+          "No publicada en la beta": true,
+          "Frecuencia": true
+        },
+        "pass": true
+      },
+      "/en/method": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/en/method",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {
+          "last valid source check": true
+        },
+        "pass": true
+      },
+      "/es/metodo": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/es/metodo",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {
+          "última comprobación válida de las fuentes": true
+        },
+        "pass": true
+      },
+      "/en/macro-monitor": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/en/macro-monitor",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {
+          "CURRENT PUBLIC MACRO SERIES": true
+        },
+        "pass": true
+      },
+      "/es/monitor-macro": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/es/monitor-macro",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {
+          "SERIES MACRO PÚBLICAS AL DÍA": true
+        },
+        "pass": true
+      },
+      "/en/historical-lab": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/en/historical-lab",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {},
+        "pass": true
+      },
+      "/es/laboratorio-historico": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/es/laboratorio-historico",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {},
+        "pass": true
+      },
+      "/en/privacy": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/en/privacy",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {},
+        "pass": true
+      },
+      "/es/privacidad": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/es/privacidad",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {},
+        "pass": true
+      }
+    },
+    "status": "PASS"
+  },
+  "localSourceMirror": {
+    "status": "PASS_WORKING_TREE_SOURCE_MIRROR",
+    "baseSource": "7a68e39f9ac8b13d41ff32be769e12b4011207dd",
+    "baseMirrorManifestCount": 787,
+    "candidateFilesCompared": 790,
+    "excludedSourceUnchanged": 261,
+    "changedFiles": [
+      {
+        "path": "README.md",
+        "mode": "100644",
+        "sha": "f84154ff11c802147ca25f0045de207b45c553bb",
+        "sha256": "5ad84dfb9ff3d3d39bbed832e87fd93449c3b57b079d5b838c300fd93320b1be"
+      },
+      {
+        "path": "components/comparison.tsx",
+        "mode": "100644",
+        "sha": "079f76b796b2259d2459861f69dbea326ad35c22",
+        "sha256": "c4630ea2a5f75c5cccf976c3a4c0a2ba8e57295857140e9ae623d9fa883eb98e"
+      },
+      {
+        "path": "components/locale-link.tsx",
+        "mode": "100644",
+        "sha": "c6bc056305d07202d5b69c2c96729d5895e2cce1",
+        "sha256": "298eb1630220b7ce3fbc38ade10d55f33597758feddf334a060250391a9dfd3e"
+      },
+      {
+        "path": "docs/COMPARISON_NAVIGATION.es.md",
+        "mode": "100644",
+        "sha": "b9bdf99d1f870bc32c397826db971d297b360d62",
+        "sha256": "b9ea4ffaa4ff0a3d065be7ff54cc231fb2ded96335f97d16e0287a55e2687d1a"
+      },
+      {
+        "path": "docs/COMPARISON_NAVIGATION.md",
+        "mode": "100644",
+        "sha": "20bfbc7cf1dfddef2f8ace7d66ea41c5671b6a81",
+        "sha256": "1b9f02d22404f04a93284596b50e13686165dd18a61ac36e94ac114d2ed18cde"
+      },
+      {
+        "path": "lib/reading-comparison-location.ts",
+        "mode": "100644",
+        "sha": "bd92fa253ed810eaa217ae2202b7f8cef73c4203",
+        "sha256": "7176d259a67135b6d77cb9c39ef06e4be90dabb8ef0d3dd5d1d63d95f21ec2f3"
+      },
+      {
+        "path": "tests/comparison-controller.test.mjs",
+        "mode": "100644",
+        "sha": "338f2736447030e913d0248c638b18c9a8a08ff8",
+        "sha256": "cd3ad3972ebdee9571b5056742d0ab677499b9630dbbc18303bfdc1a309e64b3"
+      }
+    ]
+  },
+  "sourceGate": {
+    "nodeTests": 445,
+    "pythonReportedMethods": [
+      21,
+      8
+    ],
+    "gate": {
+      "schema": "brangecycle-release-gate-v1",
+      "scope": "FULL_OFFLINE_GATE",
+      "node": "v24.24.0",
+      "platform": "linux",
+      "packageSha256": "85ac03802d06c8d30718dea6094f846f90b7fa6cf7c21e1acc391a31bdeede21",
+      "lockfileSha256": "384176348f5f913b36dd8d9940bcaba85afa17ea4f846fbc08b08fab5483cf04",
+      "historicalReportSha256": "2d80be470ec8c689b894785f5729009b56fd485ab45400cdfe323c8a0db89650",
+      "historicalFixtureSha256": "7a510a1dae9601b0e06e4b81b42b82baa2c91ef66f3e84127c608016e2137d55",
+      "historicalVerifierSha256": "a9f965dcbd6ddcd78a5f207cc4b62606b3d3d069938cc57f1d087ff0ae589555",
+      "historicalVerifierTestsSha256": "8c1b76df796860b134aff3819a1c6b582208091588a233e797985588f0851066",
+      "fixtureSha256": "a4fb0729048d86bc9e72bf54e409efdaf8269750087d9f93ec9ebfa0eb25c6af",
+      "independentFilesSha256": {
+        "test_verify_public_score.py": "19461c0789f8d3c49608913948fc1cf4a61cd6e476894f14250a91343ed477c3",
+        "test-unchanged-native-readback.mjs": "51ce5e17f81237cb274a2aa9888d0efa3f9ed5b842ab86961ea4808542f2a58d",
+        "verify-public-score.py": "a050a7ca5d363f81ae5ffecbc544eceede1d10f7d0b39ae3529ec0ac091b8793"
+      },
+      "limitations": "Local checks only; no provider collection, deployment, scheduled-run proof, live data validation or mirror parity assertion.",
+      "status": "PASS_FULL_OFFLINE_GATE",
+      "results": [
+        {
+          "name": "test",
+          "status": "PASS",
+          "elapsedMs": 15546,
+          "exitCode": 0
+        },
+        {
+          "name": "typecheck",
+          "status": "PASS",
+          "elapsedMs": 14988,
+          "exitCode": 0
+        },
+        {
+          "name": "lint",
+          "status": "PASS",
+          "elapsedMs": 25431,
+          "exitCode": 0
+        },
+        {
+          "name": "history:check",
+          "status": "PASS",
+          "elapsedMs": 56594,
+          "exitCode": 0
+        },
+        {
+          "name": "build",
+          "status": "PASS",
+          "elapsedMs": 5638,
+          "exitCode": 0
+        },
+        {
+          "name": "independent-historical-arithmetic",
+          "status": "PASS",
+          "elapsedMs": 14833,
+          "exitCode": 0
+        },
+        {
+          "name": "historical-verifier-adversarial",
+          "status": "PASS",
+          "elapsedMs": 67483,
+          "exitCode": 0
+        },
+        {
+          "name": "independent-public-arithmetic",
+          "status": "PASS",
+          "elapsedMs": 928,
+          "exitCode": 0
+        },
+        {
+          "name": "synthetic-unchanged-native-readback",
+          "status": "PASS",
+          "elapsedMs": 951,
+          "exitCode": 0
+        }
+      ]
+    },
+    "logSha256": "86ebdbe575d25bdc319cff0e132f9d16ce729665ef4ae847e279c09f2d802bc3"
+  },
+  "mirrorGate": {
+    "nodeTests": 445,
+    "pythonReportedMethods": [
+      21,
+      8
+    ],
+    "gate": {
+      "schema": "brangecycle-release-gate-v1",
+      "scope": "FULL_OFFLINE_GATE",
+      "node": "v24.24.0",
+      "platform": "linux",
+      "packageSha256": "85ac03802d06c8d30718dea6094f846f90b7fa6cf7c21e1acc391a31bdeede21",
+      "lockfileSha256": "384176348f5f913b36dd8d9940bcaba85afa17ea4f846fbc08b08fab5483cf04",
+      "historicalReportSha256": "2d80be470ec8c689b894785f5729009b56fd485ab45400cdfe323c8a0db89650",
+      "historicalFixtureSha256": "7a510a1dae9601b0e06e4b81b42b82baa2c91ef66f3e84127c608016e2137d55",
+      "historicalVerifierSha256": "a9f965dcbd6ddcd78a5f207cc4b62606b3d3d069938cc57f1d087ff0ae589555",
+      "historicalVerifierTestsSha256": "8c1b76df796860b134aff3819a1c6b582208091588a233e797985588f0851066",
+      "fixtureSha256": "a4fb0729048d86bc9e72bf54e409efdaf8269750087d9f93ec9ebfa0eb25c6af",
+      "independentFilesSha256": {
+        "test_verify_public_score.py": "19461c0789f8d3c49608913948fc1cf4a61cd6e476894f14250a91343ed477c3",
+        "test-unchanged-native-readback.mjs": "51ce5e17f81237cb274a2aa9888d0efa3f9ed5b842ab86961ea4808542f2a58d",
+        "verify-public-score.py": "a050a7ca5d363f81ae5ffecbc544eceede1d10f7d0b39ae3529ec0ac091b8793"
+      },
+      "limitations": "Local checks only; no provider collection, deployment, scheduled-run proof, live data validation or mirror parity assertion.",
+      "status": "PASS_FULL_OFFLINE_GATE",
+      "results": [
+        {
+          "name": "test",
+          "status": "PASS",
+          "elapsedMs": 16001,
+          "exitCode": 0
+        },
+        {
+          "name": "typecheck",
+          "status": "PASS",
+          "elapsedMs": 9466,
+          "exitCode": 0
+        },
+        {
+          "name": "lint",
+          "status": "PASS",
+          "elapsedMs": 25406,
+          "exitCode": 0
+        },
+        {
+          "name": "history:check",
+          "status": "PASS",
+          "elapsedMs": 56548,
+          "exitCode": 0
+        },
+        {
+          "name": "build",
+          "status": "PASS",
+          "elapsedMs": 5011,
+          "exitCode": 0
+        },
+        {
+          "name": "independent-historical-arithmetic",
+          "status": "PASS",
+          "elapsedMs": 13845,
+          "exitCode": 0
+        },
+        {
+          "name": "historical-verifier-adversarial",
+          "status": "PASS",
+          "elapsedMs": 67363,
+          "exitCode": 0
+        },
+        {
+          "name": "independent-public-arithmetic",
+          "status": "PASS",
+          "elapsedMs": 897,
+          "exitCode": 0
+        },
+        {
+          "name": "synthetic-unchanged-native-readback",
+          "status": "PASS",
+          "elapsedMs": 766,
+          "exitCode": 0
+        }
+      ]
+    },
+    "logSha256": "8c630bdc4cc6c460632990cd77668869af7be6dd9631f54256d0549d819539dd"
+  },
+  "review": "Independent read-only review found no blocking issue. Client assumes unchanged server API contract for correct historical cutoff; no verified framework root cause.",
+  "limits": [
+    "First natural closure under v88 pending; no forced collection.",
+    "No claim of physical mobile, Safari, full Site mobile or actual BFCache restoration.",
+    "No data/model/rights changes.",
+    "Bounded repeated browser checks passed; no guarantee of future absence of intermittent races.",
+    "Merged GitHub source-mirror readback follows merge."
+  ],
+  "deployment": {
+    "id": "appgdep_6b3614155190819199535595caa41aaf",
+    "versionId": "appgprj_6ace4c9cb44881918b979e11d440c586~appgver_16bd98db4fdc8191a1b801680aee2631",
+    "source": "5646fa5392e059ecdedea4a8ef7f04829ae10f8b",
+    "publishedAt": "2026-12-31T08:36:46.382754+00:00",
+    "url": "https://brange.jimblogic.chatgpt.site",
+    "archiveSha256Local": "8f4afcca436cf523b9349c38bab1bdbb3097b441ed5182033d5ce64c2cb2e692",
+    "archiveStorageContentHash": "sha256:feccdd6541ecb2e052598382a6dbbaddb73caf7882d0373bb55ff6050d808453",
+    "sourceChangedFiles": 7,
+    "access": "public"
+  },
+  "postDeploymentReadback": {
+    "checkedAt": "2026-12-31T08:37:25.662017+00:00",
+    "results": {
+      "data": {
+        "route": "/api/data",
+        "status": 200,
+        "expectedStatus": 200,
+        "sha256": "0c593c1958d21fc645f56342e5bf8032ce732608d5176dfd61324685f2f4202a",
+        "baseline_sha256": "0c593c1958d21fc645f56342e5bf8032ce732608d5176dfd61324685f2f4202a",
+        "byteIdentical": true,
+        "onlyAsOfMayDiffer": false,
+        "cacheControl": "no-store",
+        "etag": "\"0c593c1958d21fc645f56342e5bf8032ce732608d5176dfd61324685f2f4202a\"",
+        "pass": true
+      },
+      "health": {
+        "route": "/api/health",
+        "status": 200,
+        "expectedStatus": 200,
+        "sha256": "ede2b7fd99a0301b3aef1043899efbdf599bf7e72d0e40e23f673c8c5312eb55",
+        "baseline_sha256": "ede2b7fd99a0301b3aef1043899efbdf599bf7e72d0e40e23f673c8c5312eb55",
+        "byteIdentical": true,
+        "onlyAsOfMayDiffer": false,
+        "cacheControl": "no-store",
+        "etag": null,
+        "pass": true
+      },
+      "macro_data": {
+        "route": "/api/macro/data",
+        "status": 200,
+        "expectedStatus": 200,
+        "sha256": "49917520ec5fb2bd7c4a5c4de6a0ba817b228c0ec6b7c7a657b1cb2bf6ca0a9c",
+        "baseline_sha256": "49917520ec5fb2bd7c4a5c4de6a0ba817b228c0ec6b7c7a657b1cb2bf6ca0a9c",
+        "byteIdentical": true,
+        "onlyAsOfMayDiffer": false,
+        "cacheControl": "no-store",
+        "etag": "\"49917520ec5fb2bd7c4a5c4de6a0ba817b228c0ec6b7c7a657b1cb2bf6ca0a9c\"",
+        "pass": true
+      },
+      "reliability": {
+        "route": "/api/reliability",
+        "status": 200,
+        "expectedStatus": 200,
+        "sha256": "dafa4d41005daa745a17a199d5cee3c3f5d61c14a66e1eb8e9e70f4134307621",
+        "baseline_sha256": "1f30c397fabe6e3ab8c2c9f6af13390c11431a058fec057587499e3222ab0910",
+        "byteIdentical": false,
+        "onlyAsOfMayDiffer": true,
+        "cacheControl": "no-store",
+        "etag": "\"dafa4d41005daa745a17a199d5cee3c3f5d61c14a66e1eb8e9e70f4134307621\"",
+        "pass": true
+      },
+      "bitcoin-reference": {
+        "route": "/api/bitcoin-reference",
+        "status": 200,
+        "expectedStatus": 200,
+        "sha256": "bc1872c757fec2a7461e84230eaf10552a8c85602d78ca6c2257b1fb8d7e7401",
+        "baseline_sha256": "bc1872c757fec2a7461e84230eaf10552a8c85602d78ca6c2257b1fb8d7e7401",
+        "byteIdentical": true,
+        "onlyAsOfMayDiffer": false,
+        "cacheControl": "no-store",
+        "etag": "\"bc1872c757fec2a7461e84230eaf10552a8c85602d78ca6c2257b1fb8d7e7401\"",
+        "pass": true
+      },
+      "snapshot": {
+        "route": "/api/snapshots/bc-0493770d7a8e653eed5112a9",
+        "status": 200,
+        "expectedStatus": 200,
+        "sha256": "23d6e34a9933ce1aa647bddf7b2a5abc2189e2251199cd010136c05b06c71486",
+        "baseline_sha256": "23d6e34a9933ce1aa647bddf7b2a5abc2189e2251199cd010136c05b06c71486",
+        "byteIdentical": true,
+        "onlyAsOfMayDiffer": false,
+        "cacheControl": "private, max-age=3600, must-revalidate",
+        "etag": "\"23d6e34a9933ce1aa647bddf7b2a5abc2189e2251199cd010136c05b06c71486\"",
+        "pass": true
+      },
+      "reading": {
+        "route": "/api/reading?at=2026-12-31T04%3A07%3A11.202Z&previous=1",
+        "status": 200,
+        "expectedStatus": 200,
+        "sha256": "ef7b7f8c4a3d71c064d141e99312c09cdfa470a5e7c1ac950544331984704f7e",
+        "baseline_sha256": "ef7b7f8c4a3d71c064d141e99312c09cdfa470a5e7c1ac950544331984704f7e",
+        "byteIdentical": true,
+        "onlyAsOfMayDiffer": false,
+        "cacheControl": "no-store",
+        "etag": "\"ef7b7f8c4a3d71c064d141e99312c09cdfa470a5e7c1ac950544331984704f7e\"",
+        "pass": true
+      },
+      "compare_yesterday": {
+        "route": "/api/compare?before=bc-c0226c08acad3ca7f54dcf6b&after=bc-0493770d7a8e653eed5112a9",
+        "status": 200,
+        "expectedStatus": 200,
+        "sha256": "78e62381eb85a370413510293023c00384b2db1d87b9b3825a137328adde7a14",
+        "baseline_sha256": "78e62381eb85a370413510293023c00384b2db1d87b9b3825a137328adde7a14",
+        "byteIdentical": true,
+        "onlyAsOfMayDiffer": false,
+        "cacheControl": "private, max-age=30, must-revalidate",
+        "etag": "\"78e62381eb85a370413510293023c00384b2db1d87b9b3825a137328adde7a14\"",
+        "pass": true
+      },
+      "signal_m2": {
+        "route": "/api/signals/m2?limit=5",
+        "status": 200,
+        "expectedStatus": 200,
+        "sha256": "b4349a3aa9075127f5370a8cad59519c5dcb5621c8c7deedf7dd07e3fd1713d1",
+        "baseline_sha256": "b4349a3aa9075127f5370a8cad59519c5dcb5621c8c7deedf7dd07e3fd1713d1",
+        "byteIdentical": true,
+        "onlyAsOfMayDiffer": false,
+        "cacheControl": "no-store",
+        "etag": "\"b4349a3aa9075127f5370a8cad59519c5dcb5621c8c7deedf7dd07e3fd1713d1\"",
+        "pass": true
+      },
+      "signal_restricted": {
+        "route": "/api/signals/bitcoin?limit=1",
+        "status": 404,
+        "expectedStatus": 404,
+        "sha256": "5c5763be8eec3357942b8fc29143e3f82b4a78d2276ca6cc5367b09a2387da65",
+        "baseline_sha256": "5c5763be8eec3357942b8fc29143e3f82b4a78d2276ca6cc5367b09a2387da65",
+        "byteIdentical": true,
+        "onlyAsOfMayDiffer": false,
+        "cacheControl": "no-store",
+        "etag": null,
+        "pass": true
+      }
+    },
+    "routes": {
+      "/en/": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/en",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {
+          "Public maximum": true,
+          "Not a probability of recession.": true,
+          "9 of 10 signals": true
+        },
+        "pass": true
+      },
+      "/es/": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/es",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {
+          "Máximo público": true,
+          "No es una probabilidad de recesión.": true,
+          "9 de 10 señales": true
+        },
+        "pass": true
+      },
+      "/en/cycle": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/en/cycle",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {},
+        "pass": true
+      },
+      "/es/ciclo": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/es/ciclo",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {},
+        "pass": true
+      },
+      "/en/data-status": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/en/data-status",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {
+          "Observation period": true,
+          "Retained valid observation": true,
+          "Not published in the beta": true,
+          "Frequency": true
+        },
+        "pass": true
+      },
+      "/es/estado-datos": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/es/estado-datos",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {
+          "Periodo observado": true,
+          "Dato válido conservado": true,
+          "No publicada en la beta": true,
+          "Frecuencia": true
+        },
+        "pass": true
+      },
+      "/en/method": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/en/method",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {
+          "last valid source check": true
+        },
+        "pass": true
+      },
+      "/es/metodo": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/es/metodo",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {
+          "última comprobación válida de las fuentes": true
+        },
+        "pass": true
+      },
+      "/en/macro-monitor": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/en/macro-monitor",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {
+          "CURRENT PUBLIC MACRO SERIES": true
+        },
+        "pass": true
+      },
+      "/es/monitor-macro": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/es/monitor-macro",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {
+          "SERIES MACRO PÚBLICAS AL DÍA": true
+        },
+        "pass": true
+      },
+      "/en/historical-lab": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/en/historical-lab",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {},
+        "pass": true
+      },
+      "/es/laboratorio-historico": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/es/laboratorio-historico",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {},
+        "pass": true
+      },
+      "/en/privacy": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/en/privacy",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {},
+        "pass": true
+      },
+      "/es/privacidad": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/es/privacidad",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {},
+        "pass": true
+      }
+    },
+    "status": "PASS"
+  },
+  "preVsPostData": {
+    "data": {
+      "byteIdentical": true,
+      "onlyAsOfMayDiffer": false
+    },
+    "health": {
+      "byteIdentical": true,
+      "onlyAsOfMayDiffer": false
+    },
+    "macro_data": {
+      "byteIdentical": true,
+      "onlyAsOfMayDiffer": false
+    },
+    "reliability": {
+      "byteIdentical": false,
+      "onlyAsOfMayDiffer": true
+    },
+    "bitcoin-reference": {
+      "byteIdentical": true,
+      "onlyAsOfMayDiffer": false
+    },
+    "snapshot": {
+      "byteIdentical": true,
+      "onlyAsOfMayDiffer": false
+    },
+    "reading": {
+      "byteIdentical": true,
+      "onlyAsOfMayDiffer": false
+    },
+    "compare_yesterday": {
+      "byteIdentical": true,
+      "onlyAsOfMayDiffer": false
+    },
+    "signal_m2": {
+      "byteIdentical": true,
+      "onlyAsOfMayDiffer": false
+    },
+    "signal_restricted": {
+      "byteIdentical": true,
+      "onlyAsOfMayDiffer": false
+    }
+  },
+  "headersAndAccessBoundary": {
+    "checkedAt": "2026-12-31T08:37:29.857079+00:00",
+    "scope": "Anonymous GET only; headers and body lengths, no credentials. Current conditional requests on same saved edition, no synthetic production changes.",
+    "results": {
+      "/en/ [validator=None]": {
+        "route": "/en/",
+        "validator": null,
+        "expectedStatus": 200,
+        "status": 200,
+        "requiredCacheControl": "no-store",
+        "cacheControl": "no-store, must-revalidate",
+        "etag": null,
+        "securityHeaders": {
+          "X-Robots-Tag": true,
+          "X-Content-Type-Options": true,
+          "Referrer-Policy": true,
+          "Permissions-Policy": true
+        },
+        "noWildcardCredentialCORS": true,
+        "bodyBytes": 179753,
+        "pass": true
+      },
+      "/es/monitor-macro [validator=None]": {
+        "route": "/es/monitor-macro",
+        "validator": null,
+        "expectedStatus": 200,
+        "status": 200,
+        "requiredCacheControl": "no-store",
+        "cacheControl": "no-store, must-revalidate",
+        "etag": null,
+        "securityHeaders": {
+          "X-Robots-Tag": true,
+          "X-Content-Type-Options": true,
+          "Referrer-Policy": true,
+          "Permissions-Policy": true
+        },
+        "noWildcardCredentialCORS": true,
+        "bodyBytes": 893394,
+        "pass": true
+      },
+      "/api/data [validator=None]": {
+        "route": "/api/data",
+        "validator": null,
+        "expectedStatus": 200,
+        "status": 200,
+        "requiredCacheControl": "no-store",
+        "cacheControl": "no-store",
+        "etag": "\"0c593c1958d21fc645f56342e5bf8032ce732608d5176dfd61324685f2f4202a\"",
+        "securityHeaders": {
+          "X-Robots-Tag": true,
+          "X-Content-Type-Options": true,
+          "Referrer-Policy": true,
+          "Permissions-Policy": true
+        },
+        "noWildcardCredentialCORS": true,
+        "bodyBytes": 16533,
+        "pass": true
+      },
+      "/api/data [validator=\"0c593c1958d21fc645f56342e5bf8032ce732608d5176dfd61324685f2f4202a\"]": {
+        "route": "/api/data",
+        "validator": "\"0c593c1958d21fc645f56342e5bf8032ce732608d5176dfd61324685f2f4202a\"",
+        "expectedStatus": 304,
+        "status": 304,
+        "requiredCacheControl": "no-store",
+        "cacheControl": "no-store",
+        "etag": "\"0c593c1958d21fc645f56342e5bf8032ce732608d5176dfd61324685f2f4202a\"",
+        "securityHeaders": {
+          "X-Robots-Tag": true,
+          "X-Content-Type-Options": true,
+          "Referrer-Policy": true,
+          "Permissions-Policy": true
+        },
+        "noWildcardCredentialCORS": true,
+        "bodyBytes": 0,
+        "pass": true
+      },
+      "/api/data [validator=\"wrong-prior-content\"]": {
+        "route": "/api/data",
+        "validator": "\"wrong-prior-content\"",
+        "expectedStatus": 200,
+        "status": 200,
+        "requiredCacheControl": "no-store",
+        "cacheControl": "no-store",
+        "etag": "\"0c593c1958d21fc645f56342e5bf8032ce732608d5176dfd61324685f2f4202a\"",
+        "securityHeaders": {
+          "X-Robots-Tag": true,
+          "X-Content-Type-Options": true,
+          "Referrer-Policy": true,
+          "Permissions-Policy": true
+        },
+        "noWildcardCredentialCORS": true,
+        "bodyBytes": 16533,
+        "pass": true
+      },
+      "/api/data [validator=*]": {
+        "route": "/api/data",
+        "validator": "*",
+        "expectedStatus": 200,
+        "status": 200,
+        "requiredCacheControl": "no-store",
+        "cacheControl": "no-store",
+        "etag": "\"0c593c1958d21fc645f56342e5bf8032ce732608d5176dfd61324685f2f4202a\"",
+        "securityHeaders": {
+          "X-Robots-Tag": true,
+          "X-Content-Type-Options": true,
+          "Referrer-Policy": true,
+          "Permissions-Policy": true
+        },
+        "noWildcardCredentialCORS": true,
+        "bodyBytes": 16533,
+        "pass": true
+      },
+      "/api/macro/data [validator=None]": {
+        "route": "/api/macro/data",
+        "validator": null,
+        "expectedStatus": 200,
+        "status": 200,
+        "requiredCacheControl": "no-store",
+        "cacheControl": "no-store",
+        "etag": "\"49917520ec5fb2bd7c4a5c4de6a0ba817b228c0ec6b7c7a657b1cb2bf6ca0a9c\"",
+        "securityHeaders": {
+          "X-Robots-Tag": true,
+          "X-Content-Type-Options": true,
+          "Referrer-Policy": true,
+          "Permissions-Policy": true
+        },
+        "noWildcardCredentialCORS": true,
+        "bodyBytes": 593895,
+        "pass": true
+      },
+      "/api/reading?at=2026-12-31T04%3A07%3A11.202Z&previous=1 [validator=None]": {
+        "route": "/api/reading?at=2026-12-31T04%3A07%3A11.202Z&previous=1",
+        "validator": null,
+        "expectedStatus": 200,
+        "status": 200,
+        "requiredCacheControl": "no-store",
+        "cacheControl": "no-store",
+        "etag": "\"ef7b7f8c4a3d71c064d141e99312c09cdfa470a5e7c1ac950544331984704f7e\"",
+        "securityHeaders": {
+          "X-Robots-Tag": true,
+          "X-Content-Type-Options": true,
+          "Referrer-Policy": true,
+          "Permissions-Policy": true
+        },
+        "noWildcardCredentialCORS": true,
+        "bodyBytes": 2249,
+        "pass": true
+      },
+      "/api/signals/m2?limit=1 [validator=None]": {
+        "route": "/api/signals/m2?limit=1",
+        "validator": null,
+        "expectedStatus": 200,
+        "status": 200,
+        "requiredCacheControl": "no-store",
+        "cacheControl": "no-store",
+        "etag": "\"10f987976729d86f2580785e58f562ccdce8f079f628125594348907141a56ef\"",
+        "securityHeaders": {
+          "X-Robots-Tag": true,
+          "X-Content-Type-Options": true,
+          "Referrer-Policy": true,
+          "Permissions-Policy": true
+        },
+        "noWildcardCredentialCORS": true,
+        "bodyBytes": 1400,
+        "pass": true
+      },
+      "/api/signals/m2?limit=1&format=csv [validator=None]": {
+        "route": "/api/signals/m2?limit=1&format=csv",
+        "validator": null,
+        "expectedStatus": 200,
+        "status": 200,
+        "requiredCacheControl": "no-store",
+        "cacheControl": "no-store",
+        "etag": null,
+        "securityHeaders": {
+          "X-Robots-Tag": true,
+          "X-Content-Type-Options": true,
+          "Referrer-Policy": true,
+          "Permissions-Policy": true
+        },
+        "noWildcardCredentialCORS": true,
+        "bodyBytes": 112,
+        "pass": true
+      },
+      "/api/signals/m2?limit=1&snapshot=bc-0493770d7a8e653eed5112a9 [validator=None]": {
+        "route": "/api/signals/m2?limit=1&snapshot=bc-0493770d7a8e653eed5112a9",
+        "validator": null,
+        "expectedStatus": 200,
+        "status": 200,
+        "requiredCacheControl": "max-age=60",
+        "cacheControl": "private, max-age=60, must-revalidate",
+        "etag": "\"10f987976729d86f2580785e58f562ccdce8f079f628125594348907141a56ef\"",
+        "securityHeaders": {
+          "X-Robots-Tag": true,
+          "X-Content-Type-Options": true,
+          "Referrer-Policy": true,
+          "Permissions-Policy": true
+        },
+        "noWildcardCredentialCORS": true,
+        "bodyBytes": 1400,
+        "pass": true
+      },
+      "/api/snapshots/bc-0493770d7a8e653eed5112a9 [validator=None]": {
+        "route": "/api/snapshots/bc-0493770d7a8e653eed5112a9",
+        "validator": null,
+        "expectedStatus": 200,
+        "status": 200,
+        "requiredCacheControl": "max-age=3600",
+        "cacheControl": "private, max-age=3600, must-revalidate",
+        "etag": "\"23d6e34a9933ce1aa647bddf7b2a5abc2189e2251199cd010136c05b06c71486\"",
+        "securityHeaders": {
+          "X-Robots-Tag": true,
+          "X-Content-Type-Options": true,
+          "Referrer-Policy": true,
+          "Permissions-Policy": true
+        },
+        "noWildcardCredentialCORS": true,
+        "bodyBytes": 603569,
+        "pass": true
+      },
+      "/api/signals/credit-spread?limit=1 [validator=None]": {
+        "route": "/api/signals/credit-spread?limit=1",
+        "validator": null,
+        "expectedStatus": 404,
+        "status": 404,
+        "requiredCacheControl": "no-store",
+        "cacheControl": "no-store",
+        "etag": null,
+        "securityHeaders": {
+          "X-Robots-Tag": true,
+          "X-Content-Type-Options": true,
+          "Referrer-Policy": true,
+          "Permissions-Policy": true
+        },
+        "noWildcardCredentialCORS": true,
+        "bodyBytes": 60,
+        "pass": true
+      },
+      "/api/signals/sp500?limit=1 [validator=None]": {
+        "route": "/api/signals/sp500?limit=1",
+        "validator": null,
+        "expectedStatus": 404,
+        "status": 404,
+        "requiredCacheControl": "no-store",
+        "cacheControl": "no-store",
+        "etag": null,
+        "securityHeaders": {
+          "X-Robots-Tag": true,
+          "X-Content-Type-Options": true,
+          "Referrer-Policy": true,
+          "Permissions-Policy": true
+        },
+        "noWildcardCredentialCORS": true,
+        "bodyBytes": 60,
+        "pass": true
+      },
+      "/api/signals/vix?limit=1 [validator=None]": {
+        "route": "/api/signals/vix?limit=1",
+        "validator": null,
+        "expectedStatus": 404,
+        "status": 404,
+        "requiredCacheControl": "no-store",
+        "cacheControl": "no-store",
+        "etag": null,
+        "securityHeaders": {
+          "X-Robots-Tag": true,
+          "X-Content-Type-Options": true,
+          "Referrer-Policy": true,
+          "Permissions-Policy": true
+        },
+        "noWildcardCredentialCORS": true,
+        "bodyBytes": 60,
+        "pass": true
+      },
+      "/api/signals/bitcoin?limit=1 [validator=None]": {
+        "route": "/api/signals/bitcoin?limit=1",
+        "validator": null,
+        "expectedStatus": 404,
+        "status": 404,
+        "requiredCacheControl": "no-store",
+        "cacheControl": "no-store",
+        "etag": null,
+        "securityHeaders": {
+          "X-Robots-Tag": true,
+          "X-Content-Type-Options": true,
+          "Referrer-Policy": true,
+          "Permissions-Policy": true
+        },
+        "noWildcardCredentialCORS": true,
+        "bodyBytes": 60,
+        "pass": true
+      },
+      "/api/export [validator=None]": {
+        "route": "/api/export",
+        "validator": null,
+        "expectedStatus": 403,
+        "status": 403,
+        "requiredCacheControl": "no-store",
+        "cacheControl": "no-store",
+        "etag": null,
+        "securityHeaders": {
+          "X-Robots-Tag": true,
+          "X-Content-Type-Options": true,
+          "Referrer-Policy": true,
+          "Permissions-Policy": true
+        },
+        "noWildcardCredentialCORS": true,
+        "bodyBytes": 49,
+        "pass": true
+      }
+    },
+    "status": "PASS"
+  },
+  "rollback": {
+    "siteVersion": 87,
+    "source": "7a68e39f9ac8b13d41ff32be769e12b4011207dd",
+    "note": "Restore previous saved Site version without resetting stored data."
+  },
+  "productionBrowser": {
+    "file": "production-v88-navigation-2026-12-31.json",
+    "surfaces_pass": 6,
+    "exact_race_pass": 5,
+    "extra_race_inconclusive": 1,
+    "observed_app_origin_console_errors": 0,
+    "scope": "Five completed exact rapid back/forward sequences remained consistent; one extra inconclusive attempt retained. Full production mobile not tested."
+  },
+  "ssrQueryChecks": {
+    "checkedAt": "2026-12-31T08:38:59.143451+00:00",
+    "scope": "Anonymous SSR query inputs only; no client or provider actions. Checks selected control, current score/coverage and cache policy, not internal router hydration.",
+    "results": [
+      {
+        "route": "/en/",
+        "expected": "previous",
+        "pressed": [
+          "Previous edition"
+        ],
+        "status": 200,
+        "currentHero": "51/100 Experimental pressure 31 Dec 2026 · 87% of original weight Public maximum :  87 % Not a probability of recession.",
+        "comparisonStatus": "30 Dec 2026, 05:01  →  31 Dec 2026, 05:07  · Madrid",
+        "dateValue": null,
+        "cacheControl": "no-store, must-revalidate",
+        "sha256": "0748ee762b5b9aefd01b4ae398cb8d72e9bd68b02785a3eee622b9a33e9468e4",
+        "pass": true
+      },
+      {
+        "route": "/en/?compare=day",
+        "expected": "day",
+        "pressed": [
+          "1 day"
+        ],
+        "status": 200,
+        "currentHero": "51/100 Experimental pressure 31 Dec 2026 · 87% of original weight Public maximum :  87 % Not a probability of recession.",
+        "comparisonStatus": "30 Dec 2026, 05:01  →  31 Dec 2026, 05:07  · Madrid",
+        "dateValue": null,
+        "cacheControl": "no-store, must-revalidate",
+        "sha256": "a0060d9edaaa1941288687d08d58bafe16969a907141fb103bb1c5495261f738",
+        "pass": true
+      },
+      {
+        "route": "/en/?compare=week",
+        "expected": "week",
+        "pressed": [
+          "1 week"
+        ],
+        "status": 200,
+        "currentHero": "51/100 Experimental pressure 31 Dec 2026 · 87% of original weight Public maximum :  87 % Not a probability of recession.",
+        "comparisonStatus": "No edition on  24 Dec 2026 .  Using the preceding available edition. 23 Dec 2026, 05:01  →  31 Dec 2026, 05:07  · Madrid",
+        "dateValue": null,
+        "cacheControl": "no-store, must-revalidate",
+        "sha256": "05c82765bf953ef157e42bc18e498e022b531e367158c3fd6d4787593164e6cd",
+        "pass": true
+      },
+      {
+        "route": "/en/?compare=month",
+        "expected": "month",
+        "pressed": [
+          "1 month"
+        ],
+        "status": 200,
+        "currentHero": "51/100 Experimental pressure 31 Dec 2026 · 87% of original weight Public maximum :  87 % Not a probability of recession.",
+        "comparisonStatus": "No compatible edition through  30 Nov 2026",
+        "dateValue": null,
+        "cacheControl": "no-store, must-revalidate",
+        "sha256": "7e7352942fa0bc603109cac61d9f4a8bc95ffadf522801e45d2a230b7aa587a9",
+        "pass": true
+      },
+      {
+        "route": "/en/?compare=custom&date=2026-12-20",
+        "expected": "custom",
+        "pressed": [
+          "Pick date"
+        ],
+        "status": 200,
+        "currentHero": "51/100 Experimental pressure 31 Dec 2026 · 87% of original weight Public maximum :  87 % Not a probability of recession.",
+        "comparisonStatus": "20 Dec 2026, 05:01  →  31 Dec 2026, 05:07  · Madrid",
+        "dateValue": "2026-12-20",
+        "cacheControl": "no-store, must-revalidate",
+        "sha256": "75995d6f58ac80e15e6a44da204bc845fe362256eefc5867012c5bda94e47ff3",
+        "pass": true
+      },
+      {
+        "route": "/en/?compare=custom&date=2026-12-31",
+        "expected": "previous",
+        "pressed": [
+          "Previous edition"
+        ],
+        "status": 200,
+        "currentHero": "51/100 Experimental pressure 31 Dec 2026 · 87% of original weight Public maximum :  87 % Not a probability of recession.",
+        "comparisonStatus": "30 Dec 2026, 05:01  →  31 Dec 2026, 05:07  · Madrid",
+        "dateValue": null,
+        "cacheControl": "no-store, must-revalidate",
+        "sha256": "b9b377d5d118c1ec5900d891918fb08cb42dda20c73add72289bf46be71c030c",
+        "pass": true
+      },
+      {
+        "route": "/en/?compare=week&compare=day",
+        "expected": "previous",
+        "pressed": [
+          "Previous edition"
+        ],
+        "status": 200,
+        "currentHero": "51/100 Experimental pressure 31 Dec 2026 · 87% of original weight Public maximum :  87 % Not a probability of recession.",
+        "comparisonStatus": "30 Dec 2026, 05:01  →  31 Dec 2026, 05:07  · Madrid",
+        "dateValue": null,
+        "cacheControl": "no-store, must-revalidate",
+        "sha256": "6687f22000ffc7222a439c66844f85d6b7099f91ccc89bb3611549498f42bc36",
+        "pass": true
+      },
+      {
+        "route": "/en/?compare=custom&date=2026-02-30",
+        "expected": "previous",
+        "pressed": [
+          "Previous edition"
+        ],
+        "status": 200,
+        "currentHero": "51/100 Experimental pressure 31 Dec 2026 · 87% of original weight Public maximum :  87 % Not a probability of recession.",
+        "comparisonStatus": "30 Dec 2026, 05:01  →  31 Dec 2026, 05:07  · Madrid",
+        "dateValue": null,
+        "cacheControl": "no-store, must-revalidate",
+        "sha256": "33bc7d77010c9610ddf638ee08ce8231a24cbdb9faa5cd9641725719ca6110d2",
+        "pass": true
+      },
+      {
+        "route": "/en/?compare=week&unrelated=synthetic-fixture",
+        "expected": "week",
+        "pressed": [
+          "1 week"
+        ],
+        "status": 200,
+        "currentHero": "51/100 Experimental pressure 31 Dec 2026 · 87% of original weight Public maximum :  87 % Not a probability of recession.",
+        "comparisonStatus": "No edition on  24 Dec 2026 .  Using the preceding available edition. 23 Dec 2026, 05:01  →  31 Dec 2026, 05:07  · Madrid",
+        "dateValue": null,
+        "cacheControl": "no-store, must-revalidate",
+        "sha256": "9c793dbd29e5ef80da10d244237038cd99e5bc510a4f8dd2847d53100b341742",
+        "pass": true
+      },
+      {
+        "route": "/es/",
+        "expected": "previous",
+        "pressed": [
+          "Edición anterior"
+        ],
+        "status": 200,
+        "currentHero": "51/100 Presión experimental 31 dic 2026 · 87 % del peso original Máximo público :  87  % No es una probabilidad de recesión.",
+        "comparisonStatus": "30 dic 2026, 5:01  →  31 dic 2026, 5:07  · Madrid",
+        "dateValue": null,
+        "cacheControl": "no-store, must-revalidate",
+        "sha256": "d7dfeddf0d34ae7ca4329a7d7182c48da97e51f545e60ebb33a4b7bd4a72bc02",
+        "pass": true
+      },
+      {
+        "route": "/es/?compare=day",
+        "expected": "day",
+        "pressed": [
+          "1 día"
+        ],
+        "status": 200,
+        "currentHero": "51/100 Presión experimental 31 dic 2026 · 87 % del peso original Máximo público :  87  % No es una probabilidad de recesión.",
+        "comparisonStatus": "30 dic 2026, 5:01  →  31 dic 2026, 5:07  · Madrid",
+        "dateValue": null,
+        "cacheControl": "no-store, must-revalidate",
+        "sha256": "5945ce59e93e4fe1c698ac15aefc3516f3d37c8163d01bdca678072cb993ad16",
+        "pass": true
+      },
+      {
+        "route": "/es/?compare=week",
+        "expected": "week",
+        "pressed": [
+          "1 semana"
+        ],
+        "status": 200,
+        "currentHero": "51/100 Presión experimental 31 dic 2026 · 87 % del peso original Máximo público :  87  % No es una probabilidad de recesión.",
+        "comparisonStatus": "Sin edición el  24 dic 2026 .  Usamos la anterior disponible. 23 dic 2026, 5:01  →  31 dic 2026, 5:07  · Madrid",
+        "dateValue": null,
+        "cacheControl": "no-store, must-revalidate",
+        "sha256": "2023132a17ecea44cd304280b2ebf9a62b90752fa01b5c420c102fdfc1b1567d",
+        "pass": true
+      },
+      {
+        "route": "/es/?compare=month",
+        "expected": "month",
+        "pressed": [
+          "1 mes"
+        ],
+        "status": 200,
+        "currentHero": "51/100 Presión experimental 31 dic 2026 · 87 % del peso original Máximo público :  87  % No es una probabilidad de recesión.",
+        "comparisonStatus": "Sin edición compatible hasta el  30 nov 2026",
+        "dateValue": null,
+        "cacheControl": "no-store, must-revalidate",
+        "sha256": "7b0d293e1f939b083e91bb1525e04d8259a35b969bf0fbb2e519b5df7887e5a1",
+        "pass": true
+      },
+      {
+        "route": "/es/?compare=custom&date=2026-12-20",
+        "expected": "custom",
+        "pressed": [
+          "Elegir fecha"
+        ],
+        "status": 200,
+        "currentHero": "51/100 Presión experimental 31 dic 2026 · 87 % del peso original Máximo público :  87  % No es una probabilidad de recesión.",
+        "comparisonStatus": "20 dic 2026, 5:01  →  31 dic 2026, 5:07  · Madrid",
+        "dateValue": "2026-12-20",
+        "cacheControl": "no-store, must-revalidate",
+        "sha256": "f21a814afc223c35494672bc0181f190b68645fb48fe8ae58027b07d50122252",
+        "pass": true
+      },
+      {
+        "route": "/es/?compare=custom&date=2026-12-31",
+        "expected": "previous",
+        "pressed": [
+          "Edición anterior"
+        ],
+        "status": 200,
+        "currentHero": "51/100 Presión experimental 31 dic 2026 · 87 % del peso original Máximo público :  87  % No es una probabilidad de recesión.",
+        "comparisonStatus": "30 dic 2026, 5:01  →  31 dic 2026, 5:07  · Madrid",
+        "dateValue": null,
+        "cacheControl": "no-store, must-revalidate",
+        "sha256": "0832e972983061e449c6e19b2a6d75b8afdbe9ce0e3b8e2a6604f612dd0af90b",
+        "pass": true
+      },
+      {
+        "route": "/es/?compare=week&compare=day",
+        "expected": "previous",
+        "pressed": [
+          "Edición anterior"
+        ],
+        "status": 200,
+        "currentHero": "51/100 Presión experimental 31 dic 2026 · 87 % del peso original Máximo público :  87  % No es una probabilidad de recesión.",
+        "comparisonStatus": "30 dic 2026, 5:01  →  31 dic 2026, 5:07  · Madrid",
+        "dateValue": null,
+        "cacheControl": "no-store, must-revalidate",
+        "sha256": "00bac9b15226bfdb1924764152ae48a6ac1dde665c97475a6569a288723e8bfb",
+        "pass": true
+      },
+      {
+        "route": "/es/?compare=custom&date=2026-02-30",
+        "expected": "previous",
+        "pressed": [
+          "Edición anterior"
+        ],
+        "status": 200,
+        "currentHero": "51/100 Presión experimental 31 dic 2026 · 87 % del peso original Máximo público :  87  % No es una probabilidad de recesión.",
+        "comparisonStatus": "30 dic 2026, 5:01  →  31 dic 2026, 5:07  · Madrid",
+        "dateValue": null,
+        "cacheControl": "no-store, must-revalidate",
+        "sha256": "d72a830c4ed1c006d20e88aaa1a1935b260d2c4e605cb493a1cba06f57bad44a",
+        "pass": true
+      },
+      {
+        "route": "/es/?compare=week&unrelated=synthetic-fixture",
+        "expected": "week",
+        "pressed": [
+          "1 semana"
+        ],
+        "status": 200,
+        "currentHero": "51/100 Presión experimental 31 dic 2026 · 87 % del peso original Máximo público :  87  % No es una probabilidad de recesión.",
+        "comparisonStatus": "Sin edición el  24 dic 2026 .  Usamos la anterior disponible. 23 dic 2026, 5:01  →  31 dic 2026, 5:07  · Madrid",
+        "dateValue": null,
+        "cacheControl": "no-store, must-revalidate",
+        "sha256": "d7dd3e5bba7c49f6122ec5a92b7b881318793219741b80a5ad48e142183481da",
+        "pass": true
+      }
+    ],
+    "count": 18,
+    "pass": 18,
+    "status": "PASS"
+  }
+}

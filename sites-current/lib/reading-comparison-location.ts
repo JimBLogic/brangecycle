@@ -30,3 +30,16 @@ export function readingComparisonQuery(selection:ComparisonSelection){
  }
  return '?'+new URLSearchParams({compare:selection.choice});
 }
+
+// A primitive external-store snapshot is authoritative even when the router
+// reuses or restores server props for a different comparison. React checks
+// it on mount/hydration as well as after each history notification.
+export const readReadingLocation=()=>window.location.search;
+export function subscribeReadingLocation(notify:()=>void){
+ const events=['popstate','pageshow',READING_LOCATION_EVENT];
+ for(const event of events)window.addEventListener(event,notify);
+ return ()=>{for(const event of events)window.removeEventListener(event,notify);};
+}
+export function readingSelectionKey(selection:ComparisonSelection){
+ return JSON.stringify([selection.choice,selection.date]);
+}

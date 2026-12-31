@@ -1,0 +1,230 @@
+{
+  "fixture": "Candidate comparison regression fixture; actual cloud Chrome, isolated React component with synthetic data and mocked fetch, no production requests",
+  "observations": [
+    {
+      "utc": "08:31:18.693Z",
+      "test": "EN initial",
+      "url": "/",
+      "selection": "Previous edition",
+      "baseline": "30 Dec 2026",
+      "requests": 0,
+      "score": 51,
+      "coverage": 87,
+      "status": "PASS"
+    },
+    {
+      "utc": "08:31:19.017Z",
+      "test": "EN stale SSR week remount",
+      "url": "/",
+      "selection": "Previous edition",
+      "baseline": "30 Dec 2026",
+      "requests": 1,
+      "status": "PASS"
+    },
+    {
+      "utc": "08:31:19.295Z",
+      "test": "EN matching remount",
+      "additionalRequests": 0,
+      "selection": "Previous edition",
+      "baseline": "30 Dec 2026",
+      "status": "PASS"
+    },
+    {
+      "utc": "08:31:20.086Z",
+      "test": "EN external week location event",
+      "url": "/?compare=week#daily-brief-title",
+      "selection": "1 week",
+      "baseline": "24 Dec 2026",
+      "localeHref": "/es/?compare=week#daily-brief-title",
+      "status": "PASS"
+    },
+    {
+      "utc": "08:31:20.135Z",
+      "test": "EN simulated pageshow previous pending",
+      "url": "/#daily-brief-title",
+      "selection": "Previous edition",
+      "message": "Comparing…",
+      "score": null,
+      "status": "PASS"
+    },
+    {
+      "utc": "08:31:20.252Z",
+      "test": "EN simulated pageshow previous settled",
+      "baseline": "30 Dec 2026",
+      "status": "PASS"
+    },
+    {
+      "utc": "08:31:26.603Z",
+      "test": "EN rapid day-week-previous",
+      "previousPending": "Comparing…",
+      "abortedPriorRequests": true,
+      "selection": "Previous edition",
+      "baseline": "30 Dec 2026",
+      "status": "PASS"
+    },
+    {
+      "utc": "08:31:26.863Z",
+      "test": "EN rapid history back-forward",
+      "url": "/#daily-brief-title",
+      "selection": "Previous edition",
+      "forwardPending": "Comparing…",
+      "baseline": "30 Dec 2026",
+      "status": "PASS"
+    },
+    {
+      "utc": "08:31:27.162Z",
+      "test": "EN empty custom draft",
+      "date": "",
+      "additionalRequests": 0,
+      "selection": "Previous edition",
+      "url": "/#daily-brief-title",
+      "baselineStillShown": true,
+      "message": "Choose a date before this edition. The current comparison stays unchanged.",
+      "status": "PASS"
+    },
+    {
+      "utc": "08:31:33.411Z",
+      "test": "EN future custom draft",
+      "date": "2026-12-31",
+      "additionalRequests": 0,
+      "selection": "Previous edition",
+      "url": "/#daily-brief-title",
+      "baselineStillShown": true,
+      "status": "PASS"
+    },
+    {
+      "utc": "08:31:33.762Z",
+      "test": "EN valid custom",
+      "date": "2026-12-20",
+      "url": "/?compare=custom&date=2026-12-20#daily-brief-title",
+      "selection": "Pick date",
+      "baseline": "20 Dec 2026",
+      "localeHref": "/es/?compare=custom&date=2026-12-20#daily-brief-title",
+      "status": "PASS"
+    },
+    {
+      "utc": "08:31:34.378Z",
+      "test": "EN same choice day revalidation",
+      "additionalRequests": 1,
+      "selection": "1 day",
+      "url": "/?compare=day#daily-brief-title",
+      "status": "PASS"
+    },
+    {
+      "utc": "08:31:34.515Z",
+      "test": "EN history back after same-choice revalidation",
+      "url": "/?compare=custom&date=2026-12-20#daily-brief-title",
+      "selection": "Pick date",
+      "status": "PASS"
+    },
+    {
+      "utc": "08:31:39.985Z",
+      "test": "EN to ES preserves custom selection",
+      "url": "/es/?compare=custom&date=2026-12-20#daily-brief-title",
+      "selection": "Elegir fecha",
+      "baseline": "20 dic 2026",
+      "requests": 0,
+      "status": "PASS"
+    },
+    {
+      "utc": "08:31:47.299Z",
+      "test": "ES stale SSR week remount",
+      "url": "/es/#daily-brief-title",
+      "selection": "Edición anterior",
+      "baseline": "30 dic 2026",
+      "status": "PASS"
+    },
+    {
+      "utc": "08:31:48.205Z",
+      "test": "ES external week location event",
+      "url": "/es/?compare=week#daily-brief-title",
+      "selection": "1 semana",
+      "baseline": "24 dic 2026",
+      "localeHref": "/en/?compare=week#daily-brief-title",
+      "status": "PASS"
+    },
+    {
+      "utc": "08:31:48.386Z",
+      "test": "ES simulated pageshow previous pending",
+      "selection": "Edición anterior",
+      "message": "Comparando…",
+      "score": null,
+      "status": "PASS"
+    },
+    {
+      "utc": "08:31:48.537Z",
+      "test": "ES simulated pageshow previous settled",
+      "url": "/es/#daily-brief-title",
+      "selection": "Edición anterior",
+      "baseline": "30 dic 2026",
+      "score": 51,
+      "coverage": 87,
+      "status": "PASS"
+    }
+  ],
+  "date": "2026-12-31",
+  "responsiveIframes": [
+    {
+      "locale": "en",
+      "viewportWidth": 320,
+      "clientWidth": 305,
+      "scrollWidth": 305,
+      "buttonLayout": [
+        3,
+        2
+      ],
+      "buttonHeights": [
+        54.375,
+        54.375,
+        54.375,
+        44,
+        44
+      ],
+      "buttonWidths": [
+        75.40625,
+        75.40625,
+        75.40625,
+        116.296875,
+        116.3125
+      ],
+      "initialSelected": "1 week",
+      "initialBaseline": "24 Dec 2026",
+      "keyboardSpaceSelected": "Previous edition",
+      "keyboardFocus": "Previous edition",
+      "keyboardBaseline": "30 Dec 2026",
+      "status": "PASS"
+    },
+    {
+      "locale": "es",
+      "viewportWidth": 360,
+      "clientWidth": 345,
+      "scrollWidth": 345,
+      "buttonLayout": [
+        3,
+        2
+      ],
+      "buttonHeights": [
+        54.375,
+        54.375,
+        54.375,
+        44,
+        44
+      ],
+      "buttonWidths": [
+        88.734375,
+        88.734375,
+        88.75,
+        136.296875,
+        136.3125
+      ],
+      "initialSelected": "1 semana",
+      "initialBaseline": "24 dic 2026",
+      "keyboardSpaceSelected": "Edición anterior",
+      "keyboardFocus": "Edición anterior",
+      "keyboardBaseline": "30 dic 2026",
+      "status": "PASS"
+    }
+  ],
+  "console": "No fixture-origin errors, extension metadata errors excluded",
+  "limitations": "Isolated fixture exercises actual component client code, mocked request timing, synthetic historical baseline and CSS media queries in same-origin iframes; it does not prove underlying Next production router event cause, full Site mobile layout, physical device, real network or touch interactions. All settled values observed were 51 score and 87% coverage."
+}

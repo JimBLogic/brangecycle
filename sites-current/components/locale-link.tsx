@@ -30,7 +30,7 @@ export function translatedSuffix(page:string,search:string,hash:string){
  return '?'+params+anchor;
 }
 const subscribe=(notify:()=>void)=>{
- const events=['hashchange','popstate',COMPOSITION_LOCATION_EVENT,READING_LOCATION_EVENT];
+ const events=['hashchange','popstate','pageshow',COMPOSITION_LOCATION_EVENT,READING_LOCATION_EVENT];
  for(const event of events)window.addEventListener(event,notify);
  return ()=>{for(const event of events)window.removeEventListener(event,notify);};
 };

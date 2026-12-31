@@ -1,0 +1,243 @@
+{
+  "source": "Actual published BrangeCycle public beta via supported cloud Chrome after reported Sites v88 deployment",
+  "deployment_source": "5646fa5392e059ecdedea4a8ef7f04829ae10f8b",
+  "observed_behavior": "v88 custom draft and correct pending messages, direct reconciliation race stress",
+  "dateUTC": "2026-12-31",
+  "edition": "2026-12-31T04:07:11.202Z",
+  "all_observed_current_score": 51,
+  "all_observed_current_weight_pct": 87,
+  "desktop_document_client_width": 1348,
+  "desktop_document_scroll_width": 1348,
+  "robot_policy": "noindex, nofollow",
+  "surfaces": [
+    {
+      "path": "/en",
+      "locale": "en",
+      "utc": "08:37:26.481Z"
+    },
+    {
+      "path": "/es?compare=week#daily-brief-title",
+      "locale": "es",
+      "utc": "08:37:53.388Z"
+    },
+    {
+      "path": "/en/cycle",
+      "locale": "en",
+      "utc": "08:38:36.859Z"
+    },
+    {
+      "path": "/en/macro-monitor",
+      "locale": "en",
+      "utc": "08:38:38.656Z"
+    },
+    {
+      "path": "/es/ciclo",
+      "locale": "es",
+      "utc": "08:38:39.861Z"
+    },
+    {
+      "path": "/es/monitor-macro",
+      "locale": "es",
+      "utc": "08:38:41.374Z"
+    }
+  ],
+  "race_sequences": [
+    {
+      "locale": "en",
+      "attempt": 1,
+      "previous": "08:37:26.732Z",
+      "back": "08:37:26.763Z",
+      "back_url": "/en?compare=week#daily-brief-title",
+      "back_selected": "1 week",
+      "forward": "08:37:26.788Z",
+      "back_forward_ms": 25,
+      "forward_url": "/en#daily-brief-title",
+      "forward_selected": "Previous edition",
+      "forward_pending": "Comparing…",
+      "pending_comparison_score": null,
+      "settled": "08:37:30.410Z",
+      "delayed": "08:37:33.572Z",
+      "delay_after_forward_ms": 6784,
+      "delayed_selection": "Previous edition",
+      "delayed_url": "/en#daily-brief-title",
+      "baseline": "30 Dec 2026 05:01 Madrid",
+      "result": "PASS"
+    },
+    {
+      "locale": "es",
+      "attempt": 1,
+      "previous": "08:38:00.118Z",
+      "back": "08:38:00.146Z",
+      "back_url": "/es?compare=week#daily-brief-title",
+      "back_selected": "1 semana",
+      "forward": "08:38:00.176Z",
+      "back_forward_ms": 30,
+      "forward_url": "/es#daily-brief-title",
+      "forward_selected": "Edición anterior",
+      "forward_pending": "Comparando…",
+      "pending_comparison_score": null,
+      "settled": "08:38:01.182Z",
+      "delayed": "08:38:09.207Z",
+      "delay_after_forward_ms": 9031,
+      "delayed_selection": "Edición anterior",
+      "delayed_url": "/es#daily-brief-title",
+      "baseline": "30 dic 2026 5:01 Madrid",
+      "result": "PASS"
+    },
+    {
+      "locale": "en",
+      "attempt": 2,
+      "fresh": "08:38:48.557Z",
+      "previous": "08:38:48.760Z",
+      "back": "08:38:48.793Z",
+      "back_url": "/en?compare=week#daily-brief-title",
+      "back_selected": "1 week",
+      "forward": "08:38:48.813Z",
+      "back_forward_ms": 20,
+      "forward_url": "/en#daily-brief-title",
+      "forward_selected": "Previous edition",
+      "forward_pending": "Comparing…",
+      "pending_comparison_score": null,
+      "settled": "08:38:50.151Z",
+      "delayed": "08:38:58.249Z",
+      "delay_after_forward_ms": 9436,
+      "delayed_selection": "Previous edition",
+      "delayed_url": "/en#daily-brief-title",
+      "baseline": "30 Dec 2026 05:01 Madrid",
+      "result": "PASS"
+    },
+    {
+      "locale": "en",
+      "attempt": 3,
+      "fresh_reload": "08:38:59.375Z",
+      "previous": "08:38:59.731Z",
+      "back": "08:38:59.761Z",
+      "back_url": "/en?compare=week#daily-brief-title",
+      "back_selected": "1 week",
+      "forward": "08:38:59.786Z",
+      "back_forward_ms": 25,
+      "forward_url": "/en#daily-brief-title",
+      "forward_selected": "Previous edition",
+      "forward_pending": "Comparing…",
+      "pending_comparison_score": null,
+      "settled": "08:39:00.919Z",
+      "delayed": "08:39:10.545Z",
+      "delay_after_forward_ms": 10759,
+      "delayed_selection": "Previous edition",
+      "delayed_url": "/en#daily-brief-title",
+      "baseline": "30 Dec 2026 05:01 Madrid",
+      "result": "PASS"
+    },
+    {
+      "locale": "es",
+      "attempt": 2,
+      "fresh": "08:39:11.813Z",
+      "previous": "08:39:12.236Z",
+      "back": "08:39:12.256Z",
+      "back_url": "/es",
+      "back_selected": "Edición anterior",
+      "forward": "08:39:12.278Z",
+      "back_forward_ms": 22,
+      "forward_url": "/es#daily-brief-title",
+      "forward_selected": "Edición anterior",
+      "settled": "08:39:13.877Z",
+      "delayed": "08:39:18.774Z",
+      "baseline": "30 dic 2026 5:01 Madrid",
+      "result": "INCONCLUSIVE_EXACT_SEQUENCE_NOT_OBSERVED",
+      "note": "Day/week not individually checked before Back; possibly pre-hydration clicks but cause not verified. URL matched selected state; not counted as exact race pass."
+    },
+    {
+      "locale": "es",
+      "attempt": 3,
+      "day": "08:39:18.839Z",
+      "week": "08:39:18.899Z",
+      "previous": "08:39:18.963Z",
+      "back": "08:39:18.987Z",
+      "back_url": "/es?compare=week#daily-brief-title",
+      "back_selected": "1 semana",
+      "forward": "08:39:19.009Z",
+      "back_forward_ms": 22,
+      "forward_url": "/es#daily-brief-title",
+      "forward_selected": "Edición anterior",
+      "forward_pending": "Comparando…",
+      "pending_comparison_score": null,
+      "settled": "08:39:20.037Z",
+      "delayed": "08:39:26.646Z",
+      "delay_after_forward_ms": 7637,
+      "delayed_selection": "Edición anterior",
+      "delayed_url": "/es#daily-brief-title",
+      "baseline": "30 dic 2026 5:01 Madrid",
+      "result": "PASS"
+    }
+  ],
+  "other_observations": [
+    {
+      "utc": "08:37:52.163Z",
+      "test": "EN week historical fallback",
+      "status": "No edition on 24 Dec 2026. Using the preceding available edition.",
+      "baseline": "23 Dec 2026 05:01 Madrid",
+      "localeHref": "/es/?compare=week#daily-brief-title",
+      "result": "PASS"
+    },
+    {
+      "utc": "08:37:53.388Z",
+      "test": "locale retained week",
+      "url": "/es?compare=week#daily-brief-title",
+      "selected": "1 semana",
+      "baseline": "23 dic 2026 5:01 Madrid",
+      "result": "PASS"
+    },
+    {
+      "utc": "08:38:09.489Z",
+      "test": "empty ES custom draft",
+      "date": "",
+      "url": "/es#daily-brief-title",
+      "selected": "Edición anterior",
+      "comparison_retained": true,
+      "status": "Elige un día anterior a la edición. La comparación actual no cambia.",
+      "result": "PASS"
+    },
+    {
+      "utc": "08:38:09.523Z",
+      "test": "invalid ES custom date",
+      "date": "2026-12-31",
+      "url": "/es#daily-brief-title",
+      "selected": "Edición anterior",
+      "comparison_retained": true,
+      "result": "PASS"
+    },
+    {
+      "utc": "08:38:10.789Z",
+      "test": "valid ES custom",
+      "date": "2026-12-23",
+      "url": "/es?compare=custom&date=2026-12-23#daily-brief-title",
+      "selected": "Elegir fecha",
+      "baseline": "23 dic 2026 5:01 Madrid",
+      "result": "PASS"
+    },
+    {
+      "utc": "08:38:17.721Z",
+      "test": "same day click revalidates",
+      "url": "/es?compare=day#daily-brief-title",
+      "selected": "1 día",
+      "status": "Comparando…",
+      "comparison_score": null,
+      "result": "PASS"
+    },
+    {
+      "utc": "08:38:19.302Z",
+      "test": "single Back after same-day click",
+      "url": "/es?compare=custom&date=2026-12-23#daily-brief-title",
+      "selected": "Elegir fecha",
+      "baseline": "23 dic 2026 5:01 Madrid",
+      "result": "PASS"
+    }
+  ],
+  "counts": {
+    "surfaces_pass": 6,
+    "exact_race_pass": 5,
+    "extra_race_inconclusive": 1,
+    "observed_app_origin_console_errors": 0
+  },
+  "limitations": "Bounded real desktop browser observations; no direct request interception or HTTP response counts, no live collection or mutations, no full Site mobile/device run. Isolated candidate fixture responsive evidence is separate. The observed executions do not prove the absence of all intermittent failures or identify the internal original Next event cause."
+}

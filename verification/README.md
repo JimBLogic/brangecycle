@@ -1,5 +1,7 @@
 # Independent public score verification
 
+**Navigation / Navegación (v88):** [release evidence / evidencia de publicación](release-v88-2026-12-31.json) · [synthetic browser fixture (EN)](comparison-browser-fixture/README.md) · [fixture de navegador sintético (ES)](comparison-browser-fixture/README.es.md). The component fixture is separate from the independent arithmetic below. / El fixture de componentes es independiente de la aritmética que sigue.
+
 This is a repository-only, offline audit harness. It is not part of the hosted Worker, does not call providers, and does not change model weights, source data, the daily schedule, or the database. The gzip fixture is the allowlisted public macro JSON actually read from the deployed site on 28 December 2026 at 12:07 UTC. Raw SHA-256 `dc2cf152bbe4d99d679bde62efba311dff8a37fa473374d9d37044b6d78e849b` matched the pre-deployment read exactly. No restricted series or private credentials included.
 
 Reproduce with Python 3 (standard library only):
