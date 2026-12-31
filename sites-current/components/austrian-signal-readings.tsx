@@ -1,10 +1,11 @@
 import {AUSTRIAN_NOTES,ROBUSTNESS_CITATION,type Citation} from '../lib/austrian-sources';
-import {COMPONENTS,contributionAnalysis,pick} from '../lib/market-interpretation';
+import {COMPONENTS,pick} from '../lib/market-interpretation';
 import {BY_KEY,WEIGHTS} from '../lib/economics/registry';
 import type {Edition,Locale} from '../lib/economics/types';
 import {dateText,link,num,say} from '../lib/routes';
 import type {observedReading} from '../lib/score-reading';
-import {interpretationTrace} from '../lib/interpretation-trace';
+import {readingEvidence} from '../lib/reading-evidence';
+import {traceTermDisplay,windowStatusText,windowReasonText} from '../lib/trace-display';
 
 function Quote({locale:l,citation:c}:{locale:Locale;citation:Citation}){
  return <div className="austrian-quote">
@@ -19,8 +20,7 @@ function Quote({locale:l,citation:c}:{locale:Locale;citation:Citation}){
 // Called with the same edition already reconciled by IndexReading. A missing
 // or invalid score can never produce a displayed per-signal contribution.
 export function AustrianSignalReadings({locale:l,edition:e,live}:{locale:Locale;edition:Edition|null;live:ReturnType<typeof observedReading>}){
- const rows=live?contributionAnalysis(e).rows:[];
- const traced=live&&e?interpretationTrace(e):null;
+ const rows=readingEvidence(live?e:null);
  const keys=Object.keys(WEIGHTS) as Array<keyof typeof AUSTRIAN_NOTES>;
  const fmtDelta=(v:number)=>Math.abs(v)<0.005?num(l,0,2):`${v>0?'+':'−'}${num(l,Math.abs(v),2)}`;
  const positive=live?.positive,negative=live?.negative;
@@ -34,8 +34,8 @@ export function AustrianSignalReadings({locale:l,edition:e,live}:{locale:Locale;
   <div className="austrian-card-stack">
    {keys.map(key=>{
     const f=AUSTRIAN_NOTES[key],r=rows.find(row=>row.key===key);
-    const available=r?.score!=null&&r.deviation!=null;
-    const inputs=available&&traced?.[key]?.matches?traced[key].inputs:[];
+    const available=r?.windowStatus==='verified'&&r.score!=null&&r.deviation!=null;
+    const inputs=available?r.inputs:[];
     return <article className="austrian-card" key={key} id={`austriaco-${key}`} data-signal={key} data-included={available?'yes':'no'}>
      <details>
       <summary><span><strong>{pick(COMPONENTS[key].name,l)}</strong><small>{f.citation.author}</small></span><span className="austrian-status">{available?`${r.score}/100`:live?say(l,'No puntúa','Not scored'):say(l,'Solo teoría','Theory only')}</span></summary>
@@ -43,13 +43,8 @@ export function AustrianSignalReadings({locale:l,edition:e,live}:{locale:Locale;
        <h4>{say(l,'Lo que sabemos de esta edición','What we know about this edition')}</h4>
        {available?<p>{say(l,'Subpuntuación','Signal score')} <strong>{r.score}/100</strong> · {say(l,'peso efectivo','effective weight')} {num(l,100*r.effectiveWeight,2)} % · {say(l,'desviación frente a 50','deviation from 50')} {fmtDelta(r.deviation!)} {say(l,'puntos','points')}. {say(l,'No es un cambio frente a ayer.','This is not a change from yesterday.')}</p>:
         <p>{live?say(l,'Esta señal quedó fuera del cálculo de la edición mostrada. No equivale a cero ni permite inferir su dirección.','This signal was excluded from the displayed edition’s calculation. That is not zero, and it tells us nothing about direction.'):say(l,'Sin desglose verificable de la edición.','No verified edition breakdown.')}</p>}
-       {inputs.length>0?<ul className="austrian-inputs">{inputs.map(t=><li key={t.name}>
-        {t.series==='fedFunds + cpi'?say(l,'Tipo real ex post (mes alineado)','Ex-post real rate (aligned month)'):
-         BY_KEY[t.series]?<a href={link(l,'signals',BY_KEY[t.series].slug)}>{BY_KEY[t.series].name[l]}</a>:t.series}
-        {t.start&&t.series!=='fedFunds + cpi'&&<> · {t.unit==='pp'?say(l,'cambio en puntos porcentuales','percentage-point change'):say(l,'variación del periodo','change over the period')}</>}
-        {' · '}{num(l,t.value,3)} {t.unit==='pp'?say(l,'p. p.','pp'):t.unit}{' · '}{t.start?t.start+' → ':''}{t.end}
-       </li>)}</ul>:
-        <p className="lab-source-links">{COMPONENTS[key].inputs.map(k=><a key={k} href={link(l,'signals',BY_KEY[k].slug)}>{BY_KEY[k].name[l]}</a>)}</p>}
+       {inputs.length>0?<ul className="austrian-inputs">{inputs.map(t=>{const input=traceTermDisplay(l,t,3);return input?<li key={t.name}>{BY_KEY[t.series]?<a href={link(l,'signals',BY_KEY[t.series].slug)}>{input.label}</a>:input.label} · {input.value}<br/><small>{input.period}{input.note&&<><br/>{input.note}</>}</small></li>:null;})}</ul>:
+        <>{r&&live&&<><p>{windowStatusText(l,r.windowStatus)}</p>{r.windowReasons.map(reason=>{const message=windowReasonText(l,reason);return message?<small key={reason}>{message}</small>:null;})}</>}<p className="lab-source-links">{COMPONENTS[key].inputs.map(k=><a key={k} href={link(l,'signals',BY_KEY[k].slug)}>{BY_KEY[k].name[l]}</a>)}</p></>}
        <Quote locale={l} citation={f.citation}/>
        <h4>{say(l,'Lectura de Brange · hipótesis','Brange’s reading · hypothesis')}</h4>
        <p>{pick(f.application,l)}</p>

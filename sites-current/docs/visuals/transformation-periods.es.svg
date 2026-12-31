@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="470" viewBox="0 0 440 470" role="img" aria-labelledby="title desc" xml:lang="es">
+  <title id="title">Una referencia no siempre es un intervalo exacto</title>
+  <desc id="desc">Referencia ficticia de 90 días: base elegida en el día 0, objetivo en el día 92, última observación en el día 182. La comparación abarca 182 días. La comparación interanual necesita el mes del año anterior; ausente o ambiguo significa sin comparación, no cero.</desc>
+  <rect width="440" height="470" rx="20" fill="#241910"/>
+  <text x="20" y="30" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#ffc079">DOCENCIA · PERIODOS FICTICIOS</text>
+  <text x="20" y="66" font-family="Arial,Helvetica,sans-serif" font-size="26" font-weight="700" text-anchor="start" fill="#fff8ed">Lee el intervalo real</text>
+  <rect x="16" y="86" width="408" height="195" rx="14" fill="#3a271b" stroke="#9b6239" stroke-width="1.5"/>
+  <text x="32" y="113" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#ffd7a3">Referencia nominal de 90 días</text>
+  <path d="M42 169H402" stroke="#ffd7a3" stroke-width="4" stroke-linecap="round"/>
+  <path d="M42 185V196H402V185" stroke="#ffa850" stroke-width="2" fill="none"/>
+  <circle cx="42" cy="169" r="7" fill="#ffd7a3"/>
+  <circle cx="224" cy="169" r="7" fill="#3a271b" stroke="#ffd7a3" stroke-width="2"/>
+  <circle cx="402" cy="169" r="7" fill="#ffd7a3"/>
+  <text x="32" y="139" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="600" text-anchor="start" fill="#fff8ed">Base elegida</text>
+  <text x="224" y="139" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#fff8ed">Fecha objetivo</text>
+  <text x="408" y="139" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="600" text-anchor="end" fill="#fff8ed">Último dato</text>
+  <text x="42" y="158" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="500" text-anchor="middle" fill="#ffe9d0">Día 0</text>
+  <text x="224" y="158" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="500" text-anchor="middle" fill="#ffe9d0">Día 92</text>
+  <text x="402" y="158" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="500" text-anchor="middle" fill="#ffe9d0">Día 182</text>
+  <text x="222" y="221" font-family="Arial,Helvetica,sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#ffa850">Real: 182 días naturales</text>
+  <text x="222" y="251" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="500" text-anchor="middle" fill="#ffe9d0">90 días hasta el objetivo</text>
+  <rect x="16" y="298" width="408" height="120" rx="14" fill="#3a271b" stroke="#9b6239" stroke-width="1.5"/>
+  <text x="32" y="324" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#ffd7a3">Comparación interanual</text>
+  <text x="32" y="351" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="600" text-anchor="start" fill="#fff8ed">Dic · año 1</text>
+  <text x="220" y="351" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="600" text-anchor="middle" fill="#fff8ed">→</text>
+  <text x="408" y="351" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="600" text-anchor="end" fill="#fff8ed">Dic · año 2</text>
+  <text x="32" y="379" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="500" text-anchor="start" fill="#ffe9d0">¿Falta el mes del año anterior?</text>
+  <text x="32" y="402" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#ffa850">Sin comparación · no es cero</text>
+  <text x="20" y="450" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="500" text-anchor="start" fill="#ffe9d0">Sin datos de fuentes ni previsiones.</text>
+</svg>

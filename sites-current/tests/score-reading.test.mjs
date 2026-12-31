@@ -7,7 +7,9 @@ import {getScoreReading,observedReading,QUOTES,pointReading} from '../lib/score-
 import {CASE_PROFILES,buildCase} from '../lib/scenario-editorial.ts';
 import {indexRobustness,packageScoreRange} from '../lib/index-robustness.ts';
 import {IndexReading} from '../components/index-reading.tsx';
+import {publicHistoricalEdition,publicEdition} from '../lib/public-release.ts';
 const {edition}=JSON.parse(readFileSync('evidence/source-sample.json'));
+const projected=publicHistoricalEdition(edition);
 test('all 101 points have an editorial check, with 51 unique bilingual prompts and two-point intervals',()=>{
  for(const lang of ['es','en']){
   const cards=Array.from({length:101},(_,i)=>getScoreReading(i,lang));
@@ -22,8 +24,9 @@ test('all 101 points have an editorial check, with 51 unique bilingual prompts a
  for(const quote of Object.values(QUOTES)){assert.match(quote.url,/^https:/);assert.ok(quote.text.split(/\s+/).length<=25);}
 });
 test('real reading requires a reconciled covered edition and draws its leader from actual composition',()=>{
- const reading=observedReading(edition,'en');
- assert.equal(reading?.score,edition.model.scores.composite);
+ assert.equal(observedReading(edition,'en'),null);
+ const reading=observedReading(projected,'en');
+ assert.equal(reading?.score,projected.model.scores.composite);
  assert.ok(reading?.leader?.inputs.length);
  const broken=structuredClone(edition);broken.series.m2.at(-1).value*=2;
  assert.equal(observedReading(broken,'es'),null);
@@ -31,13 +34,14 @@ test('real reading requires a reconciled covered edition and draws its leader fr
  assert.equal(observedReading(null,'es'),null);
 });
 test('archived score is separately labeled; simulator is still available with no live score',()=>{
- const html=renderToStaticMarkup(h(IndexReading,{locale:'es',edition:{...edition,status:'WITHHELD'},historical:edition}));
+ const withheld=publicEdition(edition,null,Date.parse(edition.checkedAt));
+ const html=renderToStaticMarkup(h(IndexReading,{locale:'es',edition:withheld,historical:projected}));
  assert.match(html,/Sin puntuación actual verificable/);
  assert.match(html,/Puntuación histórica, no actual/);
  assert.match(html,/Puntuación simulada, no observada/);
  assert.match(html,/step="1"/);
  assert.doesNotMatch(html,/Mayor desviación ponderada/);
- const mismatch=renderToStaticMarkup(h(IndexReading,{locale:'es',edition:{...edition,id:'another',status:'WITHHELD'},historical:edition}));
+ const mismatch=renderToStaticMarkup(h(IndexReading,{locale:'es',edition:{...withheld,id:'another'},historical:projected}));
  assert.doesNotMatch(mismatch,/Puntuación histórica, no actual/);
 });
 
@@ -54,12 +58,12 @@ test('101 exact readings by seven educational contexts, with separately identifi
   assert.notEqual(pointReading(0,lang),pointReading(100,lang));
   assert.throws(()=>buildCase(49,'not-a-profile',lang));
  }
- const reading=observedReading(edition,'es');
+ const reading=observedReading(projected,'es');
  assert.ok(reading&&Math.abs(reading.weightedSum/reading.weight-reading.total)<1e-8);
  assert.equal(Math.round(reading.total),reading.score);
  assert.ok(reading.positive===null||reading.positive.delta>0);
  assert.ok(reading.negative===null||reading.negative.delta<0);
- const html=renderToStaticMarkup(h(IndexReading,{locale:'es',edition}));
+ const html=renderToStaticMarkup(h(IndexReading,{locale:'es',edition:projected}));
  assert.match(html,/Cómo sale: /);
  assert.match(html,/no puntúan como cero/);
 });

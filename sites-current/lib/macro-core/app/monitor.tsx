@@ -1049,7 +1049,7 @@ export default function Monitor({ initialData, locale, indexReading, freshnessSt
     { key: "production", parent: "realEconomy", label: lang === "es" ? "Estructura productiva" : "Productive structure", score: data.derived.scores.production, weight: 0.12, inputs: lang === "es" ? "INDPRO YoY · Δ capacidad" : "INDPRO YoY · capacity Δ", observed: lang === "es" ? `INDPRO ${format(data.derived.changes.industrialGrowth)}% · Δ capacidad ${format(data.derived.changes.capacityChange)} pp` : `INDPRO ${format(data.derived.changes.industrialGrowth)}% · capacity Δ ${format(data.derived.changes.capacityChange)} pp` },
     { key: "labour", parent: "realEconomy", label: lang === "es" ? "Ajuste laboral" : "Labour adjustment", score: data.derived.scores.labour, weight: 0.08, inputs: lang === "es" ? "Δ desempleo 1A" : "1Y unemployment Δ", observed: lang === "es" ? `Δ desempleo ${format(data.derived.changes.unemploymentChange)} pp` : `Unemployment Δ ${format(data.derived.changes.unemploymentChange)} pp` },
     { key: "consumerPrices", parent: "inflation", label: lang === "es" ? "Precios de consumo" : "Consumer prices", score: data.derived.scores.consumerPrices, weight: 0.09, inputs: "CPI YoY", observed: `CPI ${format(data.derived.changes.cpiGrowth)}% YoY` },
-    { key: "resourcesFx", parent: "inflation", label: lang === "es" ? "Recursos y divisa" : "Resources & FX", score: data.derived.scores.resourcesFx, weight: 0.06, inputs: lang === "es" ? "WTI 90d · dólar 90d" : "WTI 90d · broad dollar 90d", observed: lang === "es" ? `WTI ${format(data.derived.changes.oilMomentum)}% · dólar ${format(data.derived.changes.dollarMomentum)}%` : `WTI ${format(data.derived.changes.oilMomentum)}% · dollar ${format(data.derived.changes.dollarMomentum)}%` },
+    { key: "resourcesFx", parent: "inflation", label: lang === "es" ? "Recursos y divisa" : "Resources & FX", score: data.derived.scores.resourcesFx, weight: 0.06, inputs: lang === "es" ? "WTI y dólar · ref. nominal 90 días" : "WTI and broad dollar · nominal 90-day lookback", observed: lang === "es" ? `WTI ${format(data.derived.changes.oilMomentum)}% · dólar ${format(data.derived.changes.dollarMomentum)}%` : `WTI ${format(data.derived.changes.oilMomentum)}% · dollar ${format(data.derived.changes.dollarMomentum)}%` },
     { key: "debtBurden", parent: "fiscal", label: lang === "es" ? "Carga de deuda" : "Debt burden", score: data.derived.scores.debtBurden, weight: 0.09, inputs: lang === "es" ? "Deuda / PIB" : "Debt / GDP", observed: lang === "es" ? `Deuda/PIB ${format(latestValue(data, "debtToGdp"))}%` : `Debt/GDP ${format(latestValue(data, "debtToGdp"))}%` },
     { key: "fiscalImpulse", parent: "fiscal", label: lang === "es" ? "Impulso fiscal" : "Fiscal impulse", score: data.derived.scores.fiscalImpulse, weight: 0.06, inputs: lang === "es" ? "Deuda YoY" : "Debt YoY", observed: lang === "es" ? `Deuda ${format(data.derived.changes.debtGrowth)}% YoY` : `Debt ${format(data.derived.changes.debtGrowth)}% YoY` },
   ];
@@ -1117,8 +1117,8 @@ export default function Monitor({ initialData, locale, indexReading, freshnessSt
       key: "treasury",
       title: lang === "es" ? "Rendimientos del Tesoro" : "Treasury yields",
       eyebrow: "DGS10 + T10Y2Y",
-      evidence: `10Y ${marketFormat(sixForce.forces.treasury.value, lang, 2)}% · Δ90D ${signed(sixForce.forces.treasury.change, " pp", 2)} · 10Y–2Y ${signed(sixForce.forces.treasury.secondaryValue, " pp", 2)}`,
-      note: lang === "es" ? "Nivel, dirección a 90 días y forma de la curva; ninguno es bueno o malo por sí solo." : "Level, 90-day direction and curve shape; none is inherently good or bad.",
+      evidence: `10Y ${marketFormat(sixForce.forces.treasury.value, lang, 2)}% · Δ90d ref. ${signed(sixForce.forces.treasury.change, " pp", 2)} · 10Y–2Y ${signed(sixForce.forces.treasury.secondaryValue, " pp", 2)}`,
+      note: lang === "es" ? "Nivel, dirección con referencia de 90 días y forma de la curva; ninguno es bueno o malo por sí solo." : "Level, direction over the 90-day lookback and curve shape; none is inherently good or bad.",
       source: "FRED · U.S. Treasury",
       sourceUrl: seriesSourceUrl(data, "treasury10y"),
     },
@@ -1135,7 +1135,7 @@ export default function Monitor({ initialData, locale, indexReading, freshnessSt
       key: "oil",
       title: lang === "es" ? "Petróleo WTI" : "WTI oil",
       eyebrow: "DCOILWTICO",
-      evidence: `$${marketFormat(sixForce.forces.oil.value, lang, 2)} · 90D ${signed(sixForce.forces.oil.change, "%")}`,
+      evidence: `$${marketFormat(sixForce.forces.oil.value, lang, 2)} · 90d ref. ${signed(sixForce.forces.oil.change, "%")}`,
       note: lang === "es" ? "Señala restricciones energéticas y costes reales; la demanda y la oferta pueden moverlo en direcciones distintas." : "It reflects energy constraints and real costs; demand and supply can move it for different reasons.",
       source: "FRED · EIA",
       sourceUrl: seriesSourceUrl(data, "oil"),
@@ -1144,7 +1144,7 @@ export default function Monitor({ initialData, locale, indexReading, freshnessSt
       key: "manufacturing",
       title: lang === "es" ? "Pulso manufacturero" : "Manufacturing pulse",
       eyebrow: "CFSEC · NOT ISM PMI",
-      evidence: `${marketFormat(sixForce.forces.manufacturing.value, lang, 1)} · Δ1M ${signed(sixForce.forces.manufacturing.change, " pt", 1)}`,
+      evidence: `${marketFormat(sixForce.forces.manufacturing.value, lang, 1)} · Δ31d ref. ${signed(sixForce.forces.manufacturing.change, " pt", 1)}`,
       note: lang === "es" ? "Proxy regional: cero significa crecimiento medio histórico. No es el PMI nacional ni usa su umbral de 50." : "Regional proxy: zero means historical average growth. It is not the national PMI and does not use its 50 threshold.",
       source: lang === "es" ? "Fed de Chicago vía FRED" : "Chicago Fed via FRED",
       sourceUrl: seriesSourceUrl(data, "manufacturingSurvey"),
@@ -1153,7 +1153,7 @@ export default function Monitor({ initialData, locale, indexReading, freshnessSt
       key: "dollar",
       title: lang === "es" ? "Dólar amplio" : "Broad dollar",
       eyebrow: "DTWEXBGS",
-      evidence: `${marketFormat(sixForce.forces.dollar.value, lang, 2)} · 90D ${signed(sixForce.forces.dollar.change, "%")}`,
+      evidence: `${marketFormat(sixForce.forces.dollar.value, lang, 2)} · 90d ref. ${signed(sixForce.forces.dollar.change, "%")}`,
       note: lang === "es" ? "La dirección del dólar ayuda a leer las condiciones financieras globales sin asumir una relación mecánica." : "Dollar direction helps frame global financial conditions without assuming a mechanical relationship.",
       source: "Federal Reserve · FRED",
       sourceUrl: seriesSourceUrl(data, "dollar"),
@@ -1162,7 +1162,7 @@ export default function Monitor({ initialData, locale, indexReading, freshnessSt
       key: "bitcoin",
       title: "Bitcoin",
       eyebrow: "BTC · TWO-VENUE SPOT",
-      evidence: `$${marketFormat(sixForce.forces.bitcoin.value, lang, 0)} · 90D ${signed(sixForce.forces.bitcoin.change, "%")}`,
+      evidence: `$${marketFormat(sixForce.forces.bitcoin.value, lang, 0)} · 90d ref. ${signed(sixForce.forces.bitcoin.change, "%")}`,
       note: lang === "es" ? "Activo monetario y de liquidez con alta volatilidad; una divergencia frente al dólar o los tipos se conserva como evidencia." : "A volatile monetary and liquidity asset; divergence from the dollar or yields remains visible as evidence.",
       source: data.provenance.bitcoinPrice,
       sourceUrl: bitcoinSourceUrl(data),
@@ -1930,6 +1930,7 @@ export default function Monitor({ initialData, locale, indexReading, freshnessSt
             <p id="six-force-summary">{publicBeta
               ? (lang === "es" ? "El modelo considera seis fuerzas. La beta permite observar el Tesoro, la deuda, el petróleo, la manufactura y el dólar. Bitcoin queda fuera de la lectura pública." : "The model considers six forces. The beta covers Treasuries, debt, oil, manufacturing and the dollar. Bitcoin is excluded from the public reading.")
               : lang === "es" ? "Rendimientos del Tesoro, deuda, petróleo, pulso manufacturero, dólar y Bitcoin pueden reforzarse o contradecirse. La contradicción reduce la confianza; no se promedia en un color." : "Treasury yields, debt, oil, the manufacturing pulse, the dollar and Bitcoin can reinforce or contradict one another. Contradiction lowers confidence; it is not averaged into a color."}</p>
+            <p>{lang === "es" ? "Las referencias de 90 y 31 días usan la última observación en la fecha de corte o antes. El intervalo real puede ser mayor; estas tarjetas no muestran la duración exacta." : "The 90- and 31-day lookbacks use the last observation on or before the cutoff. The actual interval may be longer; these cards do not show its exact duration."}</p>
           </div>
           <div className={`six-force-coverage ${sixForce.status}`}><span>{lang === "es" ? "COBERTURA" : "COVERAGE"}</span><strong>{sixForce.available}/{sixForce.total}</strong><small>{sixForce.status === "complete" ? (lang === "es" ? "LECTURA COMPLETA" : "COMPLETE READING") : sixForce.status === "partial" ? (lang === "es" ? "LECTURA PARCIAL" : "PARTIAL READING") : (lang === "es" ? "SÍNTESIS RETENIDA" : "SYNTHESIS WITHHELD")}</small></div>
         </div>

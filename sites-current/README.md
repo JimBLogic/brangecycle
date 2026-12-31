@@ -59,4 +59,6 @@ The historical verifier regression suite executes 21 test methods covering 23 ca
 
 [Comparison navigation (EN)](docs/COMPARISON_NAVIGATION.md) · [Navegación del comparador (ES)](docs/COMPARISON_NAVIGATION.es.md).
 
+[Calculation windows and actual reference periods (EN)](docs/TRANSFORMATION_PERIODS.md) · [Ventanas de cálculo y periodos reales de referencia (ES)](docs/TRANSFORMATION_PERIODS.es.md).
+
 The public GitHub development repository mirrors Sites under `sites-current/`. Repository visibility does not grant data redistribution rights. Copy changes deliberately and confirm blob hashes; keep historical evidence and previous code intact. The published Site and its data runtime are independent of GitHub. See [source reconciliation](docs/GITHUB_SITES_RECONCILIATION.md).

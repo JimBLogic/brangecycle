@@ -1,7 +1,7 @@
 {
   "sourceProject": "appgprj_6ace4c9cb44881918b979e11d440c586",
-  "sitesVersion": 88,
-  "sitesCommit": "5646fa5392e059ecdedea4a8ef7f04829ae10f8b",
+  "sitesVersion": 89,
+  "sitesCommit": "8a420bfeeeb683556039d6805128df62b8d87584",
   "pathPrefix": "sites-current/",
   "files": [
     {
@@ -27,7 +27,7 @@
     {
       "path": "README.md",
       "mode": "100644",
-      "sha": "f84154ff11c802147ca25f0045de207b45c553bb"
+      "sha": "491833e182526900e9edabee3da448c1ab9197f9"
     },
     {
       "path": "app/[locale]/[[...path]]/page.tsx",
@@ -267,7 +267,7 @@
     {
       "path": "components/austrian-signal-readings.tsx",
       "mode": "100644",
-      "sha": "fc33b0e565f29a308334075ff645a927fe6cc9c2"
+      "sha": "afd3527f0aed40cf2df69d9e40116edc3c4161b0"
     },
     {
       "path": "components/beta-entry-notice.tsx",
@@ -317,7 +317,7 @@
     {
       "path": "components/component-audit.tsx",
       "mode": "100644",
-      "sha": "b954abc054b01bc60dd0a36934635828109841dc"
+      "sha": "26235dac70768c9f89633b9026ba976e835ee1fa"
     },
     {
       "path": "components/composition-explorer.tsx",
@@ -407,7 +407,7 @@
     {
       "path": "components/market-reading.tsx",
       "mode": "100644",
-      "sha": "4e2f3cac05bc604fe1c528a6c59ea063736418ce"
+      "sha": "1022bf45bb1a2cc76f1cb1188c9c9813c36c8435"
     },
     {
       "path": "components/orange-pulse.tsx",
@@ -417,7 +417,7 @@
     {
       "path": "components/pages.tsx",
       "mode": "100644",
-      "sha": "abb08533b28c9e78c91dea159aa80db55b039ab4"
+      "sha": "82421f6e594cc04b13596f9fa5fd947b84ebb81a"
     },
     {
       "path": "components/predictive-validation.tsx",
@@ -447,7 +447,7 @@
     {
       "path": "components/research-desk.tsx",
       "mode": "100644",
-      "sha": "40fc015414904968f775999d052944e53fd09280"
+      "sha": "bde817998522da1e74e7125ad9939311ee4e97a5"
     },
     {
       "path": "components/research-navigation.tsx",
@@ -527,7 +527,7 @@
     {
       "path": "content/concepts.ts",
       "mode": "100644",
-      "sha": "72184aa5b98c91eee5f7af7141c0fccb08306d76"
+      "sha": "5433bf3dfb8e9dcab302e13b197599f7f138fbad"
     },
     {
       "path": "content/lessons.ts",
@@ -755,6 +755,16 @@
       "sha": "c5c140ad5c90191bd409ae77cfffa87c4d418c21"
     },
     {
+      "path": "docs/TRANSFORMATION_PERIODS.es.md",
+      "mode": "100644",
+      "sha": "a565530e57e0624ef59286f2901847884ea0fab0"
+    },
+    {
+      "path": "docs/TRANSFORMATION_PERIODS.md",
+      "mode": "100644",
+      "sha": "4c74132df6de8dbc3a2b05bc5f4a6cb6587c285e"
+    },
+    {
       "path": "docs/TWO_DAY_SILENCE_ROOT_CAUSE.md",
       "mode": "100644",
       "sha": "b369b6be53553ab50e719a6ce82e26cc282ccde5"
@@ -788,6 +798,16 @@
       "path": "docs/interpretation-v1.1.md",
       "mode": "100644",
       "sha": "99331925c139253b813df9e3d9952d1f322867e7"
+    },
+    {
+      "path": "docs/visuals/transformation-periods.en.svg",
+      "mode": "100644",
+      "sha": "61e6a8b599bd8a8298e031dbb1cd11a541a3ed6b"
+    },
+    {
+      "path": "docs/visuals/transformation-periods.es.svg",
+      "mode": "100644",
+      "sha": "32202d87386cb17c6a8ef9fbd68db22f61aec2c0"
     },
     {
       "path": "drizzle.config.ts",
@@ -887,7 +907,7 @@
     {
       "path": "lib/austrian-sources.ts",
       "mode": "100644",
-      "sha": "c3c2abba7bde7c660b3026bf94f6f73b25b26885"
+      "sha": "6fb3111e7d1658547b25076916ff67bb721979bc"
     },
     {
       "path": "lib/beta-metadata.ts",
@@ -1012,7 +1032,7 @@
     {
       "path": "lib/economics/types.ts",
       "mode": "100644",
-      "sha": "300b46fc1effe3424ade6890ad8b43e7075391bd"
+      "sha": "d850b3a890d4ff22c73831608da016e94317245a"
     },
     {
       "path": "lib/fred-provider-probe.ts",
@@ -1067,7 +1087,7 @@
     {
       "path": "lib/interpretation-trace.ts",
       "mode": "100644",
-      "sha": "788b45982b8eef5ee221704d6b41c82649bbd945"
+      "sha": "486c9647af617cd59f10e1a6aed17bd7f539bb73"
     },
     {
       "path": "lib/job-request.ts",
@@ -1192,7 +1212,7 @@
     {
       "path": "lib/macro-core/app/monitor.tsx",
       "mode": "100644",
-      "sha": "3047879889ad160abfb176c3654c0afe951fbd2f"
+      "sha": "11e60e2b4204d03bce6ced16c75ca54b0fbc94a8"
     },
     {
       "path": "lib/macro-core/app/privacidad/ClearLocalPreferencesButton.tsx",
@@ -1407,7 +1427,7 @@
     {
       "path": "lib/public-release.ts",
       "mode": "100644",
-      "sha": "40e086b18297993fac052b0bde22c912e12c5f8c"
+      "sha": "2ebcdb1d316b762df3207745a4e26918e4784247"
     },
     {
       "path": "lib/public-reliability.ts",
@@ -1417,7 +1437,7 @@
     {
       "path": "lib/public-series.ts",
       "mode": "100644",
-      "sha": "132697f4dcc632730bfa1590b43fa8993640058d"
+      "sha": "514b544b61a011f6e707049138dd30ca6bfac761"
     },
     {
       "path": "lib/radar-comparison.ts",
@@ -1432,7 +1452,7 @@
     {
       "path": "lib/reading-evidence.ts",
       "mode": "100644",
-      "sha": "dc84ff6754902711ccdd23cd377982ed05dce96a"
+      "sha": "b26b6f3300486afc0c502b1a6c58ac4cc747aaf6"
     },
     {
       "path": "lib/research-pairs.ts",
@@ -1462,7 +1482,7 @@
     {
       "path": "lib/score-reading.ts",
       "mode": "100644",
-      "sha": "b88c844d764814dde6aa4cde05aec457927187c3"
+      "sha": "afcc660d1e27cf14b9dcce90bfa6a1d31da49386"
     },
     {
       "path": "lib/server.ts",
@@ -1477,7 +1497,7 @@
     {
       "path": "lib/signal-method-display.ts",
       "mode": "100644",
-      "sha": "bba4636a6b6676af1de6798b9965b2a6785643a9"
+      "sha": "18de7e25c28f0d27ad05ef5f05163f7d9a0f4672"
     },
     {
       "path": "lib/signal-search.ts",
@@ -1488,6 +1508,11 @@
       "path": "lib/theme.ts",
       "mode": "100644",
       "sha": "73a7b3effd68aee3d1ce0f3e7f4a171401e38eda"
+    },
+    {
+      "path": "lib/trace-display.ts",
+      "mode": "100644",
+      "sha": "e981dc17e8a29dc586d3256a20ae187241563da0"
     },
     {
       "path": "next.config.ts",
@@ -3547,7 +3572,12 @@
     {
       "path": "tests/chart-interpretation.test.mjs",
       "mode": "100644",
-      "sha": "562a10ccc1c0fa6e1c7b8b68968e8c56d325368f"
+      "sha": "e600eb86ab67650603e782d20b19032da9b98950"
+    },
+    {
+      "path": "tests/check-model-window-oracle.mjs",
+      "mode": "100644",
+      "sha": "8db5f019010e0dfdde0890c1275e10125ddac361"
     },
     {
       "path": "tests/closure-adversarial.test.mjs",
@@ -3687,12 +3717,12 @@
     {
       "path": "tests/home-coverage.test.mjs",
       "mode": "100644",
-      "sha": "d6c6ca12004a16cba5df54d764a2ce0a6d83d310"
+      "sha": "45589237b2b0f4aa2b0acab06998d4891f73be55"
     },
     {
       "path": "tests/index-math.test.mjs",
       "mode": "100644",
-      "sha": "b999f9ec3e2bd8af08cd0ab7f3b9adb753d66033"
+      "sha": "d293e4720deef3bc63385b587604116703a8c7b0"
     },
     {
       "path": "tests/job-request.test.mjs",
@@ -3715,9 +3745,14 @@
       "sha": "61ca6d9b72ed24aa91c4d6faeb211daa3e0f3c65"
     },
     {
+      "path": "tests/model-evidence-continuity.test.mjs",
+      "mode": "100644",
+      "sha": "80686682bd8e3f4e7d8eb5150310f14a4012d016"
+    },
+    {
       "path": "tests/monitor-recovery.test.mjs",
       "mode": "100644",
-      "sha": "a93b89473ac645b17c21356d7ced65933ad22c7f"
+      "sha": "c55b2829844b05b75f4ea8759b402950210055df"
     },
     {
       "path": "tests/native-adaptation-memo.test.mjs",
@@ -3812,7 +3847,7 @@
     {
       "path": "tests/research-desk.test.mjs",
       "mode": "100644",
-      "sha": "09f09cb0f00870503232e083c62648c95b6bd0ef"
+      "sha": "e7c4ccc199eced7c3d3d7533cd91e4d729779d9c"
     },
     {
       "path": "tests/research-workspace.test.mjs",
@@ -3832,7 +3867,7 @@
     {
       "path": "tests/score-reading.test.mjs",
       "mode": "100644",
-      "sha": "89a95a07f1aa8e26ab0e3cf59fd9b7f2da9b7753"
+      "sha": "9f25042852f8a8788a83916e6595b3ca9b8c83dc"
     },
     {
       "path": "tests/series-availability.test.mjs",
@@ -3858,6 +3893,11 @@
       "path": "tests/theme.test.mjs",
       "mode": "100644",
       "sha": "c62b3f928c86901d46221fd041e9750d24b196bf"
+    },
+    {
+      "path": "tests/trace-window-ui.test.mjs",
+      "mode": "100644",
+      "sha": "2b692a87924b5a169a6217335a9a4c057132f4a6"
     },
     {
       "path": "tests/treasury-date-contract.test.mjs",
@@ -3912,7 +3952,7 @@
     {
       "path": "vendor/abcm/model.ts",
       "mode": "100644",
-      "sha": "6c776075979af218763f3a1a6c044edfd7174b27"
+      "sha": "e491cc8bd902c2bac4c60fcbbe757d1b0a138f98"
     },
     {
       "path": "vendor/abcm/observation-integrity.mjs",

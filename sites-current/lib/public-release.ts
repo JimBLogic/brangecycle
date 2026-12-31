@@ -1,11 +1,13 @@
-import { referenceCalculation } from '../vendor/abcm/model';
+import { referenceCalculation,type AcceptedCalculation } from '../vendor/abcm/model';
 import type { ChangeEvent, Edition, ModelResult, Point } from './economics/types';
 import {currentEditionCheckState} from './durable-refresh-proof';
 import {hasSignalScores,MIN_INDEX_UNITS,weightedIndex} from './economics/index-math';
 import { BY_KEY,WEIGHTS } from './economics/registry';
 import type { Data } from './macro-core/app/monitor';
 
-export const PUBLIC_MODEL = 'brange-public-beta-4';
+import {registerPublicTrace} from './interpretation-trace';
+import {PUBLIC_MODEL} from './public-series';
+export {PUBLIC_MODEL};
 // Official US series and World Bank monthly gold. No market data or
 // third-party spreads until the actual data source authorizes public reuse.
 import {PUBLIC_SERIES_KEYS as APPROVED,publicSeries} from './public-series';
@@ -17,11 +19,11 @@ const point = (p:Point) => ({date:p.date,value:p.value});
 function safeSeries(series:Record<string,Point[]>) {
   return Object.fromEntries(Object.entries(restrict(series)).map(([k,rows])=>[k,rows.map(point)]));
 }
-export function calculatePublicModel(series:Record<string,Point[]>,withhold:boolean, asOf:number) {
+export function calculatePublicModel(series:Record<string,Point[]>,withhold:boolean, asOf:number, capture?:(accepted:AcceptedCalculation)=>void) {
   const inputs=Object.fromEntries([...APPROVED].map(key=>[key,series[key]??[]]));
   // The model expects empty arrays for unavailable inputs.
   Object.assign(inputs,{creditSpread:[],sp500:[],vix:[],bitcoin:[]});
-  const result=referenceCalculation(inputs,series.treasuryDebt??[],[],null,asOf);
+  const result=referenceCalculation(inputs,series.treasuryDebt??[],[],null,asOf,capture);
   const model=result.model as ModelResult;
   return {model: applyHold(model,withhold), changes:result.changes};
 }
@@ -69,13 +71,17 @@ function measuredPartial(weight:number|undefined,scores:Record<string,unknown>,r
 }
 function projectEdition(e:Edition|null,asOf:number,hold=e?.status==='WITHHELD'):Edition|null {
   if(!e)return null;
-  const series=safeSeries(e.series),{model}=calculatePublicModel(series,hold,asOf);
-  return {id:e.id,schemaVersion:e.schemaVersion,modelVersion:PUBLIC_MODEL,
+  const series=safeSeries(e.series);
+  let accepted:AcceptedCalculation|undefined;
+  const {model}=calculatePublicModel(series,hold,asOf,value=>{accepted=value;});
+  const projected:Edition={id:e.id,schemaVersion:e.schemaVersion,modelVersion:PUBLIC_MODEL,
     sourcePolicyVersion:PUBLIC_MODEL,checkedAt:e.checkedAt,committedAt:e.committedAt,
     effectiveAsOf:Object.values(series).map(s=>s.at(-1)?.date??'').sort().at(-1)??'',
     contentHash:'',inputsCoverage:{available:model.modelInputsAvailable,total:model.modelInputsTotal,usableWeight:model.availableWeight},
-    status:model.modelStatus.toUpperCase() as Edition['status'],observations:restrict(e.observations),series,model,
-    sourceChecks:[],events:publicEvents(e.events),previousSnapshotId:e.previousSnapshotId};
+    status:model.modelStatus.toUpperCase() as Edition['status'],observations:Object.fromEntries(Object.entries(restrict(e.observations)).map(([key,o])=>[key,structuredClone(o)])),series,model,
+    sourceChecks:[],events:structuredClone(publicEvents(e.events)),previousSnapshotId:e.previousSnapshotId};
+  if(accepted)registerPublicTrace(projected,accepted);
+  return projected;
 }
 export function publicMacro(d:Data) {
   return projectMacro(d,d.provenance.modelStatus==='withheld',Date.now());

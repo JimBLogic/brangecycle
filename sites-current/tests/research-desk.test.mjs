@@ -6,6 +6,7 @@ import {renderToStaticMarkup} from 'react-dom/server';
 import {comparePair,initialResearchPair,monthlyMeans,monthLabel} from '../lib/research-pairs.ts';
 import {ResearchDesk} from '../components/research-desk.tsx';
 import {ReadingExperience} from '../components/reading-mode.tsx';
+import {publicHistoricalEdition} from '../lib/public-release.ts';
 const origin=2020*12;
 const mk=(n,fn)=>Array.from({length:n},(_,i)=>({month:origin+i,value:fn(i)}));
 test('months exclude current and future values, invalid dates and duplicate inflation of the count',()=>{
@@ -37,7 +38,9 @@ test('Simple renders separately by default; the Advanced desk still provides sub
 });
 test('a saved edition exposes reproducible scores and real series values without placeholders',()=>{
  const {edition}=JSON.parse(readFileSync('evidence/source-sample.json'));
- const page=renderToStaticMarkup(h(ResearchDesk,{locale:'en',edition}));
+ const rawView=renderToStaticMarkup(h(ResearchDesk,{locale:'en',edition}));
+ assert.doesNotMatch(rawView,/Verified component: <strong>\d+/);
+ const page=renderToStaticMarkup(h(ResearchDesk,{locale:'en',edition:publicHistoricalEdition(edition)}));
  assert.match(page,/Verified component: <strong>\d+/);
  assert.match(page,/Inspect the input pairs/);
  assert.doesNotMatch(page,/No verified edition is available in this view/);

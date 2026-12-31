@@ -5,9 +5,9 @@ import {IndexReading} from './index-reading';
 import {BY_KEY, WEIGHTS, MODEL_VERSION} from '../lib/economics/registry';
 import type {Edition,Locale} from '../lib/economics/types';
 import {dateText,link,num,say,stateText,unitText} from '../lib/routes';
-import {inputKeys,signalNames,formulas} from '../lib/signal-method-display';
-import {interpretationTrace} from '../lib/interpretation-trace';
-import {contributionAnalysis} from '../lib/market-interpretation';
+import {inputKeys,signalNames,formulaText} from '../lib/signal-method-display';
+import {readingEvidence} from '../lib/reading-evidence';
+import {traceTermDisplay,windowStatusText,windowReasonText} from '../lib/trace-display';
 import {LAB_SERIES,monthlyMeans,type LabKey,type MonthlyPoint} from '../lib/research-pairs';
 import {ResearchPairLab} from './research-pair-lab';
 import {SwitchReading} from './reading-mode';
@@ -31,7 +31,7 @@ const lenses=[
 ] as const;
 const board=['bitcoin','m2','creditSpread','yieldCurve','fedFunds','cpi','industrialProduction','gold'];
 export function ResearchDesk({locale:l,edition:e,historical}:{locale:Locale;edition:Edition|null;historical?:Edition|null}){
- const i=l==='es'?0:1, cutoff=e?.checkedAt.slice(0,10)??'', trace=e?interpretationTrace(e):null, breakdown=contributionAnalysis(e);
+ const i=l==='es'?0:1, cutoff=e?.checkedAt.slice(0,10)??'', evidence=readingEvidence(e);
  const months:Partial<Record<LabKey,MonthlyPoint[]>>={};
  if(e)for(const k of LAB_SERIES)if(publicSeries(k))months[k]=monthlyMeans(e.series[k]??[],cutoff,BY_KEY[k].frequency==='daily'?'daily':'monthly');
  return <div className="research-desk">
@@ -48,11 +48,11 @@ export function ResearchDesk({locale:l,edition:e,historical}:{locale:Locale;edit
    <p className="lab-equation"><code>S = round(Σ[wᵢ × sᵢ] / Σ[wᵢ])</code></p>
    <p>{say(l,'Ejemplo didáctico, no observado: si M2 crece un 4 % interanual, la señal de dinero da 50 + 6 × 4 = 74. Con todo el peso disponible, aporta 10,36 puntos (74 × 0,14) antes del redondeo final.','Illustrative, not observed: if M2 grows 4% year over year, the money signal gives 50 + 6 × 4 = 74. At full coverage it adds 10.36 points (74 × 0.14) before final rounding.')}</p>
    <div className="formula-grid">{Object.entries(WEIGHTS).map(([k,w])=>{
-    const row=breakdown.valid?breakdown.rows.find(r=>r.key===k):undefined, audit=trace?.[k];
-    return <article className="lab-formula" key={k}><h3>{signalNames[k][i]}</h3><span>{say(l,'Peso base','Base weight')} {num(l,w*100,0)} % {row?.points!=null?('· '+say(l,'Aporte','Contribution')+' '+num(l,row.points,2)) :''}</span><code>{formulas[k]}</code>
-    <p>{say(l,'Puntuación comprobada','Verified component')}: <strong>{num(l,audit?.matches?audit.score:null,0)}</strong></p>
-    {audit?.matches&&<ul className="lab-inputs">{audit.inputs.map(t=><li key={t.name}>{t.name}: {num(l,t.value,4)} {t.unit}{t.end?' ('+(t.start?t.start+' → ':'')+t.end+')':''}</li>)}</ul>}
-    <div className="lab-source-links">{k==='fiscalImpulse'&&audit?.matches&&audit.inputs[0]?.series==='treasuryDebt'?<a href="https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/debt-to-the-penny">{say(l,'Deuda diaria del Tesoro','Daily Treasury debt')}</a>:inputKeys[k].map(input=><a key={input} href={link(l,'signals',BY_KEY[input].slug)}>{BY_KEY[input].name[l]}</a>)}</div></article>;
+    const row=evidence.find(r=>r.key===k), admitted=row?.windowStatus==='verified'&&row.score!==null;
+    return <article className="lab-formula" key={k}><h3>{signalNames[k][i]}</h3><span>{say(l,'Peso base','Base weight')} {num(l,w*100,0)} % {admitted&&row.points!=null?('· '+say(l,'Aporte','Contribution')+' '+num(l,row.points,2)) :''}</span><code>{formulaText(l,k)}</code>
+    <p>{say(l,'Puntuación comprobada','Verified component')}: <strong>{num(l,admitted?row.score:null,0)}</strong></p>
+    {admitted?<ul className="lab-inputs">{row.inputs.map(t=>{const input=traceTermDisplay(l,t,4);return input?<li key={t.name}>{input.label}: {input.value}<br/><small>{input.period}{input.note&&<><br/>{input.note}</>}</small></li>:null;})}</ul>:row&&<><p>{windowStatusText(l,row.windowStatus)}</p>{row.windowReasons.map(reason=>{const message=windowReasonText(l,reason);return message?<small key={reason}>{message}</small>:null;})}</>}
+    <div className="lab-source-links">{k==='fiscalImpulse'&&admitted&&row.inputs[0]?.series==='treasuryDebt'?<a href="https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/debt-to-the-penny">{say(l,'Deuda diaria del Tesoro','Daily Treasury debt')}</a>:inputKeys[k].map(input=><a key={input} href={link(l,'signals',BY_KEY[input].slug)}>{BY_KEY[input].name[l]}</a>)}</div></article>;
    })}</div>
    <p><a href={link(l,'cycle')+'#market-reading'}>{say(l,'Ver trazas, cobertura y escenarios del modelo','See model traces, coverage and scenarios')}</a></p>
   </section>
