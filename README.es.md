@@ -28,7 +28,7 @@ Los registros fechados que siguen describen los resultados observados y las comp
 
 ### Sites v86 · La ausencia de evidencia no autoriza volver a recopilar datos
 
-[Registro de publicación y verificación](verification/release-v86-2026-12-31.json) · [Estado de datos](https://brange.jimblogic.chatgpt.site/es/estado-datos)
+[Registro de publicación y verificación](verification/release-v86-2026-12-31.json) · [Estabilidad y pruebas de escritorio tras publicar](verification/post-release-v86-readback-2026-12-31.json) · [Estado de datos](https://brange.jimblogic.chatgpt.site/es/estado-datos)
 
 31 de diciembre, durante la misma revisión de fiabilidad: las pruebas sintéticas reprodujeron tres fallos restantes de validación JSON estricta en v85 y un riesgo independiente en la recuperación. El verificador independiente en Python admitía un booleano donde un campo aritmético esperaba el número 1, y aceptaba claves duplicadas. La lectura separada de la prueba de una edición exacta podía fallar aunque constara el cierre diario; v85 podía confundir la falta de verificación con un modelo parcial y autorizar una recuperación. No se lanzó ninguna recuperación real para reproducirlo. [Diagnóstico reproducible de recuperación en v85](verification/v85-recovery-proof-fault-probe.json) · [Auditoría adversarial histórica](verification/v85-extended-historical-adversarial-audit.json).
 
@@ -42,6 +42,8 @@ Los registros fechados que siguen describen los resultados observados y las comp
 El recuento de cierres diarios representa comprobaciones satisfactorias persistidas, no la elegibilidad automática de la edición exacta mostrada. v86 exige una lectura de prueba exacta coincidente antes de autorizar una recuperación y rechaza JSON ambiguo o no finito y booleanos en campos numéricos antes de comparar los cálculos. La regeneración completa, independiente, sigue comparando el informe byte a byte; el verificador aislado no certifica todos los campos de metadatos. No se modifican fuentes, fórmulas, datos históricos de prueba, esquema de base de datos, dependencias fijadas, horario de recogida ni política de publicación.
 
 Los dos entornos independientes con dependencias fijadas superaron las nueve etapas sin conexión: 411/411 pruebas de Node, 21 métodos de prueba en Python con 46 ejecuciones (44 rechazos y dos válidas) y ocho comprobaciones aritméticas independientes. Las cuatro nuevas pruebas de recuperación usan LocalD1 y contadores simulados; no contactaron con proveedores. El informe histórico permanece idéntico byte a byte.
+
+Más tarde, sobre la misma edición guardada, la lectura pública seguía superando el control transcurrido el intervalo de caché y seis recorridos reales en Chrome de escritorio coincidieron en 51/100 y 87 %. Las cuatro series restringidas devolvieron HTTP 404 y la exportación privada anónima devolvió HTTP 403. El fallo inicial del navegador permanece registrado; esta verificación posterior es independiente. No se ha probado móvil.
 
 El [diagnóstico de transición de caché de v85](verification/cache-transition-probe-v85.json) sigue pendiente de solución en una ronda separada. Primer cierre natural con v86 pendiente. Reversión: restaurar v85 sin reiniciar los datos guardados.
 
