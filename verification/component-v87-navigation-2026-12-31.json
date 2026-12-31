@@ -1,0 +1,173 @@
+{
+  "fixture": "isolated React browser fixture with exact v87 Comparison and LocaleLink; mock requests, no production data",
+  "browser": "cloud Chrome",
+  "observations": [
+    {
+      "utc": "2026-12-31T08:29:38.086Z",
+      "label": "initial",
+      "url": "/",
+      "selection": "Previous edition",
+      "baseline": "30 Dec 2026",
+      "score": 51,
+      "coverage": 87,
+      "requests": []
+    },
+    {
+      "utc": "2026-12-31T08:29:38.383Z",
+      "label": "stale SSR remount",
+      "url": "/",
+      "selection": "1 week",
+      "baseline": "24 Dec 2026",
+      "score": 51,
+      "coverage": 87,
+      "requests": [],
+      "result": "FAIL_URL_SELECTION_MISMATCH"
+    },
+    {
+      "utc": "2026-12-31T08:29:38.669Z",
+      "label": "matching remount",
+      "url": "/",
+      "selection": "Previous edition",
+      "baseline": "30 Dec 2026",
+      "score": 51,
+      "coverage": 87,
+      "requests": []
+    },
+    {
+      "utc": "2026-12-31T08:29:38.729Z",
+      "label": "external location week",
+      "url": "/?compare=week#daily-brief-title",
+      "selection": "Previous edition",
+      "baseline": "30 Dec 2026",
+      "score": 51,
+      "coverage": 87,
+      "requests": [],
+      "result": "FAIL_URL_SELECTION_MISMATCH"
+    },
+    {
+      "utc": "2026-12-31T08:29:38.791Z",
+      "label": "pageshow previous",
+      "url": "/#daily-brief-title",
+      "selection": "Previous edition",
+      "baseline": "30 Dec 2026",
+      "score": 51,
+      "coverage": 87,
+      "requests": [],
+      "result": "NOT_EXERCISED_PREVIOUS_WAS_ALREADY_SELECTED"
+    },
+    {
+      "utc": "2026-12-31T08:29:49.943Z",
+      "label": "day pending",
+      "url": "/?compare=day#daily-brief-title",
+      "selection": "1 day",
+      "status": "Comparing…",
+      "score": null,
+      "requests": [
+        {
+          "key": "2026-12-30",
+          "aborted": false
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-31T08:29:50.006Z",
+      "label": "week pending",
+      "url": "/?compare=week#daily-brief-title",
+      "selection": "1 week",
+      "status": "Comparing…",
+      "score": null,
+      "requests": [
+        {
+          "key": "2026-12-30",
+          "aborted": true
+        },
+        {
+          "key": "2026-12-24",
+          "aborted": false
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-31T08:29:50.070Z",
+      "label": "previous pending",
+      "url": "/#daily-brief-title",
+      "selection": "Previous edition",
+      "status": "Choose a date before this edition.",
+      "score": null,
+      "requests": [
+        {
+          "key": "2026-12-30",
+          "aborted": true
+        },
+        {
+          "key": "2026-12-24",
+          "aborted": true
+        },
+        {
+          "key": "2026-12-30",
+          "aborted": false
+        }
+      ],
+      "result": "FAIL_PENDING_COPY"
+    },
+    {
+      "utc": "2026-12-31T08:29:50.187Z",
+      "label": "previous settled",
+      "url": "/#daily-brief-title",
+      "selection": "Previous edition",
+      "baseline": "30 Dec 2026",
+      "score": 51,
+      "coverage": 87
+    },
+    {
+      "utc": "2026-12-31T08:29:50.245Z",
+      "label": "back pending",
+      "url": "/?compare=week#daily-brief-title",
+      "selection": "1 week",
+      "status": "Comparing…",
+      "score": null
+    },
+    {
+      "utc": "2026-12-31T08:29:50.307Z",
+      "label": "forward pending",
+      "url": "/#daily-brief-title",
+      "selection": "Previous edition",
+      "status": "Choose a date before this edition.",
+      "score": null,
+      "result": "FAIL_PENDING_COPY"
+    },
+    {
+      "utc": "2026-12-31T08:29:50.425Z",
+      "label": "forward settled",
+      "url": "/#daily-brief-title",
+      "selection": "Previous edition",
+      "baseline": "30 Dec 2026",
+      "score": 51,
+      "coverage": 87,
+      "requests": [
+        {
+          "key": "2026-12-30",
+          "aborted": true
+        },
+        {
+          "key": "2026-12-24",
+          "aborted": true
+        },
+        {
+          "key": "2026-12-30",
+          "aborted": true
+        },
+        {
+          "key": "2026-12-24",
+          "aborted": true
+        },
+        {
+          "key": "2026-12-30",
+          "aborted": false
+        }
+      ]
+    }
+  ],
+  "console": "No fixture-origin errors; extension metadata errors excluded",
+  "limitations": "Fixture simulates stale SSR remount and fetch; it does not reproduce the internal Next router event cause or report mobile coverage."
+}

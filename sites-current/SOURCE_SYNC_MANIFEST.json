@@ -1,7 +1,7 @@
 {
   "sourceProject": "appgprj_6ace4c9cb44881918b979e11d440c586",
-  "sitesVersion": 87,
-  "sitesCommit": "7a68e39f9ac8b13d41ff32be769e12b4011207dd",
+  "sitesVersion": 88,
+  "sitesCommit": "5646fa5392e059ecdedea4a8ef7f04829ae10f8b",
   "pathPrefix": "sites-current/",
   "files": [
     {
@@ -27,7 +27,7 @@
     {
       "path": "README.md",
       "mode": "100644",
-      "sha": "055d009af0f2e670ae4dbbda3230e047c269630d"
+      "sha": "f84154ff11c802147ca25f0045de207b45c553bb"
     },
     {
       "path": "app/[locale]/[[...path]]/page.tsx",
@@ -312,7 +312,7 @@
     {
       "path": "components/comparison.tsx",
       "mode": "100644",
-      "sha": "f071ad621b84a8a320df4818f632e6ef5ec42a59"
+      "sha": "079f76b796b2259d2459861f69dbea326ad35c22"
     },
     {
       "path": "components/component-audit.tsx",
@@ -392,7 +392,7 @@
     {
       "path": "components/locale-link.tsx",
       "mode": "100644",
-      "sha": "d7816ee138cdf3e0dba58ccfb76ddc164d8efa0e"
+      "sha": "c6bc056305d07202d5b69c2c96729d5895e2cce1"
     },
     {
       "path": "components/macro-bridge-chart.tsx",
@@ -593,6 +593,16 @@
       "path": "docs/COLLECTION_V3.md",
       "mode": "100644",
       "sha": "c140bbcb9519d9d53669c755a1467fe687815e1a"
+    },
+    {
+      "path": "docs/COMPARISON_NAVIGATION.es.md",
+      "mode": "100644",
+      "sha": "b9bdf99d1f870bc32c397826db971d297b360d62"
+    },
+    {
+      "path": "docs/COMPARISON_NAVIGATION.md",
+      "mode": "100644",
+      "sha": "20bfbc7cf1dfddef2f8ace7d66ea41c5671b6a81"
     },
     {
       "path": "docs/CURRENT_EDITION_COHERENCE.es.md",
@@ -1417,7 +1427,7 @@
     {
       "path": "lib/reading-comparison-location.ts",
       "mode": "100644",
-      "sha": "05437119b0286680d6517ae4211cbff4d1df4974"
+      "sha": "bd92fa253ed810eaa217ae2202b7f8cef73c4203"
     },
     {
       "path": "lib/reading-evidence.ts",
@@ -3558,6 +3568,11 @@
       "path": "tests/compared-fallback.test.mjs",
       "mode": "100644",
       "sha": "95234c5c20ce7aefc7867c3bc183fed991e57a44"
+    },
+    {
+      "path": "tests/comparison-controller.test.mjs",
+      "mode": "100644",
+      "sha": "338f2736447030e913d0248c638b18c9a8a08ff8"
     },
     {
       "path": "tests/comparison-day.test.mjs",
