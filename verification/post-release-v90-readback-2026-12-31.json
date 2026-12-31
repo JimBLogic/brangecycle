@@ -1,0 +1,565 @@
+{
+  "schema": "brangecycle-post-release-readback-v1",
+  "releaseUnderTest": 90,
+  "source": "4373db58b42c22afd604eb2868b51f62c75cb0d9",
+  "mirrorCommit": "b15014c1edac70e476fed9f2d0e7beb85514245c",
+  "mirrorTree": "2aa42f073b35c62b66ea8e2d654ff03ce06865e3",
+  "sourceParity": {
+    "commonBlobsAndModes": 805,
+    "unchangedExcludedSourceFiles": 261,
+    "unchangedRootExtras": 62,
+    "status": "PASS_FINAL_MERGED_MAIN_READBACK"
+  },
+  "publishedAt": "2026-12-31T12:37:40.487611Z",
+  "sourcePullRequest": "https://github.com/JimBLogic/brangecycle/pull/39",
+  "publicOrigin": "https://brange.jimblogic.chatgpt.site",
+  "localReleaseGate": {
+    "nodeTestsPassed": 495,
+    "nodeTestsFailed": 0,
+    "stagesPassed": 9,
+    "artifactFilesVerified": 570,
+    "historicalCutoffs": 323,
+    "historicalScoredCutoffs": 131,
+    "historicalCompositeDifferences": 0,
+    "isolatedResponsiveComponentJourneysPassed": 8
+  },
+  "productionReadback": {
+    "status": "PASS_REVIEWED_METADATA_ONLY",
+    "results": {
+      "health": {
+        "route": "/api/health",
+        "before": {
+          "status": 200,
+          "header": null,
+          "cache": "no-store",
+          "etag": null,
+          "sha256": "ede2b7fd99a0301b3aef1043899efbdf599bf7e72d0e40e23f673c8c5312eb55",
+          "bytes": 332
+        },
+        "after": {
+          "status": 200,
+          "header": null,
+          "cache": "no-store",
+          "etag": null,
+          "sha256": "ede2b7fd99a0301b3aef1043899efbdf599bf7e72d0e40e23f673c8c5312eb55",
+          "bytes": 332
+        },
+        "allowedChangedFields": [],
+        "pass": true
+      },
+      "reliability": {
+        "route": "/api/reliability",
+        "before": {
+          "status": 200,
+          "header": null,
+          "cache": "no-store",
+          "etag": "\"c731f76cd8d3089a3a90e0627e2393a800154581808be3106762c844984543e8\"",
+          "sha256": "c731f76cd8d3089a3a90e0627e2393a800154581808be3106762c844984543e8",
+          "bytes": 8918
+        },
+        "after": {
+          "status": 200,
+          "header": null,
+          "cache": "no-store",
+          "etag": "\"bcfe8614573e397a23234fa6754cd597421043417d9614bf73d1f342f7aa2c8e\"",
+          "sha256": "bcfe8614573e397a23234fa6754cd597421043417d9614bf73d1f342f7aa2c8e",
+          "bytes": 8918
+        },
+        "allowedChangedFields": [
+          "asOf"
+        ],
+        "pass": true
+      },
+      "data": {
+        "route": "/api/data",
+        "before": {
+          "status": 200,
+          "header": null,
+          "cache": "no-store",
+          "etag": "\"0c593c1958d21fc645f56342e5bf8032ce732608d5176dfd61324685f2f4202a\"",
+          "sha256": "0c593c1958d21fc645f56342e5bf8032ce732608d5176dfd61324685f2f4202a",
+          "bytes": 16533
+        },
+        "after": {
+          "status": 200,
+          "header": "brange-public-metadata-v2",
+          "cache": "no-store",
+          "etag": "\"ce41be74b532326cf7e53f409206a96fb6533edb0d46190d800946a8acba5b0a\"",
+          "sha256": "ce41be74b532326cf7e53f409206a96fb6533edb0d46190d800946a8acba5b0a",
+          "bytes": 16526
+        },
+        "allowedChangedFields": [
+          "observations.industrialProduction.unit"
+        ],
+        "pass": true
+      },
+      "manifest": {
+        "route": "/api/macro/data-manifest",
+        "before": {
+          "status": 200,
+          "header": null,
+          "cache": "public, max-age=3600",
+          "etag": null,
+          "sha256": "a61980bf2075dc2d4940e45e4bc9253dc1c75fba1bafd5ded56dd56d65ab8387",
+          "bytes": 15633
+        },
+        "after": {
+          "status": 200,
+          "header": "brange-public-metadata-v2",
+          "cache": "public, max-age=3600",
+          "etag": null,
+          "sha256": "400f99fce8177922b44e91789350404bb91065e9f87649015aa54d57c17314c3",
+          "bytes": 20739
+        },
+        "allowedChangedFields": [
+          "build.scope",
+          "sourceReliability.primaryPromotion",
+          "sourceReliability.observationScope",
+          "sourceReliability.vix",
+          "sourceReliability.baa",
+          "sourceReliability.sp500",
+          "sourceReliability.safeguards.4",
+          "methodology.correlations",
+          "methodology.ratios.alignment",
+          "methodology.ratios.bitcoinGold",
+          "methodology.ratios.sp500Gold",
+          "methodology.ratios.debtM2",
+          "methodology.ratios.approximateRealRate",
+          "methodology.sixForceContext.purpose",
+          "methodology.sixForceContext.coverageRule",
+          "methodology.sixForceContext.treasury",
+          "methodology.sixForceContext.debt",
+          "methodology.sixForceContext.oil",
+          "methodology.sixForceContext.manufacturing",
+          "methodology.sixForceContext.dollar",
+          "methodology.sixForceContext.bitcoin",
+          "methodology.sixForceContext.patterns.risingYieldsWithFiscalRefinancingPressure",
+          "methodology.sixForceContext.patterns.dollarLiquidityTightening",
+          "methodology.sixForceContext.patterns.monetaryRepricing",
+          "methodology.scores.scale",
+          "methodology.scores.tenSignalModel.resourcesFx.inputs.0",
+          "methodology.scores.tenSignalModel.resourcesFx.inputs.1",
+          "methodology.scores.inflation.inputs.1",
+          "methodology.scores.inflation.inputs.2",
+          "methodology.publicationRule",
+          "methodology.bitcoinPrice",
+          "security.secrets",
+          "security.caching",
+          "reliability.strategy.2",
+          "reliability.strategy.4",
+          "reliability.strategy.6",
+          "reliability.strategy.8",
+          "reliability.strategy.12",
+          "reliability.semantics",
+          "migration.contract"
+        ],
+        "pass": true
+      },
+      "indpro": {
+        "route": "/api/signals/industrial-production?limit=3",
+        "before": {
+          "status": 200,
+          "header": null,
+          "cache": "no-store",
+          "etag": "\"51a31936f6c3925d2d2a5ad2385d59d1c588ff02ffab43908eca28fccc513a56\"",
+          "sha256": "51a31936f6c3925d2d2a5ad2385d59d1c588ff02ffab43908eca28fccc513a56",
+          "bytes": 1676
+        },
+        "after": {
+          "status": 200,
+          "header": "brange-public-metadata-v2",
+          "cache": "no-store",
+          "etag": "\"0ede540b4717c3d12320fa200a315a4514c6d30c80f8410de73b60b95d1b3b5d\"",
+          "sha256": "0ede540b4717c3d12320fa200a315a4514c6d30c80f8410de73b60b95d1b3b5d",
+          "bytes": 2307
+        },
+        "allowedChangedFields": [
+          "definition.unit",
+          "definition.description.en",
+          "definition.description.es",
+          "observation.unit"
+        ],
+        "pass": true
+      },
+      "indpro_csv": {
+        "route": "/api/signals/industrial-production?limit=3&format=csv",
+        "before": {
+          "status": 200,
+          "header": null,
+          "cache": "no-store",
+          "etag": null,
+          "sha256": "3c95ecb52df77c15346a2a8a162c731d019e43a754c5be3ed5e253cf9e9a634c",
+          "bytes": 289
+        },
+        "after": {
+          "status": 200,
+          "header": "brange-public-metadata-v2",
+          "cache": "no-store",
+          "etag": null,
+          "sha256": "63d055eda033427df9375497e86006db4362920997d8aa7f9d477800fd396bb8",
+          "bytes": 268
+        },
+        "allowedChangedFields": [
+          "unit column only (3 rows)"
+        ],
+        "pass": true
+      },
+      "debt": {
+        "route": "/api/signals/debt-gdp?limit=1",
+        "before": {
+          "status": 200,
+          "header": null,
+          "cache": "no-store",
+          "etag": "\"2dd6bbd93cc2aaf78b7c3a569e9271f0ca7367a10b6c4a67908d5b8057fd892d\"",
+          "sha256": "2dd6bbd93cc2aaf78b7c3a569e9271f0ca7367a10b6c4a67908d5b8057fd892d",
+          "bytes": 1451
+        },
+        "after": {
+          "status": 200,
+          "header": "brange-public-metadata-v2",
+          "cache": "no-store",
+          "etag": "\"3da0f00608d211c6e4a7e35835f0466072257a2c9ec4ba2fb1625c6571b851a0\"",
+          "sha256": "3da0f00608d211c6e4a7e35835f0466072257a2c9ec4ba2fb1625c6571b851a0",
+          "bytes": 1884
+        },
+        "allowedChangedFields": [
+          "definition.description.en",
+          "definition.description.es",
+          "definition.producer"
+        ],
+        "pass": true
+      },
+      "pinned": {
+        "route": "/api/snapshots/bc-0493770d7a8e653eed5112a9",
+        "before": {
+          "status": 200,
+          "header": null,
+          "cache": "private, max-age=3600, must-revalidate",
+          "etag": "\"23d6e34a9933ce1aa647bddf7b2a5abc2189e2251199cd010136c05b06c71486\"",
+          "sha256": "23d6e34a9933ce1aa647bddf7b2a5abc2189e2251199cd010136c05b06c71486",
+          "bytes": 603569
+        },
+        "after": {
+          "status": 200,
+          "header": "brange-public-metadata-v2",
+          "cache": "private, max-age=3600, must-revalidate",
+          "etag": "\"883ba5fa6164ee50b4dbf8708e615855f11e2a200d1aaee0cf633650e2e5205c\"",
+          "sha256": "883ba5fa6164ee50b4dbf8708e615855f11e2a200d1aaee0cf633650e2e5205c",
+          "bytes": 603562
+        },
+        "allowedChangedFields": [
+          "edition.observations.industrialProduction.unit"
+        ],
+        "pass": true
+      }
+    },
+    "conditionalDataGet": 304,
+    "publicAliasBodyIdentical": true,
+    "edition": "bc-0493770d7a8e653eed5112a9",
+    "editionCheckedAt": "2026-12-31T04:07:11.202Z",
+    "compositeScore": 51,
+    "usableWeight": 0.87,
+    "reliability": {
+      "verified": 24,
+      "onTime": 21,
+      "published": 24,
+      "noRecord": 4
+    },
+    "recordedAtUtc": "2026-12-31T12:40:19.625207+00:00"
+  },
+  "staticAssets": {
+    "previousPathsVerified": 51,
+    "distinctPathsVerified": 57,
+    "htmlRoutesVerified": 9,
+    "checks": [
+      "HTTP 200",
+      "content type",
+      "byte length",
+      "SHA256"
+    ],
+    "previousPathManifest": [
+      {
+        "path": "/_next/static/chunks/ClearLocalPreferencesButton-08PrTxR_.js",
+        "sha256": "47a6b48a1dd38ec977012343bf7232238d26b07aaa5b80687357517e5f6a4e6e",
+        "bytes": 3250
+      },
+      {
+        "path": "/_next/static/chunks/app-elements-C7ryQftF.js",
+        "sha256": "bb0403d66d6433622fd148e5a044bff0dd5e5726b8383f1a84e7a374a381c0cf",
+        "bytes": 12822
+      },
+      {
+        "path": "/_next/static/chunks/app-rsc-cache-busting-U3EbCC3m.js",
+        "sha256": "283e5fb7244487d1b7788864804ebecbe6c158e3478a6a86db1c9b3ea9a3f872",
+        "bytes": 4962
+      },
+      {
+        "path": "/_next/static/chunks/app-rsc-render-mode-CAt0a5Fk.js",
+        "sha256": "2053b9a332ec4c2ef794b26120bc027313ff93cfdb370d28692d03fe900b54a8",
+        "bytes": 668
+      },
+      {
+        "path": "/_next/static/chunks/beta-entry-notice-D0IDldPN.js",
+        "sha256": "803fcf937d1546b6fb4d89a18bc28d297c373efac4f1b32c51bf67ef246c2099",
+        "bytes": 2428
+      },
+      {
+        "path": "/_next/static/chunks/brand-art-kUgq4CBa.js",
+        "sha256": "2e2d1ff3266909cee064a639306fb7ec8f624e71913db054da6efa2a1d9d5ee8",
+        "bytes": 2905
+      },
+      {
+        "path": "/_next/static/chunks/chart-BDsW4EpJ.js",
+        "sha256": "2fc1db88579909c3ffe8687c0277e2000c7b275f5bf34b579c85162c08db15c7",
+        "bytes": 15162
+      },
+      {
+        "path": "/_next/static/chunks/chart-scale-D5XK-uOR.js",
+        "sha256": "befecd1c688d6f45dbb8c268cf1f966712b601cd0127ecdd46ecf65950356ff2",
+        "bytes": 1967
+      },
+      {
+        "path": "/_next/static/chunks/comparison-9BvLfPfx.js",
+        "sha256": "d1c5c704f757eea198bd6a4e4325ac1ce28177095dc62dd8ecdbd31c2dc357b6",
+        "bytes": 18553
+      },
+      {
+        "path": "/_next/static/chunks/component-audit-CxR9wUSb.js",
+        "sha256": "63bce7630e8e5aaf8dcc64084a93cb424d1b7119acc1f41b22a925e75c8cdad4",
+        "bytes": 16482
+      },
+      {
+        "path": "/_next/static/chunks/concept-guide-D_AJsDGe.js",
+        "sha256": "f46609ae9299760cfc17e524870788c3c50dc25a25af0126f1f543d9beb41341",
+        "bytes": 50850
+      },
+      {
+        "path": "/_next/static/chunks/deferred-composition-DEDoCXiB.js",
+        "sha256": "cba1893b8247ebf2f59cbf3db287aa4f9a0b41e7af0fa887cd3965d356fd72b9",
+        "bytes": 2212
+      },
+      {
+        "path": "/_next/static/chunks/deployment-id-omnKpZ2w.js",
+        "sha256": "4eac4cf9a0df6d00ff027aa233b3538eda51aa7285a21b459e353c3308b919e3",
+        "bytes": 84
+      },
+      {
+        "path": "/_next/static/chunks/framework-CZYbymlE.js",
+        "sha256": "99b935f11ea03dadc5250f093c663502764455adaf80611f07cddc794e003895",
+        "bytes": 190033
+      },
+      {
+        "path": "/_next/static/chunks/hash-B9TVtkv9.js",
+        "sha256": "fba69692645d8206561e12edf1653f0f7931d0f14f8f753ec3be5031dfd004d1",
+        "bytes": 256
+      },
+      {
+        "path": "/_next/static/chunks/headers-0sAfgUrU.js",
+        "sha256": "c4ff7ca135f28eec0d9cc4978ba8e7b5cd16e916e44c4670720a22534ccc041e",
+        "bytes": 3286
+      },
+      {
+        "path": "/_next/static/chunks/index-CuT2Mwyw.js",
+        "sha256": "1418fb6e773e49e2885921db4fe4a02f863d9ba23187d5ef76e41f75f5596942",
+        "bytes": 203432
+      },
+      {
+        "path": "/_next/static/chunks/layout-segment-context-B6GkDRkR.js",
+        "sha256": "3fad8f37e4a4a6460a90d733e68e5f1f5303182f79f70f335e43ffc9ac13e01b",
+        "bytes": 534
+      },
+      {
+        "path": "/_next/static/chunks/locale-link-GshHMTGB.js",
+        "sha256": "fb5260d6af0531a0c3bbf2f515d52334548ca218b2d21c890a4b9d4cab86a98c",
+        "bytes": 4566
+      },
+      {
+        "path": "/_next/static/chunks/market-interpretation-B6f3MdVV.js",
+        "sha256": "267b371be2751863abb876db75bea0b1217fe0664b136356dc66b3d62774d8db",
+        "bytes": 10694
+      },
+      {
+        "path": "/_next/static/chunks/monitor-uwL-NDeH.js",
+        "sha256": "6b0b84716d0952f17db58d52eaab1c96287afb2e255fb279d27de8b7dc5f6399",
+        "bytes": 210586
+      },
+      {
+        "path": "/_next/static/chunks/navigation-errors-4_fKCDCL.js",
+        "sha256": "bef59d8fee015835d289f987ffc0aa16204a7f472efa78502bab8b630025b79d",
+        "bytes": 3991
+      },
+      {
+        "path": "/_next/static/chunks/orange-pulse-BKJNursn.js",
+        "sha256": "76d80bc4c7d43820983c4b54eec19c1b1c44f2c2839d1286090796429603b7da",
+        "bytes": 2033
+      },
+      {
+        "path": "/_next/static/chunks/protocol-headers-De2985Ry.js",
+        "sha256": "9b15d2c8452ddb9df5d6f2cfb3a23dd576a10dc0450fb72565d9f293abab0edd",
+        "bytes": 327
+      },
+      {
+        "path": "/_next/static/chunks/public-series-CVYaRTYY.js",
+        "sha256": "7eaa6bb3c7f8230e888b8c63aa9a7bff1f6bb715ed2c88a56d1c1a49ee8eb247",
+        "bytes": 322
+      },
+      {
+        "path": "/_next/static/chunks/reading-comparison-location-Drma6j0K.js",
+        "sha256": "302f2a5eb94b740c309968d5667b92cf3efd4eccc2b937fa820c96375fbb13ee",
+        "bytes": 1451
+      },
+      {
+        "path": "/_next/static/chunks/reading-mode-q1alnWX5.js",
+        "sha256": "6ebee0c60056921ebbe14c3493e905341e672a940c7ea60a71f1a2a57c5c88a4",
+        "bytes": 4723
+      },
+      {
+        "path": "/_next/static/chunks/reading-origin-8WtEXirl.js",
+        "sha256": "11c83a460ddcfe1269f931a71a073a56c9268e3806d1f66fb01a1b31fd081211",
+        "bytes": 1384
+      },
+      {
+        "path": "/_next/static/chunks/record-BGze3w87.js",
+        "sha256": "b9bdb7b7d0e4844d241dba61104d18111d61ef92af3f137d15749531d276f9cf",
+        "bytes": 79
+      },
+      {
+        "path": "/_next/static/chunks/registry-BFukugu0.js",
+        "sha256": "76c2d6396ddb4d4e0158a442fd90068f83f3f0d9f2d4b4d95ed89e241a2acca9",
+        "bytes": 7024
+      },
+      {
+        "path": "/_next/static/chunks/research-navigation-Bn2mk-f6.js",
+        "sha256": "fba3afd1cfe5f26de58760983bb5a46aa375ebc4f77b3369ddd6246db79955f3",
+        "bytes": 3126
+      },
+      {
+        "path": "/_next/static/chunks/rolldown-runtime-XKyaHtl9.js",
+        "sha256": "548d1dbf321e7d2ae804fcc158b588706a7c52f8ca175de1490c6ccb4dbe55b7",
+        "bytes": 726
+      },
+      {
+        "path": "/_next/static/chunks/routes-dmv74aU4.js",
+        "sha256": "59b6889da3e40081296d94e11d2a8caca31e93c70a1bbd9f78b4176c5964633a",
+        "bytes": 4544
+      },
+      {
+        "path": "/_next/static/chunks/score-simulator-ryhFC_V2.js",
+        "sha256": "38bb16313e4e57674f620df010e226d3b9483c71228f44cc21950e8de295a7bb",
+        "bytes": 67264
+      },
+      {
+        "path": "/_next/static/chunks/shell-controls-2akkr1Ze.js",
+        "sha256": "43b57730270783f6a9c6d2352c7eb634ce8347f7ef2d74331cc8f6c320bd2345",
+        "bytes": 2038
+      },
+      {
+        "path": "/_next/static/chunks/signal-role-QdknilYK.js",
+        "sha256": "d528a8a83c21b2c71229740d75c4abc9e08924f1106c4b11879819b6a822c31b",
+        "bytes": 1831
+      },
+      {
+        "path": "/_next/static/chunks/streamed-icons-8rDlDlHQ.js",
+        "sha256": "c305f8d1fc236a9b5dd0f9176d4d7852be99d1feab268ab2a5baea6ec5b6e5cf",
+        "bytes": 772
+      },
+      {
+        "path": "/_next/static/chunks/timestamp-N5SiDB_i.js",
+        "sha256": "45e75e3395253a2140620d806f76dca8b05ca86a5dda5d73463102dbd41f86b0",
+        "bytes": 2157
+      },
+      {
+        "path": "/_next/static/css/index.DRVdd3Ic.css",
+        "sha256": "8fda57ac2bb922e410c3d4bbd228eb2d49427cf08ea3a96ce51ab7f844af35af",
+        "bytes": 240812
+      },
+      {
+        "path": "/_next/static/chunks/app-rsc-cache-busting-Co7K08iC.js",
+        "sha256": "e567aeed4119aca57adcb17b09fc7ab9000ee610d22ea729311cf418e6edd3dd",
+        "bytes": 4962
+      },
+      {
+        "path": "/_next/static/chunks/comparison-BYXp17co.js",
+        "sha256": "461ff63ec0eef26165169fb030543949755d29b72750cc12a8ef58464bee6b28",
+        "bytes": 18553
+      },
+      {
+        "path": "/_next/static/chunks/component-audit-CEyeHFW8.js",
+        "sha256": "e42b325a458c38318ce691a572dd64c1270af2e1910f195ade8c573170a383fa",
+        "bytes": 11334
+      },
+      {
+        "path": "/_next/static/chunks/concept-guide-CYaxDsoO.js",
+        "sha256": "a93eb0200cdf656ecebe0d11f60856858b98f32c6a9e223cd45ec55658c0754a",
+        "bytes": 50739
+      },
+      {
+        "path": "/_next/static/chunks/deferred-composition-C2EHLihf.js",
+        "sha256": "2f19783b23353b887f824be3e4b93158f4dc601907cb9537cbf675c441863e32",
+        "bytes": 2212
+      },
+      {
+        "path": "/_next/static/chunks/index-DOVKHeDh.js",
+        "sha256": "e9394da51fd49951441e70dea7126dbe7537635ccaff96109ac2c01e8c273cda",
+        "bytes": 203435
+      },
+      {
+        "path": "/_next/static/chunks/layout-segment-context-B0PP70lp.js",
+        "sha256": "bc4ec2ae6efbfe115980616ac499045bbe1bc4819fae007d52d75453be3492b6",
+        "bytes": 534
+      },
+      {
+        "path": "/_next/static/chunks/market-interpretation-Ciu2lpBD.js",
+        "sha256": "c34e7cfbd7235fdbd4014fed725d9ef972a47ea0166ddecc8f8c5ba47272fa29",
+        "bytes": 9260
+      },
+      {
+        "path": "/_next/static/chunks/monitor-BrHzilDL.js",
+        "sha256": "08cd303a750c33f910035f2f5112ea23fafbf142f6e7d2efb6ab553801d25219",
+        "bytes": 210429
+      },
+      {
+        "path": "/_next/static/chunks/observation-integrity-DRXQWvSA.js",
+        "sha256": "5d1165f70560602ed574dc2bbb2d7afede10703e3eaf9d705632362b555776bf",
+        "bytes": 1058
+      },
+      {
+        "path": "/_next/static/chunks/public-series-CldsEMAU.js",
+        "sha256": "07ede7ce0ca7e8a5a8f8f6ae12c994afa7e07131e92042c77df3b4c9fe70fc12",
+        "bytes": 288
+      },
+      {
+        "path": "/_next/static/chunks/score-simulator-57nmvHt2.js",
+        "sha256": "5d7c34d0761563b4747bce6d120b45013145b3edcf2117ba83b6a13f8e3b8f56",
+        "bytes": 49242
+      }
+    ],
+    "oldTabHydrationTested": false
+  },
+  "chromium": {
+    "viewportWidth": 1363,
+    "desktopJourneysPassed": 10,
+    "routes": [
+      "/en/",
+      "/es/",
+      "/en/sources",
+      "/es/fuentes",
+      "/en/cycle",
+      "/es/ciclo",
+      "/en/macro-monitor",
+      "/es/monitor-macro",
+      "/en/signals/industrial-production",
+      "/es/senales/industrial-production"
+    ],
+    "observedDocumentOverflow": false,
+    "observedAppOriginConsoleWarningsOrErrors": false,
+    "physicalMobileTested": false,
+    "notes": "INDPRO current official basis and historical vintage caveat; actual admitted quarterly fiscal source; Spanish cycle advanced table not independently waited for; EIA and daily branch were not present in the live edition."
+  },
+  "limits": [
+    "No forced ingestion or new data collection; natural closure after v90 not yet observed. Public GET may perform pre-existing archive memoization of persisted edition.",
+    "No claim that every stored INDPRO observation uses the current reference base.",
+    "No claim of complete old assets or hydration, no hosted GitHub Actions run.",
+    "No new data redistribution permission or formula change."
+  ]
+}
