@@ -235,7 +235,10 @@ test('exact public projection metadata is date-only, view-only, immutable and ex
  assert.equal(digest(input),before);assert.equal(Object.isFrozen(input.series.m2),false);
  assert.equal(Object.isFrozen(input.observations.m2),false);assert.equal(Object.isFrozen(input.model.scores),false);
  assert.ok(Object.isFrozen(e));assert.ok(Object.isFrozen(e.observations.m2));assert.ok(Object.isFrozen(e.series.m2));
- assert.equal(digest(e),'760b6d4ac5b39138ff9a496ad500c94170531dbd88ceb91045985183e4b0671b','existing serialized public JSON unchanged');
+ const legacyJSON=JSON.parse(JSON.stringify(e));
+ assert.equal(legacyJSON.observations.industrialProduction.unit,'index points');
+ legacyJSON.observations.industrialProduction.unit='index · 2017 = 100';
+ assert.equal(digest(legacyJSON),'760b6d4ac5b39138ff9a496ad500c94170531dbd88ceb91045985183e4b0671b','only reviewed INDPRO metadata string changed');
  const windows=digest(e.calculationWindows),publicBytes=digest(e);
  input.observations.m2.value=999999;input.series.m2.at(-1).value=777777;input.model.scores.composite=0;
  assert.equal(digest(e),publicBytes);assert.equal(digest(e.calculationWindows),windows);

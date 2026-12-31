@@ -91,7 +91,7 @@ export function observedReading(edition:Edition|null,l:Locale){
  if(!edition||!a.valid||a.score===null||verifiedHomeIndex(edition)?.score!==a.score)return null;
  const trace=interpretationTrace(edition),ready=a.rows.filter(r=>r.score!==null);
  if(!ready.every(r=>trace[r.key]?.matches))return null;
- const named=(row:typeof ready[number]|undefined)=>row?{key:row.key,label:pick(COMPONENTS[row.key].name,l),delta:row.deviation??0,inputs:COMPONENTS[row.key].inputs}:null;
+ const named=(row:typeof ready[number]|undefined)=>row?{key:row.key,label:pick(COMPONENTS[row.key].name,l),delta:row.deviation??0,inputs:row.key==='fiscalImpulse'&&trace[row.key]?.inputs[0]?.series==='treasuryDebt'?['treasuryDebt']:COMPONENTS[row.key].inputs}:null;
  const leader=[...ready].sort((a,b)=>Math.abs(b.deviation??0)-Math.abs(a.deviation??0))[0];
  const positive=named([...ready].filter(r=>(r.deviation??0)>0).sort((a,b)=>(b.deviation??0)-(a.deviation??0))[0]);
  const negative=named([...ready].filter(r=>(r.deviation??0)<0).sort((a,b)=>(a.deviation??0)-(b.deviation??0))[0]);

@@ -1,7 +1,7 @@
 {
   "sourceProject": "appgprj_6ace4c9cb44881918b979e11d440c586",
-  "sitesVersion": 89,
-  "sitesCommit": "8a420bfeeeb683556039d6805128df62b8d87584",
+  "sitesVersion": 90,
+  "sitesCommit": "4373db58b42c22afd604eb2868b51f62c75cb0d9",
   "pathPrefix": "sites-current/",
   "files": [
     {
@@ -27,7 +27,7 @@
     {
       "path": "README.md",
       "mode": "100644",
-      "sha": "491833e182526900e9edabee3da448c1ab9197f9"
+      "sha": "1e87f5709375be4d97e41d7bcb1229101a20ff08"
     },
     {
       "path": "app/[locale]/[[...path]]/page.tsx",
@@ -57,7 +57,7 @@
     {
       "path": "app/api/data/route.ts",
       "mode": "100644",
-      "sha": "233d413e438eb96811063ca245395bbbe527666e"
+      "sha": "8b962516579ae7ac9652b08167c2c20aa70191e1"
     },
     {
       "path": "app/api/export/route.ts",
@@ -112,12 +112,12 @@
     {
       "path": "app/api/signals/[slug]/route.ts",
       "mode": "100644",
-      "sha": "03e72d4510948c386a80bdb8f39ba975f0174af6"
+      "sha": "37a6617bad1fd8cd635ceff5936974682962f2b7"
     },
     {
       "path": "app/api/snapshots/[id]/route.ts",
       "mode": "100644",
-      "sha": "853e758ef15d5e55dd7f2915c985a6bd606b2846"
+      "sha": "c64509ad3eb790696c5393ca6e913242c833e8b5"
     },
     {
       "path": "app/api/status/route.ts",
@@ -382,7 +382,7 @@
     {
       "path": "components/index-reading.tsx",
       "mode": "100644",
-      "sha": "9cfb3f0ae0a50a2d8766b1aa60aec432e652f04a"
+      "sha": "70c1072cd0c37fe45490907cc8f36ffc590da173"
     },
     {
       "path": "components/local-radar.tsx",
@@ -407,7 +407,7 @@
     {
       "path": "components/market-reading.tsx",
       "mode": "100644",
-      "sha": "1022bf45bb1a2cc76f1cb1188c9c9813c36c8435"
+      "sha": "342b1e268dc3e2704f5f13a9f81bfca589da6ead"
     },
     {
       "path": "components/orange-pulse.tsx",
@@ -417,7 +417,7 @@
     {
       "path": "components/pages.tsx",
       "mode": "100644",
-      "sha": "82421f6e594cc04b13596f9fa5fd947b84ebb81a"
+      "sha": "79cefff41cb723253e048c3e3ec28bc62e58a837"
     },
     {
       "path": "components/predictive-validation.tsx",
@@ -740,6 +740,16 @@
       "sha": "2bac2ac7648ac4a6bade77e2c5e9d6f3b0e939ed"
     },
     {
+      "path": "docs/SOURCE_METADATA.es.md",
+      "mode": "100644",
+      "sha": "2ce3fdbb440621e347001d339b329894dc95cd63"
+    },
+    {
+      "path": "docs/SOURCE_METADATA.md",
+      "mode": "100644",
+      "sha": "39ef0b82a5bf5ccb1d2db54f1b18011482b9ced8"
+    },
+    {
       "path": "docs/SPECIFICATION.md",
       "mode": "100644",
       "sha": "6d83c3d94d4a667e288f9ad564abf8a4cfbee9d7"
@@ -798,6 +808,16 @@
       "path": "docs/interpretation-v1.1.md",
       "mode": "100644",
       "sha": "99331925c139253b813df9e3d9952d1f322867e7"
+    },
+    {
+      "path": "docs/visuals/source-metadata.en.svg",
+      "mode": "100644",
+      "sha": "9befc28e29eb3dc5f85b38f617e069265ca305c3"
+    },
+    {
+      "path": "docs/visuals/source-metadata.es.svg",
+      "mode": "100644",
+      "sha": "84a4660d922d2e0f92ccaa22679be73bfc1ab225"
     },
     {
       "path": "docs/visuals/transformation-periods.en.svg",
@@ -1107,7 +1127,7 @@
     {
       "path": "lib/macro-core/app/api/data-manifest/route.ts",
       "mode": "100644",
-      "sha": "023f666c16dcc65b401a9155f4fed3196cc7b987"
+      "sha": "79a47c70ad6a7ddd522e04cfb6eaf3aac741232d"
     },
     {
       "path": "lib/macro-core/app/api/data/route.ts",
@@ -1212,7 +1232,7 @@
     {
       "path": "lib/macro-core/app/monitor.tsx",
       "mode": "100644",
-      "sha": "11e60e2b4204d03bce6ced16c75ca54b0fbc94a8"
+      "sha": "7dafb4d4a68e9193c3ba44694a4e542830908360"
     },
     {
       "path": "lib/macro-core/app/privacidad/ClearLocalPreferencesButton.tsx",
@@ -1425,9 +1445,14 @@
       "sha": "21106f879f447642de706b6d34b653a42e9eb45c"
     },
     {
+      "path": "lib/public-metadata.ts",
+      "mode": "100644",
+      "sha": "27d32378e10f5400bc2ee65d8d8798c138107ef8"
+    },
+    {
       "path": "lib/public-release.ts",
       "mode": "100644",
-      "sha": "2ebcdb1d316b762df3207745a4e26918e4784247"
+      "sha": "f461bb174ee6a9502feb4bca74002b8378345a79"
     },
     {
       "path": "lib/public-reliability.ts",
@@ -1482,7 +1507,7 @@
     {
       "path": "lib/score-reading.ts",
       "mode": "100644",
-      "sha": "afcc660d1e27cf14b9dcce90bfa6a1d31da49386"
+      "sha": "15b4b38eedad9e14b640ec83e83243a802678a1d"
     },
     {
       "path": "lib/server.ts",
@@ -3747,7 +3772,7 @@
     {
       "path": "tests/model-evidence-continuity.test.mjs",
       "mode": "100644",
-      "sha": "80686682bd8e3f4e7d8eb5150310f14a4012d016"
+      "sha": "125c7044077cc8fbbb61ef58b12f6b3e80697797"
     },
     {
       "path": "tests/monitor-recovery.test.mjs",
@@ -3810,6 +3835,16 @@
       "sha": "8af047e4b70ce5f322780997cd97e5315b80e133"
     },
     {
+      "path": "tests/r9-public-metadata.test.mjs",
+      "mode": "100644",
+      "sha": "d516f6cfd7bb4cd0a25ad918edad8c30da195a73"
+    },
+    {
+      "path": "tests/r9-source-ui.test.mjs",
+      "mode": "100644",
+      "sha": "14b58a4ba3ce045232c46e76aef8712dae59834c"
+    },
+    {
       "path": "tests/radar-public-archive.test.mjs",
       "mode": "100644",
       "sha": "ce280396cffe81ad30eb7b120feb6640346eab3e"
@@ -3867,7 +3902,7 @@
     {
       "path": "tests/score-reading.test.mjs",
       "mode": "100644",
-      "sha": "9f25042852f8a8788a83916e6595b3ca9b8c83dc"
+      "sha": "c24353868226f018f1d59caa7a02f361ab341e43"
     },
     {
       "path": "tests/series-availability.test.mjs",
