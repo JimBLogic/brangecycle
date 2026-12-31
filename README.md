@@ -26,6 +26,36 @@ BrangeCycle is an educational research project, not a financial recommendation o
 
 The dated records below describe each release's observed results and outstanding checks at the time, not necessarily today's status.
 
+### Sites v87 · A new reading must use its own evidence
+
+[Release and verification record](verification/release-v87-2026-12-31.json) · [Current-edition coherence (EN)](sites-current/docs/CURRENT_EDITION_COHERENCE.md) · [Public overview](https://brange.jimblogic.chatgpt.site/en/)
+
+Before this release, a five-minute mutable cache could make the overview and macro monitor disagree when a new manual edition arrived, when the same edition received fresh proof, or when the native snapshot became unavailable. The [v86 reproduction](verification/v86-cache-regression-readback-2026-12-31.json) records those three synthetic transitions; no production incident is claimed.
+
+| Before | Now |
+|---|---|
+| A cached current view could survive a newer edition or lost proof. | Every current request reads the durable native authority. Missing proof withholds the score. |
+| Two separate native reads could feed the macro page. | Index and monitor share one request's snapshot, exact proof and projection clock. |
+| A timestamp alone could match two distinct stored rows. | The exact proof requires a unique snapshot timestamp. A duplicate holds both scores; the independently recorded daily-window calendar does not change. |
+| Previously cached comparisons could mix the current page with different evidence. | Explicit comparisons revalidate; incompatible evidence requires a reload. Already-open pages remain pinned, not a continuous stream. |
+
+Only content-addressed immutable adaptation and canonical date timestamps are memoized; history remains separately cached. Current HTTP reads are no-store, while pinned historical reads retain their policy. The model, provider rights, input observations, historical reports, data schema and collection schedule are unchanged. No new collection was triggered.
+
+**Local performance, fixed 16,241-observation public fixture** (median, not a live latency guarantee):
+
+| GET | v86 | v87 |
+|---|---:|---:|
+| Overview, cold | 143.50 ms | 103.98 ms |
+| Overview, warm | 21.00 ms | 32.32 ms |
+| Macro, cold | 73.46 ms | 98.20 ms |
+| Macro, warm | 73.26 ms | 39.69 ms |
+
+The warm overview now performs a fresh authoritative proof read instead of the unsafe zero-query cache. The first macro adaptation has a measured cold cost; warm macro improves. [Portable benchmark and detailed query counts](verification/cache-performance-benchmark-v87.json). The fixture uses no real providers or native writes during measured requests.
+
+Post-release: 14/14 localized SSR pages and 17/17 header, validator and access-boundary checks passed; all eight compared data bodies were identical and the daily calendar changed only its read time. Six real desktop Chrome surfaces passed. Comparison interaction QA was DEGRADED (14/15): one intermittent English forward navigation left the selected historical period inconsistent with its URL; a bounded repeat passed, and the current score/coverage stayed unchanged. Mobile remains not tested.
+
+Full verification: 432 Node tests + 21 Python test methods (46 subprocess runs) + independent arithmetic, all nine offline stages. Next natural closure under this release still requires observation. Content-bound proof for an externally overwritten single row remains outside the timestamp-only schema; no claim of cross-request atomicity. Rollback: restore v86 without resetting stored data.
+
 ### Sites v86 · Missing evidence is not a request to collect again
 
 [Release and verification record](verification/release-v86-2026-12-31.json) · [Post-release stability and desktop checks](verification/post-release-v86-readback-2026-12-31.json) · [Data status](https://brange.jimblogic.chatgpt.site/en/data-status)
@@ -85,7 +115,7 @@ On 30 December the edition was saved at 05:01:56 Madrid time in one attempt with
 
 Checks covered both home and calendar pages in Spanish and English, light and dark themes, keyboard controls and five Chromium viewport sizes. Physical devices remain untested. The original v82 record advised keeping the repository private; it is now publicly visible, but review [source rights](research/PRODUCER_NATIVE_MIGRATION_20261228.md) before redistribution. To roll back, restore saved v81 without changing D1.
 
-The authoritative deployed application is mirrored in [sites-current](sites-current/); [the source sync manifest](sites-current/SOURCE_SYNC_MANIFEST.json) now enumerates 781 files by Git blob hash (v86; v85 had 780). Public repository visibility does not grant data redistribution rights; the beta’s indexing block and publication restrictions remain in effect. The prior versions are retained in Git and Sites. No GitHub Actions ingestion or deployment has been enabled.
+The authoritative deployed application is mirrored in [sites-current](sites-current/); [the source sync manifest](sites-current/SOURCE_SYNC_MANIFEST.json) now enumerates 787 files by Git blob hash (v87; v86 had 781). Public repository visibility does not grant data redistribution rights; the beta’s indexing block and publication restrictions remain in effect. The prior versions are retained in Git and Sites. No GitHub Actions ingestion or deployment has been enabled.
 
 - [Reliability calendar](https://brange.jimblogic.chatgpt.site/es/estado-datos#reliability): on 30 December, 23/28 verified windows, 20 before 06:00, 5 consecutive and 5 missing records.
 - [Historical weekly comparison](https://brange.jimblogic.chatgpt.site/es/?compare=week#daily-brief-title): same-method reconstruction of Dec 21 = 50/100 at 87%, Dec 28 = 51/100 at 87%; exact change +1.08046 points. Switch language or use back/forward without losing the comparison.
@@ -123,6 +153,7 @@ The authoritative deployed application is mirrored in [sites-current](sites-curr
 | 84 | `6ae164c3992dd28aebd2140eb501b5ab10ebd994` | Bilingual data clarity and withheld-state interpretation; no formula, data or schedule changes. |
 | 85 | `ce67886831fcd19f3aa10be7161587b744b11df7` | Exact-edition proof and fail-closed historical verification, with measured partial coverage preserved. |
 | 86 | `5d80e1ac8c37b8b983ffd7b9ac463fec0823bd7a` | Exact-proof recovery isolation and strict JSON arithmetic validation. |
+| 87 | `7a68e39f9ac8b13d41ff32be769e12b4011207dd` | Authoritative request-scoped edition and proof, immutable adaptation/date memo, no-store current interfaces. |
 
 ### v80 resilience and release gate
 

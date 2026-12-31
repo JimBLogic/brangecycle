@@ -34,7 +34,8 @@ test('missing or incomplete evidence cannot look like a successful check of an o
 test('ES/EN main and Monitor wire the automatic status with no controls or writes for checking providers',()=>{
  const route=readFileSync('app/[locale]/[[...path]]/page.tsx','utf8');
  const monitor=readFileSync('lib/macro-core/app/monitor.tsx','utf8');
- assert.match(route,/readPublicFreshness\(\)/);
+ assert.match(route,/readPublicFreshness\(now\)/);
+ assert.match(route,/now=current\.now/);
  assert.match(route,/freshnessStatus=\{check&&<FreshnessStatus/);
  assert.match(route,/afterHero=\{<><BetaEntryNotice.*<FreshnessStatus/);
  assert.doesNotMatch(monitor,/Check saved edition|Consultar edición guardada|Cuándo actualizar|When to refresh|load\(true/);

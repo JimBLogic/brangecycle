@@ -193,6 +193,7 @@ for(const locale of locales){
       assert.match(copy,locale==='es'?/Comprobación de fuentes/:/Source check/);
       assert.match(copy,locale==='es'?/Edición guardada/:/Saved edition/);
       assert.match(copy,locale==='es'?/Una comprobación puede confirmar los mismos datos sin crear una edición nueva\./:/A check can confirm the same data without creating a new edition\./);
+      assert.match(copy,locale==='es'?/El cierre diario no verifica por sí solo la edición exacta que ves; el estado del índice se muestra por separado\./:/A daily closure does not by itself verify the exact edition you see; the score status is shown separately\./);
       assert.ok(html.includes(`dateTime="${checked}"`));
       assert.ok(html.includes(`dateTime="${stored}"`));
       assert.match(html,/data-window="verified"/);

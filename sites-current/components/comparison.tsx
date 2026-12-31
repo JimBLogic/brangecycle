@@ -12,14 +12,32 @@ import {defaultComparison,parseReadingComparison,resolveReadingComparison,readin
 
 const choices={previous:['Edición anterior','Previous edition'],day:['1 día','1 day'],week:['1 semana','1 week'],month:['1 mes','1 month'],custom:['Elegir fecha','Pick date']} as const;
 type Choice=ComparisonChoice;
-export function Comparison({locale:l,reading,initialSelection=defaultComparison}:{locale:Locale;reading:DailyReading;initialSelection?:ComparisonSelection}){
+type CurrentModel={score:number|null;weight:number};
+// A different baseline may be absent without changing the current reading.
+// Compare the exact source proof and known current projection, not the state
+// of those historical rows. An unverified/expired current reading cannot be
+// combined with the already-rendered page.
+export function sameCurrentReading(initial:DailyReading,next:DailyReading,model?:CurrentModel){
+ const a=initial.verification,b=next.verification;
+ if(!initial.at||next.at!==initial.at||!a||!b||a.editionAt!==initial.at||b.editionAt!==next.at||a.checkedAt!==b.checkedAt||a.outcome!==b.outcome)return false;
+ if(!['baseline','changed','quiet','not-comparable'].includes(next.state))return false;
+ const score=model?model.score:initial.currentScore,weight=model?model.weight:initial.currentWeight;
+ // A baseline-only response has no comparable present/prior numeric fields.
+ // Any result claiming a comparison must nevertheless carry a numeric current
+ // score and weight; missing fields are not an acceptable identity match.
+ if(next.state!=='baseline'&&(!Number.isFinite(next.currentScore)||!Number.isFinite(next.currentWeight)))return false;
+ if(model&&(score===null||!Number.isFinite(score)||!Number.isFinite(weight)))return false;
+ if(next.currentScore!==null&&score!==null&&next.currentScore!==score)return false;
+ if(next.currentWeight!==undefined&&weight!==undefined&&next.currentWeight!==weight)return false;
+ return true;
+}
+export function Comparison({locale:l,reading,initialSelection=defaultComparison,currentModel}:{locale:Locale;reading:DailyReading;initialSelection?:ComparisonSelection;currentModel?:CurrentModel}){
  const advanced=useReadingMode()==='advanced';
  const [choice,select]=useState<Choice>(initialSelection.choice);
  const [date,setDate]=useState(initialSelection.date);
  const [result,setResult]=useState<DailyReading|null>(reading);
  const [error,setError]=useState(0);
  const current=useRef<AbortController|null>(null);
- const defaultResult=useRef<DailyReading|null>(initialSelection.choice==='previous'?reading:null);
  const day=reading.at?editionDay(reading.at):'';
  const choose=useCallback(async(next:Choice,custom='',record=true)=>{
   current.current?.abort();
@@ -34,22 +52,18 @@ export function Comparison({locale:l,reading,initialSelection=defaultComparison}
     window.dispatchEvent(new Event(READING_LOCATION_EVENT));
    }
   }
-  if(next==='previous'&&defaultResult.current){setResult(defaultResult.current);return;}
   setResult(null);
   if(!valid||!reading.at)return;
   const controller=current.current=new AbortController();
   try{
    const query=new URLSearchParams({at:reading.at,...(next==='previous'?{previous:'1'}:{date:target})});
-   const res=await fetch('/api/reading?'+query,{signal:controller.signal});
+   const res=await fetch('/api/reading?'+query,{signal:controller.signal,cache:'no-store'});
    if(!res.ok)throw res.status;
    const body=await res.json() as DailyReading;
-   if(body.at!==reading.at)throw 409;
-   if(!controller.signal.aborted){
-    if(next==='previous')defaultResult.current=body;
-    setResult(body);
-   }
+   if(!sameCurrentReading(reading,body,currentModel))throw 409;
+   if(!controller.signal.aborted)setResult(body);
   }catch(e){if(!controller.signal.aborted)setError(e===409?409:503);}
- },[day,reading.at]);
+ },[day,reading,currentModel]);
  useEffect(()=>{
   const sync=()=>{
    const state=resolveReadingComparison(parseReadingComparison(location.search),day);
@@ -67,7 +81,7 @@ export function Comparison({locale:l,reading,initialSelection=defaultComparison}
   </div>
   {choice==='custom'&&<label>{say(l,'Fecha de referencia','Reference date')} <input type="date" min="2000-01-01" max={priorDay(day,'day')} value={date} onChange={e=>choose('custom',e.target.value)}/></label>}
   <div role="status">
-   {error===409?<a href="">{say(l,'La edición ha cambiado. Recargar','Edition changed. Reload')}</a>:error?<button onClick={()=>choose(choice,date)}>{say(l,'Error de conexión · Reintentar','Connection error · Retry')}</button>:
+   {error===409?<a href="" onClick={e=>{e.preventDefault();window.location.reload();}}>{say(l,'La edición ha cambiado. Recargar','Edition changed. Reload')}</a>:error?<button onClick={()=>choose(choice,date)}>{say(l,'Error de conexión · Reintentar','Connection error · Retry')}</button>:
     !result?<span>{!validDay(date)||date>=day?say(l,'Elige un día anterior a la edición.','Choose a date before this edition.'):say(l,'Comparando…','Comparing…')}</span>:
     result.baselineAt?<>{date&&editionDay(result.baselineAt)!==date&&<p>{say(l,'Sin edición el ','No edition on ')}{dateText(l,date)}. {say(l,'Usamos la anterior disponible.','Using the preceding available edition.')}</p>}
     <strong>{dateText(l,result.baselineAt,true)} → {dateText(l,result.at,true)} · Madrid</strong></>:
@@ -87,5 +101,5 @@ export function Comparison({locale:l,reading,initialSelection=defaultComparison}
     <tbody>{result.components.map(c=><tr key={c.key}><th scope="row">{pick(COMPONENTS[c.key].name,l)}</th><td>{num(l,c.weight*100)} %</td><td>{c.before??'—'}</td><td>{c.after??'—'}</td><td>{c.before===null||c.after===null?'—':(c.after>c.before?'+':'')+(c.after-c.before)}</td>{attribution&&<td>{signed(attribution.contributions[c.key])}</td>}</tr>)}</tbody></table></div>
   </details>}
  </div>:null;
- return <DailyReadingPanel locale={l} reading={result??reading} advanced={advanced} controls={controls} pending={!result}/>;
+ return <DailyReadingPanel locale={l} reading={result??{...reading,verification:null}} advanced={advanced} controls={controls} pending={!result}/>;
 }

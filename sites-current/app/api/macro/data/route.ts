@@ -1,12 +1,15 @@
 import {env} from "cloudflare:workers";
-import {POST as collect,readPersistedEdition} from "../../../../lib/macro-core/app/api/data/route";
+import {POST as collect} from "../../../../lib/macro-core/app/api/data/route";
 import {publicNativeMacro} from "../../../../lib/public-release";
-import type {Data} from "../../../../lib/macro-core/app/monitor";
-import {errorResponse,readResponse} from "../../../../lib/http";
+import {readSharedRequest} from "../../../../lib/shared-source";
+import {getStore} from "../../../../lib/server";
+import {errorResponse,readCurrentResponse} from "../../../../lib/http";
 export const dynamic = "force-dynamic";
 export async function GET(request:Request){
-  const stored=await readPersistedEdition(request);
-  return stored?.ok?readResponse(request,publicNativeMacro(await stored.json() as Data),0):errorResponse("NO_LOCAL_MACRO_EDITION");
+  try{
+    const {nativeData,now}=await readSharedRequest(getStore(),{archive:false,quote:false,fallback:false});
+    return nativeData?readCurrentResponse(request,publicNativeMacro(nativeData,now)):errorResponse("NO_LOCAL_MACRO_EDITION");
+  }catch{return errorResponse("NO_LOCAL_MACRO_EDITION");}
 }
 export async function POST(request:Request){
   // Public deployment: writes stay disabled unless an authenticated owner is explicitly configured.

@@ -40,9 +40,8 @@ export function publicEvents(events:ChangeEvent[]):ChangeEvent[] {
     sourceUrl:BY_KEY[e.seriesId!]?.sourceUrl??null,
   }));
 }
-export function publicEdition(e:Edition|null,lastCheck?:string|null):Edition|null {
+export function publicEdition(e:Edition|null,lastCheck?:string|null,now=Date.now()):Edition|null {
   if (!e) return null;
-  const now=Date.now();
   // Explicit null means no verified check, never substitute the snapshot clock.
   const checked=lastCheck===undefined ? e.checkedAt : lastCheck;
   const current=currentEditionCheckState(checked,now,lastCheck===undefined?undefined:e.committedAt)==='current';

@@ -12,5 +12,18 @@ const req=(query,slug='gold')=>GET(new Request('https://example.test/api/signals
 test('pinned chart JSON and CSV retain old snapshot while latest advances',async()=>{
  const current=await (await req('?limit=5000')).json(),old=await (await req(`?limit=5000&snapshot=${edition.id}`)).json();assert.equal(current.snapshotId,newer.id);assert.equal(old.snapshotId,edition.id);assert.equal(current.points.at(-1).value,old.points.at(-1).value+100);const csv=await (await req(`?format=csv&limit=5000&snapshot=${edition.id}`)).text();assert.ok(csv.includes(`${old.points.at(-1).date},${old.points.at(-1).value},`));
 });
+test('unpinned signal JSON/CSV are no-store; pinned historical cache and rights remain unchanged',async()=>{
+ const current=await req('?limit=5000'),pinned=await req(`?limit=5000&snapshot=${edition.id}`);
+ assert.equal(current.headers.get('cache-control'),'no-store');
+ assert.equal(pinned.headers.get('cache-control'),'private, max-age=60, must-revalidate');
+ const conditional=(query,tag)=>GET(new Request('https://example.test/api/signals/gold'+query,{headers:{'if-none-match':tag}}),{params:Promise.resolve({slug:'gold'})});
+ assert.equal((await conditional('?limit=5000',current.headers.get('etag'))).status,304);
+ assert.equal((await conditional('?limit=5000',pinned.headers.get('etag'))).status,200);
+ assert.equal((await conditional('?limit=5000','*')).status,200);
+ assert.equal((await conditional(`?limit=5000&snapshot=${edition.id}`,'*')).status,304);
+ assert.equal((await req('?format=csv')).headers.get('cache-control'),'no-store');
+ assert.equal((await req(`?format=csv&snapshot=${edition.id}`)).headers.get('cache-control'),'private, max-age=60');
+ assert.equal((await req('?format=csv','vix')).status,404);
+});
 test('snapshot input rejects malformed IDs and preserves redistribution restrictions',async()=>{assert.equal((await req('?snapshot=invalid')).status,400);assert.equal((await req(`?snapshot=${edition.id}&format=csv`,'vix')).status,404);assert.equal((await req('?snapshot=bc-000000000000000000000000')).status,404);});
 test('historical edition reads reject payload tampering instead of serving unverified evidence',async()=>{const payload=structuredClone(edition);payload.series.gold[0].value+=1;db.db.prepare('UPDATE editions SET payload_json=? WHERE id=?').run(JSON.stringify(payload),edition.id);assert.equal(await new Store(db).edition(edition.id),null);assert.equal((await req(`?snapshot=${edition.id}`)).status,404);});
