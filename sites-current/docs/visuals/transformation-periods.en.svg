@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="470" viewBox="0 0 440 470" role="img" aria-labelledby="title desc" xml:lang="en">
+  <title id="title">A lookback is not always an exact interval</title>
+  <desc id="desc">Fictional 90-day lookback: selected baseline day 0, target day 92, final observed day 182. Actual comparison spans 182 days. The prior-year month must exist for an annual comparison; absent or ambiguous means no comparison, not zero.</desc>
+  <rect width="440" height="470" rx="20" fill="#241910"/>
+  <text x="20" y="30" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#ffc079">EDUCATION · FICTIONAL PERIODS</text>
+  <text x="20" y="66" font-family="Arial,Helvetica,sans-serif" font-size="26" font-weight="700" text-anchor="start" fill="#fff8ed">Read the actual interval</text>
+  <rect x="16" y="86" width="408" height="195" rx="14" fill="#3a271b" stroke="#9b6239" stroke-width="1.5"/>
+  <text x="32" y="113" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#ffd7a3">90-day nominal lookback</text>
+  <path d="M42 169H402" stroke="#ffd7a3" stroke-width="4" stroke-linecap="round"/>
+  <path d="M42 185V196H402V185" stroke="#ffa850" stroke-width="2" fill="none"/>
+  <circle cx="42" cy="169" r="7" fill="#ffd7a3"/>
+  <circle cx="224" cy="169" r="7" fill="#3a271b" stroke="#ffd7a3" stroke-width="2"/>
+  <circle cx="402" cy="169" r="7" fill="#ffd7a3"/>
+  <text x="32" y="139" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="600" text-anchor="start" fill="#fff8ed">Selected base</text>
+  <text x="224" y="139" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#fff8ed">Nominal target</text>
+  <text x="408" y="139" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="600" text-anchor="end" fill="#fff8ed">Last observation</text>
+  <text x="42" y="158" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="500" text-anchor="middle" fill="#ffe9d0">Day 0</text>
+  <text x="224" y="158" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="500" text-anchor="middle" fill="#ffe9d0">Day 92</text>
+  <text x="402" y="158" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="500" text-anchor="middle" fill="#ffe9d0">Day 182</text>
+  <text x="222" y="221" font-family="Arial,Helvetica,sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#ffa850">Actual: 182 calendar days</text>
+  <text x="222" y="251" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="500" text-anchor="middle" fill="#ffe9d0">90 days to target</text>
+  <rect x="16" y="298" width="408" height="120" rx="14" fill="#3a271b" stroke="#9b6239" stroke-width="1.5"/>
+  <text x="32" y="324" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#ffd7a3">Annual month comparison</text>
+  <text x="32" y="351" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="600" text-anchor="start" fill="#fff8ed">Dec · year 1</text>
+  <text x="220" y="351" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="600" text-anchor="middle" fill="#fff8ed">→</text>
+  <text x="408" y="351" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="600" text-anchor="end" fill="#fff8ed">Dec · year 2</text>
+  <text x="32" y="379" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="500" text-anchor="start" fill="#ffe9d0">Missing prior-year month?</text>
+  <text x="32" y="402" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#ffa850">No comparison · not zero</text>
+  <text x="20" y="450" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="500" text-anchor="start" fill="#ffe9d0">No source data or forecast shown.</text>
+</svg>

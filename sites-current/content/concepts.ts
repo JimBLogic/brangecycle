@@ -125,7 +125,7 @@ export const concepts:Record<Topic,Concept>={
   austrian:['El encarecimiento de un insumo modifica precios relativos y puede cambiar qué proceso de producción resulta viable.','Higher input costs change relative prices and can change which production process is viable.'],
   bitcoin:['El coste eléctrico de un minero depende de su contrato y de su red local. El WTI por sí solo dice poco de su margen.','A miner’s power cost depends on local supply and contract terms. WTI alone says little about margins.'],
   limit:['Una interrupción de oferta y un repunte de demanda pueden encarecer el crudo por motivos opuestos.','A supply disruption and rising demand can push crude prices up for different reasons.'],
-  technical:['Se compara cada última observación con la última disponible en o antes del corte de 90 días. El dólar entra con signo negativo. Los extremos de ambas ventanas pueden diferir por festivos.','Each latest observation is compared with the last one on or before its 90-day cutoff. The dollar enters with a negative sign. Holidays may give the two windows different endpoints.'],
+  technical:['Se compara cada última observación con la última disponible en o antes del corte de 90 días. El dólar entra con signo negativo. Los intervalos reales pueden ser superiores a 90 días y distintos entre sí, por festivos o por huecos en las series.','Each latest observation is compared with the last one on or before its 90-day cutoff. The dollar enters with a negative sign. Actual intervals may exceed 90 days and differ from one another because of holidays or gaps in the series.'],
   references:[fred('oil'),fred('dollar')],related:['prices','production','proof']
  },
  cycle:{

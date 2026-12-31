@@ -401,7 +401,12 @@ export function referenceModel(series: Record<string, Point[]>, treasuryDebt: Po
   return referenceCalculation(series, treasuryDebt, bitcoinHistory, bitcoinPrice, asOf).model;
 }
 
-export function referenceCalculation(series: Record<string, Point[]>, treasuryDebt: Point[] = [], bitcoinHistory: Point[] = [], bitcoinPrice: number | null = null, cutoff?: number) {
+export type AcceptedCalculation = {
+ asOf:number; modelSeries:Record<string,Point[]>; debtSeries:Point[]; debtKey:'treasuryDebt'|'federalDebt';
+ m2Growth:number|null; rateChange:number|null; cpiGrowth:number|null; oilMomentum:number|null; dollarMomentum:number|null;
+ industrialGrowth:number|null; unemploymentChange:number|null; capacityChange:number|null; debtGrowth:number|null; realRate:number|null;
+};
+export function referenceCalculation(series: Record<string, Point[]>, treasuryDebt: Point[] = [], bitcoinHistory: Point[] = [], bitcoinPrice: number | null = null, cutoff?: number, capture?: (accepted:AcceptedCalculation)=>void) {
   const asOf = cutoff ?? Date.now();
   if (!Number.isFinite(asOf)) throw new RangeError("Invalid edition timestamp");
   // A replay must not incorporate observations after the edition's cutoff.
@@ -496,6 +501,8 @@ export function referenceCalculation(series: Record<string, Point[]>, treasuryDe
     })),
     ...correlationModel, ...ratioModel, sixForce:sixForceContext,
   };
+  capture?.({asOf,modelSeries,debtSeries,debtKey:debtSeries === treasuryDebt?'treasuryDebt':'federalDebt',
+    m2Growth,rateChange,cpiGrowth,oilMomentum,dollarMomentum,industrialGrowth,unemploymentChange,capacityChange,debtGrowth,realRate});
   return {model, changes};
 }
-export {buildCorrelations,buildRatioModel,alignedRealRate,pairedMonthlyRatio,change,delta};
+export {buildCorrelations,buildRatioModel,alignedRealRate,pairedMonthlyRatio,change,delta,valueBefore};

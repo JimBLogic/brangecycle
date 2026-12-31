@@ -6,6 +6,7 @@ import {renderToStaticMarkup} from 'react-dom/server';
 import {ResearchDesk} from '../components/research-desk.tsx';
 import {Overview} from '../components/pages.tsx';
 import {homeCoverage} from '../lib/home-coverage.ts';
+import {contributionAnalysis} from '../lib/market-interpretation.ts';
 import {publicHistoricalEdition, publicEdition} from '../lib/public-release.ts';
 import {link} from '../lib/routes.ts';
 
@@ -70,13 +71,15 @@ test('all 512 public availability masks normalize eligible weights and never cou
     const row = {...source, status, model: {...source.model, modelStatus: status.toLowerCase(), signals,
         signalReady, scores, availableWeight: used / 100},
       inputsCoverage: {...source.inputsCoverage, usableWeight: used / 100}};
-    const reading = homeCoverage(row, 'en');
-    if (!used) assert.equal(reading, null);
-    else {
-      assert.equal(reading.score, scores.composite);
-      assert.equal(reading.weightPercent, used);
-      assert.deepEqual(reading.missing.map(m => m.key).sort(), missing.sort());
-    }
+    // Arithmetic over hypothetical masks is valid independently of
+    // authentication. These copied editions never possess the captured public
+    // calculation, so they cannot acquire a homepage claim by changing fields.
+    const arithmetic = contributionAnalysis(row);
+    assert.equal(arithmetic.availableWeight, used / 100);
+    assert.equal(arithmetic.valid, used >= 70);
+    assert.equal(arithmetic.score, scores.composite);
+    assert.deepEqual(arithmetic.rows.filter(r=>r.score===null).map(r=>r.key).sort(),missing.sort());
+    assert.equal(homeCoverage(row, 'en'), null);
   }
 });
 

@@ -6,6 +6,7 @@ import { aggregateSignals, hasDisinflation } from '../lib/economics/index-math.t
 import { SERIES, WEIGHTS } from '../lib/economics/registry.ts';
 import { observedReading } from '../lib/score-reading.ts';
 import { contributionAnalysis } from '../lib/market-interpretation.ts';
+import { indexRobustness } from '../lib/index-robustness.ts';
 
 const asOf = Date.parse('2026-12-14T08:00:00Z');
 const pair = (monthDay, from, to) => [{date:'2025-'+monthDay,value:from},{date:'2026-'+monthDay,value:to}];
@@ -33,11 +34,9 @@ test('the 78% public example rounds 2769/78 to 36 across calculation, explanatio
   const analysis=contributionAnalysis(edition);
   assert.equal(analysis.total,35.5);
   assert.equal(analysis.valid,true);
-  for (const locale of ['es','en']) {
-    const reading=observedReading(edition,locale);
-    assert.equal(reading.score,36);
-    assert.equal(reading.robustness.unrounded,35.5);
-  }
+  assert.equal(analysis.score,36);
+  assert.equal(indexRobustness(analysis.rows).unrounded,35.5);
+  for (const locale of ['es','en']) assert.equal(observedReading(edition,locale),null,'synthetic arithmetic is not a certified public reading');
   model.scores.composite=35;
   assert.equal(observedReading(edition,'es'),null);
 });

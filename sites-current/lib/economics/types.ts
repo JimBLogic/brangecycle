@@ -26,10 +26,15 @@ export interface ModelResult {
  ratios:Record<string,number|null>;ratioEvidence:Record<string,{status:string;observationMonth:string|null;numerator:number|null;denominator:number|null;numeratorObservations:number;denominatorObservations:number}>;
  sixForce:{modelVersion:string;status:string;available:number;total:number;synthesis:string;activePatterns:string[];divergences:string[];forces:Record<string,{state:string;value:number|null;change:number|null;observedAt:string|null;sourceKey:string;available:boolean}>};
 }
+export type CalculationWindowReason='available'|'missing-current'|'input-ineligible'|'missing-comparator'|'zero-base'|'stale-aligned-month'|'no-common-month'|'unavailable';
+export type CalculationWindow={kind:'latest'|'annual-reference-month'|'annual-anniversary'|'prior-at-or-before-90d'|'aligned-month';nominalTarget:string|null;actualDays:number|null;lagDays:number|null;referenceMonths:number|null;reason:CalculationWindowReason;operandMonths?:{fedFunds:string;cpiCurrent:string;cpiBase:string}};
+export type CalculationWindowStatus='verified'|'policy-withheld'|'edition-withheld'|'component-withheld'|'unverified';
+export type CalculationWindows=Record<string,{status:CalculationWindowStatus;inputs:{series:string;unit:string;start:string|null;end:string|null;window:CalculationWindow}[];reasons?:CalculationWindowReason[]}>;
 export interface Edition {
  id:string;schemaVersion:string;modelVersion:string;sourcePolicyVersion:string;checkedAt:string;committedAt:string;
  effectiveAsOf:string;contentHash:string;inputsCoverage:{available:number;total:number;usableWeight:number};
  status:'COMPLETE'|'PROVISIONAL'|'WITHHELD';observations:Record<string,Observation>;series:Record<string,Point[]>;
+ calculationAsOf?:string;calculationWindows?:CalculationWindows;
  model:ModelResult;sourceChecks:string[];events:ChangeEvent[];previousSnapshotId:string|null;
 }
 export interface Quote {price:number|null;observedAt:string|null;provider:string;consensus:string;spreadPercent:number|null;sources:string[];observations:{source:string;price:number;observedAt:string;timestampMeaning?:string}[];checkedAt:string;}

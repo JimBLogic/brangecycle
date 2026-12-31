@@ -6,6 +6,7 @@ import {renderToStaticMarkup} from 'react-dom/server';
 import {MacroBridge} from '../components/macro-bridge.tsx';
 import {ScopeGuide} from '../components/scope-guide.tsx';
 import {ReadingModeProvider} from '../components/reading-mode.tsx';
+import {publicHistoricalEdition} from '../lib/public-release.ts';
 const {edition}=JSON.parse(readFileSync('evidence/source-sample.json'));
 const render=props=>renderToStaticMarkup(h(ReadingModeProvider,null,h(MacroBridge,{locale:'es',historical:null,...props})));
 test('empty macro view offers the original, status and an already-open simulator, not a dead updater or empty chart',()=>{
@@ -17,7 +18,9 @@ test('empty macro view offers the original, status and an already-open simulator
  assert.doesNotMatch(html,/Actualiza[rn][^<]*dato|id="dashboard"/);
 });
 test('archive stays historical even if its original edition was complete; charts and correlation remain usable',()=>{
- const html=render({edition,mode:'archive'});
+ const historical=publicHistoricalEdition(edition);
+ assert.ok(historical);
+ const html=render({edition:historical,historical,mode:'archive'});
  assert.match(html,/Archivo histórico · no es una edición actual/);
  assert.match(html,/Puntuación histórica, no actual/);
  assert.doesNotMatch(html,/Mayor desviación ponderada/);
@@ -25,10 +28,11 @@ test('archive stays historical even if its original edition was complete; charts
  assert.match(html,/Laboratorio de correlaciones/);
  assert.match(html,new RegExp(edition.committedAt));
 });
-test('current shared reading identifies ABCM and still explains that this is not a native Brange edition',()=>{
+test('shared raw fallback identifies ABCM but cannot certify a native Brange score',()=>{
  const html=render({edition,mode:'shared'});
  assert.match(html,/Edición compartida por ABCM/);
- assert.match(html,/Mayor desviación ponderada/);
+ assert.doesNotMatch(html,/Mayor desviación ponderada/);
+ assert.match(html,/Sin puntuación actual verificable/);
  assert.doesNotMatch(html,/Archivo histórico · no es una edición actual/);
 });
 test('scope works in both languages and has a direct route back, plus a non-data illustration caption',()=>{

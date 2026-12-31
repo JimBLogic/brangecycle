@@ -1,5 +1,6 @@
 import type {Edition,Locale} from './economics/types';
 import {COMPONENTS,LENSES,SOURCES,pick,contributionAnalysis} from './market-interpretation';
+import {verifiedHomeIndex} from './home-coverage';
 import {interpretationTrace} from './interpretation-trace';
 import {indexRobustness} from './index-robustness';
 
@@ -87,7 +88,7 @@ export function getScoreReading(value:number,l:Locale){
 }
 export function observedReading(edition:Edition|null,l:Locale){
  const a=contributionAnalysis(edition);
- if(!edition||!a.valid||a.score===null)return null;
+ if(!edition||!a.valid||a.score===null||verifiedHomeIndex(edition)?.score!==a.score)return null;
  const trace=interpretationTrace(edition),ready=a.rows.filter(r=>r.score!==null);
  if(!ready.every(r=>trace[r.key]?.matches))return null;
  const named=(row:typeof ready[number]|undefined)=>row?{key:row.key,label:pick(COMPONENTS[row.key].name,l),delta:row.deviation??0,inputs:COMPONENTS[row.key].inputs}:null;
