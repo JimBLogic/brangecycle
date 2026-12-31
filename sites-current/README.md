@@ -61,4 +61,6 @@ The historical verifier regression suite executes 21 test methods covering 23 ca
 
 [Calculation windows and actual reference periods (EN)](docs/TRANSFORMATION_PERIODS.md) · [Ventanas de cálculo y periodos reales de referencia (ES)](docs/TRANSFORMATION_PERIODS.es.md).
 
+[Source metadata and release vintages (EN)](docs/SOURCE_METADATA.md) · [Metadatos de fuentes y ediciones de origen (ES)](docs/SOURCE_METADATA.es.md).
+
 The public GitHub development repository mirrors Sites under `sites-current/`. Repository visibility does not grant data redistribution rights. Copy changes deliberately and confirm blob hashes; keep historical evidence and previous code intact. The published Site and its data runtime are independent of GitHub. See [source reconciliation](docs/GITHUB_SITES_RECONCILIATION.md).

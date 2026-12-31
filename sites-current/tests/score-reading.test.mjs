@@ -72,7 +72,7 @@ test('public methodology states the eligible denominator and keeps diagnostic en
  const {GET}=await import('../app/api/macro/data-manifest/route.ts');
  const {methodology,product,build,execution}=await (await GET()).json();
  assert.equal(product,'BrangeCycle');
- assert.equal(build.scope,'ABCM upstream');
+ assert.equal(build.scope,'ABCM upstream version identifiers and methodology; not the current BrangeCycle deployment version or public data inventory.');
  assert.match(execution.updateEndpoint.access,/Owner only/);
  const m=methodology.scores;
  assert.match(m.composite,/\/ sum\(eligible original weights\)/);

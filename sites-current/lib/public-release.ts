@@ -6,6 +6,7 @@ import { BY_KEY,WEIGHTS } from './economics/registry';
 import type { Data } from './macro-core/app/monitor';
 
 import {registerPublicTrace} from './interpretation-trace';
+import {publicObservationMetadata} from './public-metadata';
 import {PUBLIC_MODEL} from './public-series';
 export {PUBLIC_MODEL};
 // Official US series and World Bank monthly gold. No market data or
@@ -78,7 +79,7 @@ function projectEdition(e:Edition|null,asOf:number,hold=e?.status==='WITHHELD'):
     sourcePolicyVersion:PUBLIC_MODEL,checkedAt:e.checkedAt,committedAt:e.committedAt,
     effectiveAsOf:Object.values(series).map(s=>s.at(-1)?.date??'').sort().at(-1)??'',
     contentHash:'',inputsCoverage:{available:model.modelInputsAvailable,total:model.modelInputsTotal,usableWeight:model.availableWeight},
-    status:model.modelStatus.toUpperCase() as Edition['status'],observations:Object.fromEntries(Object.entries(restrict(e.observations)).map(([key,o])=>[key,structuredClone(o)])),series,model,
+    status:model.modelStatus.toUpperCase() as Edition['status'],observations:Object.fromEntries(Object.entries(restrict(e.observations)).map(([key,o])=>[key,publicObservationMetadata(key,o)])),series,model,
     sourceChecks:[],events:structuredClone(publicEvents(e.events)),previousSnapshotId:e.previousSnapshotId};
   if(accepted)registerPublicTrace(projected,accepted);
   return projected;

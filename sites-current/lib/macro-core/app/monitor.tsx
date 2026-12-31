@@ -304,65 +304,44 @@ function latestValue(data: Data, key: string) {
   return data.latest[key]?.value ?? null;
 }
 
-function seriesSource(data: Data, key: string) {
-  const source = data.freshness.find((item) => item.key === key)?.source;
-  return ({
-    api: "FRED REST",
-    csv: "FRED",
-    "fred-derived": "FRED · DBAA − DGS10",
-    dbnomics: "DBNOMICS",
-    bls: "BLS",
-    cboe: "CBOE",
-    worldbank: key === "gold" ? "WORLD BANK · MONTHLY / MENSUAL" : "WORLD BANK",
-    coinbase: "COINBASE",
-  } as Record<string, string>)[source ?? ""] ?? "FRED";
-}
-
+const GOLD_CATALOGUE = "https://www.worldbank.org/en/research/commodity-markets";
 const dbnomicsLinks: Record<string, string> = {
   m2: "https://db.nomics.world/FED/H6_H6_M2/M2.M?tab=table",
   fedFunds: "https://db.nomics.world/FED/H15/RIFSPFF_N.M?tab=table",
   dollar: "https://db.nomics.world/FED/H10/JRXWTFB_N.B?tab=table",
   industrialProduction: "https://db.nomics.world/FED/G17_IP_MAJOR_INDUSTRY_GROUPS/IP.B50001.S?tab=table",
   capacityUtilization: "https://db.nomics.world/FED/G17_CAPUTL/CAPUTL.B50001.S?tab=table",
-  oil: "https://www.eia.gov/dnav/pet/pet_pri_spt_s1_d.htm",
-};
-
-const worldBankLinks: Record<string, string> = {
-  gold: "https://www.worldbank.org/en/research/commodity-markets",
-  federalDebt: "https://data.worldbank.org/indicator/GC.DOD.TOTL.GD.ZS?locations=US",
-  debtToGdp: "https://data.worldbank.org/indicator/GC.DOD.TOTL.GD.ZS?locations=US",
-  realGdpGrowth: "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=US",
 };
 
 const fredSeriesIds: Record<string, string> = {
-  m2: "M2SL",
-  treasury10y: "DGS10",
-  treasury2y: "DGS2",
-  federalDebt: "GFDEBTN",
-  oil: "DCOILWTICO",
-  gold: "GOLDAMGBD228NLBM",
-  dollar: "DTWEXBGS",
-  sp500: "SP500",
-  vix: "VIXCLS",
-  manufacturingSurvey: "CFSBCACTIVITYMFG",
+  m2:"M2SL", fedFunds:"FEDFUNDS", treasury10y:"DGS10", treasury2y:"DGS2",
+  yieldCurve:"T10Y2Y", creditSpread:"BAA10Y", cpi:"CPIAUCSL", unemployment:"UNRATE",
+  federalDebt:"GFDEBTN", debtToGdp:"GFDEGDQ188S", oil:"DCOILWTICO", dollar:"DTWEXBGS",
+  sp500:"SP500", vix:"VIXCLS", industrialProduction:"INDPRO", capacityUtilization:"TCU",
+  realGdpGrowth:"A191RL1Q225SBEA", manufacturingSurvey:"CFSBCACTIVITYMFG",
 };
 
-function seriesSourceUrl(data: Data, key: string) {
-  const item = data.freshness.find((entry) => entry.key === key);
-  if (key === "treasuryDebt") return "https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/";
-  if (item?.source === "fred-derived") return "https://fred.stlouisfed.org/graph/?id=DBAA,DGS10";
-  if (item?.source === "dbnomics" && key === "yieldCurve") return "/api/macro/data-manifest";
-  if (item?.source === "dbnomics") return dbnomicsLinks[key] ?? "https://db.nomics.world/";
-  if (item?.source === "bls") return key === "unemployment"
-    ? "https://data.bls.gov/timeseries/LNS14000000"
-    : "https://data.bls.gov/timeseries/CUSR0000SA0";
-  if (item?.source === "cboe") return key === "vix"
-    ? "https://www.cboe.com/tradable_products/vix/vix_historical_data/"
-    : "https://www.cboe.com/us/indices/dashboard/spx/";
-  if (item?.source === "worldbank") return worldBankLinks[key] ?? "https://data.worldbank.org/country/united-states";
-  if (item?.source === "coinbase") return "https://www.coinbase.com/price/pax-gold";
-  return `https://fred.stlouisfed.org/series/${item?.id ?? metrics.find((metric) => metric.key === key)?.source ?? fredSeriesIds[key] ?? key}`;
+function sourceEvidence(data: Data, key: string): {label:string;url:string} {
+  const item = data.freshness.find((item) => item.key === key);
+  const source = item?.source;
+  const manifest = "/api/macro/data-manifest";
+  if (key === "treasuryDebt") return {label:"U.S. TREASURY",url:"https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/"};
+  if ((source === "api" || source === "csv") && Object.hasOwn(fredSeriesIds,key) && item?.id === fredSeriesIds[key]) return {label:source==="api"?"FRED REST":"FRED",url:`https://fred.stlouisfed.org/series/${fredSeriesIds[key]}`};
+  if (source === "fred-derived" && key === "creditSpread") return {label:"FRED · DBAA − DGS10",url:"https://fred.stlouisfed.org/graph/?id=DBAA,DGS10"};
+  if (source === "dbnomics" && Object.hasOwn(dbnomicsLinks,key)) return {label:"DBNOMICS",url:dbnomicsLinks[key]};
+  if (source === "dbnomics" && key === "yieldCurve") return {label:"DBNOMICS",url:manifest};
+  if (source === "bls" && key === "unemployment") return {label:"BLS",url:"https://data.bls.gov/timeseries/LNS14000000"};
+  if (source === "bls" && key === "cpi") return {label:"BLS",url:"https://data.bls.gov/timeseries/CUSR0000SA0"};
+  if (source === "cboe" && key === "vix") return {label:"CBOE",url:"https://www.cboe.com/tradable_products/vix/vix_historical_data/"};
+  if (source === "cboe" && key === "sp500") return {label:"CBOE",url:"https://www.cboe.com/us/indices/dashboard/spx/"};
+  if (source === "eia" && key === "oil") return {label:"EIA",url:"https://www.eia.gov/dnav/pet/pet_pri_spt_s1_d.htm"};
+  if (source === "worldbank" && key === "gold") return {label:"WORLD BANK · MONTHLY / MENSUAL",url:"https://www.worldbank.org/en/research/commodity-markets"};
+  if (source === "coinbase" && key === "gold" && !data.editionVariant?.startsWith("brange-public-beta")) return {label:"COINBASE",url:"https://www.coinbase.com/price/pax-gold"};
+  // No equivalent delivery is asserted for unknown or unsupported provider/series combinations.
+  return {label:"—",url:manifest};
 }
+function seriesSource(data: Data, key: string) { return sourceEvidence(data,key).label; }
+function seriesSourceUrl(data: Data, key: string) { return sourceEvidence(data,key).url; }
 
 function bitcoinSourceUrl(data: Data) {
   if (data.provenance.bitcoinPrice === "Coinbase + Kraken") return "/api/macro/bitcoin";
@@ -372,9 +351,8 @@ function bitcoinSourceUrl(data: Data) {
   return "https://www.blockchain.com/explorer/charts/market-price";
 }
 
-function debtSourceUrl(data: Data) {
-  if (latestValue(data, "treasuryDebt") != null || data.provenance.federalDebt === "U.S. Treasury Fiscal Data") return "https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/";
-  return seriesSourceUrl(data, "federalDebt");
+function debtSourceUrl(data: Data, key: string) {
+  return key === "treasuryDebt" || key === "federalDebt" ? seriesSourceUrl(data, key) : "/api/macro/data-manifest";
 }
 
 function observedDate(data: Data, key: string) {
@@ -1101,7 +1079,9 @@ export default function Monitor({ initialData, locale, indexReading, freshnessSt
     ? "WORLD BANK · PINK SHEET"
     : seriesKey === "gold" && goldSource === "COINBASE"
       ? "COINBASE · PAXG PROXY"
-      : `${chartProvider} · ${meta.source}`;
+      : seriesKey === "gold" && publicBeta ? (lang === "es" ? "ORO MENSUAL · FUENTE NO ACREDITADA" : "MONTHLY GOLD · SOURCE NOT VERIFIED")
+        : seriesKey === "oil" && chartProvider === "EIA" ? "EIA · WTI"
+          : `${chartProvider} · ${meta.source}`;
   const chartSourceUrl = seriesKey === "bitcoin"
     ? "https://www.blockchain.com/explorer/charts/market-price"
     : seriesSourceUrl(data, seriesKey);
@@ -1111,6 +1091,8 @@ export default function Monitor({ initialData, locale, indexReading, freshnessSt
     : marketStateLabel(chartState, lang);
   const sixForce = data.derived.sixForce ?? fallback.derived.sixForce;
   const sixForceReading = sixForceSynthesis(sixForce.synthesis, lang);
+  // The model may select quarterly debt while a stale daily observation remains visible elsewhere.
+  const contextDebtKey = sixForce.forces.debt.sourceKey;
   const signed = (value: number | null, suffix: string, digits = 1) => value == null ? "—" : `${value > 0 ? "+" : ""}${marketFormat(value, lang, digits)}${suffix}`;
   const sixForceCards: Array<{ key: SixForceKey; title: string; eyebrow: string; evidence: string; note: string; source: string; sourceUrl: string }> = [
     {
@@ -1119,17 +1101,17 @@ export default function Monitor({ initialData, locale, indexReading, freshnessSt
       eyebrow: "DGS10 + T10Y2Y",
       evidence: `10Y ${marketFormat(sixForce.forces.treasury.value, lang, 2)}% · Δ90d ref. ${signed(sixForce.forces.treasury.change, " pp", 2)} · 10Y–2Y ${signed(sixForce.forces.treasury.secondaryValue, " pp", 2)}`,
       note: lang === "es" ? "Nivel, dirección con referencia de 90 días y forma de la curva; ninguno es bueno o malo por sí solo." : "Level, direction over the 90-day lookback and curve shape; none is inherently good or bad.",
-      source: "FRED · U.S. Treasury",
+      source: `${seriesSource(data, "treasury10y")} · DGS10`,
       sourceUrl: seriesSourceUrl(data, "treasury10y"),
     },
     {
       key: "debt",
       title: lang === "es" ? "Deuda federal" : "Federal debt",
-      eyebrow: "GFDEBTN / TREASURY",
+      eyebrow: contextDebtKey === "treasuryDebt" ? "TREASURY · DAILY" : contextDebtKey === "federalDebt" ? "GFDEBTN" : "DEBT",
       evidence: `$${marketFormat(sixForce.forces.debt.value == null ? null : sixForce.forces.debt.value / 1000, lang, 2)} T · YoY ${signed(sixForce.forces.debt.change, "%")}`,
       note: lang === "es" ? "El crecimiento de la deuda plantea presión de financiación; no determina por sí solo inflación ni impago." : "Debt growth raises a financing question; it does not by itself determine inflation or default.",
-      source: lang === "es" ? "Tesoro / FRED" : "Treasury / FRED",
-      sourceUrl: debtSourceUrl(data),
+      source: contextDebtKey === "treasuryDebt" ? "U.S. Treasury · Fiscal Data" : contextDebtKey === "federalDebt" ? `${seriesSource(data, "federalDebt")} · GFDEBTN` : (lang === "es" ? "Método" : "Method"),
+      sourceUrl: debtSourceUrl(data, contextDebtKey),
     },
     {
       key: "oil",
@@ -1137,7 +1119,7 @@ export default function Monitor({ initialData, locale, indexReading, freshnessSt
       eyebrow: "DCOILWTICO",
       evidence: `$${marketFormat(sixForce.forces.oil.value, lang, 2)} · 90d ref. ${signed(sixForce.forces.oil.change, "%")}`,
       note: lang === "es" ? "Señala restricciones energéticas y costes reales; la demanda y la oferta pueden moverlo en direcciones distintas." : "It reflects energy constraints and real costs; demand and supply can move it for different reasons.",
-      source: "FRED · EIA",
+      source: `${seriesSource(data, "oil")} · WTI`,
       sourceUrl: seriesSourceUrl(data, "oil"),
     },
     {
@@ -1146,7 +1128,7 @@ export default function Monitor({ initialData, locale, indexReading, freshnessSt
       eyebrow: "CFSEC · NOT ISM PMI",
       evidence: `${marketFormat(sixForce.forces.manufacturing.value, lang, 1)} · Δ31d ref. ${signed(sixForce.forces.manufacturing.change, " pt", 1)}`,
       note: lang === "es" ? "Proxy regional: cero significa crecimiento medio histórico. No es el PMI nacional ni usa su umbral de 50." : "Regional proxy: zero means historical average growth. It is not the national PMI and does not use its 50 threshold.",
-      source: lang === "es" ? "Fed de Chicago vía FRED" : "Chicago Fed via FRED",
+      source: lang === "es" ? `Fed de Chicago · ${seriesSource(data, "manufacturingSurvey")}` : `Chicago Fed · ${seriesSource(data, "manufacturingSurvey")}`,
       sourceUrl: seriesSourceUrl(data, "manufacturingSurvey"),
     },
     {
@@ -1155,7 +1137,7 @@ export default function Monitor({ initialData, locale, indexReading, freshnessSt
       eyebrow: "DTWEXBGS",
       evidence: `${marketFormat(sixForce.forces.dollar.value, lang, 2)} · 90d ref. ${signed(sixForce.forces.dollar.change, "%")}`,
       note: lang === "es" ? "La dirección del dólar ayuda a leer las condiciones financieras globales sin asumir una relación mecánica." : "Dollar direction helps frame global financial conditions without assuming a mechanical relationship.",
-      source: "Federal Reserve · FRED",
+      source: `Federal Reserve · ${seriesSource(data, "dollar")}`,
       sourceUrl: seriesSourceUrl(data, "dollar"),
     },
     {
@@ -1453,16 +1435,16 @@ export default function Monitor({ initialData, locale, indexReading, freshnessSt
     {
       name: lang === "es" ? "DEUDA FEDERAL EE. UU." : "US FEDERAL DEBT",
       value: debt == null ? "—" : lang === "es" ? `$${marketFormat(debt / 1000, lang, 1)}` : `$${marketFormat(debt / 1000, lang, 1)}T`,
-      unit: data.provenance.federalDebt === "U.S. Treasury Fiscal Data"
-        ? (lang === "es" ? "billones USD · dato diario" : "USD trillions · daily")
-        : data.provenance.federalDebt === "World Bank"
+      unit: debtSeriesKey === "treasuryDebt"
+        ? (lang === "es" ? "billones USD · observación diaria conservada" : "USD trillions · retained daily observation")
+        : seriesSource(data, "federalDebt") === "WORLD BANK"
           ? (lang === "es" ? "billones USD · estimación anual" : "USD trillions · annual estimate")
-          : (lang === "es" ? "billones USD · dato trimestral" : "USD trillions · quarterly"),
-      source: data.provenance.federalDebt === "U.S. Treasury Fiscal Data" ? "TREASURY" : `${seriesSource(data, "federalDebt")}${data.provenance.federalDebt === "World Bank" ? " · EST." : ""}`,
+          : (lang === "es" ? "billones USD · observación trimestral" : "USD trillions · quarterly observation"),
+      source: seriesSource(data, debtSeriesKey),
       date: observedDate(data, debtSeriesKey),
       state: marketState(data, debtSeriesKey),
       status: marketStateLabel(marketState(data, debtSeriesKey), lang),
-      url: debtSourceUrl(data),
+      url: debtSourceUrl(data, debtSeriesKey),
     },
   ];
   const visibleTape = publicBeta ? tape.filter(item => !["BTC / USD","S&P 500"].includes(item.name)) : tape;
@@ -2006,7 +1988,7 @@ export default function Monitor({ initialData, locale, indexReading, freshnessSt
               {!publicBeta && <div><dt>BITCOIN S2F</dt><dd>{bitcoinSupplyAvailable ? `${marketFormat(data.bitcoin.stockToFlow, lang, 1)}×` : "—"}</dd><small>{bitcoinSupplyAvailable ? (lang === "es" ? "OFERTA / SUBSIDIO ANUAL ACTUAL" : "SUPPLY / CURRENT ANNUAL SUBSIDY") : (lang === "es" ? "SIN DATOS DE RED" : "NO NETWORK DATA")}</small></div>}
             </dl>
             <p className="ratio-caveat">{lang === "en" ? "Ratios describe quantities; they do not establish fair value, expected return or portfolio suitability." : "Los ratios describen cantidades; no establecen valor razonable, rentabilidad esperada ni idoneidad para una cartera."}</p>
-            <div className="asset-evidence">{publicBeta ? <a href={worldBankLinks.gold} target="_blank" rel="noopener noreferrer">World Bank · Pink Sheet ↗</a> : <a href="/api/macro/data-manifest" target="_blank" rel="noopener noreferrer">{lang === "es" ? "Cálculo BTC/oro" : "BTC/gold calculation"} ↗</a>}<a href="https://www.gold.org/goldhub/data/how-much-gold" target="_blank" rel="noopener noreferrer">World Gold Council ↗</a></div>
+            <div className="asset-evidence">{publicBeta ? <a href={GOLD_CATALOGUE} target="_blank" rel="noopener noreferrer">World Bank · Pink Sheet ↗</a> : <a href="/api/macro/data-manifest" target="_blank" rel="noopener noreferrer">{lang === "es" ? "Cálculo BTC/oro" : "BTC/gold calculation"} ↗</a>}<a href="https://www.gold.org/goldhub/data/how-much-gold" target="_blank" rel="noopener noreferrer">World Gold Council ↗</a></div>
           </article>
           <article className="monetary-map" aria-labelledby="dependency-map-title">
             <span className="kicker">{lang === "es" ? "COMPETENCIA MONETARIA" : "MONETARY COMPETITION"}</span><h3 id="dependency-map-title">{lang === "en" ? "Dependency map" : "Mapa de dependencias"}</h3>
@@ -2127,10 +2109,10 @@ export default function Monitor({ initialData, locale, indexReading, freshnessSt
             <strong>{modelAvailable ? `= ${cycleScore}/100` : (lang === "es" ? "NO PUBLICADO" : "NOT PUBLISHED")}</strong>
           </div>
           <div className="pillar-lineage">
-            <b>{lang === "es" ? "MARCO OPERATIVO DE ABCM" : "ABCM OPERATIONAL FRAMEWORK"}</b>
+            <b>{lang === "es" ? "MARCO OPERATIVO DE BRANGECYCLE · ORIGEN ABCM" : "BRANGECYCLE OPERATIONAL FRAMEWORK · ABCM ORIGIN"}</b>
             <p>{lang === "es"
-              ? "Política monetaria → Mercados de crédito → Economía real. ABCM usa esta agrupación como estructura analítica propia e incorpora inflación y fiscalidad como capas transversales. No atribuimos su autoría, la fórmula ni el índice a José Luis Cava ni a ninguna de las influencias citadas."
-              : "Monetary policy → Credit markets → Real economy. ABCM uses this grouping as its own analytical structure and adds inflation and fiscal conditions as cross-cutting layers. We do not attribute its authorship, formula or index to José Luis Cava or any cited influence."}</p>
+              ? "Política monetaria → Mercados de crédito → Economía real. BrangeCycle conserva esta agrupación del proyecto ABCM e incorpora inflación y fiscalidad como capas transversales. No atribuimos su autoría, la fórmula ni el índice a José Luis Cava ni a ninguna de las influencias citadas."
+              : "Monetary policy → Credit markets → Real economy. BrangeCycle retains this grouping from its predecessor ABCM and adds inflation and fiscal conditions as cross-cutting layers. We do not attribute its authorship, formula or index to José Luis Cava or any cited influence."}</p>
             <a href="https://github.com/JimBLogic/AustrianBusinessCycleMonitor/commit/0acc1a2deb695d167e302c81966344056fb75189" target="_blank" rel="noopener noreferrer" aria-label={lang === "es" ? "Abrir la versión original del marco ABCM en una pestaña nueva" : "Open the original ABCM framework version in a new tab"}>{lang === "es" ? "Ver versión original del marco" : "See original framework version"} ↗</a>
           </div>
           <div className="band-scale" role="list" aria-label={lang === "es" ? "Bandas de interpretación del índice" : "Index interpretation bands"}>
@@ -2145,7 +2127,7 @@ export default function Monitor({ initialData, locale, indexReading, freshnessSt
             : (lang === "es" ? "Ninguna banda se activa hasta que el índice cumple la regla de publicación." : "No band becomes active until the index meets the publication rule.")}</p>
           <div className="method-links">
             <a href="/api/macro/data-manifest" target="_blank" rel="noopener noreferrer" aria-label={lang === "es" ? "Abrir el manifiesto técnico en una pestaña nueva" : "Open the technical manifest in a new tab"}>{lang === "es" ? "Manifiesto técnico" : "Technical manifest"} ↗</a>
-            <a href={`${SOURCE_MIRROR.repository}/commits/master/${SOURCE_MIRROR.path}`} target="_blank" rel="noopener noreferrer" aria-label={lang === "es" ? "Abrir el historial mantenido de la metodología en una pestaña nueva" : "Open the maintained methodology history in a new tab"}>{lang === "es" ? "Historial mantenido" : "Maintained history"} ↗</a>
+            <a href="https://github.com/JimBLogic/brangecycle" target="_blank" rel="noopener noreferrer" aria-label={lang === "es" ? "Abrir el repositorio actual de BrangeCycle en una pestaña nueva" : "Open the current BrangeCycle repository in a new tab"}>{lang === "es" ? "Repositorio actual" : "Current repository"} ↗</a>
             <a href="#sources">{lang === "es" ? "Fuentes de cada variable" : "Sources for every input"} ↓</a>
           </div>
         </article>
@@ -2351,7 +2333,7 @@ export default function Monitor({ initialData, locale, indexReading, freshnessSt
             <div style={{overflowX:"auto"}}><table><thead><tr>{["Indicator","Source","Status","Last attempt (UTC)","Last success (UTC)","Value","Observation","Failure / fallback"].map(label=><th key={label}>{label}</th>)}</tr></thead>
             <tbody>{data.health.indicators.map(row=><tr key={row.indicator}><th>{row.indicator}</th><td>{row.source}</td><td>{row.status}</td><td>{row.last_attempt ?? "—"}</td><td>{row.last_success ?? "—"}</td><td>{row.last_valid_value ?? "—"}</td><td>{row.observation_date ?? "—"}</td><td>{row.failure_reason ?? "—"}<br/>{row.fallback.active ?? row.fallback.configured}</td></tr>)}</tbody></table></div>
           </details>}
-          <p>{lang === "es" ? "BrangeCycle enseña su cadena de suministro, los huecos de datos y cómo reproducir el resultado. Un fallo visible es preferible a una cifra convincente pero inventada." : "BrangeCycle exposes its supply chain, data gaps and reproducibility path. A visible failure is better than a convincing invented number."}</p>
+          <p>{lang === "es" ? "BrangeCycle enseña su cadena de suministro, los huecos de datos y cómo reproducir el resultado. Cuando no puede acreditarse el canal de entrega, el enlace lleva al contrato técnico; no certifica una fuente alternativa." : "BrangeCycle exposes its supply chain, data gaps and reproducibility path. When the delivery path cannot be established, the link opens the technical contract; it does not certify an alternative source."}</p>
         </div>
         <div className="proof-grid">
           <a href="/api/macro/health" target="_blank" rel="noopener noreferrer" aria-label={lang === "es" ? `Estado de fuentes: ${macroAvailable} de ${macroTotal} series macro disponibles. Abrir estado técnico en una pestaña nueva.` : `Source health: ${macroAvailable} of ${macroTotal} macro series available. Open technical status in a new tab.`}>
@@ -2371,13 +2353,13 @@ export default function Monitor({ initialData, locale, indexReading, freshnessSt
             <div className="proof-value"><strong>JSON</strong><small>v{DATA_SCHEMA_VERSION}</small></div>
             <p>{lang === "es" ? "Instantánea con observaciones, procedencia y cálculos. Reutilización sujeta a los términos de cada fuente." : "Snapshot with observations, provenance and calculations. Reuse is subject to each source’s terms."}</p><b>{lang === "es" ? "Abrir datos" : "Open data"} ↗</b>
           </a>
-          <a href={`${SOURCE_MIRROR.repository}/tree/${SOURCE_MIRROR.ref}/${SOURCE_MIRROR.path}`} target="_blank" rel="noopener noreferrer" aria-label={lang === "es" ? "Código fuente de ABCM. Consulta los términos del repositorio. Abrir repositorio en una pestaña nueva." : "ABCM source code. Check repository terms. Open repository in a new tab."}>
-            <div className="proof-card-head"><span>04 · {lang === "es" ? "PROYECTO DE ORIGEN" : "UPSTREAM PROJECT"}</span><i className="proof-card-state ok">{lang === "es" ? "CÓDIGO FUENTE" : "SOURCE CODE"}</i></div>
-            <div className="proof-value"><strong>CODE</strong><small>ABCM</small></div>
-            <p>{lang === "es" ? "Código de ABCM que sirvió de base a BrangeCycle." : "Original ABCM code on which BrangeCycle is based."}</p><b>{lang === "es" ? "Abrir código" : "Open source"} ↗</b>
+          <a href="https://github.com/JimBLogic/brangecycle" target="_blank" rel="noopener noreferrer" aria-label={lang === "es" ? "Código fuente de BrangeCycle. Consulta los términos del repositorio. Abrir repositorio en una pestaña nueva." : "BrangeCycle source code. Check repository terms. Open repository in a new tab."}>
+            <div className="proof-card-head"><span>04 · {lang === "es" ? "PROYECTO ACTUAL" : "CURRENT PROJECT"}</span><i className="proof-card-state ok">{lang === "es" ? "CÓDIGO FUENTE" : "SOURCE CODE"}</i></div>
+            <div className="proof-value"><strong>CODE</strong><small>BrangeCycle</small></div>
+            <p>{lang === "es" ? "Código actual de BrangeCycle, construido sobre el proyecto original ABCM." : "Current BrangeCycle code, built on the original ABCM project."}</p><b>{lang === "es" ? "Abrir código" : "Open source"} ↗</b>
           </a>
         </div>
-        <p className="proof-help">{lang === "es" ? "Los tres primeros enlaces abren respuestas JSON y el cuarto lleva al código de ABCM." : "The first three links open JSON responses and the fourth opens the ABCM source code."}</p>
+        <p className="proof-help">{lang === "es" ? "Los tres primeros enlaces abren respuestas JSON y el cuarto lleva al repositorio actual. Proyecto de origen: " : "The first three links open JSON responses and the fourth opens the current repository. Predecessor: "}<a href={`${SOURCE_MIRROR.repository}/tree/${SOURCE_MIRROR.ref}/${SOURCE_MIRROR.path}`} target="_blank" rel="noopener noreferrer">{lang === "es" ? "ABCM · archivo histórico" : "ABCM · historical archive"} ↗</a></p>
       </section>
 
       </DepthPanel>
@@ -2390,11 +2372,11 @@ export default function Monitor({ initialData, locale, indexReading, freshnessSt
           <span className="kicker">{lang === "en" ? "FEATURED EDUCATIONAL INFLUENCE" : "INFLUENCIA DIVULGATIVA DESTACADA"}</span>
           <h2 id="cava-title">José Luis Cava</h2>
           <p id="cava-summary">{lang === "en"
-            ? "ABCM is inspired by José Luis Cava’s public way of connecting monetary policy, credit transmission and Main Street: looking beyond index highs to ask whether liquidity reaches employment, housing and household purchasing power."
-            : "ABCM se inspira en la forma pública de José Luis Cava de conectar política monetaria, transmisión del crédito y Main Street: mirar más allá de los máximos bursátiles para comprobar si la liquidez llega al empleo, la vivienda y el poder adquisitivo de los hogares."}</p>
+            ? "BrangeCycle’s predecessor ABCM was inspired by José Luis Cava’s public way of connecting monetary policy, credit transmission and Main Street: looking beyond index highs to ask whether liquidity reaches employment, housing and household purchasing power."
+            : "El proyecto predecesor ABCM se inspiró en la forma pública de José Luis Cava de conectar política monetaria, transmisión del crédito y Main Street: mirar más allá de los máximos bursátiles para comprobar si la liquidez llega al empleo, la vivienda y el poder adquisitivo de los hogares."}</p>
           <p id="cava-independence">{lang === "en"
-            ? "We do not attribute the dashboard, its index, formulas or three-pillar operating structure to him. ABCM is an independent open-source prototype—not an official José Luis Cava or HOPLA product, collaboration or endorsement."
-            : "No le atribuimos la autoría del dashboard, del índice, de sus fórmulas ni de la estructura operativa de tres pilares. ABCM es un prototipo open source independiente; no es un producto oficial, una colaboración ni un respaldo de José Luis Cava o HOPLA."}</p>
+            ? "We do not attribute the dashboard, its index, formulas or three-pillar operating structure to him. BrangeCycle is independent; ABCM is its archived predecessor—not an official José Luis Cava or HOPLA product, collaboration or endorsement."
+            : "No le atribuimos la autoría del dashboard, del índice, de sus fórmulas ni de la estructura operativa de tres pilares. BrangeCycle es independiente; ABCM es su proyecto predecesor archivado; no es un producto oficial, una colaboración ni un respaldo de José Luis Cava o HOPLA."}</p>
           <div className="cava-links">
             <button type="button" aria-haspopup="dialog" aria-controls="detail-dialog" aria-label={lang === "es" ? "Abrir el contexto de los tres pilares y el vídeo que inspiró ABCM" : "Open the context behind ABCM’s three pillars and inspiring video"} onClick={(event) => showCavaContext(event.currentTarget)}>{lang === "es" ? "Los tres pilares y el vídeo que inspiró ABCM" : "The three pillars and the video behind ABCM"} →</button>
             <a href="https://hopla.finance/home" target="_blank" rel="noopener noreferrer" aria-label={lang === "es" ? "Abrir el sitio público de HOPLA Finance en una pestaña nueva" : "Open HOPLA Finance’s public website in a new tab"}>HOPLA Finance ↗</a>
@@ -2411,8 +2393,8 @@ export default function Monitor({ initialData, locale, indexReading, freshnessSt
           </div>
           <strong>{lang === "en" ? "Inspiration is not authorship." : "Inspiración no es autoría."}</strong>
           <p>{lang === "en"
-            ? "José Luis Cava’s public market education inspired the editorial question. ABCM answers it with independently documented code, formulas, pillar grouping and conclusions that remain open to criticism."
-            : "La divulgación pública de José Luis Cava inspiró la pregunta editorial. ABCM la responde con código, fórmulas, agrupación de pilares y conclusiones propias, documentadas y abiertas a crítica."}</p>
+            ? "José Luis Cava’s public market education inspired the editorial question. BrangeCycle answers it with independently documented code, formulas, pillar grouping and conclusions that remain open to criticism."
+            : "La divulgación pública de José Luis Cava inspiró la pregunta editorial. BrangeCycle la responde con código, fórmulas, agrupación de pilares y conclusiones propias, documentadas y abiertas a crítica."}</p>
           <small className="cava-boundary">{lang === "es" ? "Referencia editorial · sin afiliación · sin autoría" : "Editorial reference · no affiliation · no authorship"}</small>
         </aside>
       </section>
@@ -2424,8 +2406,8 @@ export default function Monitor({ initialData, locale, indexReading, freshnessSt
             <h2 id="influence-title">{lang === "es" ? "Mapa de influencias" : "Influence map"}</h2>
           </div>
           <p id="influence-summary">{lang === "es"
-            ? "Autores y constructores reconocidos que ayudan a contrastar economía austriaca, historia monetaria, Bitcoin y soberanía. Sus ideas no equivalen a hechos de protocolo ni los convierten en autores o avalistas de ABCM."
-            : "Recognized authors and builders used to contrast Austrian economics, monetary history, Bitcoin and sovereignty. Their ideas are not protocol facts and do not make them authors or endorsers of ABCM."}</p>
+            ? "Autores y constructores reconocidos que ayudan a contrastar economía austriaca, historia monetaria, Bitcoin y soberanía. Sus ideas no equivalen a hechos de protocolo ni los convierten en autores o avalistas de BrangeCycle."
+            : "Recognized authors and builders used to contrast Austrian economics, monetary history, Bitcoin and sovereignty. Their ideas are not protocol facts and do not make them authors or endorsers of BrangeCycle."}</p>
         </div>
         <ul className="influence-grid" aria-label={lang === "es" ? "Fuentes públicas del mapa de influencias" : "Public sources in the influence map"}>
           {[
@@ -2451,8 +2433,8 @@ export default function Monitor({ initialData, locale, indexReading, freshnessSt
           <span className="kicker">{lang === "es" ? "LECTURA CONTRASTADA · DINERO DURO" : "CONTRASTED READING · HARD MONEY"}</span>
           <h2 id="ammous-title">Saifedean Ammous</h2>
           <p id="ammous-summary">{lang === "es"
-            ? "Su trabajo aporta una tesis potente sobre dureza monetaria, preferencia temporal y Bitcoin. ABCM lo usa como marco argumental, no como autoridad incuestionable: protocolo, teoría y evidencia de mercado se muestran por separado."
-            : "His work offers a powerful thesis on monetary hardness, time preference and Bitcoin. ABCM uses it as an argumentative framework, not unquestionable authority: protocol, theory and market evidence remain separate."}</p>
+            ? "Su trabajo aporta una tesis potente sobre dureza monetaria, preferencia temporal y Bitcoin. BrangeCycle lo usa como marco argumental, no como autoridad incuestionable: protocolo, teoría y evidencia de mercado se muestran por separado."
+            : "His work offers a powerful thesis on monetary hardness, time preference and Bitcoin. BrangeCycle uses it as an argumentative framework, not unquestionable authority: protocol, theory and market evidence remain separate."}</p>
           <ul className="ammous-links" aria-label={lang === "es" ? "Obras y publicación académica de Saifedean Ammous" : "Works and academic publication by Saifedean Ammous"}>
             <li><a href="https://saifedean.com/tbs" target="_blank" rel="noopener noreferrer" aria-label={lang === "es" ? "Abrir The Bitcoin Standard en una pestaña nueva" : "Open The Bitcoin Standard in a new tab"}>The Bitcoin Standard ↗</a></li>
             <li><a href="https://saifedean.com/poe" target="_blank" rel="noopener noreferrer" aria-label={lang === "es" ? "Abrir Principles of Economics en una pestaña nueva" : "Open Principles of Economics in a new tab"}>Principles of Economics ↗</a></li>
@@ -2502,7 +2484,7 @@ export default function Monitor({ initialData, locale, indexReading, freshnessSt
             ["U.S. BLS", lang === "es" ? "API pública para IPC y desempleo" : "Public API for CPI and unemployment", "https://www.bls.gov/developers/"],
             ["Cboe", lang === "es" ? "Histórico oficial diario de SPX y VIX" : "Official SPX and VIX daily history", "https://www.cboe.com/tradable_products/vix/vix_historical_data/"],
             ["World Bank", lang === "es" ? "PIB y ratios de deuda pública para contexto estructural" : "GDP and public-debt ratios for structural context", "https://datahelpdesk.worldbank.org/knowledgebase/articles/889392-about-the-indicators-api-documentation"],
-            ["World Bank · Pink Sheet", lang === "es" ? "Oro, media mensual en USD por onza troy" : "Gold, monthly average in USD per troy ounce", worldBankLinks.gold],
+            ["World Bank · Pink Sheet", lang === "es" ? "Oro, media mensual en USD por onza troy" : "Gold, monthly average in USD per troy ounce", GOLD_CATALOGUE],
             ["U.S. Treasury", lang === "es" ? "Deuda federal diaria de Fiscal Data cuando el origen está disponible" : "Daily federal debt from Fiscal Data when its origin is reachable", "https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/"],
             ["Coinbase Exchange", lang === "es" ? "Referencia externa del mercado BTC-USD" : "External BTC-USD market reference", "https://docs.cdp.coinbase.com/api-reference/exchange-api/rest-api/products/get-product-ticker"],
             ["Kraken", lang === "es" ? "Referencia externa del mercado XBT-USD" : "External XBT-USD market reference", "https://docs.kraken.com/api-reference/market-data/get-ticker-information"],
@@ -2516,14 +2498,14 @@ export default function Monitor({ initialData, locale, indexReading, freshnessSt
             ["Parker Lewis", lang === "es" ? "Serie pública sobre Bitcoin, dinero, incentivos y propiedades monetarias" : "Public series on Bitcoin, money, incentives and monetary properties", "https://nakamotoinstitute.org/library/gradually-then-suddenly/"],
             ["Jameson Lopp", lang === "es" ? "Biblioteca pública de recursos de seguridad, privacidad, nodos y autocustodia" : "Public library of security, privacy, node and self-custody resources", "https://www.lopp.net/bitcoin-information.html"],
             ["Mises Institute", lang === "es" ? "Textos primarios, material educativo y crítica austriaca del modelo S2F" : "Primary texts, educational material and an Austrian critique of the S2F price model", "https://mises.org/mises-wire/critique-bitcoin-stock-flow-model"],
-            ["ABCM Aprende", lang === "es" ? "Biblioteca editorial ampliada: fuentes primarias de Bitcoin, archivos cypherpunk, obras austriacas y evidencia empírica favorable y crítica" : "Expanded editorial library: primary Bitcoin sources, cypherpunk archives, Austrian works, and supportive and critical empirical evidence", `/${lang}/${lang === "es" ? "aprender" : "learn"}/macro?lang=${lang}`],
+            [lang === "es" ? "BrangeCycle · Aprende" : "BrangeCycle · Learn", lang === "es" ? "Biblioteca editorial ampliada: fuentes primarias de Bitcoin, archivos cypherpunk, obras austriacas y evidencia empírica favorable y crítica" : "Expanded editorial library: primary Bitcoin sources, cypherpunk archives, Austrian works, and supportive and critical empirical evidence", `/${lang}/${lang === "es" ? "aprender" : "learn"}/macro?lang=${lang}`],
           ].map(([name,desc,url])=><a key={name} href={url} target="_blank" rel="noreferrer"><span><b>{name}</b><small>{desc}</small></span><em>↗</em></a>)}
         </div>
       </section>
       <footer>
         <span>{lang === "es" ? "BRANGECYCLE · CONTEXTO HOY. MEJORES DECISIONES MAÑANA." : "BRANGECYCLE · CONTEXT TODAY. BETTER DECISIONS TOMORROW."}</span>
         <span>
-          <a href={`/${lang}/changelog`}>BrangeCycle · {lang === "es" ? "Novedades" : "What's new"}</a> · <a href="/api/macro/health" target="_blank" rel="noreferrer">{lang === "es" ? "Integridad ↗" : "Integrity ↗"}</a> · <a href={`/${lang}/${lang === "es" ? "aprender" : "learn"}/macro?lang=${lang}`} target="_blank" rel="noreferrer">{lang === "es" ? "Aprende ↗" : "Learn ↗"}</a> · <a href={lang === 'es' ? '/es/privacidad' : '/en/privacy'}>{lang === "es" ? "Privacidad" : "Privacy"}</a> · JimBLogic · 2026 · <a href="https://github.com/JimBLogic/AustrianBusinessCycleMonitor">GitHub · ABCM ↗</a>
+          <a href={`/${lang}/changelog`}>BrangeCycle · {lang === "es" ? "Novedades" : "What's new"}</a> · <a href="/api/macro/health" target="_blank" rel="noreferrer">{lang === "es" ? "Integridad ↗" : "Integrity ↗"}</a> · <a href={`/${lang}/${lang === "es" ? "aprender" : "learn"}/macro?lang=${lang}`} target="_blank" rel="noreferrer">{lang === "es" ? "Aprende ↗" : "Learn ↗"}</a> · <a href={lang === 'es' ? '/es/privacidad' : '/en/privacy'}>{lang === "es" ? "Privacidad" : "Privacy"}</a> · JimBLogic · 2026 · <a href="https://github.com/JimBLogic/brangecycle">GitHub · BrangeCycle ↗</a> · <a href="https://github.com/JimBLogic/AustrianBusinessCycleMonitor">{lang === "es" ? "ABCM · archivo" : "ABCM · archive"} ↗</a>
         </span>
         <ClearLocalPreferencesButton compact language={lang} />
       </footer>
