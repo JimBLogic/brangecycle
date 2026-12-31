@@ -1,0 +1,666 @@
+{
+  "schema": "brangecycle-release-verification-v1",
+  "date": "2026-12-31",
+  "version": 85,
+  "source": "ce67886831fcd19f3aa10be7161587b744b11df7",
+  "previousSource": "6ae164c3992dd28aebd2140eb501b5ab10ebd994",
+  "deployment": "appgdep_6b36008eb06081918be39d4abb14e643",
+  "publishedAt": "2026-12-31T07:13:29.723420Z",
+  "scope": "Exact-edition proof and fail-closed historical verification, public partial coverage preserved. Incomplete Codex candidate was not available; fixes independently reproduced against v84 and implemented.",
+  "baselineReproduction": {
+    "emptyHistoricalReport": {
+      "normal": {
+        "exitCode": 1,
+        "passPrinted": false,
+        "stdout": "",
+        "lastStderrLine": "AssertionError"
+      },
+      "optimized": {
+        "exitCode": 0,
+        "passPrinted": true,
+        "stdout": "{\n  \"status\": \"PASS_INDEPENDENT_HISTORICAL_LAB\",\n  \"report_sha256\": \"e4215e6729af9686ab83362e8780e7abde1ea25711477953f19a0cefa1147190\",\n  \"checkedMonths\": 0,\n  \"scoredMonths\": 0,\n  \"signalChecks\": 0,\n  \"evidenceDateValueChecks\": 0,\n  \"decimalExactCompositeDifferences\": 0,\n  \"decimalSignalHalfTieDifferences\": {}\n}\n",
+        "lastStderrLine": null
+      }
+    },
+    "actualPublicGETsWithoutExactClosure": {
+      "v84": "overview null vs macro 52 (synthetic fixture)",
+      "new": "both withheld",
+      "expected": "both null"
+    },
+    "measuredCoverageBelowFloor": {
+      "v84": "macro weight zero despite nonzero measured eligibility",
+      "new": "both projected 24% measured weight; composite null"
+    },
+    "limitations": "All negative controls were local, synthetic tests. No production corruption or missing proof was induced."
+  },
+  "sourceParity": {
+    "commonBlobsAndModes": 780,
+    "previousCommonBlobsAndModes": 778,
+    "unchangedOutsideMirror": {
+      "evidence": 205,
+      "assets": 54,
+      "exports": 2
+    },
+    "changedSourceFiles": [
+      "README.md",
+      "app/[locale]/[[...path]]/page.tsx",
+      "app/api/data/route.ts",
+      "app/api/macro/data/route.ts",
+      "docs/RELEASE_GATE.md",
+      "lib/durable-refresh-proof.ts",
+      "lib/macro-core/app/api/data/route.ts",
+      "lib/macro-core/app/monitor.tsx",
+      "lib/public-release.ts",
+      "lib/shared-source.ts",
+      "scripts/release-check.mjs",
+      "scripts/test-verify-historical-lab.py",
+      "scripts/verify-historical-lab.py",
+      "tests/evidence-gate-integration.test.mjs",
+      "tests/release-check.test.mjs"
+    ],
+    "newTests": [
+      "scripts/test-verify-historical-lab.py",
+      "tests/evidence-gate-integration.test.mjs"
+    ],
+    "verification": "Git source commit against public mirror candidate; exact 780 blobs verified before merge. Final main readback is recorded independently."
+  },
+  "siteTests": {
+    "node": 407,
+    "passed": 407,
+    "failed": 0,
+    "newIntegrationTests": 13,
+    "historicalAdversarialTests": 13,
+    "historicalAdversarialSubprocesses": 26,
+    "negativeCasesRejected": 24,
+    "validNormalOptimizedOutputsEqual": 2,
+    "independentPublicArithmeticTests": 8,
+    "fullGateStages": 9
+  },
+  "gate": {
+    "schema": "brangecycle-release-gate-v1",
+    "scope": "FULL_OFFLINE_GATE",
+    "node": "v24.24.0",
+    "platform": "linux",
+    "packageSha256": "85ac03802d06c8d30718dea6094f846f90b7fa6cf7c21e1acc391a31bdeede21",
+    "lockfileSha256": "384176348f5f913b36dd8d9940bcaba85afa17ea4f846fbc08b08fab5483cf04",
+    "historicalReportSha256": "2d80be470ec8c689b894785f5729009b56fd485ab45400cdfe323c8a0db89650",
+    "historicalFixtureSha256": "7a510a1dae9601b0e06e4b81b42b82baa2c91ef66f3e84127c608016e2137d55",
+    "historicalVerifierSha256": "e8e42a45d103eabd5b5dd0746c928416d6e839506d75a0076d7739e30eef3804",
+    "historicalVerifierTestsSha256": "66dc3cab586cec5d32c57b6090e9d19a7178dd9faa5a31db4eaa26b2538c5555",
+    "fixtureSha256": "a4fb0729048d86bc9e72bf54e409efdaf8269750087d9f93ec9ebfa0eb25c6af",
+    "independentFilesSha256": {
+      "test_verify_public_score.py": "19461c0789f8d3c49608913948fc1cf4a61cd6e476894f14250a91343ed477c3",
+      "test-unchanged-native-readback.mjs": "51ce5e17f81237cb274a2aa9888d0efa3f9ed5b842ab86961ea4808542f2a58d",
+      "verify-public-score.py": "a050a7ca5d363f81ae5ffecbc544eceede1d10f7d0b39ae3529ec0ac091b8793"
+    },
+    "limitations": "Local checks only; no provider collection, deployment, scheduled-run proof, live data validation or mirror parity assertion.",
+    "status": "PASS_FULL_OFFLINE_GATE",
+    "results": [
+      {
+        "name": "test",
+        "status": "PASS",
+        "elapsedMs": 13885,
+        "exitCode": 0
+      },
+      {
+        "name": "typecheck",
+        "status": "PASS",
+        "elapsedMs": 8174,
+        "exitCode": 0
+      },
+      {
+        "name": "lint",
+        "status": "PASS",
+        "elapsedMs": 22597,
+        "exitCode": 0
+      },
+      {
+        "name": "history:check",
+        "status": "PASS",
+        "elapsedMs": 19619,
+        "exitCode": 0
+      },
+      {
+        "name": "build",
+        "status": "PASS",
+        "elapsedMs": 5313,
+        "exitCode": 0
+      },
+      {
+        "name": "independent-historical-arithmetic",
+        "status": "PASS",
+        "elapsedMs": 13584,
+        "exitCode": 0
+      },
+      {
+        "name": "historical-verifier-adversarial",
+        "status": "PASS",
+        "elapsedMs": 44119,
+        "exitCode": 0
+      },
+      {
+        "name": "independent-public-arithmetic",
+        "status": "PASS",
+        "elapsedMs": 968,
+        "exitCode": 0
+      },
+      {
+        "name": "synthetic-unchanged-native-readback",
+        "status": "PASS",
+        "elapsedMs": 748,
+        "exitCode": 0
+      }
+    ]
+  },
+  "publicMirrorGate": {
+    "schema": "brangecycle-release-gate-v1",
+    "scope": "FULL_OFFLINE_GATE",
+    "node": "v24.24.0",
+    "platform": "linux",
+    "packageSha256": "85ac03802d06c8d30718dea6094f846f90b7fa6cf7c21e1acc391a31bdeede21",
+    "lockfileSha256": "384176348f5f913b36dd8d9940bcaba85afa17ea4f846fbc08b08fab5483cf04",
+    "historicalReportSha256": "2d80be470ec8c689b894785f5729009b56fd485ab45400cdfe323c8a0db89650",
+    "historicalFixtureSha256": "7a510a1dae9601b0e06e4b81b42b82baa2c91ef66f3e84127c608016e2137d55",
+    "historicalVerifierSha256": "e8e42a45d103eabd5b5dd0746c928416d6e839506d75a0076d7739e30eef3804",
+    "historicalVerifierTestsSha256": "66dc3cab586cec5d32c57b6090e9d19a7178dd9faa5a31db4eaa26b2538c5555",
+    "fixtureSha256": "a4fb0729048d86bc9e72bf54e409efdaf8269750087d9f93ec9ebfa0eb25c6af",
+    "independentFilesSha256": {
+      "test_verify_public_score.py": "19461c0789f8d3c49608913948fc1cf4a61cd6e476894f14250a91343ed477c3",
+      "test-unchanged-native-readback.mjs": "51ce5e17f81237cb274a2aa9888d0efa3f9ed5b842ab86961ea4808542f2a58d",
+      "verify-public-score.py": "a050a7ca5d363f81ae5ffecbc544eceede1d10f7d0b39ae3529ec0ac091b8793"
+    },
+    "limitations": "Local checks only; no provider collection, deployment, scheduled-run proof, live data validation or mirror parity assertion.",
+    "status": "PASS_FULL_OFFLINE_GATE",
+    "results": [
+      {
+        "name": "test",
+        "status": "PASS",
+        "elapsedMs": 13840,
+        "exitCode": 0
+      },
+      {
+        "name": "typecheck",
+        "status": "PASS",
+        "elapsedMs": 8058,
+        "exitCode": 0
+      },
+      {
+        "name": "lint",
+        "status": "PASS",
+        "elapsedMs": 22695,
+        "exitCode": 0
+      },
+      {
+        "name": "history:check",
+        "status": "PASS",
+        "elapsedMs": 20902,
+        "exitCode": 0
+      },
+      {
+        "name": "build",
+        "status": "PASS",
+        "elapsedMs": 5441,
+        "exitCode": 0
+      },
+      {
+        "name": "independent-historical-arithmetic",
+        "status": "PASS",
+        "elapsedMs": 14302,
+        "exitCode": 0
+      },
+      {
+        "name": "historical-verifier-adversarial",
+        "status": "PASS",
+        "elapsedMs": 45175,
+        "exitCode": 0
+      },
+      {
+        "name": "independent-public-arithmetic",
+        "status": "PASS",
+        "elapsedMs": 1001,
+        "exitCode": 0
+      },
+      {
+        "name": "synthetic-unchanged-native-readback",
+        "status": "PASS",
+        "elapsedMs": 1010,
+        "exitCode": 0
+      }
+    ]
+  },
+  "dependencyInstallation": {
+    "site": "Installed pinned dependency tree using official helper",
+    "publicMirror": "Fresh independent pinned pnpm 11.25.0 installation, 503 downloaded and zero reused; no symlink; restored local store-dir setting to tracked bytes",
+    "changedLockfile": false
+  },
+  "historicalVerification": {
+    "months": 323,
+    "scoredMonths": 131,
+    "withheldMonths": 192,
+    "signalChecks": 3230,
+    "evidenceDateValueChecks": 5491,
+    "decimalExactCompositeDifferences": 0,
+    "decimalSignalHalfTieDifferences": {
+      "labour": 56
+    },
+    "reportSha256": "2d80be470ec8c689b894785f5729009b56fd485ab45400cdfe323c8a0db89650",
+    "fixtureSha256": "7a510a1dae9601b0e06e4b81b42b82baa2c91ef66f3e84127c608016e2137d55",
+    "unchangedFromV84": true
+  },
+  "naturalClosureBeforeRelease": {
+    "occurredAt": "2026-12-31T04:07:11.202Z",
+    "madrid": "2026-12-31 05:07:11 CET",
+    "edition": "bc-0493770d7a8e653eed5112a9",
+    "score": 51,
+    "weightPercent": 87,
+    "observations": 16260,
+    "verifiedDailyWindows": 24,
+    "calendarWindowDays": 28,
+    "timelyWindows": 21,
+    "consecutiveVerifiedDays": 6,
+    "attribution": "This natural close occurred under v83, before v84/v85; next v85 natural close not verified."
+  },
+  "liveDataReadback": {
+    "checkedAt": "2026-12-31T07:14:07.718931+00:00",
+    "results": {
+      "data": {
+        "route": "/api/data",
+        "status": 200,
+        "expectedStatus": 200,
+        "sha256": "0c593c1958d21fc645f56342e5bf8032ce732608d5176dfd61324685f2f4202a",
+        "baseline_sha256": "0c593c1958d21fc645f56342e5bf8032ce732608d5176dfd61324685f2f4202a",
+        "byteIdentical": true,
+        "onlyAsOfMayDiffer": false,
+        "pass": true
+      },
+      "health": {
+        "route": "/api/health",
+        "status": 200,
+        "expectedStatus": 200,
+        "sha256": "ede2b7fd99a0301b3aef1043899efbdf599bf7e72d0e40e23f673c8c5312eb55",
+        "baseline_sha256": "ede2b7fd99a0301b3aef1043899efbdf599bf7e72d0e40e23f673c8c5312eb55",
+        "byteIdentical": true,
+        "onlyAsOfMayDiffer": false,
+        "pass": true
+      },
+      "macro_data": {
+        "route": "/api/macro/data",
+        "status": 200,
+        "expectedStatus": 200,
+        "sha256": "49917520ec5fb2bd7c4a5c4de6a0ba817b228c0ec6b7c7a657b1cb2bf6ca0a9c",
+        "baseline_sha256": "49917520ec5fb2bd7c4a5c4de6a0ba817b228c0ec6b7c7a657b1cb2bf6ca0a9c",
+        "byteIdentical": true,
+        "onlyAsOfMayDiffer": false,
+        "pass": true
+      },
+      "reliability": {
+        "route": "/api/reliability",
+        "status": 200,
+        "expectedStatus": 200,
+        "sha256": "a206e0ba9efa080bc95c3f2b6af078278365951348a811175cbba9f99d222fbe",
+        "baseline_sha256": "80722c9338eedef87bb7151b02f0cfcddb51b1442cd7f94418a20819f6b0618b",
+        "byteIdentical": false,
+        "onlyAsOfMayDiffer": true,
+        "pass": true
+      },
+      "bitcoin-reference": {
+        "route": "/api/bitcoin-reference",
+        "status": 200,
+        "expectedStatus": 200,
+        "sha256": "bc1872c757fec2a7461e84230eaf10552a8c85602d78ca6c2257b1fb8d7e7401",
+        "baseline_sha256": "bc1872c757fec2a7461e84230eaf10552a8c85602d78ca6c2257b1fb8d7e7401",
+        "byteIdentical": true,
+        "onlyAsOfMayDiffer": false,
+        "pass": true
+      },
+      "snapshot": {
+        "route": "/api/snapshots/bc-0493770d7a8e653eed5112a9",
+        "status": 200,
+        "expectedStatus": 200,
+        "sha256": "23d6e34a9933ce1aa647bddf7b2a5abc2189e2251199cd010136c05b06c71486",
+        "baseline_sha256": "23d6e34a9933ce1aa647bddf7b2a5abc2189e2251199cd010136c05b06c71486",
+        "byteIdentical": true,
+        "onlyAsOfMayDiffer": false,
+        "pass": true
+      },
+      "reading": {
+        "route": "/api/reading?at=2026-12-31T04%3A07%3A11.202Z&previous=1",
+        "status": 200,
+        "expectedStatus": 200,
+        "sha256": "ef7b7f8c4a3d71c064d141e99312c09cdfa470a5e7c1ac950544331984704f7e",
+        "baseline_sha256": "ef7b7f8c4a3d71c064d141e99312c09cdfa470a5e7c1ac950544331984704f7e",
+        "byteIdentical": true,
+        "onlyAsOfMayDiffer": false,
+        "pass": true
+      },
+      "compare_yesterday": {
+        "route": "/api/compare?before=bc-c0226c08acad3ca7f54dcf6b&after=bc-0493770d7a8e653eed5112a9",
+        "status": 200,
+        "expectedStatus": 200,
+        "sha256": "78e62381eb85a370413510293023c00384b2db1d87b9b3825a137328adde7a14",
+        "baseline_sha256": "78e62381eb85a370413510293023c00384b2db1d87b9b3825a137328adde7a14",
+        "byteIdentical": true,
+        "onlyAsOfMayDiffer": false,
+        "pass": true
+      },
+      "signal_m2": {
+        "route": "/api/signals/m2?limit=5",
+        "status": 200,
+        "expectedStatus": 200,
+        "sha256": "b4349a3aa9075127f5370a8cad59519c5dcb5621c8c7deedf7dd07e3fd1713d1",
+        "baseline_sha256": "b4349a3aa9075127f5370a8cad59519c5dcb5621c8c7deedf7dd07e3fd1713d1",
+        "byteIdentical": true,
+        "onlyAsOfMayDiffer": false,
+        "pass": true
+      },
+      "signal_restricted": {
+        "route": "/api/signals/bitcoin?limit=1",
+        "status": 404,
+        "expectedStatus": 404,
+        "sha256": "5c5763be8eec3357942b8fc29143e3f82b4a78d2276ca6cc5367b09a2387da65",
+        "baseline_sha256": "5c5763be8eec3357942b8fc29143e3f82b4a78d2276ca6cc5367b09a2387da65",
+        "byteIdentical": true,
+        "onlyAsOfMayDiffer": false,
+        "pass": true
+      }
+    },
+    "status": "PASS"
+  },
+  "publicRoutes": {
+    "checkedAt": "2026-12-31T07:14:07.718931+00:00",
+    "routes": {
+      "/en/": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/en",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {
+          "Public maximum": true,
+          "Not a probability of recession.": true,
+          "9 of 10 signals": true
+        },
+        "pass": true
+      },
+      "/es/": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/es",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {
+          "Máximo público": true,
+          "No es una probabilidad de recesión.": true,
+          "9 de 10 señales": true
+        },
+        "pass": true
+      },
+      "/en/cycle": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/en/cycle",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {},
+        "pass": true
+      },
+      "/es/ciclo": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/es/ciclo",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {},
+        "pass": true
+      },
+      "/en/data-status": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/en/data-status",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {
+          "Observation period": true,
+          "Retained valid observation": true,
+          "Not published in the beta": true,
+          "Frequency": true
+        },
+        "pass": true
+      },
+      "/es/estado-datos": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/es/estado-datos",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {
+          "Periodo observado": true,
+          "Dato válido conservado": true,
+          "No publicada en la beta": true,
+          "Frecuencia": true
+        },
+        "pass": true
+      },
+      "/en/method": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/en/method",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {
+          "last valid source check": true
+        },
+        "pass": true
+      },
+      "/es/metodo": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/es/metodo",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {
+          "última comprobación válida de las fuentes": true
+        },
+        "pass": true
+      },
+      "/en/macro-monitor": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/en/macro-monitor",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {
+          "CURRENT PUBLIC MACRO SERIES": true
+        },
+        "pass": true
+      },
+      "/es/monitor-macro": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/es/monitor-macro",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {
+          "SERIES MACRO PÚBLICAS AL DÍA": true
+        },
+        "pass": true
+      },
+      "/en/historical-lab": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/en/historical-lab",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {},
+        "pass": true
+      },
+      "/es/laboratorio-historico": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/es/laboratorio-historico",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {},
+        "pass": true
+      },
+      "/en/privacy": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/en/privacy",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {},
+        "pass": true
+      },
+      "/es/privacidad": {
+        "status": 200,
+        "finalUrl": "https://brange.jimblogic.chatgpt.site/es/privacidad",
+        "locale": true,
+        "noindex": true,
+        "markerChecks": {},
+        "pass": true
+      }
+    },
+    "status": "PASS"
+  },
+  "browserQA": {
+    "checkedAt": "2026-12-31T07:15:11.569458+00:00",
+    "release": "v85",
+    "publishedSource": "ce67886831fcd19f3aa10be7161587b744b11df7",
+    "scope": "Public read-only cloud Chrome desktop DOM journeys; no app form or job invocation; beta notice dismissed and change anchors clicked. Request interception and per-route HTTP status unavailable in this browser interface.",
+    "results": [
+      {
+        "surface": "home",
+        "locale": "es",
+        "url": "https://brange.jimblogic.chatgpt.site/es",
+        "score": "51",
+        "coverage": "87",
+        "coverageState": "partial",
+        "heroScore": "51/100",
+        "h1": "Comprende el ciclo. Cuestiona el relato.",
+        "changeTop": 867,
+        "lang": "es",
+        "robots": "noindex, nofollow",
+        "viewportWidth": 1363,
+        "viewportHeight": 936,
+        "documentScrollWidth": 1348,
+        "bodyScrollWidth": 1348,
+        "documentOverflow": false,
+        "changeAnchorFocus": "daily-brief-title",
+        "status": "PASS"
+      },
+      {
+        "surface": "cycle",
+        "locale": "es",
+        "url": "https://brange.jimblogic.chatgpt.site/es/ciclo",
+        "score": "51/ 100",
+        "coverage": "12/14 entradas del modelo · 87% del peso original utilizable",
+        "coverageState": null,
+        "heroScore": null,
+        "h1": "El ciclo, bajo examen.",
+        "changeTop": null,
+        "lang": "es",
+        "robots": "noindex, nofollow",
+        "viewportWidth": 1363,
+        "viewportHeight": 936,
+        "documentScrollWidth": 1348,
+        "bodyScrollWidth": 1348,
+        "documentOverflow": false,
+        "changeAnchorFocus": null,
+        "status": "PASS"
+      },
+      {
+        "surface": "monitor",
+        "locale": "es",
+        "url": "https://brange.jimblogic.chatgpt.site/es/monitor-macro",
+        "score": "51",
+        "coverage": "9/10 señales puntuadas · 87% del peso original",
+        "coverageState": "measured",
+        "heroScore": null,
+        "h1": "¿Qué nos dice el ciclo?",
+        "changeTop": null,
+        "lang": "es",
+        "robots": "noindex, nofollow",
+        "viewportWidth": 1363,
+        "viewportHeight": 936,
+        "documentScrollWidth": 1348,
+        "bodyScrollWidth": 1348,
+        "documentOverflow": false,
+        "changeAnchorFocus": null,
+        "status": "PASS"
+      },
+      {
+        "surface": "home",
+        "locale": "en",
+        "url": "https://brange.jimblogic.chatgpt.site/en",
+        "score": "51",
+        "coverage": "87",
+        "coverageState": "partial",
+        "heroScore": "51/100",
+        "h1": "Understand the cycle. Question the narrative.",
+        "changeTop": 820,
+        "lang": "en",
+        "robots": "noindex, nofollow",
+        "viewportWidth": 1363,
+        "viewportHeight": 936,
+        "documentScrollWidth": 1348,
+        "bodyScrollWidth": 1348,
+        "documentOverflow": false,
+        "changeAnchorFocus": "daily-brief-title",
+        "status": "PASS"
+      },
+      {
+        "surface": "cycle",
+        "locale": "en",
+        "url": "https://brange.jimblogic.chatgpt.site/en/cycle",
+        "score": "51/ 100",
+        "coverage": "12/14 model inputs · 87% of original weight usable",
+        "coverageState": null,
+        "heroScore": null,
+        "h1": "The cycle, under examination.",
+        "changeTop": null,
+        "lang": "en",
+        "robots": "noindex, nofollow",
+        "viewportWidth": 1363,
+        "viewportHeight": 936,
+        "documentScrollWidth": 1348,
+        "bodyScrollWidth": 1348,
+        "documentOverflow": false,
+        "changeAnchorFocus": null,
+        "status": "PASS"
+      },
+      {
+        "surface": "monitor",
+        "locale": "en",
+        "url": "https://brange.jimblogic.chatgpt.site/en/macro-monitor",
+        "score": "51",
+        "coverage": "9/10 scored signals · 87% of original weight",
+        "coverageState": "measured",
+        "heroScore": null,
+        "h1": "What is the cycle telling us?",
+        "changeTop": null,
+        "lang": "en",
+        "robots": "noindex, nofollow",
+        "viewportWidth": 1363,
+        "viewportHeight": 936,
+        "documentScrollWidth": 1348,
+        "bodyScrollWidth": 1348,
+        "documentOverflow": false,
+        "changeAnchorFocus": null,
+        "status": "PASS"
+      }
+    ],
+    "passed": 6,
+    "failed": 0,
+    "mobile320": "NOT_TESTED: local Chromium wrapper executable absent; supported cloud browser has no viewport emulation capability",
+    "console": "No app errors observed in captured error log; browser extension metadata errors only.",
+    "mobilePriorCodexFinding": "Not independently remeasured; no claim of fix or regression",
+    "localBrowserError": "/usr/lib/chromium/chromium missing before navigation"
+  },
+  "cacheTransitionDiagnostic": {
+    "record": "cache-transition-probe-v85.json",
+    "script": "cache-transition-probe-v85.mjs",
+    "result": "PASS_REPRODUCED_KNOWN_CACHE_DIVERGENCE",
+    "product_success": false,
+    "tests": 3,
+    "observations": 13,
+    "providerCalls": 0,
+    "knownIssue": "Existing server TTL 300 seconds, private max-age 30 seconds; same-edition proof expiry remains synchronized at 36h + 1ms. Transition lag reproduced; not fixed by v85. Browser cache lag inferred from header, not measured."
+  },
+  "privacyAndRights": "Public policy, noindex, restricted series 404 and 261 source exclusions unchanged; no new data or private evidence published.",
+  "rollback": "Restore v84 from saved Site version; do not reset D1.",
+  "limits": [
+    "No new collection or natural closure under v85 tested.",
+    "Synthetic D1 tests do not establish production availability or source truth.",
+    "Existing cache transition divergence is documented and not resolved.",
+    "No formula, source policy, dependency lock, data, D1 schema, automation or scheduled job changes.",
+    "The local read fixture showed zero provider calls and DB writes; existing shared-source derived-store read-path behavior is unchanged."
+  ]
+}

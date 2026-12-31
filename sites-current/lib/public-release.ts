@@ -1,6 +1,8 @@
 import { referenceCalculation } from '../vendor/abcm/model';
 import type { ChangeEvent, Edition, ModelResult, Point } from './economics/types';
-import { BY_KEY } from './economics/registry';
+import {currentEditionCheckState} from './durable-refresh-proof';
+import {hasSignalScores,MIN_INDEX_UNITS,weightedIndex} from './economics/index-math';
+import { BY_KEY,WEIGHTS } from './economics/registry';
 import type { Data } from './macro-core/app/monitor';
 
 export const PUBLIC_MODEL = 'brange-public-beta-4';
@@ -41,9 +43,11 @@ export function publicEvents(events:ChangeEvent[]):ChangeEvent[] {
 export function publicEdition(e:Edition|null,lastCheck?:string|null):Edition|null {
   if (!e) return null;
   const now=Date.now();
-  const checked=Date.parse(lastCheck ?? e.checkedAt);
-  const expired=!Number.isFinite(checked) || checked>now+60000 || now-checked>36*3600000;
-  return projectEdition(expired ? {...e,status:'WITHHELD'} : e,now);
+  // Explicit null means no verified check, never substitute the snapshot clock.
+  const checked=lastCheck===undefined ? e.checkedAt : lastCheck;
+  const current=currentEditionCheckState(checked,now,lastCheck===undefined?undefined:e.committedAt)==='current';
+  const measured=measuredPartial(e.model.availableWeight,e.model.scores,e.model.signalReady);
+  return projectEdition(e,now,!current||(e.status==='WITHHELD'&&!measured));
 }
 // A pinned reading uses the observation cut-off, never the reader's clock.
 // Older editions are reconstructions under the stated public policy.
@@ -54,9 +58,19 @@ export function publicHistoricalEdition(e:Edition|null):Edition|null {
   if(Object.entries(e.series).some(([key,points])=>publicSeries(key)&&points.some(p=>!(Date.parse(p.date)<=cutoff))))return null;
   return projectEdition(e,cutoff);
 }
-function projectEdition(e:Edition|null,asOf:number):Edition|null {
+function measuredPartial(weight:number|undefined,scores:Record<string,unknown>,ready?:Record<string,boolean>) {
+  // A measured weight below the publication floor differs from missing
+  // verification. A technical hold clears scores and therefore cannot pass.
+  if(typeof weight!=='number'||!Number.isFinite(weight)||scores.composite!==null||
+    !hasSignalScores(scores,ready))return false;
+  const rows=Object.entries(WEIGHTS).map(([key,w])=>({weight:w,score:ready?.[key]===true?scores[key] as number:null}));
+  if(rows.some(({score})=>score!==null&&(!Number.isInteger(score)||score<0||score>100)))return false;
+  const measured=weightedIndex(rows);
+  return measured.units>0&&measured.units<MIN_INDEX_UNITS&&Math.abs(weight-measured.availableWeight)<1e-6;
+}
+function projectEdition(e:Edition|null,asOf:number,hold=e?.status==='WITHHELD'):Edition|null {
   if(!e)return null;
-  const series=safeSeries(e.series),{model}=calculatePublicModel(series,e.status==='WITHHELD',asOf);
+  const series=safeSeries(e.series),{model}=calculatePublicModel(series,hold,asOf);
   return {id:e.id,schemaVersion:e.schemaVersion,modelVersion:PUBLIC_MODEL,
     sourcePolicyVersion:PUBLIC_MODEL,checkedAt:e.checkedAt,committedAt:e.committedAt,
     effectiveAsOf:Object.values(series).map(s=>s.at(-1)?.date??'').sort().at(-1)??'',
@@ -65,7 +79,18 @@ function projectEdition(e:Edition|null,asOf:number):Edition|null {
     sourceChecks:[],events:publicEvents(e.events),previousSnapshotId:e.previousSnapshotId};
 }
 export function publicMacro(d:Data) {
-  const series=safeSeries(d.series),{model,changes}=calculatePublicModel(series,d.provenance.modelStatus==='withheld',Date.now());
+  return projectMacro(d,d.provenance.modelStatus==='withheld',Date.now());
+}
+// All current native public entry points use this stricter projection. Do not
+// expose internal refresh logs, just the same rights-filtered reading.
+export function publicNativeMacro(d:Data,now=Date.now()) {
+  const measured=measuredPartial(d.provenance.availableWeight,d.derived.scores,d.provenance.signalReady);
+  const hold=currentEditionCheckState(d.updateEvidence?.lastValidProviderQueryAt,now,d.requestedAt)!=='current'||
+    !!d.provenance.modelWithheldReason||(d.provenance.modelStatus==='withheld'&&!measured);
+  return projectMacro(d,hold,now);
+}
+function projectMacro(d:Data,hold:boolean,now:number) {
+  const series=safeSeries(d.series),{model,changes}=calculatePublicModel(series,hold,now);
   const publicHealth=(d.health?.indicators??[]).filter(row=>publicSeries(row.indicator));
   const available=publicHealth.length ? publicHealth.filter(row=>row.status==='HEALTHY').length
     : d.freshness.filter(row=>publicSeries(row.key)&&row.status==='live'&&!row.error).length;

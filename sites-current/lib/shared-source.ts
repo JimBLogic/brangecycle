@@ -65,10 +65,10 @@ async function resolveShared(store:Store):Promise<SharedView>{
  try {
   const localResponse=await readPersistedEdition(new Request('https://brange.local/api/macro/data'));
   if(localResponse?.ok){
-   const input=await localResponse.json() as Upstream & {updateEvidence?:{lastValidProviderQueryAt?:string};provenance:Upstream['provenance']&{modelStatus?:string}};
+   const input=await localResponse.json() as Upstream & {updateEvidence?:{lastValidProviderQueryAt?:string;currentEditionVerified?:boolean};provenance:Upstream['provenance']&{modelStatus?:string;modelWithheldReason?:string}};
    {
     const native=await adaptABCM(input,null,Date.now(),true),checked=input.updateEvidence?.lastValidProviderQueryAt??null;
-    const edition=serveEdition(native.edition,Date.now(),checked,input.provenance.modelStatus==='withheld');
+    const edition=serveEdition(native.edition,Date.now(),checked,!!input.provenance.modelWithheldReason);
     if(!edition) throw new Error('NO_VALID_LOCAL_MACRO_EDITION');
     const freshQuote=quote&&Date.parse(quote.observedAt??'')>Date.parse(native.quote?.observedAt??'')?quote:native.quote;
     const provenance:SharedProvenance={...native.provenance,mode:'BRANGE_NATIVE',origin:'/api/macro/data',archiveScope:'Brange macro engine; existing editorial archives remain separate.'};
@@ -76,7 +76,7 @@ async function resolveShared(store:Store):Promise<SharedView>{
      await setup(store.db);
      await store.db.prepare('INSERT INTO shared_source_editions(id,source_at,payload_json) VALUES (?,?,?) ON CONFLICT(id) DO NOTHING').bind(native.edition.id,input.requestedAt,JSON.stringify({...native,provenance})).run();
     }catch{/* The engine D1 snapshot remains the authority even if the derived index is unavailable. */}
-    return {edition,quote:freshQuote,lastCheck:checked,lastOutcome:'COMPLETED',provenance};
+    return {edition,quote:freshQuote,lastCheck:checked,lastOutcome:input.updateEvidence?.currentEditionVerified===true?'COMPLETED':checked?null:'DEGRADED',provenance};
    }
   }
  }catch{/* Preserve the established transition fallback until valid local data exists. */}

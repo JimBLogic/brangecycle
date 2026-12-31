@@ -26,6 +26,22 @@ BrangeCycle is an educational research project, not a financial recommendation o
 
 The dated records below describe each release's observed results and outstanding checks at the time, not necessarily today's status.
 
+### Sites v85 · Verify the edition before displaying the score
+
+[Release and verification record](verification/release-v85-2026-12-31.json) · [Overview](https://brange.jimblogic.chatgpt.site/en/) · [Data status](https://brange.jimblogic.chatgpt.site/en/data-status)
+
+31 December: two reproducible v84 defects were corrected. The independent historical verifier could print a false PASS for an empty report when Python optimisation disabled assertions. And the current macro endpoint could show a score without proof of that exact saved edition, while the overview withheld it.
+
+| Evidence for the current edition | Public result |
+|---|---|
+| A matching verified check no more than 36 hours old | The existing model can publish its score if eligible weight reaches 70%. |
+| A matching verified check but measured weight below 70% | No composite; actual partial coverage remains visible. |
+| Missing, invalid, future or expired proof | No current score; coverage is unverified, not a measured zero. |
+
+The same saved edition can keep its previous valid check without claiming today's daily close. A saved timestamp alone is not proof. The 323-month historical report, all input data, scoring formulas, publication restrictions and scheduler are unchanged. The full gate is nine stages; 407 Node tests, 13 adversarial Python tests (26 subprocess executions), eight independent arithmetic checks, and synthetic unchanged-edition readback. The first natural close under this release is not yet demonstrated.
+
+**Remaining limitation:** an existing 300-second server cache and 30-second client cache may temporarily show different edition revisions on the overview and macro monitor during a transition. Same-edition parity does not prove instantaneous consistency. This is a separate, reproducible diagnostic; see the [cache transition probe](verification/cache-transition-probe-v85.json). No real ingestion or schema migration was requested. Rollback: restore v84 without resetting stored data.
+
 ### Sites v84 · Read the evidence, not just the score
 
 [Release and verification record](verification/release-v84-2026-12-31.json) · [Overview](https://brange.jimblogic.chatgpt.site/en/) · [Data status](https://brange.jimblogic.chatgpt.site/en/data-status)
@@ -48,7 +64,7 @@ On 30 December the edition was saved at 05:01:56 Madrid time in one attempt with
 
 Checks covered both home and calendar pages in Spanish and English, light and dark themes, keyboard controls and five Chromium viewport sizes. Physical devices remain untested. The original v82 record advised keeping the repository private; it is now publicly visible, but review [source rights](research/PRODUCER_NATIVE_MIGRATION_20261228.md) before redistribution. To roll back, restore saved v81 without changing D1.
 
-The authoritative deployed application is mirrored in [sites-current](sites-current/); [the source sync manifest](sites-current/SOURCE_SYNC_MANIFEST.json) now enumerates 778 files by Git blob hash (v84; v83 had 777). Public repository visibility does not grant data redistribution rights; the beta’s indexing block and publication restrictions remain in effect. The prior versions are retained in Git and Sites. No GitHub Actions ingestion or deployment has been enabled.
+The authoritative deployed application is mirrored in [sites-current](sites-current/); [the source sync manifest](sites-current/SOURCE_SYNC_MANIFEST.json) now enumerates 780 files by Git blob hash (v85; v84 had 778). Public repository visibility does not grant data redistribution rights; the beta’s indexing block and publication restrictions remain in effect. The prior versions are retained in Git and Sites. No GitHub Actions ingestion or deployment has been enabled.
 
 - [Reliability calendar](https://brange.jimblogic.chatgpt.site/es/estado-datos#reliability): on 30 December, 23/28 verified windows, 20 before 06:00, 5 consecutive and 5 missing records.
 - [Historical weekly comparison](https://brange.jimblogic.chatgpt.site/es/?compare=week#daily-brief-title): same-method reconstruction of Dec 21 = 50/100 at 87%, Dec 28 = 51/100 at 87%; exact change +1.08046 points. Switch language or use back/forward without losing the comparison.
@@ -84,6 +100,7 @@ The authoritative deployed application is mirrored in [sites-current](sites-curr
 | 82 | `8ffe4d0979b98426bdddd9216357e650bfa09386` | Separate daily closure and current edition verification. No change to providers, history or schedule. |
 | 83 | `9b0c81737d73d2c5414aea04a3523a39a8e8c413` | Bilingual privacy disclosure and beta metadata; no changes to data, model, schedule or indexing policy. |
 | 84 | `6ae164c3992dd28aebd2140eb501b5ab10ebd994` | Bilingual data clarity and withheld-state interpretation; no formula, data or schedule changes. |
+| 85 | `ce67886831fcd19f3aa10be7161587b744b11df7` | Exact-edition proof and fail-closed historical verification, with measured partial coverage preserved. |
 
 ### v80 resilience and release gate
 

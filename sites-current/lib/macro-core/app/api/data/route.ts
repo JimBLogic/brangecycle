@@ -1,3 +1,4 @@
+import {currentEditionCheckState} from '@/lib/durable-refresh-proof';
 import {readVerifiedEditionCheck} from '@/lib/public-reliability';
 import {hasSignalScores} from '../../../../economics/index-math';
 import {annualBase} from '../../../../economics/annual-base';
@@ -798,14 +799,17 @@ export async function readPersistedEdition(request: Request) {
         return { ...item, status: audited?.status === "STALE" ? "stale" : recovered ? "live" : item.status };
       });
       const storedScores = persisted.scores as Record<string, number>;
-      const lastChecked = Date.parse(verifiedEditionCheck?.checkedAt ?? '');
-      const storedModelExpired = Date.now() - Math.max(persistedAt, Number.isFinite(lastChecked) ? lastChecked : 0) > 36 * 60 * 60_000;
+      // The exact verified query, not persistence time or the last attempt,
+      // controls current eligibility independently of today's closure.
+      const checkState = currentEditionCheckState(verifiedEditionCheck?.checkedAt,now,persisted.requestedAt);
+      const storedModelUnverified = checkState==='unverified';
+      const storedModelExpired = checkState==='expired';
       // Missing legacy ten-signal components are not reconstructed from parent
       // scores: those are different formulas and cannot serve as substitutes.
       const normalizedScores = { ...storedScores };
       const hasNativeTenSignals = hasSignalScores(storedScores, persisted.provenance.signalReady);
       const modelInputExpired = storedModelInputExpired(storedSeries, storedScores, persisted.provenance, persistedAt);
-      const storedModelWithheld = storedModelExpired || !hasNativeTenSignals || modelInputExpired;
+      const storedModelWithheld = storedModelUnverified || storedModelExpired || !hasNativeTenSignals || modelInputExpired;
       const generatedAt = persisted.requestedAt;
       const nextManualAt = new Date(Math.max(persistedAt + 15 * 60_000, Date.parse(updateEvidence?.nextAllowedAt ?? "") || 0)).toISOString();
       const nextDailyAt = (dayClosed ? madridWindow.nextBoundary : madridWindow.currentBoundary).toISOString();
@@ -853,7 +857,7 @@ export async function readPersistedEdition(request: Request) {
             modelReady: false,
             modelInputsAvailable: 0,
             availableWeight: 0,
-            modelWithheldReason: modelInputExpired ? "input-expired" : storedModelExpired ? "edition-expired" : "legacy-model-unavailable",
+            modelWithheldReason: storedModelUnverified ? "edition-unverified" : modelInputExpired ? "input-expired" : storedModelExpired ? "edition-expired" : "legacy-model-unavailable",
             signalReady: Object.fromEntries(Object.keys(persisted.provenance.signalReady ?? {}).map(key => [key,false])),
             engineReady: Object.fromEntries(Object.keys(persisted.provenance.engineReady ?? {}).map(key => [key,false])),
           } : {}),
