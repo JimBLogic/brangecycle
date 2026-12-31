@@ -1,5 +1,5 @@
 import {currentEditionCheckState,hasExactEditionProofReadback,type EditionProofReadback} from '@/lib/durable-refresh-proof';
-import {readVerifiedEditionCheck} from '@/lib/public-reliability';
+import {readVerifiedEditionCheck,type EditionCheck} from '@/lib/public-reliability';
 import {hasSignalScores} from '../../../../economics/index-math';
 import {annualBase} from '../../../../economics/annual-base';
 import {saveBitcoinReference} from '@/lib/bitcoin-reference';
@@ -748,7 +748,9 @@ function storedModelInputExpired(
   return usedSignalExpired || usedEngineExpired;
 }
 
-export async function readPersistedEdition(request: Request) {
+// The optional observer is for request-scoped server composition only. It
+// carries the exact readback proof and clock without adding API payload fields.
+export async function readPersistedEdition(request: Request,onReadback?:(proof:EditionCheck|null,now:number)=>void) {
   const manual = request.method === "POST";
   const daily = request.headers.get("X-ABCM-Update-Mode") === "daily";
   const now=Date.now();
@@ -813,7 +815,7 @@ export async function readPersistedEdition(request: Request) {
       const generatedAt = persisted.requestedAt;
       const nextManualAt = new Date(Math.max(persistedAt + 15 * 60_000, Date.parse(updateEvidence?.nextAllowedAt ?? "") || 0)).toISOString();
       const nextDailyAt = (dayClosed ? madridWindow.nextBoundary : madridWindow.currentBoundary).toISOString();
-      return Response.json({
+      const response=Response.json({
         schemaVersion: DATA_SCHEMA_VERSION,
         engineVersion: ENGINE_VERSION,
         contextModelVersion: CONTEXT_MODEL_VERSION,
@@ -871,6 +873,8 @@ export async function readPersistedEdition(request: Request) {
           "X-Content-Type-Options": "nosniff",
         },
       });
+      onReadback?.(verifiedEditionCheck,now);
+      return response;
     }
   } catch {
     if(manual && daily)return refreshFailure('persistence_unconfirmed');

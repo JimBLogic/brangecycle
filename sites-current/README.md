@@ -48,11 +48,13 @@ The historical verifier regression suite executes 21 test methods covering 23 ca
 - `/api/health`: native availability, edition and source-verification timestamps.
 - `/api/reliability`: last 28 Madrid 05:00 windows; verified published/unchanged, incomplete, unrecorded and pending.
 - `/api/macro/data`: permission-filtered native observations and public model.
-- `/api/data`: lightweight permission-filtered edition metadata.
-- `/api/signals/:slug`: bounded public histories, responsive charts and original source links.
+- `/api/data`: lightweight permission-filtered edition metadata; current responses are not stored by HTTP caches.
+- `/api/signals/:slug`: bounded public histories, responsive charts and original source links. Unpinned current reads use no-store; pinned historical reads retain archive cache policy.
 - `/api/bitcoin-reference`: separately saved, attributed CoinLore reference; no live feed. The legacy spot endpoints remain withheld.
 - `/api/reading`: date-selected comparisons; no invented edition on missing days.
 - `/api/compare`, `/api/snapshots/:id`, `/api/changes`: explicit archive/comparison paths.
 - `/rss/es`, `/rss/en`: editorial feeds, not automatic publication of every change.
+
+[Current-edition coherence (EN)](docs/CURRENT_EDITION_COHERENCE.md) · [Coherencia de la edición actual (ES)](docs/CURRENT_EDITION_COHERENCE.es.md).
 
 The public GitHub development repository mirrors Sites under `sites-current/`. Repository visibility does not grant data redistribution rights. Copy changes deliberately and confirm blob hashes; keep historical evidence and previous code intact. The published Site and its data runtime are independent of GitHub. See [source reconciliation](docs/GITHUB_SITES_RECONCILIATION.md).

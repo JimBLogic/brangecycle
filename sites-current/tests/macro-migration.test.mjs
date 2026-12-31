@@ -30,7 +30,10 @@ test('cold read never starts providers; only configured owner can write',async()
 test('Brange D1 provides the same local edition to the API, health and full bilingual monitor',async()=>{
  const stamp=new Date(Date.now()-10000).toISOString(),day=stamp.slice(0,10);
  const series={m2:[{date:day,value:23456}]};
- native.prepare('insert into macro_snapshots values (?,?,?,?,?,?,?,?)').run('integration',stamp,'daily','mixed-transition','{"composite":52,"money":55}',JSON.stringify({series,bitcoin:{}}),JSON.stringify({sourcePolicyVersion:SOURCE_POLICY_VERSION}),stamp);
+ // The public API and overview now share source validation. Provide a real
+ // minimal native readback shape instead of bypassing metadata checks.
+ const freshness=[{key:'m2',id:'M2SL',observedAt:day,last_success:stamp,last_attempt:stamp,status:'live',source:'api',error:null}];
+ native.prepare('insert into macro_snapshots values (?,?,?,?,?,?,?,?)').run('integration',stamp,'daily','mixed-transition','{"composite":52,"money":55}',JSON.stringify({series,latest:{m2:series.m2[0]},freshness,bitcoin:{}}),JSON.stringify({sourcePolicyVersion:SOURCE_POLICY_VERSION,persistence:'ready'}),stamp);
  native.prepare('insert into macro_refresh_attempts values (?,?,?,?,?,?,?,?)').run('proof',stamp,stamp,'published','daily',stamp,stamp,null);
  const result=await GET(new Request(url)),data=await result.json(),status=await (await health()).json();
  assert.equal(result.status,200);assert.equal(data.requestedAt,stamp);assert.equal(status.editionAt,stamp);assert.equal(status.status,'AVAILABLE');

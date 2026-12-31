@@ -1,7 +1,7 @@
 {
   "sourceProject": "appgprj_6ace4c9cb44881918b979e11d440c586",
-  "sitesVersion": 86,
-  "sitesCommit": "5d80e1ac8c37b8b983ffd7b9ac463fec0823bd7a",
+  "sitesVersion": 87,
+  "sitesCommit": "7a68e39f9ac8b13d41ff32be769e12b4011207dd",
   "pathPrefix": "sites-current/",
   "files": [
     {
@@ -27,12 +27,12 @@
     {
       "path": "README.md",
       "mode": "100644",
-      "sha": "d5af9a350e9074e8394a83f7751ce8975d43cd4b"
+      "sha": "055d009af0f2e670ae4dbbda3230e047c269630d"
     },
     {
       "path": "app/[locale]/[[...path]]/page.tsx",
       "mode": "100644",
-      "sha": "43c47a8eab62473fb93ddf48d78e9c80f1fdc8cd"
+      "sha": "48de5c44e054d25230b0ce45d30cbfe1b63a0604"
     },
     {
       "path": "app/api/bitcoin-reference/route.ts",
@@ -57,7 +57,7 @@
     {
       "path": "app/api/data/route.ts",
       "mode": "100644",
-      "sha": "0306bc50593b666df4f12d2afa4c8946de1f6064"
+      "sha": "233d413e438eb96811063ca245395bbbe527666e"
     },
     {
       "path": "app/api/export/route.ts",
@@ -87,7 +87,7 @@
     {
       "path": "app/api/macro/data/route.ts",
       "mode": "100644",
-      "sha": "5464796d68aa6e2e91c216ce20ab5f0206298458"
+      "sha": "b63cfaac79beac0dca4c9bf0efb35447ee71206e"
     },
     {
       "path": "app/api/macro/health/route.ts",
@@ -102,7 +102,7 @@
     {
       "path": "app/api/reading/route.ts",
       "mode": "100644",
-      "sha": "63dd35db75a80e1af75626820759857eb810380f"
+      "sha": "eaae70eb5add3835f64b6c4c350f5e104120a392"
     },
     {
       "path": "app/api/reliability/route.ts",
@@ -112,7 +112,7 @@
     {
       "path": "app/api/signals/[slug]/route.ts",
       "mode": "100644",
-      "sha": "e8bccb0ce7e7359c9dcef2d51b541e700b489880"
+      "sha": "03e72d4510948c386a80bdb8f39ba975f0174af6"
     },
     {
       "path": "app/api/snapshots/[id]/route.ts",
@@ -312,7 +312,7 @@
     {
       "path": "components/comparison.tsx",
       "mode": "100644",
-      "sha": "61a69ac044c3c806c13df72b0aae405b76a00548"
+      "sha": "f071ad621b84a8a320df4818f632e6ef5ec42a59"
     },
     {
       "path": "components/component-audit.tsx",
@@ -362,7 +362,7 @@
     {
       "path": "components/freshness-status.tsx",
       "mode": "100644",
-      "sha": "0ce09f85a2ae8dbe71b87a9d23c79e497b049003"
+      "sha": "a3f57380e3c0755be375ae369a41cb39f919d8a1"
     },
     {
       "path": "components/historical-comparison.tsx",
@@ -417,7 +417,7 @@
     {
       "path": "components/pages.tsx",
       "mode": "100644",
-      "sha": "05697382eb127a5fe83a6c17a275cb5d46d9938d"
+      "sha": "abb08533b28c9e78c91dea159aa80db55b039ab4"
     },
     {
       "path": "components/predictive-validation.tsx",
@@ -567,7 +567,7 @@
     {
       "path": "docs/ABCM_SHARED_SOURCE.md",
       "mode": "100644",
-      "sha": "7643a676f37182c32e42508d7f085ecee3aa1424"
+      "sha": "f7f49c29b84507f851a43deb25ec87346470c560"
     },
     {
       "path": "docs/ASSET_PLACEMENT_MAP.md",
@@ -593,6 +593,16 @@
       "path": "docs/COLLECTION_V3.md",
       "mode": "100644",
       "sha": "c140bbcb9519d9d53669c755a1467fe687815e1a"
+    },
+    {
+      "path": "docs/CURRENT_EDITION_COHERENCE.es.md",
+      "mode": "100644",
+      "sha": "e1e69786e6371bef19e30158ba7e4558532d21f9"
+    },
+    {
+      "path": "docs/CURRENT_EDITION_COHERENCE.md",
+      "mode": "100644",
+      "sha": "e69acc87e2f67c3b347e922879ce73a6f88f1ecf"
     },
     {
       "path": "docs/DARK_DEFAULT_REVIEW.md",
@@ -937,7 +947,7 @@
     {
       "path": "lib/daily-reading-store.ts",
       "mode": "100644",
-      "sha": "ab8edf796384c4db9735572d8f503007604b74f5"
+      "sha": "a432b66519d8f95b6208934a9c1c0de360fc4117"
     },
     {
       "path": "lib/daily-reading.ts",
@@ -1032,7 +1042,7 @@
     {
       "path": "lib/http.ts",
       "mode": "100644",
-      "sha": "bbeda21b2436b246d616c1b0754b7bf6b7916122"
+      "sha": "0fc401e1458bef243acaf102031299a09eb111f5"
     },
     {
       "path": "lib/index-compositions.ts",
@@ -1072,7 +1082,7 @@
     {
       "path": "lib/macro-core/app/api/data/route.ts",
       "mode": "100644",
-      "sha": "e0a6e68f17c3f8e98015654c32381dd7cc013731"
+      "sha": "510207b98a14cf87a1b8a1bf3e92706776f57511"
     },
     {
       "path": "lib/macro-core/app/api/health/route.ts",
@@ -1307,7 +1317,7 @@
     {
       "path": "lib/macro-core/lib/series-quality.mjs",
       "mode": "100644",
-      "sha": "db6502e08bd0732734516cbb6c1d0eabb8b3c4f3"
+      "sha": "c6588a988557c52827e8b82dfc679758f0925dff"
     },
     {
       "path": "lib/macro-core/lib/site-config.ts",
@@ -1387,12 +1397,12 @@
     {
       "path": "lib/public-release.ts",
       "mode": "100644",
-      "sha": "497f0f0cc410a7879d6d6aa2bc9e230506801141"
+      "sha": "40e086b18297993fac052b0bde22c912e12c5f8c"
     },
     {
       "path": "lib/public-reliability.ts",
       "mode": "100644",
-      "sha": "6e0e01496975207fc234332083bf1d84efea8493"
+      "sha": "e89a05ed0b926ef1b984e2b92ac8762f29380504"
     },
     {
       "path": "lib/public-series.ts",
@@ -1452,7 +1462,7 @@
     {
       "path": "lib/shared-source.ts",
       "mode": "100644",
-      "sha": "de1a13c280e713b883b878733774f2cce8c151fa"
+      "sha": "cbbd08cec4483b4e173025135fca13bffb0d4904"
     },
     {
       "path": "lib/signal-method-display.ts",
@@ -3505,6 +3515,11 @@
       "sha": "ad3d1b4916e13622806c044979cc5f318b940665"
     },
     {
+      "path": "tests/cache-transition-coherence.test.mjs",
+      "mode": "100644",
+      "sha": "e5a5b7d5e5f371b46d661bcfb2bca90e6db5d382"
+    },
+    {
       "path": "tests/cache.test.mjs",
       "mode": "100644",
       "sha": "f5919d34e4fe5b0f8cc592ceaa23ced4f540dd21"
@@ -3547,7 +3562,7 @@
     {
       "path": "tests/comparison-day.test.mjs",
       "mode": "100644",
-      "sha": "2348d6a1e4855a8ff70a6f30414936f5fb38b675"
+      "sha": "f93d270c05fa054d0df104e3ad8f238be347a0df"
     },
     {
       "path": "tests/comparison-location.test.mjs",
@@ -3570,6 +3585,11 @@
       "sha": "2f4e3c2596a535476e225dd04fc8fcefea19e5d2"
     },
     {
+      "path": "tests/current-route-render.test.mjs",
+      "mode": "100644",
+      "sha": "a8cc3d4da6b6e7a370cffc1e71b9489517030bb0"
+    },
+    {
       "path": "tests/d1-adapter.mjs",
       "mode": "100644",
       "sha": "f3270b09b9672d7bfea9527933267e8001ecddee"
@@ -3587,7 +3607,12 @@
     {
       "path": "tests/data-clarity-render.test.mjs",
       "mode": "100644",
-      "sha": "70b8edf557661ac8d42f49dad80db8a531c9d6d5"
+      "sha": "bcf2305b98065d5382e71dfd2a64de0325775aa5"
+    },
+    {
+      "path": "tests/date-validation-cache.test.mjs",
+      "mode": "100644",
+      "sha": "4de12aee717fd74b21158c44f8ca0fe50775cf16"
     },
     {
       "path": "tests/economics.test.mjs",
@@ -3632,7 +3657,7 @@
     {
       "path": "tests/freshness-status.test.mjs",
       "mode": "100644",
-      "sha": "e4f62362e5743113143f11fb4d5d1571eddb0141"
+      "sha": "6258cb0d71057de3ca5551190bf5cdd85308db33"
     },
     {
       "path": "tests/historical-lab-engine.test.mjs",
@@ -3672,12 +3697,17 @@
     {
       "path": "tests/macro-migration.test.mjs",
       "mode": "100644",
-      "sha": "0fc7a03f8d4739e2a2d36ea9c26f4955909604a2"
+      "sha": "61ca6d9b72ed24aa91c4d6faeb211daa3e0f3c65"
     },
     {
       "path": "tests/monitor-recovery.test.mjs",
       "mode": "100644",
       "sha": "a93b89473ac645b17c21356d7ced65933ad22c7f"
+    },
+    {
+      "path": "tests/native-adaptation-memo.test.mjs",
+      "mode": "100644",
+      "sha": "bb3d793bf056ec82d06a696243c755fbceaa3ede"
     },
     {
       "path": "tests/native-macro-job.test.mjs",
@@ -3807,7 +3837,7 @@
     {
       "path": "tests/snapshot-chart-api.test.mjs",
       "mode": "100644",
-      "sha": "abd963e9dea290c507d826993a0e4e930003cbf4"
+      "sha": "1341e88cd73c83b3cc5947d29a557179fa91f756"
     },
     {
       "path": "tests/theme.test.mjs",

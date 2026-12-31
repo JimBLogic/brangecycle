@@ -8,7 +8,7 @@ import {BY_KEY} from './economics/registry';
 import {validPoints} from './economics/integrity';
 import {WEIGHTS} from './economics/registry';
 import {weightedIndex} from './economics/index-math';
-import {readVerifiedEditionCheck} from './public-reliability';
+import {readVerifiedEditionCheck,type EditionCheck} from './public-reliability';
 import type {Edition,Point} from './economics/types';
 
 type Row={at:string;meta:string;latest:string;freshness:string;series?:string};
@@ -63,18 +63,20 @@ function parse(row:Row|undefined,current?:BriefIndex):BriefEdition|null{
     freshness:freshness.filter(f=>publicSeries(f.key))};
  }catch{return null;}
 }
-export async function readDailyReading(edition:Edition|null,now=Date.now(),before?:string){
+export async function readDailyReading(edition:Edition|null,now=Date.now(),before?:string,capturedVerification?:EditionCheck|null){
  if(!edition)return dailyReading(null,null,now);
  try{
   const at=edition.committedAt;
   const {db}=getBindings();
   const select=`SELECT requested_at AS at,
    provenance_json AS meta,metrics_json -> '$.latest' AS latest,metrics_json -> '$.freshness' AS freshness`;
-  const currentQuery=db.prepare(`${select} FROM macro_snapshots WHERE requested_at=? LIMIT 1`).bind(at).all<Row>();
+  const currentQuery=db.prepare(`${select} FROM macro_snapshots WHERE requested_at=? LIMIT 2`).bind(at).all<Row>();
   const previousQuery=db.prepare(`${select},metrics_json -> '$.series' AS series
     FROM macro_snapshots WHERE requested_at<? ORDER BY requested_at DESC LIMIT 1`).bind(before&&before<at?before:at).all<Row>();
-  const [current,previous,verification]=await Promise.all([currentQuery,previousQuery,readVerifiedEditionCheck(at,now)]);
-  if(current.results[0]?.at!==at)return dailyReading(null,null,now);
+  // All live request paths supply the authoritative exact-edition proof. An
+  // explicit null cannot trigger a second, possibly contradictory proof read.
+  const [current,previous,verification]=await Promise.all([currentQuery,previousQuery,capturedVerification===undefined?readVerifiedEditionCheck(at,now):capturedVerification]);
+  if(current.success!==true||current.results.length!==1||current.results[0]?.at!==at)return dailyReading(null,null,now);
   const verified=verifiedHomeIndex(edition);
   const currentIndex=verified?{...verified,components:Object.fromEntries(Object.keys(WEIGHTS).map(key=>[key,
    publicSignal(key)&&edition.model.signalReady[key]===true?edition.model.scores[key]:null])),latest:Object.fromEntries(Object.entries(edition.series).map(([k,points])=>[k,points.at(-1)??null]))}:null;

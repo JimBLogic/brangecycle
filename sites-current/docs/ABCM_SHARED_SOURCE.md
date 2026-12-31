@@ -1,5 +1,7 @@
 # Transitional shared data backend · 27 October 2026
 
+> Historical architecture record, not the current runtime contract. Native BrangeCycle now reads its own durable storage. The former five-minute mutable shared-view cache is replaced by the [current-edition coherence policy](CURRENT_EDITION_COHERENCE.md) ([ES](CURRENT_EDITION_COHERENCE.es.md)). The original record below is preserved.
+
 ABCM remains the collector. BrangeCycle consumes only GET of the fixed published ABCM `/api/data` endpoint. No ABCM source, workflows, secrets or storage is modified. BrangeCycle's existing private access policy is retained; no credential is forwarded upstream. There is no new scheduled task or independent provider ingestion.
 
 ## Runtime

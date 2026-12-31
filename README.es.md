@@ -26,6 +26,36 @@ BrangeCycle es un proyecto de investigación educativa, no una recomendación fi
 
 Los registros fechados que siguen describen los resultados observados y las comprobaciones pendientes en el momento de cada publicación, no necesariamente el estado de hoy.
 
+### Sites v87 · Cada lectura debe usar su propia evidencia
+
+[Registro de publicación y verificación](verification/release-v87-2026-12-31.json) · [Coherencia de la edición actual (ES)](sites-current/docs/CURRENT_EDITION_COHERENCE.es.md) · [Portada pública](https://brange.jimblogic.chatgpt.site/es/)
+
+Antes de esta publicación, una caché mutable de cinco minutos podía hacer discrepar portada y monitor macro cuando llegaba una edición manual nueva, cuando la misma edición recibía nueva prueba o cuando dejaba de estar disponible la instantánea nativa. La [reproducción de v86](verification/v86-cache-regression-readback-2026-12-31.json) recoge esas tres transiciones sintéticas; no se afirma que ocurriera un incidente en producción.
+
+| Antes | Ahora |
+|---|---|
+| Una vista actual cacheada podía sobrevivir a una edición nueva o a la pérdida de evidencia. | Cada petición actual lee la autoridad nativa persistida. Si falta prueba, se retiene el índice. |
+| Dos lecturas nativas independientes podían alimentar la página macro. | El índice y el monitor comparten instantánea, prueba exacta y reloj de proyección de una petición. |
+| Una fecha exacta podía coincidir con dos filas guardadas distintas. | La prueba exacta requiere una fecha única de instantánea. Un duplicado retiene ambos índices; no cambia el calendario de ventanas diarias registradas por separado. |
+| Las comparaciones cacheadas podían mezclar la página actual con evidencia distinta. | Las comparaciones explícitas revalidan; si la evidencia es incompatible, se solicita recargar. Una página ya abierta queda fijada, no es una transmisión continua. |
+
+Solo se reutilizan adaptaciones inmutables identificadas por contenido y marcas temporales de fechas canónicas; la caché histórica sigue separada. Las lecturas HTTP actuales usan no-store; las históricas fijadas conservan su política. No cambian el modelo, los derechos de fuentes, las observaciones, informes históricos, esquema de datos ni horario de ingesta. No se ha provocado una nueva ingesta.
+
+**Rendimiento local, fixture público fijo de 16.241 observaciones** (mediana, no garantía de latencia real):
+
+| GET | v86 | v87 |
+|---|---:|---:|
+| Portada en frío | 143,50 ms | 103,98 ms |
+| Portada en caliente | 21,00 ms | 32,32 ms |
+| Macro en frío | 73,46 ms | 98,20 ms |
+| Macro en caliente | 73,26 ms | 39,69 ms |
+
+La portada en caliente ahora realiza una lectura autoritativa de prueba, en vez de la caché insegura de cero consultas. La primera adaptación macro tiene un coste adicional medido; macro en caliente mejora. [Benchmark reproducible y recuentos de consultas](verification/cache-performance-benchmark-v87.json). Las peticiones medidas no consultan proveedores reales ni escriben en las tablas nativas.
+
+Tras publicar: 14/14 páginas localizadas SSR y 17/17 comprobaciones de cabeceras, validadores y límites de acceso superadas; los ocho cuerpos de datos comparados fueron idénticos y el calendario diario solo cambió la hora de consulta. Seis superficies reales de Chrome de escritorio pasaron. La interacción del comparador quedó DEGRADED (14/15): una navegación intermitente hacia delante en inglés dejó un periodo histórico seleccionado distinto de la URL; una repetición acotada pasó y el índice/cobertura actuales no cambiaron. Móvil pendiente de prueba.
+
+Verificación completa: 432 pruebas Node + 21 métodos de prueba Python (46 ejecuciones) + aritmética independiente; las nueve etapas sin conexión. El primer cierre natural con esta versión sigue pendiente de observación. Vincular criptográficamente la prueba a una única fila sobrescrita externamente queda fuera del esquema basado en fecha; no se promete atomicidad entre peticiones. Reversión: restaurar v86 sin reiniciar los datos guardados.
+
 ### Sites v86 · La ausencia de evidencia no autoriza volver a recopilar datos
 
 [Registro de publicación y verificación](verification/release-v86-2026-12-31.json) · [Estabilidad y pruebas de escritorio tras publicar](verification/post-release-v86-readback-2026-12-31.json) · [Estado de datos](https://brange.jimblogic.chatgpt.site/es/estado-datos)
@@ -85,7 +115,7 @@ El 30 de diciembre la edición se guardó a las 05:01:56 de Madrid en un intento
 
 Se comprobaron portada y calendario en español e inglés, temas claro y oscuro, teclado y cinco tamaños en Chromium. Quedan fuera los dispositivos físicos. El registro original de v82 aconsejaba mantener el repositorio privado; actualmente es público, pero es necesario revisar los [derechos de cada fuente](research/PRODUCER_NATIVE_MIGRATION_20261228.md) antes de redistribuir. Para volver atrás, restaura la versión guardada v81 sin modificar D1.
 
-La aplicación desplegada de referencia se refleja en [sites-current](sites-current/); el [manifiesto de sincronización de código fuente](sites-current/SOURCE_SYNC_MANIFEST.json) enumera ahora 781 archivos mediante hashes de objetos Git (v86; v85 tenía 780). Que el repositorio sea público no otorga derechos de redistribución de datos; se mantienen el bloqueo de indexación de la beta y las restricciones de publicación. Las versiones anteriores se conservan en Git y Sites. No se ha habilitado la ingesta ni el despliegue mediante GitHub Actions.
+La aplicación desplegada de referencia se refleja en [sites-current](sites-current/); el [manifiesto de sincronización de código fuente](sites-current/SOURCE_SYNC_MANIFEST.json) enumera ahora 787 archivos mediante hashes de objetos Git (v87; v86 tenía 781). Que el repositorio sea público no otorga derechos de redistribución de datos; se mantienen el bloqueo de indexación de la beta y las restricciones de publicación. Las versiones anteriores se conservan en Git y Sites. No se ha habilitado la ingesta ni el despliegue mediante GitHub Actions.
 
 - [Calendario de fiabilidad](https://brange.jimblogic.chatgpt.site/es/estado-datos#reliability): el 30 de diciembre, 23/28 ventanas verificadas, 20 antes de las 06:00, 5 consecutivas y 5 registros ausentes.
 - [Comparación semanal histórica](https://brange.jimblogic.chatgpt.site/es/?compare=week#daily-brief-title): reconstrucción con el mismo método del 21 de diciembre = 50/100 al 87 %, y del 28 de diciembre = 51/100 al 87 %; variación exacta de +1,08046 puntos. Cambia de idioma o utiliza atrás/adelante sin perder la comparación.
@@ -123,6 +153,7 @@ La aplicación desplegada de referencia se refleja en [sites-current](sites-curr
 | 84 | `6ae164c3992dd28aebd2140eb501b5ab10ebd994` | Claridad de datos e interpretación de estados retenidos en ambos idiomas; sin cambios de fórmulas, datos ni horarios. |
 | 85 | `ce67886831fcd19f3aa10be7161587b744b11df7` | Prueba de la edición exacta y verificación histórica estricta, conservando la cobertura parcial medida. |
 | 86 | `5d80e1ac8c37b8b983ffd7b9ac463fec0823bd7a` | Aislamiento de recuperación ante fallo de prueba exacta y validación aritmética JSON estricta. |
+| 87 | `7a68e39f9ac8b13d41ff32be769e12b4011207dd` | Edición y prueba autoritativas por petición, caché de adaptación/fechas inmutables e interfaces actuales sin almacenamiento. |
 
 ### v80: resiliencia y control de publicación
 

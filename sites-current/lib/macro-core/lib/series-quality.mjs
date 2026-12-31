@@ -4,11 +4,21 @@ export function finiteObservation(value) {
   const number = Number(value);
   return Number.isFinite(number) ? number : null;
 }
+// Canonical calendar labels are immutable. Memoize only the parsed timestamp,
+// never whether that date is eligible at a particular observation cutoff.
+const DATE_STAMP_LIMIT = 8192;
+const dateStamps = new Map();
 export function validDate(date, now = Date.now()) {
   if (typeof date !== 'string') return false;
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return false;
-  const stamp = Date.parse(date);
-  return Number.isFinite(stamp) && new Date(stamp).toISOString().slice(0,10) === date && stamp <= now;
+  let stamp = dateStamps.get(date);
+  if (stamp === undefined) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return false;
+    stamp = Date.parse(date);
+    if (!Number.isFinite(stamp) || new Date(stamp).toISOString().slice(0,10) !== date) return false;
+    if (dateStamps.size >= DATE_STAMP_LIMIT) dateStamps.delete(dateStamps.keys().next().value);
+    dateStamps.set(date,stamp);
+  }
+  return stamp <= now;
 }
 export function normalizeSeries(points, now = Date.now()) {
   const dates = new Map();

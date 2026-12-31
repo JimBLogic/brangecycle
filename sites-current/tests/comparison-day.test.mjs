@@ -17,7 +17,7 @@ test('reference dates use calendar months and Madrid days',()=>{
 test('comparison chooses latest before Madrid midnight, skips gaps and excludes restricted series',async()=>{
  const db=new DatabaseSync(':memory:');
  db.exec('CREATE TABLE macro_snapshots(requested_at TEXT,scores_json TEXT,provenance_json TEXT,metrics_json TEXT)');
- globalThis.__brangeTestEnv={DB:{prepare:sql=>({bind:(...args)=>({all:()=>({results:db.prepare(sql).all(...args)})})})}};
+ globalThis.__brangeTestEnv={DB:{prepare:sql=>({bind:(...args)=>({all:()=>({success:true,results:db.prepare(sql).all(...args)})})})}};
  const {readDailyReading}=await import('../lib/daily-reading-store.ts');
  const raw=JSON.parse(readFileSync('evidence/source-sample.json')).edition;
  const e=publicHistoricalEdition(raw);

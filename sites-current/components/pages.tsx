@@ -43,7 +43,7 @@ function HomeHero({locale:l,edition}:{locale:Locale;edition:Edition|null}){const
 export function Overview(p:Props){
  const reading=p.reading??dailyReading(null,null);
  return <><HomeHero locale={p.locale} edition={p.edition}/>{p.afterHero}
- <Comparison locale={p.locale} reading={reading} initialSelection={p.comparison}/>{p.belowReading}
+ <Comparison key={`${reading.at??'none'}:${reading.verification?.checkedAt??'none'}:${reading.verification?.outcome??'none'}:${p.comparison?.choice??'previous'}:${p.comparison?.date??''}:${p.edition?.model.scores.composite??'none'}:${p.edition?.inputsCoverage.usableWeight??'none'}`} locale={p.locale} reading={reading} initialSelection={p.comparison} currentModel={p.edition?{score:p.edition.model.scores.composite,weight:p.edition.inputsCoverage.usableWeight}:undefined}/>{p.belowReading}
  <ReadingExperience simple={<DailyOverview {...p}/>} advanced={<div id="cycle-reading"><ResearchDesk locale={p.locale} edition={p.edition} historical={p.historical}/></div>}/>
  <GuideShelf locale={p.locale}/></>;
 }
