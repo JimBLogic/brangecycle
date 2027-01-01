@@ -26,11 +26,11 @@ BrangeCycle es un proyecto de investigación educativa, no una recomendación fi
 
 Los registros fechados que siguen describen los resultados observados y las comprobaciones pendientes en el momento de cada publicación, no necesariamente el estado de hoy.
 
-### Candidata R91 · Integridad y continuidad histórica (no desplegada)
+### Sites v91 · Integridad y continuidad histórica (producción actual)
 
-[Evidencia y reproducción](sites-current/docs/HISTORICAL_INTEGRITY_R91.es.md). Entradas decimales estrictas, coherencia temporal de registros históricos, comparaciones de fechas y periodos no ambiguas y alcance de prueba pública claro. El control de sensibilidad histórica conserva el modelo y el informe congelados. Publicar requiere una decisión separada.
+[Evidencia y reproducción](sites-current/docs/HISTORICAL_INTEGRITY_R91.es.md). Entradas decimales estrictas, coherencia temporal de registros históricos, comparaciones de fechas y periodos no ambiguas y alcance de prueba pública claro. El control de sensibilidad histórica conserva el modelo y el informe congelados. [Relectura publicada](verification/post-release-v91-readback-2027-01-01.json): 526/526 pruebas y 10/10 etapas alojadas; 815 blobs y modos exactos. Edición pública, índice, calendario y comparación sin cambios. Rutas y recursos nuevos pasan; 8 URL de recursos anteriores ya no sirven, por lo que las pestañas antiguas pueden requerir recarga. Pendiente el primer cierre natural v91.
 
-### Sites v90 · Metadatos de fuentes (producción actual)
+### Sites v90 · Metadatos de fuentes (publicación histórica)
 
 [Guía de metadatos de fuentes](sites-current/docs/SOURCE_METADATA.es.md) · [Relectura de producción](verification/post-release-v90-readback-2026-12-31.json). Publicada el 31 de diciembre de 2026; 805 blobs y modos de fuente comunes verificados, 495 pruebas Node y 9 etapas de control superadas. Sin cambios en el modelo ni en el histórico numérico. El cierre natural del 1 de enero de 2027 se observó después, a las 05:02 de Madrid; véase la relectura fechada R91.
 

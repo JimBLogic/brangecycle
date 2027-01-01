@@ -26,11 +26,11 @@ BrangeCycle is an educational research project, not a financial recommendation o
 
 The dated records below describe each release's observed results and outstanding checks at the time, not necessarily today's status.
 
-### R91 candidate · Historical integrity and continuity (not deployed)
+### Sites v91 · Historical integrity and continuity (current production)
 
-[Evidence and reproduction](sites-current/docs/HISTORICAL_INTEGRITY_R91.md). Strict decimal inputs, consistent legacy receipt chronology, unambiguous date/period comparisons and clearer public proof scope. The historical sensitivity gate leaves the frozen model and report intact. Release remains a separate decision.
+[Evidence and reproduction](sites-current/docs/HISTORICAL_INTEGRITY_R91.md). Strict decimal inputs, consistent legacy receipt chronology, unambiguous date/period comparisons and clearer public proof scope. The historical sensitivity gate leaves the frozen model and report intact. [Published readback](verification/post-release-v91-readback-2027-01-01.json): 526/526 tests and 10/10 hosted stages; 815 source blobs and modes exact. Existing public edition, score, calendar and comparison unchanged. Fresh routes/assets pass; 8 prior chunk URLs no longer serve, so stale tabs may need reloading. First natural v91 check is pending.
 
-### Sites v90 · Source metadata (current production)
+### Sites v90 · Source metadata (historical release)
 
 [Source metadata guide](sites-current/docs/SOURCE_METADATA.md) · [Production readback](verification/post-release-v90-readback-2026-12-31.json). Published 31 December 2026; 805 common source blobs and modes verified, 495 local Node tests and 9 release-gate stages passed. No model or numeric history change. The 1 January 2027 natural closure was later observed at 05:02 Madrid; see the dated R91 readback.
 
