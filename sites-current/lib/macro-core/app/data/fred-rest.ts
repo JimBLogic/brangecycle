@@ -29,7 +29,7 @@ export async function readFredHistory(series: string, key: string, request = fet
       if (!Number.isFinite(stamp) || stamp > now || new Date(stamp).toISOString().slice(0, 10) !== date) return [];
       const value = finiteObservation(item.value);
       return value == null ? [] : [{date,value}];
-    }));
+    }), now);
     return points.length ? {points,error:null} : empty("FRED REST no valid observations");
   } catch {
     return empty("FRED REST transport or payload unavailable");

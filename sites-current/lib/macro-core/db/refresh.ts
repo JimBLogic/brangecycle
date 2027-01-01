@@ -1,16 +1,16 @@
 import { getBindings, ensureDatabase } from "./runtime";
 import { madridRefreshWindow } from "../lib/daily-refresh.mjs";
-import {verifyDurableRefresh} from "../../durable-refresh-proof";
+import {DURABLE_SNAPSHOT_REFERENCE_SQL,verifyDurableRefresh} from "../../durable-refresh-proof";
 
 export const REFRESH_LEASE_MS = 180_000;
 const MINIMUM_INTERVAL_MS = 900_000;
 export async function readRefreshEvidence(now=Date.now()) {
   const {db} = getBindings();
   const latest = await db.prepare(`SELECT a.id,a.started_at,a.finished_at,a.outcome,a.mode,a.snapshot_at,a.provider_checked_at,a.error_code,
-  CASE WHEN EXISTS (SELECT 1 FROM macro_snapshots s WHERE s.requested_at=a.snapshot_at) THEN 1 ELSE 0 END AS snapshot_exists
+  ${DURABLE_SNAPSHOT_REFERENCE_SQL}
   FROM macro_refresh_attempts a ORDER BY a.started_at DESC,a.id DESC LIMIT 1`).first();
   const candidates=await db.prepare(`SELECT a.id,a.started_at,a.finished_at,a.outcome,a.mode,a.snapshot_at,a.provider_checked_at,
-  CASE WHEN EXISTS (SELECT 1 FROM macro_snapshots s WHERE s.requested_at=a.snapshot_at) THEN 1 ELSE 0 END AS snapshot_exists
+  ${DURABLE_SNAPSHOT_REFERENCE_SQL}
   FROM macro_refresh_attempts a WHERE a.mode IN ('daily','recovery') AND a.outcome IN ('published','unchanged')
   AND a.started_at>=? AND a.started_at<=? ORDER BY a.finished_at DESC,a.id DESC LIMIT 33`)
   .bind(new Date(madridRefreshWindow(now)).toISOString(),new Date(now).toISOString())

@@ -301,7 +301,11 @@ test('duplicate different bytes at the same timestamp invalidate current proof, 
  const duplicate=await readBoth(f,'duplicate distinct payload at same timestamp',tags(warm));
  expectPair(duplicate,{at:saved,score:null,weight:0,check:null},'duplicate distinct payload at same timestamp');
  assert.equal(await readVerifiedEditionCheck(saved),null);
- assert.deepEqual(await readPublicReliability(),calendarBefore,'historical closure calendar retains its existing semantics');
+ const calendarAmbiguous=await readPublicReliability();
+ assert.equal(calendarAmbiguous.verified,calendarBefore.verified-1,'ambiguous snapshot no longer certifies a historical close');
+ assert.equal(calendarAmbiguous.incomplete,calendarBefore.incomplete+1);
+ assert.equal(calendarAmbiguous.windows.at(-1).state,'incomplete');
+ assert.equal(calendarAmbiguous.windows.at(-1).unverifiedAttempts,1);
 
  const nativeBefore=nativeDigest(f.db);
  let captured='unread';

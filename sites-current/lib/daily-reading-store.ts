@@ -72,14 +72,19 @@ export async function readDailyReading(edition:Edition|null,now=Date.now(),befor
    provenance_json AS meta,metrics_json -> '$.latest' AS latest,metrics_json -> '$.freshness' AS freshness`;
   const currentQuery=db.prepare(`${select} FROM macro_snapshots WHERE requested_at=? LIMIT 2`).bind(at).all<Row>();
   const previousQuery=db.prepare(`${select},metrics_json -> '$.series' AS series
-    FROM macro_snapshots WHERE requested_at<? ORDER BY requested_at DESC LIMIT 1`).bind(before&&before<at?before:at).all<Row>();
+    FROM macro_snapshots WHERE requested_at<? ORDER BY requested_at DESC LIMIT 2`).bind(before&&before<at?before:at).all<Row>();
   // All live request paths supply the authoritative exact-edition proof. An
   // explicit null cannot trigger a second, possibly contradictory proof read.
   const [current,previous,verification]=await Promise.all([currentQuery,previousQuery,capturedVerification===undefined?readVerifiedEditionCheck(at,now):capturedVerification]);
   if(current.success!==true||current.results.length!==1||current.results[0]?.at!==at)return dailyReading(null,null,now);
+  if(previous.success!==true||!Array.isArray(previous.results)||previous.results.length>2)throw new Error('BASELINE_READ_UNAVAILABLE');
   const verified=verifiedHomeIndex(edition);
   const currentIndex=verified?{...verified,components:Object.fromEntries(Object.keys(WEIGHTS).map(key=>[key,
    publicSignal(key)&&edition.model.signalReady[key]===true?edition.model.scores[key]:null])),latest:Object.fromEntries(Object.entries(edition.series).map(([k,points])=>[k,points.at(-1)??null]))}:null;
-  return dailyReading(parse(current.results[0],currentIndex),parse(previous.results[0]),now,verification);
+  // A requested timestamp is not a unique native row ID. Never choose a
+  // historical baseline by storage/insertion order when two rows share it.
+  const baseline=previous.results.length>0&&previous.results[0]?.at!==previous.results[1]?.at
+    ?previous.results[0]:undefined;
+  return dailyReading(parse(current.results[0],currentIndex),parse(baseline),now,verification);
  }catch(error){if(before)throw error;return dailyReading(null,null,now);}
 }

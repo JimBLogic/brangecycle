@@ -40,7 +40,7 @@ test('historical annual comparison never selects observations after the daily an
 });
 test('historical annual comparison does not silently select conflicting monthly vintages',()=>{
  const c=historicalComparison([{date:'2025-01-01',value:100},{date:'2025-01-31',value:200},{date:'2026-01-01',value:110}],'monthly');
- assert.equal(c.annual.before.date,'2025-01-01');
+ assert.equal(c.annual,null,'chart comparison must not pick a conflicting reference month by label');
  const ambiguous=historicalComparison([{date:'2025-01-01',value:100},{date:'2025-01-31',value:200},{date:'2026-01-15',value:110}],'monthly');
  assert.equal(ambiguous.annual,null);
 });

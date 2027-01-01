@@ -1,7 +1,7 @@
 import {getBindings} from './macro-core/db/runtime';
 import {madridRefreshWindow,nextMadridRefreshWindow} from './macro-core/lib/daily-refresh.mjs';
 import {editionDay} from './compare-day';
-import {canonicalRefreshStamp as stamp,verifyDurableRefresh as validSuccess} from './durable-refresh-proof';
+import {DURABLE_SNAPSHOT_REFERENCE_SQL,canonicalRefreshStamp as stamp,verifyDurableRefresh as validSuccess} from './durable-refresh-proof';
 
 export const RELIABILITY_WINDOWS=28;
 const LIMIT=2048;
@@ -97,7 +97,7 @@ export async function readPublicReliability(now=Date.now()):Promise<Reliability|
  try{
   const {db}=getBindings();
   const result=await db.prepare(`SELECT a.started_at,a.finished_at,a.provider_checked_at,a.snapshot_at,a.outcome,a.mode,
-   CASE WHEN EXISTS (SELECT 1 FROM macro_snapshots s WHERE s.requested_at=a.snapshot_at) THEN 1 ELSE 0 END AS snapshot_exists
+   ${DURABLE_SNAPSHOT_REFERENCE_SQL}
    FROM macro_refresh_attempts a WHERE a.mode IN ('daily','recovery') AND a.started_at>=? AND a.started_at<=?
    ORDER BY a.started_at,a.id LIMIT ?`).bind(new Date(windowStarts(now)[0]).toISOString(),new Date(now).toISOString(),LIMIT+1).all<Row>();
   if(!result.success||!Array.isArray(result.results)||result.results.length>LIMIT)return null;
@@ -113,7 +113,7 @@ export async function readVerifiedEditionCheck(editionAt:string,now=Date.now()):
  try{
   const {db}=getBindings();
   const result=await db.prepare(`SELECT a.started_at,a.finished_at,a.provider_checked_at,a.snapshot_at,a.outcome,a.mode,
-   CASE WHEN (SELECT COUNT(*) FROM macro_snapshots s WHERE s.requested_at=a.snapshot_at)=1 THEN 1 ELSE 0 END AS snapshot_exists
+   ${DURABLE_SNAPSHOT_REFERENCE_SQL}
    FROM macro_refresh_attempts a WHERE a.snapshot_at=? AND a.mode IN ('daily','recovery')
    AND a.outcome IN ('published','unchanged') AND a.started_at>=? AND a.started_at<=?
    ORDER BY a.started_at DESC,a.id DESC LIMIT 32`).bind(editionAt,new Date(now-48*HOUR).toISOString(),new Date(now).toISOString()).all<Row>();

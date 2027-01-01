@@ -1,6 +1,18 @@
 import {madridRefreshWindow,nextMadridRefreshWindow} from './macro-core/lib/daily-refresh.mjs';
 export type RefreshProofRow={started_at?:unknown;finished_at?:unknown;provider_checked_at?:unknown;snapshot_at?:unknown;outcome?:unknown;mode?:unknown;snapshot_exists?:unknown};
 export type RefreshOutcome='published'|'unchanged';
+// Legacy receipt identity is a timestamp, not a row ID or content hash.
+// All readers must require one retained row and a canonical creation time
+// between its edition timestamp and completion; unchanged receipts must already
+// refer to a row saved by the provider check. This detects duplicate rows
+// and observable postdated replacements, but not same-clock content changes.
+// Correlated subquery: the attempt table must be aliased as a.
+export const DURABLE_SNAPSHOT_REFERENCE_SQL = `(SELECT CASE WHEN COUNT(*)=1
+ AND MAX(s.created_at)>=a.snapshot_at AND MAX(s.created_at)<=a.finished_at
+ AND (a.outcome<>'unchanged' OR MAX(s.created_at)<=a.provider_checked_at)
+ AND MAX(s.created_at)=strftime('%Y-%m-%dT%H:%M:%fZ',MAX(s.created_at))
+ THEN 1 ELSE 0 END FROM macro_snapshots s WHERE s.requested_at=a.snapshot_at) AS snapshot_exists`;
+
 export function canonicalRefreshStamp(value:unknown):number|null{
  if(typeof value!=='string'||!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(value))return null;
  const n=Date.parse(value);
