@@ -1,4 +1,5 @@
 import sqlite3
+import json
 import unittest
 from pathlib import Path
 from writer_prototype import SCHEMA,FIELDS,params,execute,rollback_unactivated,seal
@@ -57,6 +58,11 @@ class Transaction(unittest.TestCase):
             before=self.digest()
             with self.assertRaises(ValueError): seal({**self.target,"metrics_json":text})
             self.assertEqual(self.digest(),before)
+ def test_raw_utf8_budget_accounts_for_non_ascii(self):
+    before=self.digest()
+    with self.assertRaises(ValueError):
+        seal({**self.target,"metrics_json":json.dumps({"v":"漢"*640000},ensure_ascii=False)})
+    self.assertEqual(self.digest(),before)
  def test_escaped_unicode_valid_and_raw_spelling_remains_distinct(self):
     a=seal({**self.target,"metrics_json":r'{"emoji":"\ud83d\udfe0"}'})
     b=seal({**self.target,"metrics_json":'{"emoji":"🟠"}'})

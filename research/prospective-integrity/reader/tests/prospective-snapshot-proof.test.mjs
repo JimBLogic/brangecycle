@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
 import {
   SNAPSHOT_ROW_FIELDS,sealSnapshot,snapshotMatchesReceipt,
-  readExactSnapshotRow,readSnapshotProofContext,verifyMacroSnapshotProof,
+  readExactSnapshotRow,readSnapshotProofContext,verifyMacroSnapshotProof,readExactAttemptBundle,
+  MAX_SNAPSHOT_RAW_UTF8_BYTES,snapshotRawUtf8Size,
 } from '../lib/prospective-snapshot-proof.ts';
 
 const row = Object.freeze({
@@ -185,4 +186,129 @@ test('real SQLite: a preactivation attempt that finishes at cutover cannot certi
 test('oversized exponent is not accepted as a finite decoded JSON number',async()=>{
  for(const value of ['{"n":1e309}','{"n":NaN}','{"n":Infinity}'])assert.equal(await sealSnapshot({...row,metrics_json:value}),null);
  assert.notEqual(await sealSnapshot({...row,metrics_json:'{"n":1e308}'}),null);
+});
+
+
+function writeAttempt(q,{id,started_at,snapshot_at},options={}){
+  const done=options.finished_at??row.created_at;
+  const checked=options.provider_checked_at??snapshot_at;
+  q.d.prepare('INSERT INTO macro_refresh_attempts VALUES(?,?,?,?,?,?,?,?)')
+    .run(id,started_at,done,options.outcome??'published','daily',snapshot_at,checked,null);
+}
+async function classifyBundle(bundle){
+  if(bundle.state!=='captured')return 'unverified';
+  return verifyMacroSnapshotProof({...bundle,referenceVerified:true});
+}
+test('real SQLite: exactly one statement captures matching attempt, exact bytes and proof context',async t=>{
+  const q=database(t);
+  q.writeRow(row);
+  q.activate();
+  writeAttempt(q,markedAttempt);
+  q.writeReceipt(receipt);
+  const before=q.reads.length;
+  const bundle=await readExactAttemptBundle(q.db,markedAttempt.id);
+  assert.equal(q.reads.length-before,1);
+  assert.match(q.reads.at(-1),/WHERE run\.id=\?\s+LIMIT 2$/);
+  assert.equal(bundle.state,'captured');
+  assert.deepEqual(bundle.attempt,{id:markedAttempt.id,started_at:start,finished_at:row.created_at,
+    provider_checked_at:row.requested_at,snapshot_at:row.requested_at,mode:'daily',outcome:'published',error_code:null});
+  assert.deepEqual(bundle.exact,{state:'unique',row});
+  assert.deepEqual(bundle.context,{activation:{state:'active',activatedAt:start},receipt,
+    editionMarked:true,editionConflicted:false});
+  assert.equal(await classifyBundle(bundle),'prospective-content-bound');
+  // Captured snapshot stays associated with when it was read; a fresh query
+  // sees different bytes and cannot reuse the previous verdict.
+  q.d.prepare('UPDATE macro_snapshots SET metrics_json=? WHERE id=?').run('{}',row.id);
+  assert.equal(bundle.exact.row.metrics_json,row.metrics_json);
+  assert.equal(await classifyBundle(bundle),'prospective-content-bound');
+  assert.equal(await classifyBundle(await readExactAttemptBundle(q.db,markedAttempt.id)),'unverified');
+});
+
+test('real SQLite: atomic bundle rejects duplicate rows; missing joins are known missing',async t=>{
+  const q=database(t);
+  assert.deepEqual(await readExactAttemptBundle(q.db,markedAttempt.id),{state:'missing'});
+  writeAttempt(q,markedAttempt);
+  const noRow=await readExactAttemptBundle(q.db,markedAttempt.id);
+  assert.equal(noRow.state,'captured');
+  assert.deepEqual(noRow.exact,{state:'missing'});
+  assert.equal(await classifyBundle(noRow),'unverified');
+  q.writeRow(row);
+  q.writeRow({...row,id:'duplicate'});
+  assert.deepEqual(await readExactAttemptBundle(q.db,markedAttempt.id),{state:'ambiguous'});
+  assert.deepEqual(await readExactAttemptBundle(q.db,''),{state:'invalid'});
+});
+
+test('one statement refuses sparse, malformed, contradictory and substituted SQL responses',async t=>{
+  const q=database(t);
+  q.writeRow(row);q.activate();writeAttempt(q,markedAttempt);q.writeReceipt(receipt);
+  const transformed = mutate=>({prepare:sql=>({bind:(...args)=>({
+    all:async()=>({success:true,results:[mutate({...q.d.prepare(sql).get(...args)})]})
+  })})});
+  for(const [name,mutate] of [
+    ['foreign candidate',o=>({...o,run_id:'foreign'})],
+    ['noncanonical captured start',o=>({...o,run_started_at:'2027-01-02T04:00:00Z'})],
+    ['unknown captured mode',o=>({...o,run_mode:'bad'})],
+    ['unknown captured outcome',o=>({...o,run_outcome:'bad'})],
+    ['malformed finished stamp',o=>({...o,run_finished_at:'bad'})],
+    ['wrong snapshot identity',o=>({...o,raw_requested_at:start})],
+    ['wrong receipt attempt',o=>({...o,attempt_id:'wrong'})],
+    ['unknown receipt version',o=>({...o,version:2})],
+    ['wrong receipt snapshot',o=>({...o,snapshot_at:start})],
+    ['wrong marker',o=>({...o,edition_marked:0})],
+    ['unknown activation',o=>({...o,activation_id:2})],
+    ['receipt left join contradictory',o=>({...o,attempt_id:null})],
+    ['sparse raw row',o=>{delete o.raw_id;return o;}],
+    ['sparse attempt',o=>{delete o.run_error_code;return o;}],
+    ['sparse proof',o=>{delete o.previous_attempt_id;return o;}],
+    ['sparse activation',o=>{delete o.activation_id;return o;}],
+  ]) assert.deepEqual(await readExactAttemptBundle(transformed(mutate),markedAttempt.id),{state:'invalid'},name);
+  for(const result of [{success:false,results:[]},{results:[]},{success:true,results:null}]){
+    const db={prepare:()=>({bind:()=>({all:async()=>result})})};
+    assert.deepEqual(await readExactAttemptBundle(db,markedAttempt.id),{state:'unavailable'});
+  }
+  q.d.exec('DROP TABLE macro_refresh_integrity_receipts');
+  assert.deepEqual(await readExactAttemptBundle(q.db,markedAttempt.id),{state:'unavailable'});
+});
+
+test('real SQLite: atomic legacy marker survives deleting receipt and refuses unknown activation rows',async t=>{
+  const q=database(t);
+  const retained={...row,requested_at:'2027-01-01T04:05:00.000Z',created_at:'2027-01-01T04:05:01.000Z'};
+  const previous={id:'legacy',started_at:'2027-01-01T04:00:00.000Z',snapshot_at:retained.requested_at};
+  const renewed={...markedAttempt,snapshot_at:retained.requested_at};
+  q.writeRow(retained);
+  writeAttempt(q,previous,{finished_at:retained.created_at});
+  q.activate();
+  assert.equal(await classifyBundle(await readExactAttemptBundle(q.db,previous.id)),'legacy-temporal');
+  writeAttempt(q,renewed,{outcome:'unchanged',provider_checked_at:row.requested_at});
+  q.writeReceipt({...receipt,snapshot_at:retained.requested_at,sha256:await sealSnapshot(retained)});
+  assert.equal(await classifyBundle(await readExactAttemptBundle(q.db,renewed.id)),'prospective-content-bound');
+  q.d.exec('DELETE FROM macro_refresh_integrity_receipts');
+  const old=await readExactAttemptBundle(q.db,previous.id);
+  assert.equal(old.context.editionMarked,true);
+  assert.equal(await classifyBundle(old),'unverified');
+  q.d.exec('DROP TABLE macro_refresh_integrity_activation;CREATE TABLE macro_refresh_integrity_activation(id INTEGER,activated_at TEXT);');
+  q.d.prepare('INSERT INTO macro_refresh_integrity_activation VALUES (2,?)').run(start);
+  assert.deepEqual(await readExactAttemptBundle(q.db,previous.id),{state:'invalid'});
+  q.d.prepare('INSERT INTO macro_refresh_integrity_activation VALUES (1,?)').run(start);
+  assert.deepEqual(await readExactAttemptBundle(q.db,previous.id),{state:'ambiguous'});
+});
+
+test('raw UTF-8 budget binds sealing and both exact-read entry points',async t=>{
+  const empty={...row,metrics_json:'""'};
+  const overhead=snapshotRawUtf8Size(empty);
+  assert.equal(overhead,SNAPSHOT_ROW_FIELDS.reduce((size,k)=>size+Buffer.byteLength(empty[k],'utf8'),0));
+  const free=MAX_SNAPSHOT_RAW_UTF8_BYTES-overhead;
+  const atLimit={...empty,metrics_json:JSON.stringify('a'.repeat(free))};
+  const overAscii={...empty,metrics_json:JSON.stringify('a'.repeat(free+1))};
+  const overAstral={...empty,metrics_json:JSON.stringify('🟠'.repeat(Math.floor(free/4)+1))};
+  assert.equal(snapshotRawUtf8Size(atLimit),MAX_SNAPSHOT_RAW_UTF8_BYTES);
+  assert.notEqual(await sealSnapshot(atLimit),null);
+  for(const tooBig of [overAscii,overAstral]){
+    assert.equal(snapshotRawUtf8Size(tooBig),null);
+    assert.equal(await sealSnapshot(tooBig),null);
+  }
+  const q=database(t);
+  q.writeRow(overAstral);writeAttempt(q,markedAttempt);
+  assert.deepEqual(await readExactSnapshotRow(q.db,row.requested_at),{state:'invalid'});
+  assert.deepEqual(await readExactAttemptBundle(q.db,markedAttempt.id),{state:'invalid'});
 });

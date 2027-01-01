@@ -56,18 +56,20 @@ Este prototipo no activa el nuevo esquema, sustituye la vía de pruebas v91 desp
 | Control | Resultado |
 |---|---:|
 | Base R91 intacta (Node) | 526/526 |
-| Batería Node candidata | 549/549 (23 nuevas: 12 React SSR + 11 de proyección) |
-| Contrato estricto de lectura (Node/SQLite aparte) | 9/9 |
-| Transacción de escritura (SQLite Python) | 33/33 |
+| Batería Node candidata | 553/553 (27 nuevas: 12 React SSR + 15 de proyección) |
+| Contrato estricto de lectura (Node/SQLite aparte) | 14/14 |
+| Transacción de escritura (SQLite Python) | 34/34 |
 | Workerd/D1 local (batch y lector/proyección reales) | 15/15 |
 | Contrato SHA-256 entre entornos | Coinciden 120 casos válidos + 10 inválidos |
 | Geometría de navegador móvil, rutas reales y D1 alojado | NO COMPROBADO |
 
 La primera ejecución D1 falló sus controles positivos por **profundidad máxima de expresión 100**. No contamos como éxito un caso negativo que pasaba porque su consulta no podía ejecutarse. Equilibramos los subárboles AND conservando cada condición; la ejecución final en D1 local exige una reversión por restricción y compara todo el estado de la base ficticia tras cada rechazo. Máximo de parámetros por sentencia SQL: 66. Las pruebas D1 incluyen primera comprobación prospectiva de una fila histórica, dos transacciones competidoras, cambio del recibo anterior, simulación de actualización de cero filas y lectura/proyección exacta. Sin consultas a proveedores ni escrituras en producción.
 
+El seguimiento captura relojes del intento, fila exacta y marcas de recibo/activación en **una sentencia SQL acotada por intento**, vuelve a comprobar la lista de intentos, rechaza filas repetidas incoherentes y conserva por separado el número de recibos históricos temporales sin permitir que acrediten una edición marcada. Un intento manual posterior anula la precondición simulada de recuperación. No es una lectura única de toda la base ni una autorización real de recuperación. El umbral de 1,9 MB UTF-8 por fila deja margen frente al límite D1 de 2.000.000 bytes; el umbral acumulado de 8 MB limita el procesamiento admitido (una fila adicional rechazada ya puede haberse leído, por lo que no es un límite de tráfico). Ver [límites de D1](https://developers.cloudflare.com/d1/platform/limits/). El recibo original puede seguir acreditando los bytes capturados anteriormente; hace falta una captura nueva para una afirmación presente.
+
 El prototipo también rechaza claves JSON duplicadas tras decodificar, Unicode inválido escapado y números decodificados no finitos antes de sellar. La geometría del navegador no pudo comprobarse aquí: no estaba disponible el binario Chromium y la descarga oficial de Playwright devolvió HTTP 403. Pasaron React SSR y los controles de accesibilidad en código, no QA móvil físico ni en producción.
 
-**Integración pendiente:** capturar una lectura consistente de D1 para toda la petición, en lugar de consultas independientes de fila/contexto; acotar coste del calendario; conectar escritura y reserva al flujo real con esquema aprobado aparte; distinguir evidencia temporal histórica de elegibilidad actual ligada al contenido; comprobar la fila nativa antes de cualquier reconstrucción; comparar esta candidata independiente con los archivos locales originales de Codex cuando estén accesibles. Se comprobaron los cuatro estados proyectados en el adaptador aislado, no sus rutas reales de Portada/Monitor/salud/recuperación.
+**Integración pendiente:** integrar la captura atómica por intento y establecer una lectura globalmente consistente de D1 para todo el calendario; afinar los límites de coste alojado; conectar escritura y reserva al flujo real con esquema aprobado aparte; distinguir evidencia temporal histórica de elegibilidad actual ligada al contenido; comprobar la fila nativa antes de cualquier reconstrucción; comparar esta candidata independiente con los archivos locales originales de Codex cuando estén accesibles. Se comprobaron los cuatro estados proyectados en el adaptador aislado, no sus rutas reales de Portada/Monitor/salud/recuperación.
 
 Reproducir desde la raíz del repositorio:
 

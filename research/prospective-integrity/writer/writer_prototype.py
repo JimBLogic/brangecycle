@@ -89,7 +89,7 @@ def _json_text(source, budget):
 def seal(row):
     fields=[row[k] for k in FIELDS]
     units=sum(map(_scalar_text,fields))
-    if units>2*1024*1024 or any(not 0<_scalar_text(row[k])<=256 for k in ("id","refresh_mode","regime")):
+    if units>2*1024*1024 or sum(len(value.encode("utf-8")) for value in fields)>1_900_000 or any(not 0<_scalar_text(row[k])<=256 for k in ("id","refresh_mode","regime")):
         raise ValueError("row bounds exceeded")
     stamp(row["requested_at"])
     stamp(row["created_at"])

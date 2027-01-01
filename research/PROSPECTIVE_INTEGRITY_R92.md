@@ -56,18 +56,20 @@ This prototype does not activate the new schema, replace the v91 live proof path
 | Gate | Result |
 |---|---:|
 | Unchanged R91 baseline (Node) | 526/526 |
-| Candidate Node suite | 549/549 (23 added: 12 React SSR + 11 projection) |
-| Strict reader contract (separate Node/SQLite) | 9/9 |
-| Writer transaction specimen (Python SQLite) | 33/33 |
+| Candidate Node suite | 553/553 (27 added: 12 React SSR + 15 projection) |
+| Strict reader contract (separate Node/SQLite) | 14/14 |
+| Writer transaction specimen (Python SQLite) | 34/34 |
 | Local workerd/D1 (actual batch and reader/projection) | 15/15 |
 | Cross-runtime SHA-256 envelope | 120 valid + 10 invalid cases agree |
 | Mobile browser geometry, live routes and hosted D1 | NOT TESTED |
 
 The first D1 test run failed its positive controls with **maximum expression depth 100**. A negative case passing because the query itself could not execute was deliberately not counted as a valid result. Balanced AND subtrees retain every predicate while reducing expression depth; the final local D1 run requires a constraint rollback and compares the entire fixture state after each rejected batch. Maximum SQL statement parameters: 66. D1 tests include a valid first post-activation check of a legacy row, two competing batches, predecessor mutation, zero-row update simulation, and exact readback/projection. No provider requests or production writes.
 
+The follow-up captures attempt clocks, exact row and receipt/activation markers in **one bounded SQL statement per attempt**, rechecks the attempt list, rejects inconsistent repeated raw rows, and separately retains the count of earlier temporal receipts without letting them certify a marked edition. A newer manual attempt disables the simulated recovery proof precondition. It is not a single database-wide snapshot or real recovery authorization. A 1.9 MB raw UTF-8 per-row threshold reserves headroom below D1's 2,000,000-byte row limit; the 8 MB aggregate threshold limits admitted processing (a rejected extra row may already have been materialized, so it is not a network-I/O cap). See [D1 limits](https://developers.cloudflare.com/d1/platform/limits/). The original receipt may still attest its earlier captured bytes; a fresh capture is required to make a present claim.
+
 The prototype also rejects duplicate decoded JSON keys, escaped lone surrogates and non-finite decoded numbers, before sealing. Browser geometry could not run here: the managed Chromium binary was unavailable and the official Playwright download returned HTTP 403. React SSR and source-level accessibility controls passed, not physical or live mobile QA.
 
-**Remaining integration:** capture a coherent storage snapshot across the whole request under D1 rather than independent per-row/context queries; cap and budget calendar reads; wire the writer into the live snapshot and lease flow with a separately approved schema; distinguish temporal historic reporting from current content eligibility; inspect the actual persisted row before any recovered merge; compare the independent candidate against Codex's original local files when available. The four projected consumer states are verified in the isolated adapter, not routed through live Home/Monitor/health/recovery endpoints.
+**Remaining integration:** integrate the atomic per-attempt capture and establish a coherent database-wide read snapshot for the full calendar; refine hosted request budgets; wire the writer into the live snapshot and lease flow with a separately approved schema; distinguish temporal historic reporting from current content eligibility; inspect the actual persisted row before any recovered merge; compare the independent candidate against Codex's original local files when available. The four projected consumer states are verified in the isolated adapter, not routed through live Home/Monitor/health/recovery endpoints.
 
 Reproduce from repository root:
 

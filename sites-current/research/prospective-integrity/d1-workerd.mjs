@@ -52,7 +52,7 @@ const execute=async(db,sql,...p)=>db.prepare(sql).bind(...p).run();
 const start=async(db,a)=>{await execute(db,"INSERT INTO macro_refresh_control VALUES('shared',?,?,?) ON CONFLICT(id) DO UPDATE SET owner=excluded.owner,expires_at=excluded.expires_at,next_allowed_at=excluded.next_allowed_at",a.id,END,a.started_at);await execute(db,'INSERT INTO macro_refresh_attempts VALUES(?,?,?,?,?,?,?,?)',...fixture.attemptFields.map(k=>a[k]));};
 const batch=async(db,p)=>db.batch(statements.map(s=>db.prepare(s.sql).bind(...s.names.map(n=>p[n]??null))));
 async function snapshot(db){const tables=['macro_snapshots','macro_refresh_attempts','macro_refresh_control','macro_refresh_integrity_receipts','macro_refresh_integrity_activation'];return JSON.stringify(await Promise.all(tables.map(t=>all(db,'SELECT * FROM '+t+' ORDER BY 1'))));}
-async function classify(db,id,startAt,at){const attempt={id,started_at:startAt,snapshot_at:at};return verifyMacroSnapshotProof({context:await readSnapshotProofContext(db,attempt),attempt,referenceVerified:true,exact:await readExactSnapshotRow(db,at)});}
+async function classify(db,id,startAt,at){const bundle=await readExactAttemptBundle(db,id);if(bundle.state!=='captured'||bundle.attempt.started_at!==startAt||bundle.attempt.snapshot_at!==at)return 'unverified';return verifyMacroSnapshotProof({context:bundle.context,attempt:bundle.attempt,referenceVerified:true,exact:bundle.exact});}
 async function ensureCommit(db,p,id,startAt,at=T2){
  const res=await batch(db,p);check(JSON.stringify(res.map(x=>x.meta.changes))==='[1,1,1,1,0]','counts');
  check(res.every(x=>x.success===true),'success');
@@ -98,9 +98,12 @@ export default {async fetch(_request,env){
  }
  if(scenario==='same-row-readback'){
    const before=await snapshot(db);
+   const captured=await readExactAttemptBundle(db,'owner');
+   check(captured.state==='captured'&&captured.exact.state==='unique','atomic exact read capture');
    check(await classify(db,'owner',T1,T2)==='prospective-content-bound','valid readback');
    check(await snapshot(db)===before,'read-only');
    await execute(db,"UPDATE macro_snapshots SET metrics_json=metrics_json||' '");
+   check(await verifyMacroSnapshotProof({context:captured.context,attempt:captured.attempt,referenceVerified:true,exact:captured.exact})==='prospective-content-bound','captured bytes retain their receipt');
    check(await classify(db,'owner',T1,T2)==='unverified','changed raw bytes rejected');
    const p=await captureProspectiveSurfaces(db,T2,Date.parse(T4));
    check(p.edition.status==='unverified'&&!p.monitor.current&&!p.recovery.eligibleByProof&&p.calendar.verified===0,'all projections withhold');

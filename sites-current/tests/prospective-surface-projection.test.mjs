@@ -42,7 +42,10 @@ test('same captured content proof projects unchanged into four consumers, no new
  assert.equal(r.edition.status,'content-bound');assert.equal(r.edition.outcome,'unchanged');assert.equal(r.edition.checkAt,dates.check);
  assert.equal(r.monitor.current,true);assert.equal(r.recovery.eligibleByProof,true);
  assert.equal(r.calendar.windows.at(-1).state,'unchanged');
- assert.equal(r.sourceRowsRead,1,'repeated checks share one captured row');
+ assert.equal(r.historicalTemporalReceipts,1,'legacy timing retained as separate evidence');
+ assert.equal(r.calendar.verified,1,'not a retrospective content claim');
+ assert.equal(r.sourceRowsRead,2,'each attempt captured atomically');
+ assert.equal(r.distinctSourceRows,1,'two checks of same exact row');
 });
 for(const mode of ['missing','reserved','altered','deleted','duplicate','no-activation','unavailable'])test('prospective '+mode+' cannot recover legacy claim',async t=>{
  const db=local(t,['missing','reserved'].includes(mode)?mode:'valid');
@@ -73,4 +76,47 @@ test('bounded attempt count does not claim incomplete history',async t=>{
  for(let i=0;i<65;i++)q.run('failed'+i,dates.start,dates.finish,'failed','daily',null,null,'synthetic');
  const r=await project(db);
  assert.equal(r.complete,false);assert.equal(r.calendar,null);assert.equal(r.monitor.current,false);assert.equal(r.recovery.eligibleByProof,false);
+});
+test('attempt metadata changed between discovery and exact bundle refuses selective verification',async t=>{
+ const db=local(t,'valid'),prepare=db.prepare.bind(db);
+ let changed=false;
+ db.prepare=sql=>{
+  if(sql.includes('WHERE run.id=?')&&!changed){
+   changed=true;
+   db.db.prepare("UPDATE macro_refresh_attempts SET finished_at=? WHERE id='current'").run('2027-01-02T04:02:01.000Z');
+  }
+  return prepare(sql);
+ };
+ const r=await project(db);
+ assert.ok(changed);assert.equal(r.complete,false);assert.equal(r.monitor.current,false);assert.equal(r.recovery.eligibleByProof,false);
+});
+test('same-row bytes changing between separately captured attempts cannot mix proof states',async t=>{
+ const db=local(t,'valid'),prepare=db.prepare.bind(db);let joins=0;
+ db.prepare=sql=>{
+  if(sql.includes('WHERE run.id=?')&&++joins===2)db.db.exec("UPDATE macro_snapshots SET metrics_json=metrics_json||' '");
+  return prepare(sql);
+ };
+ const r=await project(db);
+ assert.equal(joins,2);assert.equal(r.complete,false);assert.equal(r.calendar,null);assert.equal(r.recovery.eligibleByProof,false);
+});
+test('8MB aggregate raw read budget stops repeated oversized calendar reads without success',async t=>{
+ const db=local(t);
+ db.db.prepare("UPDATE macro_snapshots SET metrics_json=?").run(JSON.stringify({data:'x'.repeat(1_500_000)}));
+ const append=db.db.prepare('INSERT INTO macro_refresh_attempts VALUES(?,?,?,?,?,?,?,?)');
+ for(let i=0;i<8;i++){
+   const first=new Date(Date.parse(dates.legacyFinish)+(i+1)*60000).toISOString();
+   const finish=new Date(Date.parse(first)+1000).toISOString();
+   append.run('repeat-'+i,first,finish,'unchanged','daily',dates.edition,first,null);
+ }
+ const r=await project(db);
+ assert.equal(r.complete,false);assert.equal(r.calendar,null);assert.equal(r.monitor.current,false);assert.ok(r.rawBytesRead>8_000_000);
+ assert.ok(r.sourceRowsRead<9);assert.equal(r.distinctSourceRows,1);
+});
+
+test('newer manual attempt keeps native-style recovery proof gate closed',async t=>{
+ const db=local(t,'valid');
+ db.db.prepare("INSERT INTO macro_refresh_attempts VALUES(?,?,?,?,?,?,?,?)").run('manual-new','2027-01-02T04:02:30.000Z',null,'running','manual',null,null,null);
+ const r=await project(db);
+ assert.equal(r.edition.status,'content-bound');assert.equal(r.monitor.current,true);
+ assert.equal(r.recovery.eligibleByProof,false,'current proof is not recovery authorization');
 });
