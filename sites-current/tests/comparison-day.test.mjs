@@ -16,7 +16,7 @@ test('reference dates use calendar months and Madrid days',()=>{
 });
 test('comparison chooses latest before Madrid midnight, skips gaps and excludes restricted series',async()=>{
  const db=new DatabaseSync(':memory:');
- db.exec('CREATE TABLE macro_snapshots(requested_at TEXT,scores_json TEXT,provenance_json TEXT,metrics_json TEXT)');
+ db.exec('CREATE TABLE macro_snapshots(requested_at TEXT,scores_json TEXT,provenance_json TEXT,metrics_json TEXT); CREATE INDEX snapshots_at ON macro_snapshots(requested_at); PRAGMA temp_store=MEMORY;');
  globalThis.__brangeTestEnv={DB:{prepare:sql=>({bind:(...args)=>({all:()=>({success:true,results:db.prepare(sql).all(...args)})})})}};
  const {readDailyReading}=await import('../lib/daily-reading-store.ts');
  const raw=JSON.parse(readFileSync('evidence/source-sample.json')).edition;
@@ -44,6 +44,22 @@ test('comparison chooses latest before Madrid midnight, skips gaps and excludes 
  assert.deepEqual(r.components.find(c=>c.key==='creditRisk'),{key:'creditRisk',weight:0.13,before:null,after:null});
  assert.equal((await get('2026-10-11')).baselineAt,'2026-10-08T22:00:00.000Z');
  assert.equal((await get('2026-10-01')).baselineAt,null);
+ // The actual previous-edition SQL must not pick between two same-clock rows.
+ for(const values of [[22000,30000],[30000,22000]]){
+  db.prepare('DELETE FROM macro_snapshots WHERE requested_at=?').run('2026-10-08T21:59:00.000Z');
+  for(const n of values)add('2026-10-08T21:59:00.000Z',n);
+  const conflict=await get('2026-10-08');
+  assert.equal(conflict.state,'baseline');
+  assert.equal(conflict.baselineAt,null);assert.equal(conflict.previousScore,null);
+  assert.deepEqual(conflict.moves,[]);assert.equal(conflict.components,null);
+ }
+ // An incomplete DB read must not masquerade as an ordinary missing baseline.
+ const original=globalThis.__brangeTestEnv.DB.prepare;
+ for(const malformed of [{success:false,results:[]},{success:true,results:[{at:'a'},{at:'b'},{at:'c'}]}]){
+  globalThis.__brangeTestEnv.DB.prepare=sql=>sql.includes('requested_at<?')?{bind:()=>({all:()=>malformed})}:original(sql);
+  await assert.rejects(get('2026-10-08'),/BASELINE_READ_UNAVAILABLE/);
+ }
+ globalThis.__brangeTestEnv.DB.prepare=original;
  db.close();
 });
 

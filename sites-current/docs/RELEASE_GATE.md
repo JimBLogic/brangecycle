@@ -1,12 +1,14 @@
 # Repeatable release gate
 
+[Español](RELEASE_GATE.es.md)
+
 Run in the GitHub mirror's `sites-current/` directory, with already installed locked dependencies and Python 3 available:
 
 ```sh
 npm run release:check
 ```
 
-The complete gate currently has nine stages:
+The complete gate currently has ten stages:
 
 | Stage | What it checks |
 | --- | --- |
@@ -16,13 +18,14 @@ The complete gate currently has nine stages:
 | `history:check` | Byte-for-byte reconstruction of the pinned historical lab |
 | `build` | Production build |
 | `independent-historical-arithmetic` | Independent dated historical calculations and evidence |
+| `historical-window-sensitivity` | Frozen comparator lag sensitivity and hypothetical boundary checks |
 | `historical-verifier-adversarial` | Fail-closed historical verifier in ordinary and optimized Python |
 | `independent-public-arithmetic` | Independent public arithmetic fixture, including invalid cases |
 | `synthetic-unchanged-native-readback` | Synthetic SQLite unchanged-edition integration |
 
-The gate stops on the first failure, marks later stages `NOT_RUN`, and returns a non-zero exit code. The last `RELEASE_GATE` JSON line identifies the exact scope, outcomes, runtimes, Node version and package/lock/fixture/verifier/test SHA-256. Retain the output with the release evidence. Stage output is streamed normally; it isn't a live operational report. Historical eight-stage release records retain their original scope.
+The gate stops on the first failure, marks later stages `NOT_RUN`, and returns a non-zero exit code. The last `RELEASE_GATE` JSON line identifies the exact scope, outcomes, runtimes, Node version and package/lock/fixture/verifier/test SHA-256. Retain the output with the release evidence. Stage output is streamed normally; it isn't a live operational report. Historical eight- and nine-stage release records retain their original scope.
 
-For a standalone Sites checkout without the sibling mirror audit assets, `npm run release:check -- --site-only` explicitly runs just the five Site stages (including the byte-for-byte reconstruction of the pinned historical lab). `PASS_SITE_ONLY` must never be reported as a complete release verification. Alternatively use `--verification-dir <absolute directory>` where the integration script's sibling `../sites-current` resolves to the same audited source. `BRANGE_PYTHON` can point at an alternate local Python executable. The full gate additionally runs the independent verification stages. No implicit installation, GitHub workflow, provider or scheduler job is started by this command.
+For a standalone Sites checkout without the sibling mirror audit assets, `npm run release:check -- --site-only` explicitly runs just the five Site stages (including the byte-for-byte reconstruction of the pinned historical lab). `PASS_SITE_ONLY` must never be reported as a complete release verification. Alternatively use `--verification-dir <absolute directory>` where the integration script's sibling `../sites-current` resolves to the same audited source. `BRANGE_PYTHON` can point at an alternate local Python executable. The full gate additionally runs the independent verification stages. No implicit installation, GitHub workflow, provider or scheduler job is started by this command. The R91 candidate also proposes a separate GitHub Actions gate on pull requests, push to main and manual dispatch, not a daily schedule. It installs pinned dependencies, runs this same gate without provider credentials, and cannot publish to Sites. Hosted results must be recorded separately.
 
 ## Historical verifier: optimization must not disable verification
 

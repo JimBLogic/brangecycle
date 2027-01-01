@@ -26,6 +26,18 @@ BrangeCycle es un proyecto de investigación educativa, no una recomendación fi
 
 Los registros fechados que siguen describen los resultados observados y las comprobaciones pendientes en el momento de cada publicación, no necesariamente el estado de hoy.
 
+### Candidata R91 · Integridad y continuidad histórica (no desplegada)
+
+[Evidencia y reproducción](sites-current/docs/HISTORICAL_INTEGRITY_R91.es.md). Entradas decimales estrictas, coherencia temporal de registros históricos, comparaciones de fechas y periodos no ambiguas y alcance de prueba pública claro. El control de sensibilidad histórica conserva el modelo y el informe congelados. Publicar requiere una decisión separada.
+
+### Sites v90 · Metadatos de fuentes (producción actual)
+
+[Guía de metadatos de fuentes](sites-current/docs/SOURCE_METADATA.es.md) · [Relectura de producción](verification/post-release-v90-readback-2026-12-31.json). Publicada el 31 de diciembre de 2026; 805 blobs y modos de fuente comunes verificados, 495 pruebas Node y 9 etapas de control superadas. Sin cambios en el modelo ni en el histórico numérico. El cierre natural del 1 de enero de 2027 se observó después, a las 05:02 de Madrid; véase la relectura fechada R91.
+
+### Sites v89 · Ventanas de cálculo reales
+
+[Guía de ventanas de cálculo](sites-current/docs/TRANSFORMATION_PERIODS.es.md). El objetivo nominal y las fechas/duración realmente seleccionadas son distintos. El estudio de sensibilidad de R91 prueba posibles límites por separado, sin modificar retroactivamente la política.
+
 ### Sites v88 · La comparación seleccionada debe coincidir con la dirección
 
 [Registro de publicación y verificación](verification/release-v88-2026-12-31.json) · [Contrato de navegación (ES)](sites-current/docs/COMPARISON_NAVIGATION.es.md) · [Fixture reproducible de navegador](verification/comparison-browser-fixture/README.es.md).
@@ -178,7 +190,7 @@ La aplicación desplegada de referencia se refleja en [sites-current](sites-curr
 ### v80: resiliencia y control de publicación
 
 - [Mesa redonda y controles persistentes](sites-current/docs/LONG_TERM_RESILIENCE_20261228.md): validación común de pruebas para el calendario público, el banner y el estado del propietario; actualidad de la edición exacta; solapamiento estricto para fuentes de mercado alternativas equivalentes; sin dependencia de ABCM ante una interrupción nativa. Se mantienen los identificadores de gráficos derivados y el archivo histórico.
-- [Control reproducible de publicación](sites-current/docs/RELEASE_GATE.md): `cd sites-current && npm run release:check` con dependencias bloqueadas. **322/322 pruebas + 8/8 comprobaciones aritméticas independientes**, comprobación de tipos, análisis estático, compilación de producción y relectura sintética sin cambios en SQLite (0 llamadas a proveedores, 0 escrituras). [Registro del control](verification/release-gate-v80-2026-12-28.json).
+- [Control reproducible de publicación](sites-current/docs/RELEASE_GATE.es.md): `cd sites-current && npm run release:check` con dependencias bloqueadas. **322/322 pruebas + 8/8 comprobaciones aritméticas independientes**, comprobación de tipos, análisis estático, compilación de producción y relectura sintética sin cambios en SQLite (0 llamadas a proveedores, 0 escrituras). [Registro del control](verification/release-gate-v80-2026-12-28.json).
 - [Relectura en producción de v80](verification/live-v80-checks.json): 20 HTTP 200 y un 503 previsto para el precio restringido; las 16.241 observaciones y los resultados coinciden con v79, índice público 51/100 al 87 %, 21/28 ventanas verificadas. Se mantiene verificado el cierre nativo del propietario a las 05:02:40 de Madrid. Sin nuevas ingestas ni cambios de programación. El primer cierre real en v80 estaba pendiente.
 
 ### Verificación de v79, 28 de diciembre de 2026

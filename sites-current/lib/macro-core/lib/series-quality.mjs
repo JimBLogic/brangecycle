@@ -1,9 +1,5 @@
-/** Missing values must never become observations with value zero. */
-export function finiteObservation(value) {
-  if (!['number', 'string'].includes(typeof value) || (typeof value === 'string' && !value.trim())) return null;
-  const number = Number(value);
-  return Number.isFinite(number) ? number : null;
-}
+import {finiteObservation} from "../../economics/decimal-observation.mjs";
+export {finiteObservation};
 // Canonical calendar labels are immutable. Memoize only the parsed timestamp,
 // never whether that date is eligible at a particular observation cutoff.
 const DATE_STAMP_LIMIT = 8192;

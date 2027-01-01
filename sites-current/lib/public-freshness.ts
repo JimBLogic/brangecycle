@@ -1,6 +1,6 @@
 import {getBindings} from './macro-core/db/runtime';
 import {madridRefreshWindow,nextMadridRefreshWindow} from './macro-core/lib/daily-refresh.mjs';
-import {canonicalRefreshStamp,verifyDurableRefresh,type RefreshProofRow} from './durable-refresh-proof';
+import {DURABLE_SNAPSHOT_REFERENCE_SQL,canonicalRefreshStamp,verifyDurableRefresh,type RefreshProofRow} from './durable-refresh-proof';
 
 export type PublicFreshness = {
  lastCheckedAt:string|null; lastVerifiedAt:string|null; lastAttemptAt:string|null; checkedToday:boolean;
@@ -48,7 +48,7 @@ export async function readPublicFreshness(now=Date.now()):Promise<PublicFreshnes
    ), candidates AS (
     SELECT a.started_at AS proof_started,a.finished_at AS proof_finished,a.provider_checked_at,
       a.snapshot_at,a.outcome AS proof_outcome,a.mode,
-      CASE WHEN EXISTS (SELECT 1 FROM macro_snapshots s WHERE s.requested_at=a.snapshot_at) THEN 1 ELSE 0 END AS snapshot_exists
+      ${DURABLE_SNAPSHOT_REFERENCE_SQL}
     FROM macro_refresh_attempts a
     WHERE a.mode IN ('daily','recovery') AND a.outcome IN ('published','unchanged') AND a.finished_at<=?
     ORDER BY a.finished_at DESC,a.id DESC LIMIT 64

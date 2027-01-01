@@ -1,9 +1,5 @@
-/** Missing values must never become observations with value zero. */
-export function finiteObservation(value) {
-  if (!['number', 'string'].includes(typeof value) || (typeof value === 'string' && !value.trim())) return null;
-  const number = Number(value);
-  return Number.isFinite(number) ? number : null;
-}
+import {finiteObservation} from "../../lib/economics/decimal-observation.mjs";
+export {finiteObservation};
 export function validDate(date, now = Date.now()) {
   if (typeof date !== 'string') return false;
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return false;

@@ -87,6 +87,7 @@ test('ES and EN show explicit status, count and data link without colour-only se
   assert.match(html,/1\/28/);assert.match(html,/href="\/api\/reliability"/);
   assert.equal((html.match(/data-window-state=/g)||[]).length,28);
   assert.match(html,l==='es'?/Edición publicada/:/Edition published/);
+  assert.match(html,l==='es'?/no por una huella criptográfica/:/not bound to a cryptographic content digest/);
   const empty=renderToStaticMarkup(h(ReliabilityCalendar,{locale:l,data:null}));
   assert.match(empty,/role="status"/);assert.doesNotMatch(empty,/0\/28/);
  }
