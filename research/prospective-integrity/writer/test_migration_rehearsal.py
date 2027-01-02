@@ -41,6 +41,12 @@ class Migration(unittest.TestCase):
     forward(self.db)
     for i in range(1,len(ROLLBACK)+1):
       with self.subTest(i=i): self.refused(lambda:rollback(self.db,self.w,i))
+ def test_forward_requires_quiescence(self):
+    self.db.execute("UPDATE macro_refresh_control SET owner='unresolved'");self.refused(lambda:forward(self.db))
+    self.db.execute("UPDATE macro_refresh_control SET owner=NULL")
+    self.db.execute("INSERT INTO macro_refresh_attempts(id,started_at,outcome,mode) VALUES('run',?,'running','manual')",(START,));self.refused(lambda:forward(self.db))
+ def test_malformed_legacy_clock_denied_activation(self):
+    forward(self.db);self.db.execute("UPDATE macro_refresh_attempts SET started_at='0000-bad'");self.refused(lambda:activate(self.db,ACT,self.w))
  def test_double_forward_rejected_no_changes(self):
     forward(self.db);self.refused(lambda:forward(self.db))
  def test_partial_schema_no_automatic_repair(self):

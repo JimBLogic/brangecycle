@@ -49,4 +49,8 @@ Una comparación satisfactoria solo cubre los activos capturados, no la exhausti
 
 ### Nuevo ensayo de migración
 
-14 pruebas SQLite y 14 escenarios D1 locales reales (22 grupos comprobados) superados: seis sentencias de avance y cuatro de reversión comprobadas con interrupciones, ida y vuelta exacta de esquema y tablas, esquema incompleto, escritor sin resolver, frontera de activación y evidencia reservada/confirmada. El testigo separado es una **simulación en memoria**, no un control externo persistente de producción. Su persistencia real y la autorización del operador siguen bloqueando la publicación. No se ha rellenado el histórico ni añadido un esquema a las migraciones automáticas.
+16 pruebas SQLite y 16 escenarios D1 locales reales (26 grupos comprobados) superados: siete sentencias de avance y cuatro de reversión comprobadas con interrupciones, ida y vuelta exacta de esquema y tablas, esquema incompleto, escritor sin resolver, frontera de activación y evidencia reservada/confirmada. El testigo separado es una **simulación en memoria**, no un control externo persistente de producción. Su persistencia real y la autorización del operador siguen bloqueando la publicación. No se ha rellenado el histórico ni añadido un esquema a las migraciones automáticas.
+
+Véase [ensayo de migración](MIGRATION_REHEARSAL_R95.es.md).
+
+Dos pruebas adicionales de la API de copia de SQLite restauran copias sintéticas previas a la activación y marcadas en conexiones nuevas en memoria; coinciden los volcados SQL, `integrity_check` pasa y la copia restaurada activada sigue rechazando la reversión destructiva. Son copias desechables locales, no una evaluación de copia/restauración en D1 alojado.

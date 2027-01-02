@@ -24,7 +24,7 @@ const pr=spawnSync(process.env.PYTHON??'python3',['-B','-c',py],{cwd:writer,enco
 const base=readFileSync(resolve(writer,'base.sql'),'utf8').replaceAll('--> statement-breakpoint','').split(';').map(s=>s.trim()).filter(Boolean);
 const [ACT,START,AT,FINISH,END]=fixture.times;
 const OLD='2027-01-01T04:02:00.000Z';
-const CASES=['roundtrip','double-forward','partial-schema','forward-atomic','rollback-atomic','inflight-activation','owner-activation','touching-activation','activation-only','reserved-only','owner-rollback','running-rollback','witness-deletion','committed-receipt'];
+const CASES=['roundtrip','double-forward','partial-schema','forward-atomic','rollback-atomic','inflight-activation','owner-activation','touching-activation','activation-only','reserved-only','owner-rollback','running-rollback','witness-deletion','committed-receipt','forward-quiescence','malformed-clock'];
 const dbs=Object.fromEntries(CASES.map((c,i)=>['DB'+i,'r95-synthetic-'+i]));
 const writerSQL=fixture.writer.map(sql=>{const names=[];return {sql:sql.replace(/:([a-z_][a-z_0-9]*)/g,(_m,n)=>{names.push(n);return '?';}),names};});
 const worker='const statements='+JSON.stringify(writerSQL)+';const values='+JSON.stringify(fixture.binds)+';'+
@@ -57,12 +57,14 @@ try{
   const old=await state(db),n=await native(db);
   if(name==='forward-atomic'){for(let j=1;j<=fixture.forward.length;j++)await denied(db,()=>forward(db,j));checks+=fixture.forward.length;continue;}
   if(name==='partial-schema'){await run(db,fixture.forward[0]);await denied(db,()=>forward(db));checks++;continue;}
+  if(name==='forward-quiescence'){await run(db,"UPDATE macro_refresh_control SET owner='unresolved'");await denied(db,()=>forward(db));await run(db,"UPDATE macro_refresh_control SET owner=NULL");await run(db,"INSERT INTO macro_refresh_attempts(id,started_at,outcome,mode) VALUES('run',?,'running','manual')",START);await denied(db,()=>forward(db));checks+=2;continue;}
   await forward(db);assert.deepEqual(await native(db),n);assert.equal((await all(db,'SELECT * FROM macro_refresh_integrity_receipts')).length,0);
   if(name==='roundtrip'){await rollback(db,w);assert.deepEqual(await state(db),old);}
   if(name==='double-forward')await denied(db,()=>forward(db));
   if(name==='rollback-atomic'){for(let j=1;j<=fixture.rollback.length;j++)await denied(db,()=>rollback(db,w,j));checks+=fixture.rollback.length;continue;}
   if(name==='inflight-activation'){await run(db,"INSERT INTO macro_refresh_attempts(id,started_at,outcome,mode) VALUES('run',?,'running','manual')",START);await denied(db,()=>activate(db,w));assert.equal(w.state,'activation-intended');await run(db,"DELETE FROM macro_refresh_attempts WHERE id='run'");await denied(db,()=>rollback(db,w),/witness/);}
   if(name==='owner-activation'){await run(db,"UPDATE macro_refresh_control SET owner='unresolved'");await denied(db,()=>activate(db,w));}
+  if(name==='malformed-clock'){await run(db,"UPDATE macro_refresh_attempts SET started_at='0000-bad'");await denied(db,()=>activate(db,w));}
   if(name==='touching-activation'){await run(db,"UPDATE macro_refresh_attempts SET finished_at=? WHERE id='legacy'",ACT);await denied(db,()=>activate(db,w));}
   if(name==='reserved-only'){await run(db,"INSERT INTO macro_refresh_integrity_receipts VALUES('r',1,'legacy',?,?,NULL,NULL,'reserved')",OLD,'0'.repeat(64));await denied(db,()=>rollback(db,w));}
   if(name==='owner-rollback'){await run(db,"UPDATE macro_refresh_control SET owner='unresolved'");await denied(db,()=>rollback(db,w));}

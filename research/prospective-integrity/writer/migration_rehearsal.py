@@ -1,17 +1,24 @@
 """Disposable R95 migration contract; never import into a production workload."""
 from writer_prototype import SCHEMA, stamp
 
-FORWARD = tuple(s.strip() for s in SCHEMA.split(";") if s.strip())
+FORWARD_DDL = tuple(s.strip() for s in SCHEMA.split(";") if s.strip())
 # Refuse unresolved leases, including expired owners; explicit cleanup would
 # be separately reviewed. No automatic expiry or provider operation here.
 QUIESCENT = """NOT EXISTS(SELECT 1 FROM macro_refresh_control WHERE owner IS NOT NULL)
  AND NOT EXISTS(SELECT 1 FROM macro_refresh_attempts WHERE outcome='running')"""
+# Additive DDL is also refused if existing writers are not quiescent; the
+# fresh activation table makes this a transaction-local zero-row guard.
+FORWARD_GUARD = f"""INSERT INTO macro_refresh_integrity_activation(id,activated_at)
+ SELECT NULL,NULL WHERE NOT ({QUIESCENT})"""
+FORWARD = (*FORWARD_DDL, FORWARD_GUARD)
 # A failed scalar projection violates NOT NULL and aborts the transaction.
 ACTIVATE = f"""INSERT INTO macro_refresh_integrity_activation(id,activated_at)
  SELECT 1, CASE WHEN {QUIESCENT}
  AND NOT EXISTS(SELECT 1 FROM macro_refresh_attempts
    WHERE started_at >= :at OR finished_at >= :at
-     OR started_at IS NULL OR (outcome IN ('published','unchanged') AND finished_at IS NULL))
+     OR started_at IS NULL OR strftime('%Y-%m-%dT%H:%M:%fZ',started_at) IS NOT started_at
+     OR (finished_at IS NOT NULL AND (strftime('%Y-%m-%dT%H:%M:%fZ',finished_at) IS NOT finished_at OR finished_at<started_at))
+     OR (outcome IN ('published','unchanged') AND finished_at IS NULL))
  AND NOT EXISTS(SELECT 1 FROM macro_refresh_integrity_receipts)
  THEN :at ELSE NULL END"""
 # Use a failing INSERT, not a separately observed count, to place the guard

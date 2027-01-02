@@ -49,4 +49,8 @@ A successful comparison covers only the captured assets, not lazy inventory comp
 
 ### New migration rehearsal
 
-14 SQLite tests and 14 actual local D1 scenarios (22 checked groups) passed: six forward statements and four rollback statements tested with interruption, full exact schema/table roundtrip, incomplete schema, unresolved writer, activation boundary and reserved/committed evidence. The separate witness is an **in-memory fixture**, not a durable external production control. Its real persistence and operator authorization remain release blockers. No data backfill or schema in the automatic migration path was added.
+16 SQLite tests and 16 actual local D1 scenarios (26 checked groups) passed: seven forward statements and four rollback statements tested with interruption, full exact schema/table roundtrip, incomplete schema, unresolved writer, activation boundary and reserved/committed evidence. The separate witness is an **in-memory fixture**, not a durable external production control. Its real persistence and operator authorization remain release blockers. No data backfill or schema in the automatic migration path was added.
+
+See [migration rehearsal](MIGRATION_REHEARSAL_R95.md).
+
+Two additional SQLite backup API tests restore synthetic preactivation and marked database copies into fresh in-memory connections; exact SQL dump and `integrity_check` pass, and the restored activated copy still refuses destructive rollback. These are local disposable copies, not a hosted D1 backup/restore assessment.
