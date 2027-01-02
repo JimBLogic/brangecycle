@@ -125,7 +125,7 @@ type SharedReadOptions={archive?:boolean;quote?:boolean;fallback?:boolean};
 // contains native input and must never be serialized into public responses.
 export async function readSharedRequest(store:Store,options:SharedReadOptions={}):Promise<SharedRequest>{
  let now=Date.now(),verification:EditionCheck|null=null,scope:ResearchScope|undefined=researchReadOnly()?unavailableScope():undefined,raw:Record<string,string>|null|undefined;
- const empty=()=>({view:null,nativeData:null,verification:null,now,...(scope?{scope,raw:null}:{})});
+ const empty=()=>({view:null,nativeData:null,verification:null,now,...(scope?{scope:unavailableScope(),raw:null}:{})});
  try {
   // Read the native authority before any legacy fallback, every request.
   // Only this persisted-reader entry point is called; collection is excluded.

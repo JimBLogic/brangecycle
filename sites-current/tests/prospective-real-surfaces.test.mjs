@@ -28,7 +28,7 @@ async function setup(t,variant){
  const native=referenceCalculation(raw.series,raw.series.treasuryDebt??[],[],null,clock).model;
  const series=structuredClone(raw.series);
  if(variant==='derived')delete series.m2;
- const row={id:'current',requested_at:saved,refresh_mode:'daily',regime:native.regime,scores_json:JSON.stringify(native.scores),metrics_json:JSON.stringify({series,latest:raw.latest,freshness:raw.freshness,bitcoin:{}}),provenance_json:JSON.stringify({...native,sourcePolicyVersion:SOURCE_POLICY_VERSION,persistence:'ready'}),created_at:saved};
+ const row={id:'current',requested_at:saved,refresh_mode:'daily',regime:native.regime,scores_json:JSON.stringify(native.scores),metrics_json:JSON.stringify({series,latest:raw.latest,freshness:variant==='adapter-failure'?[]:raw.freshness,bitcoin:{}}),provenance_json:JSON.stringify({...native,sourcePolicyVersion:SOURCE_POLICY_VERSION,persistence:'ready'}),created_at:saved};
  db.db.prepare('INSERT INTO macro_snapshots VALUES(?,?,?,?,?,?,?,?)').run(...Object.values(row));
  db.db.prepare('INSERT INTO macro_refresh_attempts VALUES(?,?,?,?,?,?,?,?)').run('proof',stamp(-minute),stamp(minute),'published','daily',saved,saved,null);
  if(variant!=='absent-schema'){
@@ -63,4 +63,15 @@ for(const [variant,expected] of [['valid','content-bound'],['changed','unverifie
  assert.equal((await recoverPartialEdition(new Request('https://fixture.invalid',{method:'POST'}))).status,409);
  assert.equal((await post(new Request('https://fixture.invalid',{method:'POST'}))).status,409);
  assert.doesNotMatch(JSON.stringify(h.integrity),/captureDigest|sha256|proof"/);
+});
+
+test('R94 failed public adaptation cannot display proof for an absent view',async t=>{
+ await setup(t,'adapter-failure');
+ for(const locale of ['es','en'])for(const [surface,path] of Object.entries(routes[locale])){
+  const html=renderToStaticMarkup(await Page({params:Promise.resolve({locale,path}),searchParams:Promise.resolve({})}));
+  assert.match(html,/data-proof-status="unverified"/,surface+' '+locale);
+  assert.doesNotMatch(html,/data-proof-status="content-bound"/);
+ }
+ const h=await (await health()).json(),r=await inspectNativeMacro();
+ assert.equal(h.integrity.status,'content-bound');assert.deepEqual(h.integrity,r.integrity);
 });
