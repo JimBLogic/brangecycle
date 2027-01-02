@@ -1,0 +1,19 @@
+# R94 · Real route integration (isolated candidate)
+[Español](REAL_SURFACES_R94.es.md)
+ 
+This draft is stacked on R93 #44 (b21e0e11). The default path remains v91-compatible. No hosted database, deployment, provider collection, automatic migration or model change is authorized by this draft. The explicit local research binding `BRANGE_R94_MODE=local-read-only` is absent by default; it is not derived from user input or request headers.
+
+## One contract, not one global snapshot
+Home and Monitor share the actual persisted-only reader and a private observer carrying the captured evidence, frozen read clock and exact source row. The same reader supports health and native recovery inspection. Each independent request captures evidence anew; this is consistency for the same captured edition, not atomicity across unrelated requests. The rendered public projection may sanitize, normalize or recompute derived display quantities; content-bound status refers only to the exact stored source row. If older input recovery changes the singleton view, no content claim is attached. For Home, the current daily comparison reads the observer's private row bytes rather than reselecting by timestamp. Missing, invalid, ambiguous, expired or changed proof cannot inherit a previous time-only check. Explicit preactivation legacy evidence remains temporal only.
+
+The local research path skips archive writes and source fallback creation, and blocks native refresh/collection and recovery mutations. Recovery proof precondition does not authorize recovery; the research path always reports actual recovery ineligible. A day can have temporal closure independently of the current content proof: `temporalDayClosed` is distinct from `dayClosed` (current proof's daily window). The normal schedule boundary remains based on temporal closure; it is not permission to collect. A prior-day exact check can remain fresh within 36 hours, without today's closure. Public health and recovery report sanitized status, never raw row, receipt credentials or internal digest. The history calendar remains a separate temporal record.
+
+## Two separate budgets
+R93 proof capture reads one exact attempt bundle; the actual current-view route also retains the existing newest-first recovery window of up to eight rows. R94 does NOT claim an entire request reads only one row. The source-view SQL suppresses all over-budget rows before projection (per row 1.9 MB, aggregate 7.6 MB, no older fallback on cap); proof capture has its own separately measured R93 budget. These are bounds on admitted/projected raw fields, not database I/O, network, CPU or overall request memory. Small synthetic valid fixture measured one source-view row of 26,764 UTF-8 bytes per call; seven distinct render/read calls, not one sevenfold read.
+
+## Local validation
+- Actual EN/ES Home/Monitor SSR, public health endpoint, native recovery inspection, read-only scheduling and direct recovery gate: 10/10 SQLite cases. Valid, changed same clock, missing receipt, absent schema, explicit legacy, older-row derived, prior-day within 36h, expired, per-row and total source-view cap. Zero provider calls and DB writes.
+- Actual local Workerd/D1 bundled API functions: four cases, 24 HTTP calls (data/health/inspect/check/recover/POST), full table state preserved. Valid, changed bytes, missing receipt, absent schema. No active production routes invoked.
+- Typecheck passed. Hosted UI, real device/browser geometry, live D1 receipt schema and production wiring **not validated**. Do not promote until original Codex branch reconciled, full local/hosted gates and separate schema/rollout review.
+
+Reproduce in `sites-current`: `node --import ./tests/loader.mjs --test tests/prospective-real-surfaces.test.mjs`, `node research/prospective-integrity/real-surfaces-workerd.mjs`.

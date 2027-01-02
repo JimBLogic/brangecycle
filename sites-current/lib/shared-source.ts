@@ -1,3 +1,4 @@
+import {researchReadOnly,unavailableScope,type ResearchScope} from "./research-surface";
 import {readPersistedEdition} from "./macro-core/app/api/data/route";
 import type {Store} from '../db/store';
 import type {Data} from './macro-core/app/monitor';
@@ -118,17 +119,17 @@ async function immutableNative(db:D1Database,input:NativeData,now:number):Promis
  return {...native,provenance:{...native.provenance,retrievedAt:new Date(now).toISOString()}};
 }
 
-export type SharedRequest={view:SharedView|null;nativeData:Data|null;verification:EditionCheck|null;now:number};
+export type SharedRequest={view:SharedView|null;nativeData:Data|null;verification:EditionCheck|null;now:number;scope?:ResearchScope;raw?:Record<string,string>|null};
 type SharedReadOptions={archive?:boolean;quote?:boolean;fallback?:boolean};
 // This wrapper is private to the server render/request. Unlike SharedView, it
 // contains native input and must never be serialized into public responses.
 export async function readSharedRequest(store:Store,options:SharedReadOptions={}):Promise<SharedRequest>{
- let now=Date.now(),verification:EditionCheck|null=null;
- const empty=()=>({view:null,nativeData:null,verification:null,now});
+ let now=Date.now(),verification:EditionCheck|null=null,scope:ResearchScope|undefined=researchReadOnly()?unavailableScope():undefined,raw:Record<string,string>|null|undefined;
+ const empty=()=>({view:null,nativeData:null,verification:null,now,...(scope?{scope,raw:null}:{})});
  try {
   // Read the native authority before any legacy fallback, every request.
   // Only this persisted-reader entry point is called; collection is excluded.
-  const localResponse=await readPersistedEdition(new Request('https://brange.local/api/macro/data'),(proof,readAt)=>{verification=proof;now=readAt;});
+  const localResponse=await readPersistedEdition(new Request('https://brange.local/api/macro/data'),(proof,readAt,readScope,readRaw)=>{verification=proof;now=readAt;if(readScope){scope=readScope;raw=readRaw;}});
   if(localResponse?.ok){
    const input=await localResponse.json() as NativeData;
    const captured=verification as EditionCheck|null;
@@ -140,14 +141,14 @@ export async function readSharedRequest(store:Store,options:SharedReadOptions={}
    const quote=options.quote===false?null:await store.quote().catch(()=>null);
    const freshQuote=quote&&Date.parse(quote.observedAt??'')>Date.parse(native.quote?.observedAt??'')?quote:native.quote;
    const provenance:SharedProvenance={...native.provenance,mode:'BRANGE_NATIVE',origin:'/api/macro/data',archiveScope:'Brange macro engine; existing editorial archives remain separate.'};
-   if(options.archive!==false){
+   if(options.archive!==false&&!scope){
     try{await rememberArchive(store.db,native,provenance,input.requestedAt,now);}catch{/* Native snapshot remains authoritative on archive failure. */}
    }
    const view:SharedView={edition,quote:freshQuote,lastCheck:checked,lastOutcome:input.updateEvidence?.currentEditionVerified===true?'COMPLETED':checked?null:'DEGRADED',provenance:{...provenance,cacheSeconds:0}};
-   return {view,nativeData:input,verification:captured,now};
+   return {view,nativeData:input,verification:captured,now,...(scope?{scope,raw}:{})};
   }
  }catch{/* Invalid/unavailable native data cannot reuse a previous live view. */}
- if(options.fallback===false)return empty();
+ if(options.fallback===false||scope)return empty();
  // The predecessor is an archive, not a live dependency. A failure to read
  // native Brange never triggers provider queries or implies a fresh check.
  try {
