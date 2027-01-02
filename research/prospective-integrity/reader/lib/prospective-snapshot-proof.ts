@@ -22,7 +22,7 @@ export type SnapshotProofActivation =
   | { state: 'unavailable' };
 export type ExactSnapshotRead =
   | { state: 'unique'; row: RawSnapshotRow }
-  | { state: 'missing' | 'ambiguous' | 'invalid' | 'unavailable' };
+  | { state: 'missing' | 'ambiguous' | 'invalid' | 'unavailable' | 'oversize' };
 export type SnapshotProofContext = {
   activation: SnapshotProofActivation;
   receipt: SnapshotReceipt | null;
@@ -47,7 +47,7 @@ export type CapturedSnapshotAttempt = {
 };
 export type ExactAttemptBundle =
   | { state: 'captured'; attempt: CapturedSnapshotAttempt; exact: ExactSnapshotRead; context: SnapshotProofContext }
-  | { state: 'missing' | 'ambiguous' | 'invalid' | 'unavailable' };
+  | { state: 'missing' | 'ambiguous' | 'invalid' | 'unavailable' | 'oversize' };
 type ReadDB = {
   prepare(sql: string): {
     bind(...params: unknown[]): {
@@ -326,11 +326,15 @@ function asAttempt(raw: CapturedSnapshotAttempt, attemptId: string) {
  * read results. Never use a separately fetched candidate list's metadata
  * to certify the bundle, or expose the raw fields outside server research.
  */
-export async function readExactAttemptBundle(db: ReadDB, attemptId: unknown): Promise<ExactAttemptBundle> {
+export async function readExactAttemptBundle(db: ReadDB, attemptId: unknown, guardRaw = false): Promise<ExactAttemptBundle> {
   if (!isId(attemptId)) return { state: 'invalid' };
   try {
+    const rawSize = SNAPSHOT_ROW_FIELDS.map(key => `COALESCE(length(CAST(s.${key} AS BLOB)),0)`).join('+');
+    const oversized = `(${rawSize})>${MAX_SNAPSHOT_RAW_UTF8_BYTES}`;
+    const suppress = `(${oversized} OR (SELECT COUNT(*) FROM macro_snapshots dup WHERE dup.requested_at=run.snapshot_at)>1)`;
     const result = await db.prepare(`SELECT ${ATTEMPT_FIELDS.map(key => `run.${key} AS run_${key}`).join(',')},
-      ${SNAPSHOT_ROW_FIELDS.map(key => `s.${key} AS raw_${key}`).join(',')},
+      ${SNAPSHOT_ROW_FIELDS.map(key => guardRaw ? `CASE WHEN ${suppress} THEN NULL ELSE s.${key} END AS raw_${key}` : `s.${key} AS raw_${key}`).join(',')},
+      ${guardRaw ? `CASE WHEN ${oversized} THEN 1 ELSE 0 END AS raw_oversize,` : ''}
       ${proofColumns('run.snapshot_at','run.snapshot_at')}
       FROM macro_refresh_attempts run
       LEFT JOIN macro_snapshots s ON s.requested_at=run.snapshot_at
@@ -342,6 +346,7 @@ export async function readExactAttemptBundle(db: ReadDB, attemptId: unknown): Pr
     if (result.results.length !== 1) return { state: result.results.length ? 'ambiguous' : 'missing' };
     const source = result.results[0];
     if (!source || typeof source !== 'object') return { state: 'invalid' };
+    if (guardRaw && (source as BundleProjection & {raw_oversize?:number}).raw_oversize !== 0) return {state:'oversize'};
     const attempt = Object.fromEntries(ATTEMPT_FIELDS.map(key => [key,source[`run_${key}`]])) as CapturedSnapshotAttempt;
     if (!asAttempt(attempt,attemptId)) return { state: 'invalid' };
     const context = parseProofContext(source,attemptId);
