@@ -1,0 +1,314 @@
+{
+  "schema": "brange-static-assets-v1",
+  "release": 91,
+  "origin": "https://brange.jimblogic.chatgpt.site",
+  "readbackAt": "2027-01-02T19:30:27Z",
+  "source": "verification/post-release-v91-readback-2027-01-01.json",
+  "scope": "Independent repeat GET verified all 40 prior successful exact hashes and expected JavaScript/CSS MIME types; 12 public routes; not full lazy dependency inventory or browser transition.",
+  "routes": {
+    "en": 33,
+    "es": 33,
+    "en/cycle": 32,
+    "es/ciclo": 32,
+    "en/macro-monitor": 32,
+    "es/monitor-macro": 32,
+    "en/data-status": 25,
+    "es/estado-datos": 25,
+    "en/signals/industrial-production": 31,
+    "es/senales/industrial-production": 31,
+    "en/historical-lab": 26,
+    "es/laboratorio-historico": 26
+  },
+  "assets": [
+    {
+      "path": "/_next/static/chunks/ClearLocalPreferencesButton-08PrTxR_.js",
+      "status": 200,
+      "bytes": 3250,
+      "sha256": "47a6b48a1dd38ec977012343bf7232238d26b07aaa5b80687357517e5f6a4e6e",
+      "mime": "text/javascript"
+    },
+    {
+      "path": "/_next/static/chunks/app-elements-C7ryQftF.js",
+      "status": 200,
+      "bytes": 12822,
+      "sha256": "bb0403d66d6433622fd148e5a044bff0dd5e5726b8383f1a84e7a374a381c0cf",
+      "mime": "text/javascript"
+    },
+    {
+      "path": "/_next/static/chunks/app-rsc-cache-busting-BHP9Wnux.js",
+      "status": 200,
+      "bytes": 4962,
+      "sha256": "b9ac30bd142376ae791f09d285c22fedf8f405c2ff193677bcd9f696a14cecce",
+      "mime": "text/javascript"
+    },
+    {
+      "path": "/_next/static/chunks/app-rsc-render-mode-CAt0a5Fk.js",
+      "status": 200,
+      "bytes": 668,
+      "sha256": "2053b9a332ec4c2ef794b26120bc027313ff93cfdb370d28692d03fe900b54a8",
+      "mime": "text/javascript"
+    },
+    {
+      "path": "/_next/static/chunks/beta-entry-notice-D0IDldPN.js",
+      "status": 200,
+      "bytes": 2428,
+      "sha256": "803fcf937d1546b6fb4d89a18bc28d297c373efac4f1b32c51bf67ef246c2099",
+      "mime": "text/javascript"
+    },
+    {
+      "path": "/_next/static/chunks/brand-art-kUgq4CBa.js",
+      "status": 200,
+      "bytes": 2905,
+      "sha256": "2e2d1ff3266909cee064a639306fb7ec8f624e71913db054da6efa2a1d9d5ee8",
+      "mime": "text/javascript"
+    },
+    {
+      "path": "/_next/static/chunks/chart-BDsW4EpJ.js",
+      "status": 200,
+      "bytes": 15162,
+      "sha256": "2fc1db88579909c3ffe8687c0277e2000c7b275f5bf34b579c85162c08db15c7",
+      "mime": "text/javascript"
+    },
+    {
+      "path": "/_next/static/chunks/chart-scale-D5XK-uOR.js",
+      "status": 200,
+      "bytes": 1967,
+      "sha256": "befecd1c688d6f45dbb8c268cf1f966712b601cd0127ecdd46ecf65950356ff2",
+      "mime": "text/javascript"
+    },
+    {
+      "path": "/_next/static/chunks/comparison-Ci5dx8zB.js",
+      "status": 200,
+      "bytes": 19147,
+      "sha256": "872b5f3a0e499975c11012e4c9715c36a0d8173b812e92142bbfe95067add400",
+      "mime": "text/javascript"
+    },
+    {
+      "path": "/_next/static/chunks/component-audit-CxR9wUSb.js",
+      "status": 200,
+      "bytes": 16482,
+      "sha256": "63bce7630e8e5aaf8dcc64084a93cb424d1b7119acc1f41b22a925e75c8cdad4",
+      "mime": "text/javascript"
+    },
+    {
+      "path": "/_next/static/chunks/concept-guide-D_AJsDGe.js",
+      "status": 200,
+      "bytes": 50850,
+      "sha256": "f46609ae9299760cfc17e524870788c3c50dc25a25af0126f1f543d9beb41341",
+      "mime": "text/javascript"
+    },
+    {
+      "path": "/_next/static/chunks/deferred-composition-Cjv35_4E.js",
+      "status": 200,
+      "bytes": 2212,
+      "sha256": "3f26952365ebd6ee1270a47fa7d168dd2cdbe3821f33643d42ab3596b3d33c8d",
+      "mime": "text/javascript"
+    },
+    {
+      "path": "/_next/static/chunks/deployment-id-omnKpZ2w.js",
+      "status": 200,
+      "bytes": 84,
+      "sha256": "4eac4cf9a0df6d00ff027aa233b3538eda51aa7285a21b459e353c3308b919e3",
+      "mime": "text/javascript"
+    },
+    {
+      "path": "/_next/static/chunks/framework-CZYbymlE.js",
+      "status": 200,
+      "bytes": 190033,
+      "sha256": "99b935f11ea03dadc5250f093c663502764455adaf80611f07cddc794e003895",
+      "mime": "text/javascript"
+    },
+    {
+      "path": "/_next/static/chunks/hash-B9TVtkv9.js",
+      "status": 200,
+      "bytes": 256,
+      "sha256": "fba69692645d8206561e12edf1653f0f7931d0f14f8f753ec3be5031dfd004d1",
+      "mime": "text/javascript"
+    },
+    {
+      "path": "/_next/static/chunks/headers-0sAfgUrU.js",
+      "status": 200,
+      "bytes": 3286,
+      "sha256": "c4ff7ca135f28eec0d9cc4978ba8e7b5cd16e916e44c4670720a22534ccc041e",
+      "mime": "text/javascript"
+    },
+    {
+      "path": "/_next/static/chunks/historical-lab-Cq7zFSYA.js",
+      "status": 200,
+      "bytes": 20786,
+      "sha256": "a007311b09a34449eaba47ff8647c51cbd7e27d82be6ad207ffb8ed9d59eec01",
+      "mime": "text/javascript"
+    },
+    {
+      "path": "/_next/static/chunks/index-C2iQtIJv.js",
+      "status": 200,
+      "bytes": 203432,
+      "sha256": "19781f3a662fe96a34dfcc9c0f8b83af078ddc20a472e467bc6ea6b2e6935382",
+      "mime": "text/javascript"
+    },
+    {
+      "path": "/_next/static/chunks/layout-segment-context-BSheP9Av.js",
+      "status": 200,
+      "bytes": 534,
+      "sha256": "1ca2254bea2c492a6d03a764609016d813ea143eecbf28d9017055e198a5246b",
+      "mime": "text/javascript"
+    },
+    {
+      "path": "/_next/static/chunks/locale-link-GshHMTGB.js",
+      "status": 200,
+      "bytes": 4566,
+      "sha256": "fb5260d6af0531a0c3bbf2f515d52334548ca218b2d21c890a4b9d4cab86a98c",
+      "mime": "text/javascript"
+    },
+    {
+      "path": "/_next/static/chunks/market-interpretation-B6f3MdVV.js",
+      "status": 200,
+      "bytes": 10694,
+      "sha256": "267b371be2751863abb876db75bea0b1217fe0664b136356dc66b3d62774d8db",
+      "mime": "text/javascript"
+    },
+    {
+      "path": "/_next/static/chunks/monitor-BrUe6Qgd.js",
+      "status": 200,
+      "bytes": 211714,
+      "sha256": "2dbc8941789fee14d2654cb7aa9da70c3f06f884ef4b3a07be8fd111fd71f37c",
+      "mime": "text/javascript"
+    },
+    {
+      "path": "/_next/static/chunks/navigation-errors-4_fKCDCL.js",
+      "status": 200,
+      "bytes": 3991,
+      "sha256": "bef59d8fee015835d289f987ffc0aa16204a7f472efa78502bab8b630025b79d",
+      "mime": "text/javascript"
+    },
+    {
+      "path": "/_next/static/chunks/orange-pulse-BKJNursn.js",
+      "status": 200,
+      "bytes": 2033,
+      "sha256": "76d80bc4c7d43820983c4b54eec19c1b1c44f2c2839d1286090796429603b7da",
+      "mime": "text/javascript"
+    },
+    {
+      "path": "/_next/static/chunks/protocol-headers-De2985Ry.js",
+      "status": 200,
+      "bytes": 327,
+      "sha256": "9b15d2c8452ddb9df5d6f2cfb3a23dd576a10dc0450fb72565d9f293abab0edd",
+      "mime": "text/javascript"
+    },
+    {
+      "path": "/_next/static/chunks/public-series-CVYaRTYY.js",
+      "status": 200,
+      "bytes": 322,
+      "sha256": "7eaa6bb3c7f8230e888b8c63aa9a7bff1f6bb715ed2c88a56d1c1a49ee8eb247",
+      "mime": "text/javascript"
+    },
+    {
+      "path": "/_next/static/chunks/reading-comparison-location-Drma6j0K.js",
+      "status": 200,
+      "bytes": 1451,
+      "sha256": "302f2a5eb94b740c309968d5667b92cf3efd4eccc2b937fa820c96375fbb13ee",
+      "mime": "text/javascript"
+    },
+    {
+      "path": "/_next/static/chunks/reading-mode-q1alnWX5.js",
+      "status": 200,
+      "bytes": 4723,
+      "sha256": "6ebee0c60056921ebbe14c3493e905341e672a940c7ea60a71f1a2a57c5c88a4",
+      "mime": "text/javascript"
+    },
+    {
+      "path": "/_next/static/chunks/reading-origin-8WtEXirl.js",
+      "status": 200,
+      "bytes": 1384,
+      "sha256": "11c83a460ddcfe1269f931a71a073a56c9268e3806d1f66fb01a1b31fd081211",
+      "mime": "text/javascript"
+    },
+    {
+      "path": "/_next/static/chunks/record-BGze3w87.js",
+      "status": 200,
+      "bytes": 79,
+      "sha256": "b9bdb7b7d0e4844d241dba61104d18111d61ef92af3f137d15749531d276f9cf",
+      "mime": "text/javascript"
+    },
+    {
+      "path": "/_next/static/chunks/registry-BFukugu0.js",
+      "status": 200,
+      "bytes": 7024,
+      "sha256": "76c2d6396ddb4d4e0158a442fd90068f83f3f0d9f2d4b4d95ed89e241a2acca9",
+      "mime": "text/javascript"
+    },
+    {
+      "path": "/_next/static/chunks/research-navigation-Bn2mk-f6.js",
+      "status": 200,
+      "bytes": 3126,
+      "sha256": "fba3afd1cfe5f26de58760983bb5a46aa375ebc4f77b3369ddd6246db79955f3",
+      "mime": "text/javascript"
+    },
+    {
+      "path": "/_next/static/chunks/rolldown-runtime-XKyaHtl9.js",
+      "status": 200,
+      "bytes": 726,
+      "sha256": "548d1dbf321e7d2ae804fcc158b588706a7c52f8ca175de1490c6ccb4dbe55b7",
+      "mime": "text/javascript"
+    },
+    {
+      "path": "/_next/static/chunks/routes-dmv74aU4.js",
+      "status": 200,
+      "bytes": 4544,
+      "sha256": "59b6889da3e40081296d94e11d2a8caca31e93c70a1bbd9f78b4176c5964633a",
+      "mime": "text/javascript"
+    },
+    {
+      "path": "/_next/static/chunks/score-simulator-DxQ_E7yG.js",
+      "status": 200,
+      "bytes": 67850,
+      "sha256": "a5f2df68a00f194a5df336f06d23a30e2d46b4fa1ff4a3b781584a6a4034a811",
+      "mime": "text/javascript"
+    },
+    {
+      "path": "/_next/static/chunks/shell-controls-2akkr1Ze.js",
+      "status": 200,
+      "bytes": 2038,
+      "sha256": "43b57730270783f6a9c6d2352c7eb634ce8347f7ef2d74331cc8f6c320bd2345",
+      "mime": "text/javascript"
+    },
+    {
+      "path": "/_next/static/chunks/signal-role-QdknilYK.js",
+      "status": 200,
+      "bytes": 1831,
+      "sha256": "d528a8a83c21b2c71229740d75c4abc9e08924f1106c4b11879819b6a822c31b",
+      "mime": "text/javascript"
+    },
+    {
+      "path": "/_next/static/chunks/streamed-icons-8rDlDlHQ.js",
+      "status": 200,
+      "bytes": 772,
+      "sha256": "c305f8d1fc236a9b5dd0f9176d4d7852be99d1feab268ab2a5baea6ec5b6e5cf",
+      "mime": "text/javascript"
+    },
+    {
+      "path": "/_next/static/chunks/timestamp-CIFj0NLB.js",
+      "status": 200,
+      "bytes": 2315,
+      "sha256": "b90b86c5517b7dd63501aba1d8b689e2d9bcbfb11957d7cd612af6c2bb63ad9c",
+      "mime": "text/javascript"
+    },
+    {
+      "path": "/_next/static/css/index.DRVdd3Ic.css",
+      "status": 200,
+      "bytes": 240812,
+      "sha256": "8fda57ac2bb922e410c3d4bbd228eb2d49427cf08ea3a96ce51ab7f844af35af",
+      "mime": "text/css"
+    }
+  ],
+  "earlierTransitionMissingPaths": [
+    "/_next/static/chunks/app-rsc-cache-busting-BzJ2b-9X.js",
+    "/_next/static/chunks/comparison-9BvLfPfx.js",
+    "/_next/static/chunks/deferred-composition-DOJa1o0q.js",
+    "/_next/static/chunks/index-D72kc2-F.js",
+    "/_next/static/chunks/layout-segment-context-Doh3ikvx.js",
+    "/_next/static/chunks/monitor-3OSgTfL1.js",
+    "/_next/static/chunks/score-simulator-Dlulc1T0.js",
+    "/_next/static/chunks/timestamp-N5SiDB_i.js"
+  ]
+}

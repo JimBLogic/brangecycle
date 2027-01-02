@@ -47,3 +47,5 @@ jobs:
           pnpm install --frozen-lockfile
       - name: Full offline gate
         run: npm run release:check
+      - name: Prospective integrity research gates (disposable fixtures only)
+        run: node ../research/prospective-integrity/run-r95-gates.mjs

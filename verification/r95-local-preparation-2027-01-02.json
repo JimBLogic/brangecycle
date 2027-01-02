@@ -1,0 +1,91 @@
+{
+  "schema": "brangecycle-r95-preparation-v1",
+  "base": "ed36143d3172fd1b12329f261d1aa9b1779458ed",
+  "researchBase": "9e476f8713cc8c4fdad0bef3c3622864dd52daab",
+  "decision": "NO_GO_LIVE_ACTIVATION",
+  "releaseUnderObservation": 91,
+  "localResearchGate": {
+    "status": "PASS_LOCAL_RESEARCH_ONLY",
+    "productionReady": false,
+    "hostedD1Verified": false,
+    "providerCollection": false,
+    "statuses": [
+      {
+        "name": "asset-retention-contract",
+        "status": "PASS",
+        "elapsedMs": 199,
+        "exitCode": 0
+      },
+      {
+        "name": "strict-reader",
+        "status": "PASS",
+        "elapsedMs": 494,
+        "exitCode": 0
+      },
+      {
+        "name": "sqlite-writer",
+        "status": "PASS",
+        "elapsedMs": 120,
+        "exitCode": 0
+      },
+      {
+        "name": "cross-runtime-digests",
+        "status": "PASS",
+        "elapsedMs": 173,
+        "exitCode": 0
+      },
+      {
+        "name": "local-d1-writer",
+        "status": "PASS",
+        "elapsedMs": 2303,
+        "exitCode": 0
+      },
+      {
+        "name": "local-d1-scaling",
+        "status": "PASS",
+        "elapsedMs": 1230,
+        "exitCode": 0
+      },
+      {
+        "name": "local-d1-migration",
+        "status": "PASS",
+        "elapsedMs": 3403,
+        "exitCode": 0
+      },
+      {
+        "name": "local-d1-surfaces",
+        "status": "PASS",
+        "elapsedMs": 1507,
+        "exitCode": 0
+      }
+    ]
+  },
+  "counts": {
+    "assetContractTests": 9,
+    "readerTests": 14,
+    "sqliteTests": 48,
+    "sqliteMigrationTestsIncluded": 14,
+    "crossLanguageVectors": 130,
+    "localD1WriterScenarios": 15,
+    "localD1ScalableSyntheticAttempts": 28,
+    "localD1ScalablePages": 7,
+    "localD1MigrationScenarios": 14,
+    "localD1MigrationCheckedGroups": 22,
+    "localD1SurfaceScenarios": 4,
+    "localD1SurfaceCalls": 24,
+    "publicV91Routes": 12,
+    "publicV91CapturedStaticAssets": 40
+  },
+  "notVerified": [
+    "Original Codex working tree reconciliation",
+    "Held-tab browser transition",
+    "Complete lazy asset inventory",
+    "Hosted D1 rehearsal",
+    "Durable independent activation witness",
+    "Production-compatible writer and schedule lifecycle",
+    "Natural prospective close"
+  ],
+  "providerCollection": false,
+  "productionWrites": false,
+  "deployment": false
+}
