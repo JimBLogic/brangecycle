@@ -1,3 +1,4 @@
+import {researchReadOnly,researchFreshness,unavailableScope,type ResearchScope} from "./research-surface";
 import {env} from "cloudflare:workers";
 import {POST as collect,readPersistedEdition,recoverPartialEdition} from './macro-core/app/api/data/route';
 import {completedDaily,latestAttemptVerified,readRefreshEvidence} from './macro-core/db/refresh';
@@ -16,6 +17,17 @@ const readEdition=async():Promise<Edition|null>=>{
 export { isMacroOwner } from './operator-access';
 const dependencies={collect,recover:recoverPartialEdition,readEdition,readRefreshEvidence,readLatestMacroSnapshot,now:()=>Date.now()};
 export async function inspectNativeMacro(deps=dependencies){
+ if(researchReadOnly()){
+  let scope:ResearchScope=unavailableScope(),now=deps.now();
+  const response=await readPersistedEdition(new Request(ENDPOINT),(_proof,at,value)=>{now=at;scope=value??unavailableScope();});
+  const edition=response?.ok?await response.json() as Edition:null;
+  const freshness=researchFreshness(scope,now),stored=!!edition&&scope.editionAt===edition.requestedAt;
+  const series=stored?Object.values(edition!.series??{}).filter(v=>Array.isArray(v)&&v.length>0).length:0;
+  return {verified:stored&&scope.status==='content-bound',attemptId:null,outcome:null,mode:null,providerCheckedAt:scope.checkAt,editionAt:scope.editionAt,
+   dayClosed:freshness.checkedToday,currentEditionVerified:stored&&freshness.checkedToday,dailyEvidenceUnavailable:!scope.checkAt,editionProofUnavailable:!scope.checkAt,checkedToday:freshness.checkedToday,
+   recoveryEligible:false,recoveryUsed:false,futureRecovery:false,coverageSufficient:stored&&hasUsableIndex(edition!.provenance,edition!.derived?.scores?.composite),retryAt:null,cooling:false,active:false,
+   errorCode:null,modelStatus:edition?.provenance?.modelStatus??'withheld',availableWeight:edition?.provenance?.availableWeight??null,series,seriesStatus:[],integrity:scope};
+ }
  const now=deps.now();
  const [evidence,snapshot,edition]=await Promise.all([deps.readRefreshEvidence(now),deps.readLatestMacroSnapshot(),deps.readEdition()]);
  const attempt=evidence.lastAttempt as Attempt|null;
@@ -52,6 +64,7 @@ export async function inspectNativeMacro(deps=dependencies){
 }
 export async function checkNativeMacro(deps=dependencies){
  const before=await inspectNativeMacro(deps);
+ if(researchReadOnly())return {...before,status:"RESEARCH_READ_ONLY"};
  // A manual successor cannot reopen a proven day or inherit its verification.
  if(before.dailyEvidenceUnavailable||(before.dayClosed&&(!before.currentEditionVerified||before.editionProofUnavailable)))
   return {...before,status:'UNVERIFIED'};

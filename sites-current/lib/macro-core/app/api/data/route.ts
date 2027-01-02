@@ -1,3 +1,4 @@
+import {researchReadOnly,researchFreshness,readResearchScope,unavailableScope,type ResearchScope} from "@/lib/research-surface";
 import {currentEditionCheckState,hasExactEditionProofReadback,type EditionProofReadback} from '@/lib/durable-refresh-proof';
 import {readVerifiedEditionCheck,type EditionCheck} from '@/lib/public-reliability';
 import {hasSignalScores} from '../../../../economics/index-math';
@@ -18,7 +19,7 @@ import { observationAgeDays, seriesFreshForKey } from "@/lib/macro-core/lib/obse
 import { SOURCE_POLICY_VERSION } from "@/lib/macro-core/lib/snapshot-policy.mjs";
 import { hasUsableIndex, improvesRecovery, isRecoveryWindow } from "@/lib/macro-core/lib/recovery-policy.mjs";
 import { refreshFailure, unavailableRefreshCode } from "@/lib/macro-core/lib/refresh-diagnostics.mjs";
-import { getRuntimeBindings, readLatestMacroSnapshot, recordMacroSnapshot } from "../../../db/runtime";
+import { getRuntimeBindings, readLatestMacroSnapshot, readSnapshotWithOrigin, recordMacroSnapshot } from "../../../db/runtime";
 import { readWorldBankGold } from "../../data/world-bank-gold";
 import {
   FRED_SERIES,
@@ -750,7 +751,8 @@ function storedModelInputExpired(
 
 // The optional observer is for request-scoped server composition only. It
 // carries the exact readback proof and clock without adding API payload fields.
-export async function readPersistedEdition(request: Request,onReadback?:(proof:EditionCheck|null,now:number)=>void) {
+export async function readPersistedEdition(request: Request,onReadback?:(proof:EditionCheck|null,now:number,scope?:ResearchScope,raw?:Record<string,string>|null)=>void) {
+  const research=researchReadOnly();
   const manual = request.method === "POST";
   const daily = request.headers.get("X-ABCM-Update-Mode") === "daily";
   const now=Date.now();
@@ -759,11 +761,12 @@ export async function readPersistedEdition(request: Request,onReadback?:(proof:E
   if(manual && daily && (!updateEvidence || updateEvidence.dailyEvidenceUnavailable))
     return refreshFailure('persistence_unconfirmed');
   try {
-    const persisted = await readLatestMacroSnapshot();
+    const origin=research?await readSnapshotWithOrigin(now):null;
+    const persisted=origin?origin.snapshot:await readLatestMacroSnapshot();
     const persistedAt = persisted?.requestedAt ? Date.parse(persisted.requestedAt) : Number.NaN;
     const minimumAgeMs = 15 * 60_000;
     const madridWindow = dailyMadridWindow(new Date(now));
-    const currentEditionVerified=!!persisted&&completedDaily(updateEvidence,now,persisted.requestedAt);
+    let currentEditionVerified=!!persisted&&completedDaily(updateEvidence,now,persisted.requestedAt);
     // Keep the 15 minute guard independent of calendar closure. A manual
     // snapshot alone must never postpone the ordinary deadline to tomorrow.
     const recent=persistedAt>=madridWindow.currentBoundary.getTime()&&now-persistedAt<minimumAgeMs;
@@ -792,9 +795,11 @@ export async function readPersistedEdition(request: Request,onReadback?:(proof:E
         Number.isFinite(storedBitcoin.blockHeight) || Number.isFinite(storedBitcoin.feeFast) || Number.isFinite(storedBitcoin.feeHour),
         Number.isFinite(storedBitcoin.supply) || Number.isFinite(storedBitcoin.hashRate) || Number.isFinite(storedBitcoin.difficulty),
       );
-      const verifiedEditionCheck=updateEvidence&&!updateEvidence.dailyEvidenceUnavailable
+      let verifiedEditionCheck=updateEvidence&&!updateEvidence.dailyEvidenceUnavailable
         ?await readVerifiedEditionCheck(persisted.requestedAt,now):null;
-      const health = snapshotHealth(persisted,Date.now(),verifiedEditionCheck);
+      const scope=research?await readResearchScope(origin?.raw,persisted.requestedAt,origin?.derived??true,now,verifiedEditionCheck):undefined;
+      if(scope&&scope.status!=='content-bound'&&scope.status!=='legacy-temporal'){verifiedEditionCheck=null;currentEditionVerified=false;}
+      const health = snapshotHealth(persisted,research?now:Date.now(),verifiedEditionCheck);
       const storedFreshness = (metrics.freshness ?? []).map((item) => {
         const audited = health.indicators.find(row => row.indicator === item.key);
         const recovered = item.status === "stale" && audited?.freshness.state === "FRESH" && !item.error;
@@ -814,6 +819,7 @@ export async function readPersistedEdition(request: Request,onReadback?:(proof:E
       const storedModelWithheld = storedModelUnverified || storedModelExpired || !hasNativeTenSignals || modelInputExpired;
       const generatedAt = persisted.requestedAt;
       const nextManualAt = new Date(Math.max(persistedAt + 15 * 60_000, Date.parse(updateEvidence?.nextAllowedAt ?? "") || 0)).toISOString();
+      const effectiveDayClosed=scope?researchFreshness(scope,now).checkedToday:dayClosed;
       const nextDailyAt = (dayClosed ? madridWindow.nextBoundary : madridWindow.currentBoundary).toISOString();
       const response=Response.json({
         schemaVersion: DATA_SCHEMA_VERSION,
@@ -821,7 +827,7 @@ export async function readPersistedEdition(request: Request,onReadback?:(proof:E
         contextModelVersion: CONTEXT_MODEL_VERSION,
         siteRelease: SITE_RELEASE,
         appVersion: APP_VERSION,
-        updateEvidence: updateEvidence?{...updateEvidence,dayClosed,currentEditionVerified,lastValidProviderQueryAt:verifiedEditionCheck?.checkedAt??null}:null,
+        updateEvidence: updateEvidence?{...updateEvidence,dayClosed:effectiveDayClosed,currentEditionVerified,lastValidProviderQueryAt:verifiedEditionCheck?.checkedAt??null,...(scope?{temporalDayClosed:dayClosed,dailyCompletedAt:effectiveDayClosed?updateEvidence.dailyCompletedAt:null,latestValidDaily:currentEditionVerified?updateEvidence.latestValidDaily:null}: {})}:null,
         requestedAt: generatedAt,
         observedAt: generatedAt,
         refreshMode: manual ? "manual-cooldown" : currentEditionVerified ? "daily-edition" : "stale-while-refresh",
@@ -873,7 +879,7 @@ export async function readPersistedEdition(request: Request,onReadback?:(proof:E
           "X-Content-Type-Options": "nosniff",
         },
       });
-      onReadback?.(verifiedEditionCheck,now);
+      onReadback?.(verifiedEditionCheck,now,scope,scope?.status==='content-bound'||scope?.status==='legacy-temporal'?origin?.raw:null);
       return response;
     }
   } catch {
@@ -881,6 +887,7 @@ export async function readPersistedEdition(request: Request,onReadback?:(proof:E
   }
   // An unreadable edition must not turn a closed day into a fresh collection.
   if(manual && daily && dayClosed)return refreshFailure('persistence_unconfirmed');
+  if(research)onReadback?.(null,now,unavailableScope(),null);
   return null;
 }
 
@@ -1255,6 +1262,7 @@ async function collectWithLease(request:Request, recovery=false):Promise<Respons
 }
 
 export async function GET(request: Request) {
+  if(researchReadOnly())return await readPersistedEdition(new Request(request.url))??refreshFailure('persistence_unconfirmed');
   const stored = await readPersistedEdition(request);
   if (stored) return stored;
   // Share bytes only within an isolate; D1 is the cross-isolate authority.
@@ -1275,6 +1283,7 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
+  if(researchReadOnly())return Response.json({errorCode:"research_read_only"},{status:409});
   return GET(new Request(request.url, { method: "POST", headers: request.headers }));
 }
 
@@ -1287,6 +1296,7 @@ const recoveryDependencies = {now:()=>Date.now(),readRefreshEvidence,readLatestM
 
 // Called only by the authenticated BrangeCycle maintenance tool, never a request header.
 export async function recoverPartialEdition(request:Request,deps=recoveryDependencies):Promise<Response> {
+  if(researchReadOnly())return Response.json({errorCode:"research_read_only"},{status:409});
   const now=deps.now();
   if(!isRecoveryWindow(now,env.MACRO_COMMISSION_AT_UTC))return Response.json({errorCode:"recovery_outside_window"},{status:409});
   const ev=await deps.readRefreshEvidence(now);

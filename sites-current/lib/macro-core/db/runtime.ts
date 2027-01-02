@@ -131,3 +131,24 @@ export async function readSourceValidationHistory() {
     } catch { return []; }
   });
 }
+
+/** Research read path only: retain exact input bytes, and never certify a
+ * view that recovered observations from another saved row. */
+export async function readSnapshotWithOrigin(now:number) {
+  const {db}=getBindings();
+  // This is the existing eight-row recovery view, not R93's one-row proof.
+  // Guard projected content before transfer; no older-row fallback on cap.
+  const fields=['id','requested_at','refresh_mode','regime','scores_json','metrics_json','provenance_json','created_at'];
+  const size=fields.map(k=>`length(CAST(${k} AS BLOB))`).join('+');
+  const result=await db.prepare(`WITH candidates AS (SELECT *, (${size}) AS raw_bytes FROM macro_snapshots ORDER BY requested_at DESC,id DESC LIMIT 8),
+    budget AS (SELECT SUM(raw_bytes) AS total_bytes FROM candidates)
+    SELECT ${fields.map(k=>`CASE WHEN raw_bytes<=1900000 AND total_bytes<=7600000 THEN ${k} END AS ${k}`).join(',')}
+    FROM candidates CROSS JOIN budget ORDER BY requested_at DESC,id DESC`).all<Record<string,string>>();
+  if(result.success!==true||!Array.isArray(result.results)||result.results.length>8||result.results.some(r=>fields.some(k=>typeof r[k]!=='string')))throw Error('UNAVAILABLE');
+  const rows=result.results.map(r=>({requestedAt:r.requested_at,refreshMode:r.refresh_mode,regime:r.regime,scoresJson:r.scores_json,metricsJson:r.metrics_json,provenanceJson:r.provenance_json}));
+  const snapshot=recoverSnapshot(rows,now);
+  const candidates=result.results.filter(r=>r.requested_at===snapshot?.requestedAt);
+  const raw=candidates.length===1?candidates[0]:null;
+  const single=raw?recoverSnapshot([rows[result.results.indexOf(raw)]],now):null;
+  return {snapshot,raw,derived:!!snapshot&&!!single&&JSON.stringify(single)!==JSON.stringify(snapshot)};
+}
