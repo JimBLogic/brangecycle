@@ -63,14 +63,15 @@ function parse(row:Row|undefined,current?:BriefIndex):BriefEdition|null{
     freshness:freshness.filter(f=>publicSeries(f.key))};
  }catch{return null;}
 }
-export async function readDailyReading(edition:Edition|null,now=Date.now(),before?:string,capturedVerification?:EditionCheck|null){
+export async function readDailyReading(edition:Edition|null,now=Date.now(),before?:string,capturedVerification?:EditionCheck|null,capturedRaw?:Record<string,string>|null){
  if(!edition)return dailyReading(null,null,now);
  try{
   const at=edition.committedAt;
   const {db}=getBindings();
   const select=`SELECT requested_at AS at,
    provenance_json AS meta,metrics_json -> '$.latest' AS latest,metrics_json -> '$.freshness' AS freshness`;
-  const currentQuery=db.prepare(`${select} FROM macro_snapshots WHERE requested_at=? LIMIT 2`).bind(at).all<Row>();
+  const currentQuery=capturedRaw===undefined?db.prepare(`${select} FROM macro_snapshots WHERE requested_at=? LIMIT 2`).bind(at).all<Row>():
+   Promise.resolve({success:true,results:capturedRaw?[{at:capturedRaw.requested_at,meta:capturedRaw.provenance_json,latest:JSON.stringify(JSON.parse(capturedRaw.metrics_json).latest),freshness:JSON.stringify(JSON.parse(capturedRaw.metrics_json).freshness)}]:[]});
   const previousQuery=db.prepare(`${select},metrics_json -> '$.series' AS series
     FROM macro_snapshots WHERE requested_at<? ORDER BY requested_at DESC LIMIT 2`).bind(before&&before<at?before:at).all<Row>();
   // All live request paths supply the authoritative exact-edition proof. An

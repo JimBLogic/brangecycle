@@ -1,0 +1,177 @@
+{
+  "schema": "brangecycle-r95-preparation-v1",
+  "base": "ed36143d3172fd1b12329f261d1aa9b1779458ed",
+  "researchBase": "9e476f8713cc8c4fdad0bef3c3622864dd52daab",
+  "decision": "NO_GO_LIVE_ACTIVATION",
+  "releaseUnderObservation": 91,
+  "localResearchGate": {
+    "status": "PASS_LOCAL_RESEARCH_ONLY",
+    "productionReady": false,
+    "hostedD1Verified": false,
+    "providerCollection": false,
+    "statuses": [
+      {
+        "name": "asset-retention-contract",
+        "status": "PASS",
+        "elapsedMs": 252,
+        "exitCode": 0
+      },
+      {
+        "name": "strict-reader",
+        "status": "PASS",
+        "elapsedMs": 602,
+        "exitCode": 0
+      },
+      {
+        "name": "sqlite-writer",
+        "status": "PASS",
+        "elapsedMs": 125,
+        "exitCode": 0
+      },
+      {
+        "name": "cross-runtime-digests",
+        "status": "PASS",
+        "elapsedMs": 204,
+        "exitCode": 0
+      },
+      {
+        "name": "local-d1-writer",
+        "status": "PASS",
+        "elapsedMs": 2186,
+        "exitCode": 0
+      },
+      {
+        "name": "local-d1-scaling",
+        "status": "PASS",
+        "elapsedMs": 1058,
+        "exitCode": 0
+      },
+      {
+        "name": "local-d1-migration",
+        "status": "PASS",
+        "elapsedMs": 3419,
+        "exitCode": 0
+      },
+      {
+        "name": "local-d1-surfaces",
+        "status": "PASS",
+        "elapsedMs": 1474,
+        "exitCode": 0
+      }
+    ]
+  },
+  "counts": {
+    "assetContractTests": 9,
+    "readerTests": 14,
+    "sqliteTests": 52,
+    "sqliteMigrationTestsIncluded": 16,
+    "crossLanguageVectors": 130,
+    "localD1WriterScenarios": 15,
+    "localD1ScalableSyntheticAttempts": 28,
+    "localD1ScalablePages": 7,
+    "localD1MigrationScenarios": 16,
+    "localD1MigrationCheckedGroups": 26,
+    "localD1SurfaceScenarios": 4,
+    "localD1SurfaceCalls": 24,
+    "publicV91Routes": 12,
+    "publicV91CapturedStaticAssets": 40,
+    "sqliteBackupTestsIncluded": 2
+  },
+  "notVerified": [
+    "Original Codex working tree reconciliation",
+    "Held-tab browser transition",
+    "Complete lazy asset inventory",
+    "Hosted D1 rehearsal",
+    "Durable independent activation witness",
+    "Production-compatible writer and schedule lifecycle",
+    "Natural prospective close"
+  ],
+  "providerCollection": false,
+  "productionWrites": false,
+  "deployment": false,
+  "localFullGate": {
+    "schema": "brangecycle-release-gate-v1",
+    "scope": "FULL_OFFLINE_GATE",
+    "node": "v24.24.0",
+    "platform": "linux",
+    "packageSha256": "85ac03802d06c8d30718dea6094f846f90b7fa6cf7c21e1acc391a31bdeede21",
+    "lockfileSha256": "384176348f5f913b36dd8d9940bcaba85afa17ea4f846fbc08b08fab5483cf04",
+    "historicalReportSha256": "2d80be470ec8c689b894785f5729009b56fd485ab45400cdfe323c8a0db89650",
+    "historicalFixtureSha256": "7a510a1dae9601b0e06e4b81b42b82baa2c91ef66f3e84127c608016e2137d55",
+    "historicalVerifierSha256": "a9f965dcbd6ddcd78a5f207cc4b62606b3d3d069938cc57f1d087ff0ae589555",
+    "historicalVerifierTestsSha256": "8c1b76df796860b134aff3819a1c6b582208091588a233e797985588f0851066",
+    "historicalWindowSensitivitySha256": "0eaf31b55c45e4504545ff24e0728e538e26bebb72681b6043938c4e2a0769da",
+    "fixtureSha256": "a4fb0729048d86bc9e72bf54e409efdaf8269750087d9f93ec9ebfa0eb25c6af",
+    "independentFilesSha256": {
+      "test_verify_public_score.py": "19461c0789f8d3c49608913948fc1cf4a61cd6e476894f14250a91343ed477c3",
+      "test-unchanged-native-readback.mjs": "51ce5e17f81237cb274a2aa9888d0efa3f9ed5b842ab86961ea4808542f2a58d",
+      "verify-public-score.py": "a050a7ca5d363f81ae5ffecbc544eceede1d10f7d0b39ae3529ec0ac091b8793"
+    },
+    "limitations": "Local checks only; no provider collection, deployment, scheduled-run proof, live data validation or mirror parity assertion.",
+    "status": "PASS_FULL_OFFLINE_GATE",
+    "results": [
+      {
+        "name": "test",
+        "status": "PASS",
+        "elapsedMs": 19002,
+        "exitCode": 0
+      },
+      {
+        "name": "typecheck",
+        "status": "PASS",
+        "elapsedMs": 8871,
+        "exitCode": 0
+      },
+      {
+        "name": "lint",
+        "status": "PASS",
+        "elapsedMs": 22632,
+        "exitCode": 0
+      },
+      {
+        "name": "history:check",
+        "status": "PASS",
+        "elapsedMs": 56181,
+        "exitCode": 0
+      },
+      {
+        "name": "build",
+        "status": "PASS",
+        "elapsedMs": 5551,
+        "exitCode": 0
+      },
+      {
+        "name": "independent-historical-arithmetic",
+        "status": "PASS",
+        "elapsedMs": 13261,
+        "exitCode": 0
+      },
+      {
+        "name": "historical-window-sensitivity",
+        "status": "PASS",
+        "elapsedMs": 6319,
+        "exitCode": 0
+      },
+      {
+        "name": "historical-verifier-adversarial",
+        "status": "PASS",
+        "elapsedMs": 68532,
+        "exitCode": 0
+      },
+      {
+        "name": "independent-public-arithmetic",
+        "status": "PASS",
+        "elapsedMs": 919,
+        "exitCode": 0
+      },
+      {
+        "name": "synthetic-unchanged-native-readback",
+        "status": "PASS",
+        "elapsedMs": 942,
+        "exitCode": 0
+      }
+    ],
+    "nodeTests": 571,
+    "scopeNote": "Executed exact R94 application source; R95 changes only research/tests/docs/workflow, subsequently exercised independently."
+  }
+}

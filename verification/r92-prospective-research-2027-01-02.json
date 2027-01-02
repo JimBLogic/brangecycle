@@ -1,0 +1,85 @@
+{
+  "schema": "brange-prospective-research-evidence-v1",
+  "date": "2027-01-02",
+  "base": "ed36143d3172fd1b12329f261d1aa9b1779458ed",
+  "sitesPublishedVersion": 91,
+  "scope": "synthetic research-only; not live activation; separate Codex candidate inaccessible",
+  "baselineNode": {
+    "passed": 526,
+    "failed": 0,
+    "skipped": 0
+  },
+  "candidateNode": {
+    "passed": 553,
+    "failed": 0,
+    "skipped": 0,
+    "includes": {
+      "projection": 15,
+      "bilingualReactSSR": 12
+    }
+  },
+  "readerNode": {
+    "passed": 14,
+    "failed": 0,
+    "skipped": 0
+  },
+  "writerPython": {
+    "passed": 34,
+    "failed": 0,
+    "skipped": 0
+  },
+  "localD1": {
+    "passed": 15,
+    "failed": 0,
+    "positiveAndConstraintRollback": true,
+    "initialPositiveControlFailure": "Expression tree is too large (maximum depth 100): SQLITE_ERROR",
+    "fix": "Balanced exact comparison conjunctions; no predicates removed",
+    "maxSqlParameters": 66,
+    "bundledProjection": true,
+    "runtime": "Miniflare 4.20260515.0 / workerd local, compatibility date 2026-05-15"
+  },
+  "crossLanguage": {
+    "validExactDigests": 120,
+    "invalidAgreed": 10
+  },
+  "mobileBrowser": {
+    "status": "NOT_TESTED",
+    "reason": "Chromium binary absent; Playwright official download 403"
+  },
+  "hostedD1": "NOT_TESTED",
+  "activeRoutes": "NOT_TESTED with prospective schema (no wiring)",
+  "productionWrites": 0,
+  "providerRequests": 0,
+  "scheduleChanged": false,
+  "fileSha256": {
+    "research/prospective-integrity/cross-language.mjs": "b5e792681a3a42e662c1046d3eaa7417116be510b0f2dd8c5522f1ec7a6d151a",
+    "research/prospective-integrity/reader/README.md": "5880e272de88f0c1fe14f0c0f5695097629ba3333954fda95768a3804bdfc294",
+    "research/prospective-integrity/reader/lib/prospective-snapshot-proof.ts": "f8b74f075f8451a33f7f8d7851f910103a8edafac13dcd117e8839a4bac2451f",
+    "research/prospective-integrity/reader/tests/prospective-snapshot-proof.test.mjs": "c50f6ec94b85e5425d008edb1cf1a8808dae9ddc473e460c8d3b1860374dc17b",
+    "research/prospective-integrity/writer/README.md": "e06e58f54ed719110a6b6b9970e6c1af8c2fd7e90de75ea545bcd099ad2d55ab",
+    "research/prospective-integrity/writer/base.sql": "b21240ff99f0f0f7e1d068c6723905b8c0fb347d5dd074d1dddbe7428eed990b",
+    "research/prospective-integrity/writer/test_writer_prototype.py": "1d5637f3ea134a7bf87d5a1619edf58529e308e2b2bdd2053e56ee8b1be80b16",
+    "research/prospective-integrity/writer/writer_prototype.py": "70102f1d081ff5fdd499f31817f95fab8b7e2056d16c7850344f2b2c0bb7f901",
+    "sites-current/research/prospective-integrity/ProofNotice.tsx": "1a6502176fe55da39041ce5d3997024e856b90040ecb04245664bad4965f4101",
+    "sites-current/research/prospective-integrity/d1-workerd.mjs": "476a766a32ad50c7464e4ed89967095187a4103333fa2b204c22209893b3788e",
+    "sites-current/research/prospective-integrity/projection.ts": "409ccf7b05e4ec9fd406e58384577b17f01f4748ac03487df750cf32e4ca028b",
+    "sites-current/tests/prospective-proof-notice.test.mjs": "e40815b36fbc27681c712133f476cb9f23f501e715cb368dfd2b03eb42aff818",
+    "sites-current/tests/prospective-surface-projection.test.mjs": "64b95bb4bf77bcea63d3fa9e4befdcf0c60c8e58cc9a4b851a5ea6cb3860f6e6"
+  },
+  "followup": {
+    "atomicAttemptRead": true,
+    "snapshotRawUtf8Limit": 1900000,
+    "aggregateAdmittedProcessingThresholdBytes": 8000000,
+    "thresholdIsNetworkCap": false,
+    "globalSnapshot": false,
+    "separateHistoricalTemporalCount": true,
+    "recoveryRequiresLatestAnyMode": true,
+    "recoveryIsActualAuthorization": false,
+    "crossRuntimeVectors": 130
+  },
+  "localOfflineGate": {
+    "status": "PASS_FULL_OFFLINE_GATE",
+    "stages": 10,
+    "scope": "earlier R92 draft; active app and independent history unchanged; final targeted, full Node, typecheck and actual D1 retested"
+  }
+}

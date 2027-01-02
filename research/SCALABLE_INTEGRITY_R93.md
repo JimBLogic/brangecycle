@@ -1,0 +1,17 @@
+# R93 · Bounded current proof and paged historical observations
+
+[Español](SCALABLE_INTEGRITY_R93.es.md)
+
+Research-only descendant of R92 commit 108f2d19; no active route, migrations, data, model, algorithms, scoring, provider call or deployment changed.
+
+## Contract
+- Current edition: metadata scan (maximum two matching successful candidate attempts, last 48 hours), one exact atomic captured row/attempt/receipt, metadata recheck, latest attempt across all modes (four statements in valid control). Newest-started successful candidate chosen before proof quality; ties with ambiguous clocks withhold. No fallback to a previous success when selected proof fails. Existing 36-hour freshness and Madrid window rule retained. Recovery is only a proof precondition.
+- Current status concerns the captured row alone. Internal `visibleRowMatchesCapture` must additionally verify the exact bytes independently rendered before a future route can use it; derived projections do not qualify. Internal digest and navigation cursor are not public API data or signatures.
+- Historical scan: exact 28 Madrid windows, including 23/25-hour DST days, fixed as-of clock; strict keyset ordering started_at DESC, id DESC and four attempts plus a metadata-only lookahead. Reuse the same frozen clock for each cursor. Each page rechecks its metadata; repeated captured editions within a page must agree. Entries count attempts, not days. Content-verified, temporal, withheld and unknown are distinct. Enumeration complete means only that the selected metadata page was captured/rechecked; complete=false if an unknown outcome remains. No projectReliability/streak/daily or global percentage inferred.
+- SQL suppresses oversized and duplicate raw joins before projecting raw bytes. Each admitted attempt is at most 1.9 MB; four sum to at most 7.6 MB, not a hard database I/O, network, CPU or memory cap. Counts on discarded pages describe work attempted/validated, not retained proof. Unknown/withheld explicit. SHA-256 integrity is not a digital signature.
+- Across separate requests even fixed cutoff permits late/backdated writes and deletions. Cursor is an internal navigation instruction, not a signed snapshot or public attestation. No database-wide snapshot, stable global historical count or authorization proof.
+
+## Synthetic evidence
+Local Node/SQLite: 28 × approximately 582 KB and 65 tied failed attempts (93 total) fit 24 attempt pages; the current proof has one raw read/four DB statements, independent of history. Additional controls for oversize, invalid cursor, metadata mutation, latest missing receipt, derived view, stable page with unavailable bundle, six checks of repeated edition across pages, frozen clock and Madrid DST. Local actual Miniflare/workerd D1: 28 linked fabricated receipts, 582,093 admitted bytes current, 16,298,622 admitted historical bytes in 7 pages, oversize withheld. These are synthetic size and query count measurements, not production latency or data validation.
+
+Run from sites-current: `node --import ./tests/loader.mjs --test tests/prospective-scalable.test.mjs`; `node research/prospective-integrity/scalable-workerd.mjs`. No hosted D1, active route wiring, UI/browser QA or deployment. Before any release: reconcile original Codex branch, bind each actual surface to the exact captured row, choose a public sanitized continuation/coverage UX, review D1 indexes and hosted migration/query limits, natural closure and independent comparison.

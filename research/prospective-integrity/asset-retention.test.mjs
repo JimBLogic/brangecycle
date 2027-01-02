@@ -1,0 +1,11 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {compareAssets} from './asset-retention.mjs';
+const old={path:'/_next/static/chunks/monitor-abc.js',status:200,bytes:100,sha256:'a'.repeat(64),mime:'application/javascript'};
+const manifest=(...assets)=>({schema:'brange-static-assets-v1',assets});
+test('exact previously captured assets, not a browser or complete inventory proof',()=>{const r=compareAssets(manifest(old),manifest(old,{...old,path:'/_next/static/chunks/new.js'}));assert.equal(r.status,'PASS_CAPTURED_ASSETS_ONLY');assert.equal(r.oldTabVerified,false);assert.equal(r.inventoryCompletenessProven,false);});
+for(const [name,change,expect] of [['404',{status:404},'HTTP_ERROR'],['HTML fallback',{mime:'text/html'},'MIME_MISMATCH'],['same path different hash',{sha256:'b'.repeat(64)},'BYTES_CHANGED'],['same digest different size',{bytes:101},'BYTES_CHANGED']])test(name,()=>{assert.equal(compareAssets(manifest(old),manifest({...old,...change})).rows[0].status,expect);});
+test('alias MIME of JavaScript is legitimate',()=>assert.equal(compareAssets(manifest(old),manifest({...old,mime:'text/javascript'})).status,'PASS_CAPTURED_ASSETS_ONLY'));
+test('omitted baseline path fails even with new asset',()=>assert.equal(compareAssets(manifest(old),manifest({...old,path:'/_next/static/chunks/new.js'})).rows[0].status,'MISSING_CAPTURE'));
+test('bad baseline cannot become verified',()=>assert.equal(compareAssets(manifest({...old,status:404}),manifest(old)).rows[0].status,'BASELINE_NOT_VERIFIED'));
+test('duplicates, empty, unversioned, nonlocal and traversal manifests rejected',()=>{for(const bad of [manifest(),manifest(old,old),{assets:[old]},manifest({...old,path:'https://example.test/monitor.js'}),manifest({...old,path:'/_next/static/../monitor.js'})]) assert.throws(()=>compareAssets(bad,manifest(old)));});
